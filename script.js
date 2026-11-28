@@ -291,6 +291,31 @@ document.querySelectorAll('.stat').forEach(select => {
     });
 });
 
+const TUTTE_LE_ABILITA = [
+    "Acrobazia", "Addestramento Animali", "Arcano", "Atletica",
+    "Furtività", "Indagare", "Inganno", "Intimidazione",
+    "Intrattenere", "Medicina", "Natura", "Percezione",
+    "Persuasione", "Rapidità di Mano", "Religione", "Intuizione",
+    "Sopravvivenza", "Storia"
+];
+
+const abilitaClassi = {
+    "Barbaro": {
+        scelte: 2,
+        lista: [
+            "Addestramento Animali", "Atletica", "Intimidazione",
+            "Natura", "Percezione", "Sopravvivenza"
+        ]
+    },
+    "Bardo": {
+        scelte: 3,
+        lista: [...TUTTE_LE_ABILITA]
+    }
+};
+
+// Popolabile man mano che aggiungiamo le razze che concedono abilità extra o a scelta
+const abilitaRazze = {};
+
 const descrizioniClassi = {
     "Barbaro": `
         <h4>Barbaro</h4>
@@ -307,7 +332,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da bardo dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Destrezza e Carisma</p>
-        <p><b>3 Competenze nelle Abilità tra:</b> Acrobazia, Addestramento Animali, Arcano, Atletica, Furtività, Indagare, Inganno, Intimidazione, Intrattenere, Medicina, Natura, Percezione, Persuasione, Rapidità di Mano, Religione, Intuizione, Sopravvivenza e Storia</p>
+        <p><b>3 Competenze nelle Abilità tra:</b> ${TUTTE_LE_ABILITA.join(", ")}</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici, balestre a mano, spade corte, spade lunghe e stocchi</p>
         <p><b>Strumenti:</b> Tre strumenti musicali a tua scelta</p>
     `
@@ -326,6 +351,72 @@ const descrizioniRazze = {
     "Mezzorco": "<h4>Mezzorco</h4><p><b>Bonus:</b> +2 Forza, +1 Costituzione.</p>",
     "Tiefling": "<h4>Tiefling</h4><p><b>Bonus:</b> +2 Carisma, +1 Intelligenza.</p>"
 };
+
+function aggiornaListaAbilitaScelta() {
+    const classeSelezionata = document.getElementById('classePG').value;
+    const razzaSelezionata = document.getElementById('razzaPG').value;
+    const container = document.getElementById('abilitaSceltaContainer');
+    if (!container) return;
+
+    const infoClasse = abilitaClassi[classeSelezionata];
+    const infoRazza = abilitaRazze[razzaSelezionata];
+
+    if (!infoClasse && !infoRazza) {
+        container.style.display = 'none';
+        container.innerHTML = "";
+        return;
+    }
+
+    let html = `<h4>Abilità selezionabili</h4>`;
+
+    if (infoClasse) {
+        html += `<p><b>Da ${classeSelezionata} (scegline ${infoClasse.scelte}):</b></p><div style="display: flex; flex-wrap: wrap; gap: 10px;">`;
+        infoClasse.lista.forEach(ab => {
+            html += `<label style="cursor: pointer;"><input type="checkbox" class="chk-abilita-classe" value="${ab}"> ${ab}</label>`;
+        });
+        html += `</div>`;
+    }
+
+    if (infoRazza) {
+        if (infoRazza.fisse && infoRazza.fisse.length > 0) {
+            html += `<p style="margin-top: 10px;"><b>Da ${razzaSelezionata} (automatiche):</b> ${infoRazza.fisse.join(", ")}</p>`;
+        }
+        if (infoRazza.scelte && infoRazza.scelte > 0 && Array.isArray(infoRazza.lista)) {
+            html += `<p style="margin-top: 10px;"><b>Da ${razzaSelezionata} (scegline ${infoRazza.scelte}):</b></p><div style="display: flex; flex-wrap: wrap; gap: 10px;">`;
+            infoRazza.lista.forEach(ab => {
+                html += `<label style="cursor: pointer;"><input type="checkbox" class="chk-abilita-razza" value="${ab}"> ${ab}</label>`;
+            });
+            html += `</div>`;
+        }
+    }
+
+    container.innerHTML = html;
+    container.style.display = 'block';
+
+    if (infoClasse) {
+        container.querySelectorAll('.chk-abilita-classe').forEach(chk => {
+            chk.addEventListener('change', () => {
+                const selezionate = container.querySelectorAll('.chk-abilita-classe:checked');
+                if (selezionate.length > infoClasse.scelte) {
+                    alert(`Puoi selezionare al massimo ${infoClasse.scelte} abilità per la classe ${classeSelezionata}!`);
+                    chk.checked = false;
+                }
+            });
+        });
+    }
+
+    if (infoRazza && infoRazza.scelte) {
+        container.querySelectorAll('.chk-abilita-razza').forEach(chk => {
+            chk.addEventListener('change', () => {
+                const selezionate = container.querySelectorAll('.chk-abilita-razza:checked');
+                if (selezionate.length > infoRazza.scelte) {
+                    alert(`Puoi selezionare al massimo ${infoRazza.scelte} abilità per la razza ${razzaSelezionata}!`);
+                    chk.checked = false;
+                }
+            });
+        });
+    }
+}
 
 function aggiornaBoxClasse(toggleSeGiaVisibile = false) {
     const classeSelezionata = document.getElementById('classePG').value;
@@ -356,6 +447,11 @@ function aggiornaBoxClasse(toggleSeGiaVisibile = false) {
 
 document.getElementById('classePG').addEventListener('change', () => {
     aggiornaBoxClasse(false);
+    aggiornaListaAbilitaScelta();
+});
+
+document.getElementById('razzaPG').addEventListener('change', () => {
+    aggiornaListaAbilitaScelta();
 });
 
 document.getElementById('btnInfoClasse').addEventListener('click', () => {
@@ -397,6 +493,10 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         carisma: selectStats[5].value
     };
 
+    const abilitaClasseSelezionate = Array.from(document.querySelectorAll('.chk-abilita-classe:checked')).map(c => c.value);
+    const abilitaRazzaSelezionate = Array.from(document.querySelectorAll('.chk-abilita-razza:checked')).map(c => c.value);
+    const abilitaRazzaFisse = (abilitaRazze[razzaPG] && abilitaRazze[razzaPG].fisse) ? abilitaRazze[razzaPG].fisse : [];
+
     const pgRef = ref(database, 'stanze/' + stanzaIdDaUrl + '/personaggi/' + mioNome);
     
     set(pgRef, {
@@ -405,6 +505,7 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         obiettivo: obiettivoPG,
         classe: classePG,
         razza: razzaPG,
+        abilita: [...new Set([...abilitaRazzaFisse, ...abilitaClasseSelezionate, ...abilitaRazzaSelezionate])],
         statistiche: caratteristiche,
         creato: true
     }).then(() => {
