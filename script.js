@@ -292,7 +292,15 @@ document.querySelectorAll('.stat').forEach(select => {
 });
 
 const descrizioniClassi = {
-    "Barbaro": "<h4>Barbaro</h4><p><b>Caratteristiche chiave:</b> Forza e Costituzione.</p>",
+    "Barbaro": `
+        <h4>Barbaro</h4>
+        <p><b>Dado Vita:</b> 1d12 per livello da barbaro</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 12 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +7 per ogni livello da barbaro dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Forza e Costituzione</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Addestramento Animali, Atletica, Intimidazione, Natura, Percezione e Sopravvivenza</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi; armi semplici e armi da guerra</p>
+    `,
     "Bardo": "<h4>Bardo</h4><p><b>Caratteristiche chiave:</b> Carisma e Destrezza.</p>",
     "Chierico": "<h4>Chierico</h4><p><b>Caratteristiche chiave:</b> Saggezza e Forza/Costituzione.</p>",
     "Druido": "<h4>Druido</h4><p><b>Caratteristiche chiave:</b> Saggezza e Costituzione.</p>",
@@ -320,18 +328,36 @@ const descrizioniRazze = {
     "Tiefling": "<h4>Tiefling</h4><p><b>Bonus:</b> +2 Carisma, +1 Intelligenza.</p>"
 };
 
-document.getElementById('btnInfoClasse').addEventListener('click', () => {
+function aggiornaBoxClasse(toggleSeGiaVisibile = false) {
     const classeSelezionata = document.getElementById('classePG').value;
     const box = document.getElementById('infoClasseBox');
+    if (!box) return;
+
     if (!classeSelezionata) {
         box.innerHTML = "<p>Seleziona prima una classe dalla tendina!</p>";
         box.style.display = 'block';
         return;
     }
+
     if (descrizioniClassi[classeSelezionata]) {
+        const eraGiaMostrataStessaClasse = (box.dataset.classeAttuale === classeSelezionata && box.style.display !== 'none');
         box.innerHTML = descrizioniClassi[classeSelezionata];
-        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        box.dataset.classeAttuale = classeSelezionata;
+
+        if (toggleSeGiaVisibile && eraGiaMostrataStessaClasse) {
+            box.style.display = 'none';
+        } else {
+            box.style.display = 'block';
+        }
     }
+}
+
+document.getElementById('classePG').addEventListener('change', () => {
+    aggiornaBoxClasse(false);
+});
+
+document.getElementById('btnInfoClasse').addEventListener('click', () => {
+    aggiornaBoxClasse(true);
 });
 
 document.getElementById('btnInfoRazza').addEventListener('click', () => {
