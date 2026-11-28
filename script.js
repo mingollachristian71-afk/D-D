@@ -310,6 +310,12 @@ const abilitaClassi = {
     "Bardo": {
         scelte: 3,
         lista: [...TUTTE_LE_ABILITA]
+    },
+    "Chierico": {
+        scelte: 2,
+        lista: [
+            "Storia", "Intuizione", "Medicina", "Persuasione", "Religione"
+        ]
     }
 };
 
@@ -335,6 +341,15 @@ const descrizioniClassi = {
         <p><b>3 Competenze nelle Abilità tra:</b> ${TUTTE_LE_ABILITA.join(", ")}</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici, balestre a mano, spade corte, spade lunghe e stocchi</p>
         <p><b>Strumenti:</b> Tre strumenti musicali a tua scelta</p>
+    `,
+    "Chierico": `
+        <h4>Chierico</h4>
+        <p><b>Dado Vita:</b> 1d8 per livello da chierico</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da chierico dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Storia, Intuizione, Medicina, Persuasione e Religione</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi e armi semplici (alcuni Domini Divini sbloccano la competenza nelle armature pesanti e armi da guerra)</p>
     `
 };
 
