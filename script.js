@@ -301,17 +301,16 @@ const descrizioniClassi = {
         <p><b>2 Competenze nelle Abilità tra:</b> Addestramento Animali, Atletica, Intimidazione, Natura, Percezione e Sopravvivenza</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi; armi semplici e armi da guerra</p>
     `,
-    "Bardo": "<h4>Bardo</h4><p><b>Caratteristiche chiave:</b> Carisma e Destrezza.</p>",
-    "Chierico": "<h4>Chierico</h4><p><b>Caratteristiche chiave:</b> Saggezza e Forza/Costituzione.</p>",
-    "Druido": "<h4>Druido</h4><p><b>Caratteristiche chiave:</b> Saggezza e Costituzione.</p>",
-    "Guerriero": "<h4>Guerriero</h4><p><b>Caratteristiche chiave:</b> Forza o Destrezza e Costituzione.</p>",
-    "Ladro": "<h4>Ladro</h4><p><b>Caratteristiche chiave:</b> Destrezza e Intelligenza.</p>",
-    "Mago": "<h4>Mago</h4><p><b>Caratteristiche chiave:</b> Intelligenza e Destrezza/Costituzione.</p>",
-    "Monaco": "<h4>Monaco</h4><p><b>Caratteristiche chiave:</b> Destrezza e Saggezza.</p>",
-    "Paladino": "<h4>Paladino</h4><p><b>Caratteristiche chiave:</b> Forza e Carisma.</p>",
-    "Ranger": "<h4>Ranger</h4><p><b>Caratteristiche chiave:</b> Saggezza e Destrezza.</p>",
-    "Stregone": "<h4>Stregone</h4><p><b>Caratteristiche chiave:</b> Carisma.</p>",
-    "Warlock": "<h4>Warlock</h4><p><b>Caratteristiche chiave:</b> Carisma e Costituzione.</p>"
+    "Bardo": `
+        <h4>Bardo</h4>
+        <p><b>Dado Vita:</b> 1d8 per livello da bardo</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da bardo dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Destrezza e Carisma</p>
+        <p><b>3 Competenze nelle Abilità tra:</b> Acrobazia, Addestramento Animali, Arcano, Atletica, Furtività, Indagare, Inganno, Intimidazione, Intrattenere, Medicina, Natura, Percezione, Persuasione, Rapidità di Mano, Religione, Intuizione, Sopravvivenza e Storia</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici, balestre a mano, spade corte, spade lunghe e stocchi</p>
+        <p><b>Strumenti:</b> Tre strumenti musicali a tua scelta</p>
+    `
 };
 
 const descrizioniRazze = {
@@ -349,6 +348,9 @@ function aggiornaBoxClasse(toggleSeGiaVisibile = false) {
         } else {
             box.style.display = 'block';
         }
+    } else {
+        box.innerHTML = `<p>Specifiche per <b>${classeSelezionata}</b> in arrivo.</p>`;
+        box.style.display = 'block';
     }
 }
 
