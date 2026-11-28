@@ -316,6 +316,28 @@ const abilitaClassi = {
         lista: [
             "Storia", "Intuizione", "Medicina", "Persuasione", "Religione"
         ]
+    },
+    "Druido": {
+        scelte: 2,
+        lista: [
+            "Arcano", "Addestramento Animali", "Intuizione", "Medicina",
+            "Natura", "Percezione", "Religione", "Sopravvivenza"
+        ]
+    },
+    "Guerriero": {
+        scelte: 2,
+        lista: [
+            "Acrobazia", "Addestramento Animali", "Atletica", "Intimidazione",
+            "Intuizione", "Percezione", "Sopravvivenza", "Storia"
+        ]
+    },
+    "Ladro": {
+        scelte: 4,
+        lista: [
+            "Acrobazia", "Atletica", "Furtività", "Indagare",
+            "Intrattenere", "Intuizione", "Percezione", "Persuasione",
+            "Rapidità di Mano", "Inganno", "Falsificare"
+        ]
     }
 };
 
@@ -350,6 +372,37 @@ const descrizioniClassi = {
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
         <p><b>2 Competenze nelle Abilità tra:</b> Storia, Intuizione, Medicina, Persuasione e Religione</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi e armi semplici (alcuni Domini Divini sbloccano la competenza nelle armature pesanti e armi da guerra)</p>
+    `,
+    "Druido": `
+        <h4>Druido</h4>
+        <p><b>Dado Vita:</b> 1d8 per livello da druido</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da druido dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Intelligenza e Saggezza</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Addestrare Animali, Intuizione, Medicina, Natura, Percezione, Religione, Sopravvivenza</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi (i druidi non indossano armature o scudi fatti di metallo); bastoni ferrati, pugnali, dardi, giavellotti, lance, mazze, falcetti, fionde, cimitarre</p>
+        <p><b>Strumenti:</b> Borsa da Erborista</p>
+        <p><b>Linguaggi:</b> Druidico (linguaggio segreto dei druidi)</p>
+    `,
+    "Guerriero": `
+        <h4>Guerriero</h4>
+        <p><b>Dado Vita:</b> 1d10 per livello da guerriero</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da guerriero dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Forza e Costituzione</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Addestrare Animali, Atletica, Intimidire, Intuizione, Percezione, Sopravvivenza, Storia</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Tutte le armature (leggere, medie, pesanti), scudi; tutte le armi semplici e da guerra</p>
+    `,
+    "Ladro": `
+        <h4>Ladro</h4>
+        <p><b>Dado Vita:</b> 1d8 per livello da ladro</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da ladro dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Destrezza e Intelligenza</p>
+        <p><b>4 Competenze nelle Abilità tra:</b> Acrobazia, Atletica, Furtività, Indagare, Intrattenere, Intuizione, Percezione, Persuasione, Rapidità di Mano, Raggirare e Falsificare</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici, balestre a mano, spade corte, spade lunghe e stocchi</p>
+        <p><b>Strumenti:</b> Strumenti da scasso</p>
+        <p><b>Tiri Salvezza / Abilità - Competenza ed Esperienza:</b> Inizia con il Gergo dei Ladri (un linguaggio segreto)</p>
     `
 };
 
