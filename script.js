@@ -774,12 +774,41 @@ function aggiornaBoxClasse(toggleSeGiaVisibile = false) {
     }
 }
 
+function aggiornaBoxRazza(toggleSeGiaVisibile = false) {
+    const razzaSelezionata = document.getElementById('razzaPG').value;
+    const box = document.getElementById('infoRazzaBox');
+    if (!box) return;
+
+    if (!razzaSelezionata) {
+        box.innerHTML = "<p>Seleziona prima una razza dalla tendina!</p>";
+        box.dataset.razzaAttuale = "";
+        if (toggleSeGiaVisibile) {
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+        return;
+    }
+
+    if (descrizioniRazze[razzaSelezionata]) {
+        const eraGiaMostrataStessaRazza = (box.dataset.razzaAttuale === razzaSelezionata && box.style.display !== 'none');
+        const eraGiaVisibile = (box.style.display !== 'none');
+        box.innerHTML = descrizioniRazze[razzaSelezionata];
+        box.dataset.razzaAttuale = razzaSelezionata;
+
+        if (toggleSeGiaVisibile) {
+            box.style.display = eraGiaMostrataStessaRazza ? 'none' : 'block';
+        } else if (eraGiaVisibile) {
+            box.style.display = 'block';
+        }
+    }
+}
+
 document.getElementById('classePG').addEventListener('change', () => {
     aggiornaBoxClasse(false);
     aggiornaListaAbilitaScelta();
 });
 
 document.getElementById('razzaPG').addEventListener('change', () => {
+    aggiornaBoxRazza(false);
     aggiornaListaAbilitaScelta();
 });
 
@@ -788,17 +817,7 @@ document.getElementById('btnInfoClasse').addEventListener('click', () => {
 });
 
 document.getElementById('btnInfoRazza').addEventListener('click', () => {
-    const razzaSelezionata = document.getElementById('razzaPG').value;
-    const box = document.getElementById('infoRazzaBox');
-    if (!razzaSelezionata) {
-        box.innerHTML = "<p>Seleziona prima una razza dalla tendina!</p>";
-        box.style.display = 'block';
-        return;
-    }
-    if (descrizioniRazze[razzaSelezionata]) {
-        box.innerHTML = descrizioniRazze[razzaSelezionata];
-        box.style.display = box.style.display === 'none' ? 'block' : 'none';
-    }
+    aggiornaBoxRazza(true);
 });
 
 document.getElementById('btnSalvaPG').addEventListener('click', () => {
