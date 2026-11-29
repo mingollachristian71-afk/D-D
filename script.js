@@ -73,10 +73,21 @@ function inizializzaPulsantiGioco() {
     }
 
     // --- NUOVO PULSANTE MAPPA (Accessibile a tutti) ---
-    const btnMappa = document.getElementById('btn-mappa');
+   // --- NUOVO PULSANTE MAPPA (Accessibile a tutti) ---
+    const btnMappa =
+        document.getElementById('btn-mappa') ||
+        document.getElementById('btnMappa') ||
+        Array.from(document.querySelectorAll('button')).find(b =>
+            b.textContent.trim().toLowerCase().includes('mappa')
+        );
     if (btnMappa) {
         btnMappa.onclick = () => {
-            apriMappa();
+            const idStanzaAttiva =
+                estraiIdStanzaDaLink(window.location.href) ||
+                stanzaIdDaUrl ||
+                localStorage.getItem('idStanzaPredefinita') ||
+                "";
+            apriMappa(database, idStanzaAttiva);
         };
     }
 
