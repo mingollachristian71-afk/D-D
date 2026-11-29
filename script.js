@@ -414,6 +414,61 @@ const abilitaRazze = {
     }
 };
 
+const variantiRazze = {
+    "Umano": {
+        "Umano Standard": "<h4>Umano Standard</h4><p><b>Aumento Caratteristiche:</b> +1 a tutte e sei le caratteristiche.</p><p><b>Abilità:</b> 1 abilità a scelta dalla lista generale.</p><p><b>Linguaggi:</b> Comune e 1 linguaggio a scelta.</p>",
+        "Umano Variante": "<h4>Umano Variante</h4><p><b>Aumento Caratteristiche:</b> +1 a due caratteristiche differenti a scelta.</p><p><b>Abilità:</b> 1 abilità a scelta dalla lista di classe.</p><p><b>Talento:</b> 1 Talento a tua scelta.</p><p><b>Linguaggi:</b> Comune e 1 linguaggio a scelta.</p>"
+    },
+    "Elfo": {
+        "Elfo Alto": "<h4>Elfo Alto</h4><p><b>Aumento Caratteristica:</b> +1 Intelligenza.</p><p><b>Trucchetto:</b> 1 trucchetto da Mago (Intelligenza).</p><p><b>Linguaggio Extra:</b> 1 linguaggio a scelta.</p><p><b>Armi Elfiche:</b> Spada lunga, spada corta, arco corto, arco lungo.</p>",
+        "Elfo dei Boschi": "<h4>Elfo dei Boschi</h4><p><b>Aumento Caratteristica:</b> +1 Saggezza.</p><p><b>Velocità:</b> 10,5 metri.</p><p><b>Mascherarsi tra i Fogliami:</b> Puoi tentare di nasconderti anche quando sei solo debolmente oscurato da fenomeni naturali.</p><p><b>Armi Elfiche:</b> Spada lunga, spada corta, arco corto, arco lungo.</p>",
+        "Elfo Scuro": "<h4>Elfo Scuro</h4><p><b>Aumento Caratteristica:</b> +1 Carisma.</p><p><b>Scurovisione Superiore:</b> 36 metri.</p><p><b>Sensibilità alla Luce del Sole:</b> Svantaggio ai tiri per colpire e alle prove di Percezione basate sulla vista alla luce del sole diretta.</p><p><b>Magia dei Drow:</b> Luce Danzante; al 3° livello Fuoco Faerie 1/riposo lungo; al 5° livello Oscurità 1/riposo lungo (Carisma).</p><p><b>Armi Drow:</b> Stocco, spada corta, balestre a mano.</p>"
+    },
+    "Nano": {
+        "Nano delle Colline": "<h4>Nano delle Colline</h4><p><b>Aumento Caratteristica:</b> +1 Saggezza.</p><p><b>Tenacia Nana:</b> +1 PF massimi, e +1 ogni volta che sali di livello.</p>",
+        "Nano delle Montagne": "<h4>Nano delle Montagne</h4><p><b>Aumento Caratteristica:</b> +1 Forza.</p><p><b>Armature Nane:</b> Competenza nelle armature leggere e medie.</p>"
+    },
+    "Halfling": {
+        "Halfling Piedelesto": "<h4>Halfling Piedelesto</h4><p><b>Aumento Caratteristica:</b> +1 Carisma.</p><p><b>Furtività Naturale:</b> Puoi tentare di nasconderti anche celato solo da una creatura di almeno una taglia più grande di te.</p>",
+        "Halfling Cuorforte": "<h4>Halfling Cuorforte</h4><p><b>Aumento Caratteristica:</b> +1 Costituzione.</p><p><b>Resilienza dei Cuorforte:</b> Vantaggio ai TS contro i veleni e Resistenza ai danni da veleno.</p>"
+    },
+    "Gnomo": {
+        "Gnomo delle Foreste": "<h4>Gnomo delle Foreste</h4><p><b>Aumento Caratteristica:</b> +1 Destrezza.</p><p><b>Illusionista Naturale:</b> Conosci Illusione Minore (Intelligenza).</p><p><b>Parlare con Piccole Bestie:</b> Comunichi idee semplici a piccole bestie tramite suoni e gesti.</p>",
+        "Gnomo delle Rocce": "<h4>Gnomo delle Rocce</h4><p><b>Aumento Caratteristica:</b> +1 Costituzione.</p><p><b>Esperto Artigiano:</b> Doppio Bonus di Competenza su Storia legata a oggetti magici, alchemici o tecnologici.</p><p><b>Tinker (Costruttore):</b> Strumenti da costruttore; con 1 ora e 10 mo costruisci un minuscolo dispositivo meccanico (durata 24 ore).</p>"
+    },
+    "Mezzelfo": {
+        "Mezzelfo Standard": "<h4>Mezzelfo Standard</h4><p>+2 Carisma e +1 a due caratteristiche diverse a scelta, Scurovisione, Ascendenza Fatata, Versilità nelle Abilità (2 abilità a scelta) e Comune, Elfico + 1 linguaggio extra.</p>"
+    },
+    "Mezzorco": {
+        "Mezzorco Standard": "<h4>Mezzorco Standard</h4><p>+2 Forza, +1 Costituzione, Scurovisione, Minaccioso (Intimidazione), Resilienza Sferzata, Attacchi Selvaggi e Comune, Orco.</p>"
+    },
+    "Tiefling": {
+        "Tiefling Standard (Asmodeus)": "<h4>Tiefling Standard (Asmodeus)</h4><p>+2 Carisma, +1 Intelligenza, Resistenza al Fuoco, Taumaturgia, Eufonia Infernale (3° liv.) e Oscurità (5° liv.).</p>",
+        "Baalzebul": "<h4>Stirpe di Baalzebul</h4><p>Variante di stirpe infernale legata a Baalzebul (sostituisce la magia base dell'Eredità Infernale secondo la variante scelta).</p>",
+        "Dispater": "<h4>Stirpe di Dispater</h4><p>Variante di stirpe infernale legata a Dispater (sostituisce la magia base dell'Eredità Infernale secondo la variante scelta).</p>",
+        "Fierna": "<h4>Stirpe di Fierna</h4><p>Variante di stirpe infernale legata a Fierna (sostituisce la magia base dell'Eredità Infernale secondo la variante scelta).</p>",
+        "Glasya": "<h4>Stirpe di Glasya</h4><p>Variante di stirpe infernale legata a Glasya (sostituisce la magia base dell'Eredità Infernale secondo la variante scelta).</p>",
+        "Levistus": "<h4>Stirpe di Levistus</h4><p>Variante di stirpe infernale legata a Levistus (sostituisce la magia base dell'Eredità Infernale secondo la variante scelta).</p>",
+        "Mammon": "<h4>Stirpe di Mammon</h4><p>Variante di stirpe infernale legata a Mammon (sostituisce la magia base dell'Eredità Infernale secondo la variante scelta).</p>",
+        "Mephistopheles": "<h4>Stirpe di Mephistopheles</h4><p>Variante di stirpe infernale legata a Mephistopheles (sostituisce la magia base dell'Eredità Infernale secondo la variante scelta).</p>"
+    },
+    "Dragonide": {
+        "Dragonide Nero": "<h4>Dragonide Nero</h4><p><b>Tipo di Drago:</b> Nero | <b>Danno:</b> Acido | <b>Area:</b> Linea di 1,5 x 9 metri | <b>TS:</b> Destrezza | <b>Resistenza:</b> Acido.</p>",
+        "Dragonide Blu": "<h4>Dragonide Blu</h4><p><b>Tipo di Drago:</b> Blu | <b>Danno:</b> Fulmine | <b>Area:</b> Linea di 1,5 x 9 metri | <b>TS:</b> Destrezza | <b>Resistenza:</b> Fulmine.</p>",
+        "Dragonide Ottone": "<h4>Dragonide Ottone</h4><p><b>Tipo di Drago:</b> Ottone | <b>Danno:</b> Fuoco | <b>Area:</b> Linea di 1,5 x 9 metri | <b>TS:</b> Destrezza | <b>Resistenza:</b> Fuoco.</p>",
+        "Dragonide Bronzo": "<h4>Dragonide Bronzo</h4><p><b>Tipo di Drago:</b> Bronzo | <b>Danno:</b> Fulmine | <b>Area:</b> Linea di 1,5 x 9 metri | <b>TS:</b> Destrezza | <b>Resistenza:</b> Fulmine.</p>",
+        "Dragonide Rame": "<h4>Dragonide Rame</h4><p><b>Tipo di Drago:</b> Rame | <b>Danno:</b> Acido | <b>Area:</b> Linea di 1,5 x 9 metri | <b>TS:</b> Destrezza | <b>Resistenza:</b> Acido.</p>",
+        "Dragonide Oro": "<h4>Dragonide Oro</h4><p><b>Tipo di Drago:</b> Oro | <b>Danno:</b> Fuoco | <b>Area:</b> Cono di 4,5 metri | <b>TS:</b> Destrezza | <b>Resistenza:</b> Fuoco.</p>",
+        "Dragonide Verde": "<h4>Dragonide Verde</h4><p><b>Tipo di Drago:</b> Verde | <b>Danno:</b> Veleno | <b>Area:</b> Cono di 4,5 metri | <b>TS:</b> Costituzione | <b>Resistenza:</b> Veleno.</p>",
+        "Dragonide Rosso": "<h4>Dragonide Rosso</h4><p><b>Tipo di Drago:</b> Rosso | <b>Danno:</b> Fuoco | <b>Area:</b> Cono di 4,5 metri | <b>TS:</b> Destrezza | <b>Resistenza:</b> Fuoco.</p>",
+        "Dragonide Argento": "<h4>Dragonide Argento</h4><p><b>Tipo di Drago:</b> Argento | <b>Danno:</b> Freddo | <b>Area:</b> Cono di 4,5 metri | <b>TS:</b> Costituzione | <b>Resistenza:</b> Freddo.</p>",
+        "Dragonide Bianco": "<h4>Dragonide Bianco</h4><p><b>Tipo di Drago:</b> Bianco | <b>Danno:</b> Freddo | <b>Area:</b> Cono di 4,5 metri | <b>TS:</b> Costituzione | <b>Resistenza:</b> Freddo.</p>"
+    },
+    "Orco": {
+        "Orco Standard": "<h4>Orco Standard</h4><p>+2/+1 oppure +1/+1/+1 a scelta (tradizionalmente Forza e Costituzione), Scurovisione, Aggressività, Resistenza Implacabile e Comune, Orco.</p>"
+    }
+};
+
 const descrizioniClassi = {
     "Barbaro": `
         <h4>Barbaro</h4>
@@ -681,6 +736,68 @@ const descrizioniRazze = {
     `
 };
 
+function aggiornaTendinaVariantiRazza() {
+    const razzaSelezionata = document.getElementById('razzaPG').value;
+    const wrapper = document.getElementById('varianteRazzaWrapper');
+    const selectVariante = document.getElementById('varianteRazzaPG');
+    const boxVariante = document.getElementById('infoVarianteRazzaBox');
+    if (!wrapper || !selectVariante) return;
+
+    const variantiDisponibili = variantiRazze[razzaSelezionata];
+
+    if (!razzaSelezionata || !variantiDisponibili) {
+        wrapper.style.display = 'none';
+        selectVariante.innerHTML = `<option value="">Seleziona variante...</option>`;
+        if (boxVariante) {
+            boxVariante.style.display = 'none';
+            boxVariante.innerHTML = "";
+            boxVariante.dataset.varianteAttuale = "";
+        }
+        return;
+    }
+
+    let opzioniHtml = `<option value="">Seleziona variante...</option>`;
+    Object.keys(variantiDisponibili).forEach(nomeVariante => {
+        opzioniHtml += `<option value="${nomeVariante}">${nomeVariante}</option>`;
+    });
+
+    selectVariante.innerHTML = opzioniHtml;
+    wrapper.style.display = 'block';
+
+    if (boxVariante) {
+        boxVariante.style.display = 'none';
+        boxVariante.innerHTML = "";
+        boxVariante.dataset.varianteAttuale = "";
+    }
+}
+
+function aggiornaBoxVarianteRazza(toggleSeGiaVisibile = false) {
+    const razzaSelezionata = document.getElementById('razzaPG').value;
+    const varianteSelezionata = document.getElementById('varianteRazzaPG').value;
+    const box = document.getElementById('infoVarianteRazzaBox');
+    if (!box) return;
+
+    if (!varianteSelezionata || !variantiRazze[razzaSelezionata] || !variantiRazze[razzaSelezionata][varianteSelezionata]) {
+        box.innerHTML = "<p>Seleziona prima una variante dalla tendina!</p>";
+        box.dataset.varianteAttuale = "";
+        if (toggleSeGiaVisibile) {
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+        return;
+    }
+
+    const eraGiaMostrataStessaVariante = (box.dataset.varianteAttuale === varianteSelezionata && box.style.display !== 'none');
+    const eraGiaVisibile = (box.style.display !== 'none');
+    box.innerHTML = variantiRazze[razzaSelezionata][varianteSelezionata];
+    box.dataset.varianteAttuale = varianteSelezionata;
+
+    if (toggleSeGiaVisibile) {
+        box.style.display = eraGiaMostrataStessaVariante ? 'none' : 'block';
+    } else if (eraGiaVisibile) {
+        box.style.display = 'block';
+    }
+}
+
 function aggiornaListaAbilitaScelta() {
     const classeSelezionata = document.getElementById('classePG').value;
     const razzaSelezionata = document.getElementById('razzaPG').value;
@@ -808,8 +925,13 @@ document.getElementById('classePG').addEventListener('change', () => {
 });
 
 document.getElementById('razzaPG').addEventListener('change', () => {
+    aggiornaTendinaVariantiRazza();
     aggiornaBoxRazza(false);
     aggiornaListaAbilitaScelta();
+});
+
+document.getElementById('varianteRazzaPG').addEventListener('change', () => {
+    aggiornaBoxVarianteRazza(false);
 });
 
 document.getElementById('btnInfoClasse').addEventListener('click', () => {
@@ -820,12 +942,17 @@ document.getElementById('btnInfoRazza').addEventListener('click', () => {
     aggiornaBoxRazza(true);
 });
 
+document.getElementById('btnInfoVarianteRazza').addEventListener('click', () => {
+    aggiornaBoxVarianteRazza(true);
+});
+
 document.getElementById('btnSalvaPG').addEventListener('click', () => {
     const nomePG = document.getElementById('nomePG').value;
     const descrizionePG = document.getElementById('descrizionePG').value;
     const obiettivoPG = document.getElementById('obiettivoPG').value;
     const classePG = document.getElementById('classePG').value;
     const razzaPG = document.getElementById('razzaPG').value;
+    const varianteRazzaPG = document.getElementById('varianteRazzaPG').value;
 
     if (nomePG.trim() === "" || classePG === "" || razzaPG === "") {
         return alert("Inserisci almeno il nome del personaggio, la classe e la razza!");
@@ -853,6 +980,7 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         obiettivo: obiettivoPG,
         classe: classePG,
         razza: razzaPG,
+        varianteRazza: varianteRazzaPG,
         abilita: [...new Set([...abilitaRazzaFisse, ...abilitaClasseSelezionate, ...abilitaRazzaSelezionate])],
         statistiche: caratteristiche,
         creato: true
