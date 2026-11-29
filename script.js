@@ -12,6 +12,19 @@ import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
 
+function estraiIdStanzaDaLink(link = window.location.href) {
+    try {
+        const url = new URL(link);
+        const param = url.searchParams.get("stanza");
+        if (param) {
+            const matchParam = String(param).match(/(\d+)\s*$/);
+            if (matchParam) return matchParam[1];
+        }
+    } catch (_) {}
+
+    const matchFinale = String(link || "").match(/[?&]stanza=(\d+)(?:[&#]|$)|(\d{6,})\s*$/);
+    return matchFinale ? (matchFinale[1] || matchFinale[2]) : "";
+}
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
 function inizializzaPulsantiGioco() {
     const btnEnciclopedia = document.getElementById('btn-enciclopedia');
@@ -237,9 +250,12 @@ document.getElementById('btnCreaAvventura').addEventListener('click', () => {
     mioNome = "Master";
     localStorage.setItem('mioNomeDnd', mioNome);
 
-    const stanzaId = Date.now().toString(); 
-    const stanzaRef = ref(database, 'stanze/' + stanzaId);
-    const linkStanza = window.location.href.split('?')[0] + "?stanza=" + stanzaId;
+    const stanzaIdGrezzo = Date.now().toString();
+    const idStanzaCorrente = estraiIdStanzaDaLink(`?stanza=${stanzaIdGrezzo}`);
+    localStorage.setItem('idStanzaPredefinita', idStanzaCorrente);
+
+    const stanzaRef = ref(database, 'stanze/' + idStanzaCorrente);
+    const linkStanza = window.location.href.split('?')[0] + "?stanza=" + idStanzaCorrente;
     
     const datiIniziali = {
         nome: nomeAvventura,
@@ -249,12 +265,12 @@ document.getElementById('btnCreaAvventura').addEventListener('click', () => {
 
     set(stanzaRef, datiIniziali).then(() => {
         isListening = true;
-        aggiornaUIStanza(datiIniziali, stanzaId, linkStanza);
+        aggiornaUIStanza(datiIniziali, idStanzaCorrente, linkStanza);
 
         onValue(stanzaRef, (snapshot) => {
             const datiAggiornati = snapshot.val();
             if (datiAggiornati) {
-                aggiornaUIStanza(datiAggiornati, stanzaId, linkStanza);
+                aggiornaUIStanza(datiAggiornati, idStanzaCorrente, linkStanza);
             }
         });
     });
