@@ -1,6 +1,6 @@
-// mappa.js - Mappa del mondo interattiva con mari, pianure, rilievi, città, disegno libero e sincronizzazione Firebase
+// mappa.js - Mappa del mondo in locale (localStorage) + sincronizzazione Firebase solo su richiesta
 
-import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
 const LUOGHI_PREDEFINITI = [
     {
@@ -37,10 +37,9 @@ const LUOGHI_PREDEFINITI = [
     }
 ];
 
-let unsubscribeMappa = null;
 let statoMappa = {
     luoghi: [...LUOGHI_PREDEFINITI],
-    tratti: [] // Array di array di punti {x, y} in percentuale (0-100)
+    tratti: []
 };
 let luogoSelezionatoId = LUOGHI_PREDEFINITI[0].id;
 let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna"
@@ -60,7 +59,11 @@ function estraiIdStanzaSicuro(stanzaPassata) {
     const daStorage = localStorage.getItem("idStanzaPredefinita") || localStorage.getItem("stanzaIdAttuale") || "";
     if (daStorage && daStorage.trim() !== "") return daStorage.trim();
 
-    return "";
+    return "locale";
+}
+
+function chiaveStorageMappa(stanzaId) {
+    return `mappa_mondo_${stanzaId || "locale"}`;
 }
 
 function getIconaLuogo(tipo) {
@@ -112,6 +115,61 @@ function normalizzaTratti(raw) {
         .filter(tratto => tratto.length > 1);
 }
 
+function salvaInLocale(stanzaId) {
+    try {
+        localStorage.setItem(chiaveStorageMappa(stanzaId), JSON.stringify(statoMappa));
+    } catch (_) {}
+}
+
+function caricaDaLocale(stanzaId) {
+    try {
+        const raw = localStorage.getItem(chiaveStorageMappa(stanzaId));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return {
+            luoghi: normalizzaLuoghi(parsed.luoghi),
+            tratti: normalizzaTratti(parsed.tratti)
+        };
+    } catch (_) {
+        return null;
+    }
+}
+
+async function caricaUnaVoltaDaFirebase(database, stanzaId) {
+    if (!database || !stanzaId || stanzaId === "locale") return null;
+    try {
+        const snap = await get(child(ref(database), `stanze/${stanzaId}/mappa`));
+        const dati = snap.val();
+        if (!dati) return null;
+        return {
+            luoghi: normalizzaLuoghi(dati.luoghi),
+            tratti: normalizzaTratti(dati.tratti)
+        };
+    } catch (err) {
+        console.error("Errore lettura mappa da Firebase:", err);
+        return null;
+    }
+}
+
+async function sincronizzaSuFirebase(database, stanzaId) {
+    if (!database || !stanzaId || stanzaId === "locale") {
+        alert("Salvato in locale sul browser (nessuna stanza Firebase attiva).");
+        return;
+    }
+    try {
+        await update(ref(database, `stanze/${stanzaId}/mappa`), {
+            luoghi: statoMappa.luoghi,
+            tratti: statoMappa.tratti,
+            aggiornatoIl: Date.now()
+        });
+        salvaInLocale(stanzaId);
+        alert("Mappa inviata su Firebase per questa stanza!");
+    } catch (err) {
+        console.error("Errore salvataggio mappa su Firebase:", err);
+        alert("Errore durante l'invio su Firebase: " + err.message);
+    }
+}
+
 function costruisciSVGDelMondo() {
     const lineeTratti = (statoMappa.tratti || [])
         .map(tratto => {
@@ -138,42 +196,35 @@ function costruisciSVGDelMondo() {
                 </linearGradient>
             </defs>
 
-            <!-- Oceano e Mari -->
             <rect x="0" y="0" width="1000" height="600" fill="url(#gradOceano)" />
             <path d="M0,470 Q180,445 360,485 T720,475 T1000,495 L1000,600 L0,600 Z" fill="#1f639e" opacity="0.55" />
             <text x="145" y="210" fill="#9ad0ff" font-size="22" font-style="italic" opacity="0.7">Oceano Occidentale</text>
             <text x="510" y="545" fill="#9ad0ff" font-size="20" font-style="italic" opacity="0.7">Mare del Sud</text>
 
-            <!-- Continente Principale: Costa, Pianure, Foreste, Montagne -->
             <path d="M210,120 Q340,75 520,95 Q710,70 845,155 Q915,245 865,375 Q790,465 620,445 Q470,480 310,435 Q195,380 185,260 Q175,175 210,120 Z"
                   fill="url(#gradCosta)" stroke="#8c7342" stroke-width="3" />
 
             <path d="M235,145 Q350,105 515,122 Q685,100 815,175 Q875,250 830,360 Q760,435 610,418 Q470,448 325,408 Q225,360 218,255 Q212,190 235,145 Z"
                   fill="url(#gradPianura)" stroke="#47692d" stroke-width="2" />
 
-            <!-- Isola Orientale -->
             <path d="M885,435 Q945,420 965,465 Q950,515 895,505 Q865,475 885,435 Z"
                   fill="url(#gradPianura)" stroke="#8c7342" stroke-width="2.5" />
 
-            <!-- Fiume -->
             <path d="M350,155 Q395,215 365,275 Q335,330 250,378"
                   fill="none" stroke="#3988cc" stroke-width="7" stroke-linecap="round" opacity="0.85" />
 
-            <!-- Catena Montuosa a Nord/Est -->
             <g fill="#7c7670" stroke="#4d4843" stroke-width="2">
                 <polygon points="560,185 600,115 640,185" />
                 <polygon points="620,190 665,105 710,190" />
                 <polygon points="680,195 720,130 760,195" />
                 <polygon points="645,235 685,165 725,235" />
             </g>
-            <!-- Cime innevate -->
             <g fill="#f0f6fc" opacity="0.85">
                 <polygon points="600,115 586,140 614,140" />
                 <polygon points="665,105 649,134 681,134" />
                 <polygon points="720,130 707,153 733,153" />
             </g>
 
-            <!-- Boschi / Foreste -->
             <g fill="#2d5a27" stroke="#1b3818" stroke-width="1.5">
                 <circle cx="455" cy="235" r="18" />
                 <circle cx="480" cy="225" r="21" />
@@ -182,27 +233,16 @@ function costruisciSVGDelMondo() {
                 <circle cx="435" cy="255" r="15" />
             </g>
 
-            <!-- Etichette Biomi -->
             <text x="315" y="210" fill="#e9f5d8" font-size="18" font-weight="bold" opacity="0.8">Pianure Centrali</text>
             <text x="445" y="292" fill="#d8f0c0" font-size="15" font-style="italic" opacity="0.85">Selva Verde</text>
             <text x="615" y="255" fill="#e6e2dc" font-size="15" font-weight="bold" opacity="0.85">Picchi Alti</text>
 
-            <!-- Tratti disegnati a mano -->
             <g id="layer-tratti-mappa">${lineeTratti}</g>
         </svg>
     `;
 }
 
-function salvaMappaSuFirebase(database, stanzaId) {
-    if (!database || !stanzaId) return;
-    update(ref(database, `stanze/${stanzaId}/mappa`), {
-        luoghi: statoMappa.luoghi,
-        tratti: statoMappa.tratti,
-        aggiornatoIl: Date.now()
-    }).catch(err => console.error("Errore salvataggio mappa:", err));
-}
-
-function renderizzaDettaglioLuogo() {
+function renderizzaDettaglioLuogo(stanzaId) {
     const box = document.getElementById("dettaglio-luogo-mappa");
     if (!box) return;
 
@@ -236,11 +276,12 @@ function renderizzaDettaglioLuogo() {
         }
         statoMappa.luoghi = statoMappa.luoghi.filter(l => l.id !== luogo.id);
         luogoSelezionatoId = statoMappa.luoghi[0].id;
-        renderizzaMappaInterattiva();
+        salvaInLocale(stanzaId);
+        renderizzaMappaInterattiva(stanzaId);
     });
 }
 
-function renderizzaMappaInterattiva(database, stanzaId) {
+function renderizzaMappaInterattiva(stanzaId) {
     const stage = document.getElementById("stage-mappa-mondo");
     if (!stage) return;
 
@@ -275,12 +316,12 @@ function renderizzaMappaInterattiva(database, stanzaId) {
             e.stopPropagation();
             if (modalitaEditor !== "esplora") return;
             luogoSelezionatoId = btn.dataset.id;
-            renderizzaMappaInterattiva(database, stanzaId);
-            renderizzaDettaglioLuogo();
+            renderizzaMappaInterattiva(stanzaId);
+            renderizzaDettaglioLuogo(stanzaId);
         });
     });
 
-    renderizzaDettaglioLuogo();
+    renderizzaDettaglioLuogo(stanzaId);
 }
 
 function getPercentualiDaEvento(stage, clientX, clientY) {
@@ -338,14 +379,15 @@ export function apriMappa(arg1, arg2) {
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #3c3c3c; padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap;">
                 <div>
                     <h2 style="margin: 0; color: #ffcc00;">Mappa del Mondo</h2>
-                    <div style="font-size: 12px; color: #aaa;">Oceani, mari, pianure, foreste, montagne e città</div>
+                    <div style="font-size: 12px; color: #7bed9f;">Modalità locale attiva: zero letture/scritture continue su Firebase</div>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                     <button type="button" id="btn-modo-esplora" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Esplora</button>
                     <button type="button" id="btn-modo-luogo" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+ Aggiungi Città / Luogo</button>
                     <button type="button" id="btn-modo-disegna" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">✏️ Disegna sulla Mappa</button>
                     <button type="button" id="btn-pulisci-tratti" style="background: #333; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Pulisci tratti</button>
-                    <button type="button" id="btn-salva-mappa-fb" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Salva Mappa</button>
+                    <button type="button" id="btn-scarica-fb" style="background: #2b4c7e; color: #fff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarica da FB</button>
+                    <button type="button" id="btn-salva-mappa-fb" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Salva su FB</button>
                     <button type="button" id="chiudi-mappa-gioco" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Chiudi</button>
                 </div>
             </div>
@@ -416,25 +458,29 @@ export function apriMappa(arg1, arg2) {
 
         document.getElementById("btn-pulisci-tratti").addEventListener("click", () => {
             statoMappa.tratti = [];
-            renderizzaMappaInterattiva(database, stanzaId);
-            if (database && stanzaId) salvaMappaSuFirebase(database, stanzaId);
+            salvaInLocale(stanzaId);
+            renderizzaMappaInterattiva(stanzaId);
+        });
+
+        document.getElementById("btn-scarica-fb").addEventListener("click", async () => {
+            const datiFb = await caricaUnaVoltaDaFirebase(database, stanzaId);
+            if (!datiFb) {
+                alert("Nessuna mappa salvata su Firebase per questa stanza.");
+                return;
+            }
+            statoMappa = datiFb;
+            luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
+            salvaInLocale(stanzaId);
+            renderizzaMappaInterattiva(stanzaId);
+            alert("Mappa scaricata da Firebase e salvata in locale!");
         });
 
         document.getElementById("btn-salva-mappa-fb").addEventListener("click", () => {
-            if (!database || !stanzaId) {
-                alert("Mappa aggiornata in locale (nessuna stanza attiva su Firebase).");
-                return;
-            }
-            salvaMappaSuFirebase(database, stanzaId);
-            alert("Mappa salvata nella stanza!");
+            sincronizzaSuFirebase(database, stanzaId);
         });
 
         document.getElementById("chiudi-mappa-gioco").addEventListener("click", () => {
             modalMappa.style.display = "none";
-            if (unsubscribeMappa) {
-                unsubscribeMappa();
-                unsubscribeMappa = null;
-            }
         });
 
         const stage = document.getElementById("stage-mappa-mondo");
@@ -464,8 +510,8 @@ export function apriMappa(arg1, arg2) {
                 if (nomeInput) nomeInput.value = "";
                 if (descInput) descInput.value = "";
 
-                renderizzaMappaInterattiva(database, stanzaId);
-                if (database && stanzaId) salvaMappaSuFirebase(database, stanzaId);
+                salvaInLocale(stanzaId);
+                renderizzaMappaInterattiva(stanzaId);
                 return;
             }
 
@@ -488,8 +534,8 @@ export function apriMappa(arg1, arg2) {
             staDisegnando = false;
             if (trattoCorrente.length > 1) {
                 statoMappa.tratti = [...statoMappa.tratti, trattoCorrente];
-                renderizzaMappaInterattiva(database, stanzaId);
-                if (database && stanzaId) salvaMappaSuFirebase(database, stanzaId);
+                salvaInLocale(stanzaId);
+                renderizzaMappaInterattiva(stanzaId);
             }
             trattoCorrente = [];
         };
@@ -498,24 +544,12 @@ export function apriMappa(arg1, arg2) {
         stage.addEventListener("pointercancel", chiudiTratto);
     }
 
+    const locale = caricaDaLocale(stanzaId);
+    if (locale) {
+        statoMappa = locale;
+        luogoSelezionatoId = statoMappa.luoghi[0]?.id || luogoSelezionatoId;
+    }
+
     modalMappa.style.display = "flex";
-    renderizzaMappaInterattiva(database, stanzaId);
-
-    if (unsubscribeMappa) {
-        unsubscribeMappa();
-        unsubscribeMappa = null;
-    }
-
-    if (database && stanzaId) {
-        const mappaRef = ref(database, `stanze/${stanzaId}/mappa`);
-        unsubscribeMappa = onValue(mappaRef, (snapshot) => {
-            const dati = snapshot.val();
-            if (!dati) return;
-            statoMappa = {
-                luoghi: normalizzaLuoghi(dati.luoghi),
-                tratti: normalizzaTratti(dati.tratti)
-            };
-            renderizzaMappaInterattiva(database, stanzaId);
-        });
-    }
+    renderizzaMappaInterattiva(stanzaId);
 }
