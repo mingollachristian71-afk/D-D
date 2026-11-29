@@ -324,6 +324,13 @@ const abilitaClassi = {
             "Natura", "Percezione", "Religione", "Sopravvivenza"
         ]
     },
+    "Evocatore": {
+        scelte: 2,
+        lista: [
+            "Addestramento Animali", "Arcano", "Intimidazione",
+            "Intuizione", "Natura", "Percezione", "Sopravvivenza"
+        ]
+    },
     "Guerriero": {
         scelte: 2,
         lista: [
@@ -350,6 +357,13 @@ const abilitaClassi = {
         lista: [
             "Acrobazia", "Atletica", "Furtività", "Intimidazione",
             "Intuizione", "Religione", "Storia"
+        ]
+    },
+    "Oracolo": {
+        scelte: 2,
+        lista: [
+            "Religione", "Arcano", "Intuizione",
+            "Persuasione", "Storia", "Percezione"
         ]
     },
     "Paladino": {
@@ -421,6 +435,14 @@ const descrizioniClassi = {
         <p><b>Strumenti:</b> Borsa da Erborista</p>
         <p><b>Linguaggi:</b> Druidico (linguaggio segreto dei druidi)</p>
     `,
+    "Evocatore": `
+        <h4>Evocatore</h4>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Costituzione</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Addestrare Animali, Arcana, Intimidire, Intuizione, Natura, Percezione e Sopravvivenza</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici</p>
+    `,
     "Guerriero": `
         <h4>Guerriero</h4>
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
@@ -455,6 +477,15 @@ const descrizioniClassi = {
         <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Atletica, Furtività, Intimidire, Intuizione, Religione, Storia</p>
         <p><b>Competenze nelle Armi e Armature:</b> Nessuna armatura, nessun scudo; armi semplici e spade corte</p>
         <p><b>Strumenti:</b> Un tipo di strumenti da artigiano o uno strumento musicale a tua scelta</p>
+    `,
+    "Oracolo": `
+        <h4>Oracolo</h4>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + Modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per livello da Oracolo dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Saggezza, Carisma</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Religione, Arcano, Intuizione, Persuasione, Storia, Percezione</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature Leggere, Armature Medie; Armi Semplici</p>
+        <p><b>Strumenti:</b> 1 strumento da artigiano a scelta o Kit da Erboristeria</p>
     `,
     "Paladino": `
         <h4>Paladino</h4>
