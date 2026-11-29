@@ -338,6 +338,47 @@ const abilitaClassi = {
             "Intrattenere", "Intuizione", "Percezione", "Persuasione",
             "Rapidità di Mano", "Inganno", "Falsificare"
         ]
+    },
+    "Mago": {
+        scelte: 2,
+        lista: [
+            "Arcano", "Storia", "Indagare", "Intuizione", "Medicina", "Religione"
+        ]
+    },
+    "Monaco": {
+        scelte: 2,
+        lista: [
+            "Acrobazia", "Atletica", "Furtività", "Intimidazione",
+            "Intuizione", "Religione", "Storia"
+        ]
+    },
+    "Paladino": {
+        scelte: 2,
+        lista: [
+            "Atletica", "Intimidazione", "Intuizione",
+            "Medicina", "Religione", "Persuasione"
+        ]
+    },
+    "Ranger": {
+        scelte: 3,
+        lista: [
+            "Addestramento Animali", "Atletica", "Furtività", "Indagare",
+            "Intuizione", "Natura", "Percezione", "Sopravvivenza"
+        ]
+    },
+    "Stregone": {
+        scelte: 2,
+        lista: [
+            "Arcano", "Inganno", "Intimidazione",
+            "Intuizione", "Persuasione", "Religione"
+        ]
+    },
+    "Warlock": {
+        scelte: 2,
+        lista: [
+            "Arcano", "Storia", "Indagare", "Intimidazione",
+            "Natura", "Religione", "Inganno"
+        ]
     }
 };
 
@@ -403,6 +444,61 @@ const descrizioniClassi = {
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici, balestre a mano, spade corte, spade lunghe e stocchi</p>
         <p><b>Strumenti:</b> Strumenti da scasso</p>
         <p><b>Tiri Salvezza / Abilità - Competenza ed Esperienza:</b> Inizia con il Gergo dei Ladri (un linguaggio segreto)</p>
+    `,
+    "Mago": `
+        <h4>Mago</h4>
+        <p><b>Dado Vita:</b> 1d6 per livello da mago</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 6 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +4 per ogni livello da mago dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Intelligenza e Saggezza</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Storia, Indagare, Intuizione, Medicina e Religione</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Nessuna armatura; pugnali, dardi, fionde, bastoni ferrati e balestre leggere</p>
+    `,
+    "Monaco": `
+        <h4>Monaco</h4>
+        <p><b>Dado Vita:</b> 1d8 per livello da monaco</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da monaco dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Forza e Destrezza</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Atletica, Furtività, Intimidire, Intuizione, Religione, Storia</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Nessuna armatura, nessun scudo; armi semplici e spade corte</p>
+        <p><b>Strumenti:</b> Un tipo di strumenti da artigiano o uno strumento musicale a tua scelta</p>
+    `,
+    "Paladino": `
+        <h4>Paladino</h4>
+        <p><b>Dado Vita:</b> 1d10 per livello da paladino</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da paladino dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Atletica, Intimidire, Intuizione, Medicina, Religione e Persuasione</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Tutte le armature (leggere, medie, pesanti), scudi; armi semplici e armi da guerra</p>
+    `,
+    "Ranger": `
+        <h4>Ranger</h4>
+        <p><b>Dado Vita:</b> 1d10 per livello da ranger</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da ranger dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Forza e Destrezza</p>
+        <p><b>3 Competenze nelle Abilità tra:</b> Addestrare Animali, Atletica, Furtività, Indagare, Intuizione, Natura, Percezione, Sopravvivenza</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi; armi semplici e armi da guerra</p>
+    `,
+    "Stregone": `
+        <h4>Stregone</h4>
+        <p><b>Dado Vita:</b> 1d6 per livello da stregone</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 6 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +4 per ogni livello da stregone dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Costituzione e Carisma</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Inganno, Intimidire, Intuizione, Persuasione e Religione</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Nessuna armatura; dardi, pugnali, fionde, bastoni ferrati e balestre leggere</p>
+    `,
+    "Warlock": `
+        <h4>Warlock</h4>
+        <p><b>Dado Vita:</b> 1d8 per livello da warlock</p>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da warlock dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Storia, Indagare, Intimidire, Natura, Religione e Inganno</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici</p>
     `
 };
 
