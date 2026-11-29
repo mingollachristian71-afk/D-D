@@ -72,15 +72,17 @@ function inizializzaPulsantiGioco() {
         };
     }
 
-    // --- NUOVO PULSANTE MAPPA (Accessibile a tutti) ---
-   // --- NUOVO PULSANTE MAPPA (Accessibile a tutti) ---
+  // --- PULSANTE MAPPA (Accessibile a PG e Master) ---
     const btnMappa =
         document.getElementById('btn-mappa') ||
         document.getElementById('btnMappa') ||
+        document.getElementById('btn-mappa-master') ||
         Array.from(document.querySelectorAll('button')).find(b =>
             b.textContent.trim().toLowerCase().includes('mappa')
         );
+
     if (btnMappa) {
+        btnMappa.style.display = 'inline-block';
         btnMappa.onclick = () => {
             const idStanzaAttiva =
                 estraiIdStanzaDaLink(window.location.href) ||
@@ -89,6 +91,8 @@ function inizializzaPulsantiGioco() {
                 "";
             apriMappa(database, idStanzaAttiva);
         };
+    } else {
+        console.warn("Pulsante mappa non trovato nel DOM");
     }
 
     // --- PULSANTI OGGETTI / INVENTARIO ---
