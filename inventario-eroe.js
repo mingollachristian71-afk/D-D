@@ -1,9 +1,18 @@
-// inventario-eroe.js - Gestisce l'inventario visivo dell'eroe (Oro, Peso, Equipaggiamento e 30 slot zaino) con Drag & Drop (mouse + touch) e Firebase
+// inventario-eroe.js - Inventario dell'eroe con Oro, Peso, Equipaggiamento, 30 slot zaino, Drag & Drop (mouse + touch), controlli slot e Firebase
 
 import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
 const NUMERO_SLOT_ZAINO = 30;
 const KG_PER_PUNTO_FORZA = 7.5; // Regola standard D&D 5e (Forza * 7.5 kg = 15 lb)
+
+const NOMI_SLOT_EQUIP = {
+    armaPrimaria: "Arma primaria",
+    armaSecondaria: "Arma secondaria / Scudo",
+    armatura: "Armatura",
+    amuleto1: "Amuleto 1",
+    amuleto2: "Amuleto 2",
+    amuleto3: "Amuleto 3"
+};
 
 let unsubscribeInventario = null;
 let statoCorrente = {
@@ -26,9 +35,41 @@ function normalizzaTipoOggetto(tipoRaw) {
     if (t.includes("armatura") || t.includes("corazza") || t.includes("veste")) return "armatura";
     if (t.includes("scudo")) return "scudo";
     if (t.includes("amuleto") || t.includes("anello") || t.includes("talismano") || t.includes("collana") || t.includes("gioiello")) return "amuleto";
-    if (t.includes("arma") || t.includes("spada") || t.includes("ascia") || t.includes("arco") || t.includes("pugnale") || t.includes("bastone") || t.includes("mazza") || t.includes("lancia")) return "arma";
+    if (t.includes("arma") || t.includes("spada") || t.includes("ascia") || t.includes("arco") || t.includes("pugnale") || t.includes("bastone") || t.includes("mazza") || t.includes("lancia") || t.includes("stocco") || t.includes("martello") || t.includes("balestra")) return "arma";
     if (t.includes("pozione") || t.includes("consumabile") || t.includes("cibo") || t.includes("pergamena")) return "consumabile";
     return "oggetto";
+}
+
+function puoAndareInSlotEquip(oggetto, slotDestinazione) {
+    if (!oggetto || !slotDestinazione) return { valido: false, motivo: "Destinazione non valida." };
+
+    const tipo = normalizzaTipoOggetto(oggetto.tipo || oggetto.categoria);
+    const nomeSlot = NOMI_SLOT_EQUIP[slotDestinazione] || slotDestinazione;
+
+    if (slotDestinazione === "armatura") {
+        if (tipo === "armatura") return { valido: true };
+        return { valido: false, motivo: `"${oggetto.nome}" (${oggetto.tipo || tipo}) non può essere indossato nello slot Armatura.` };
+    }
+
+    if (slotDestinazione === "amuleto1" || slotDestinazione === "amuleto2" || slotDestinazione === "amuleto3") {
+        if (tipo === "amuleto") return { valido: true };
+        return { valido: false, motivo: `"${oggetto.nome}" (${oggetto.tipo || tipo}) non può essere messo in ${nomeSlot}.` };
+    }
+
+    if (slotDestinazione === "armaPrimaria") {
+        if (tipo === "arma" || tipo === "consumabile" || tipo === "oggetto") return { valido: true };
+        if (tipo === "scudo") return { valido: false, motivo: `Uno scudo va nella mano secondaria, non in Arma primaria.` };
+        if (tipo === "armatura") return { valido: false, motivo: `Un'armatura non può andare in Arma primaria.` };
+        return { valido: false, motivo: `"${oggetto.nome}" non può andare in Arma primaria.` };
+    }
+
+    if (slotDestinazione === "armaSecondaria") {
+        if (tipo === "arma" || tipo === "scudo" || tipo === "consumabile" || tipo === "oggetto") return { valido: true };
+        if (tipo === "armatura") return { valido: false, motivo: `Un'armatura non può andare in Arma secondaria / Scudo.` };
+        return { valido: false, motivo: `"${oggetto.nome}" non può andare in Arma secondaria / Scudo.` };
+    }
+
+    return { valido: false, motivo: `Slot "${nomeSlot}" non riconosciuto.` };
 }
 
 function getIconaOggetto(oggetto) {
@@ -75,6 +116,7 @@ function normalizzaListaZaino(rawZaino) {
             tipo: item.tipo || item.categoria || "oggetto",
             peso: parseFloat(String(item.peso ?? 0).replace(",", ".")) || 0,
             quantita: Math.max(1, parseInt(item.quantita, 10) || 1),
+            costo: item.costo || "",
             descrizione: item.descrizione || "",
             danno: item.danno || "",
             ca: item.ca || "",
@@ -90,6 +132,7 @@ function normalizzaListaZaino(rawZaino) {
                 tipo: item.tipo || item.categoria || "oggetto",
                 peso: parseFloat(String(item.peso ?? 0).replace(",", ".")) || 0,
                 quantita: Math.max(1, parseInt(item.quantita, 10) || 1),
+                costo: item.costo || "",
                 descrizione: item.descrizione || "",
                 danno: item.danno || "",
                 ca: item.ca || "",
@@ -144,7 +187,7 @@ function renderizzaSlotEquipaggiamento(chiaveSlot, etichetta, iconaPlaceholder, 
     return `
         <div class="slot-equip-box drop-zone-inv" data-drop-type="equip" data-slot="${chiaveSlot}"
              draggable="${pieno ? "true" : "false"}"
-             title="${pieno ? `${oggetto.nome} (${peso}) - Trascina o clicca per gestire` : `${etichetta} (Vuoto) - Trascina qui un oggetto`}"
+             title="${pieno ? `${oggetto.nome} (${peso}) - Trascina o clicca per gestire` : `${etichetta} (Vuoto) - Trascina qui un oggetto compatibile`}"
              style="background: ${bgColore}; border: 2px solid ${bordoColore}; border-radius: 8px; padding: 8px; cursor: ${pieno ? "grab" : "pointer"}; text-align: center; transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease; min-height: 74px; display: flex; flex-direction: column; justify-content: center; align-items: center; touch-action: none; user-select: none;">
             <div style="font-size: 11px; color: #bbb; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;">${etichetta}</div>
             <div style="font-size: 22px; line-height: 1.1; opacity: ${pieno ? "1" : "0.35"};">${icona}</div>
@@ -229,6 +272,9 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
             </div>
         </div>
 
+        <!-- AVVISO CONTROLLO SLOT / COMPATIBILITÀ -->
+        <div id="avviso-compatibilita-inv" style="display: none; background: #3b1c1c; border: 1.5px solid #ff6b6b; color: #ffb3b3; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px;"></div>
+
         <!-- SEZIONE CENTRALE: EQUIPAGGIAMENTO ATTORNO AL PERSONAGGIO -->
         <div style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 16px; margin-bottom: 18px;">
             <div style="font-size: 13px; color: #ff9900; font-weight: bold; margin-bottom: 12px; text-transform: uppercase;">
@@ -279,7 +325,6 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
         </div>
     `;
 
-    // Salvataggio Oro in tempo reale
     const inputOro = document.getElementById("input-oro-eroe");
     if (inputOro) {
         inputOro.addEventListener("change", () => {
@@ -292,26 +337,62 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
     collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal);
 }
 
+function mostraAvvisoCompatibilita(messaggio) {
+    const box = document.getElementById("avviso-compatibilita-inv");
+    if (!box) return;
+    box.style.display = "block";
+    box.textContent = `⚠️ ${messaggio}`;
+}
+
+function nascondiAvvisoCompatibilita() {
+    const box = document.getElementById("avviso-compatibilita-inv");
+    if (!box) return;
+    box.style.display = "none";
+    box.textContent = "";
+}
+
+function getOggettoDaOrigine(origine) {
+    if (!origine) return null;
+    if (origine.from === "zaino") return statoCorrente.zaino[origine.index] || null;
+    if (origine.from === "equip") return statoCorrente.equipaggiamento[origine.slot] || null;
+    return null;
+}
+
 function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mioNome, modal) {
     if (!origine || !destinazione) return;
+
+    const oggettoOrigine = getOggettoDaOrigine(origine);
+    if (!oggettoOrigine) return;
 
     // 1. Da Zaino -> Slot Equipaggiato
     if (origine.from === "zaino" && destinazione.to === "equip") {
         const idx = origine.index;
         const slotDest = destinazione.slot;
-        const oggetto = statoCorrente.zaino[idx];
-        if (!oggetto || !slotDest) return;
+        const checkDest = puoAndareInSlotEquip(oggettoOrigine, slotDest);
+        if (!checkDest.valido) {
+            mostraAvvisoCompatibilita(checkDest.motivo);
+            return;
+        }
 
+        const precedente = statoCorrente.equipaggiamento[slotDest];
+        if (precedente) {
+            const checkScambio = puoAndareInSlotEquip(precedente, "armaPrimaria");
+            // Se c'è un oggetto equipaggiato, va nello zaino; controlliamo solo che ci sia spazio
+            if (!checkScambio.valido && precedente) {
+                // Scambio diretto verso zaino sempre consentito salvo zaino pieno
+            }
+        }
+
+        nascondiAvvisoCompatibilita();
         const nuovoZaino = [...statoCorrente.zaino];
         const nuovoEquip = { ...statoCorrente.equipaggiamento };
-        const precedente = nuovoEquip[slotDest];
 
         if (precedente) {
             nuovoZaino.splice(idx, 1, precedente);
         } else {
             nuovoZaino.splice(idx, 1);
         }
-        nuovoEquip[slotDest] = oggetto;
+        nuovoEquip[slotDest] = oggettoOrigine;
 
         statoCorrente.zaino = nuovoZaino;
         statoCorrente.equipaggiamento = nuovoEquip;
@@ -323,25 +404,22 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
     // 2. Da Slot Equipaggiato -> Zaino
     if (origine.from === "equip" && destinazione.to === "zaino") {
         const slotOrig = origine.slot;
-        const oggetto = statoCorrente.equipaggiamento[slotOrig];
-        if (!oggetto) return;
-
         if (statoCorrente.zaino.length >= NUMERO_SLOT_ZAINO) {
-            alert("Lo zaino è pieno (30/30 slot)!");
+            mostraAvvisoCompatibilita("Lo zaino è pieno (30/30 slot).");
             return;
         }
 
+        nascondiAvvisoCompatibilita();
         const nuovoEquip = { ...statoCorrente.equipaggiamento, [slotOrig]: null };
         const nuovoZaino = [...statoCorrente.zaino];
         const idxDest = typeof destinazione.index === "number" ? destinazione.index : nuovoZaino.length;
 
         if (nuovoZaino[idxDest]) {
-            // Se droppi sopra un altro oggetto dello zaino, scambia con lo zaino e riponi l'equipaggiato
             const oggettoZaino = nuovoZaino[idxDest];
-            nuovoZaino[idxDest] = oggetto;
+            nuovoZaino[idxDest] = oggettoOrigine;
             nuovoZaino.push(oggettoZaino);
         } else {
-            nuovoZaino.push(oggetto);
+            nuovoZaino.push(oggettoOrigine);
         }
 
         statoCorrente.equipaggiamento = nuovoEquip;
@@ -357,13 +435,24 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         const slotB = destinazione.slot;
         if (!slotA || !slotB || slotA === slotB) return;
 
-        const objA = statoCorrente.equipaggiamento[slotA];
-        if (!objA) return;
+        const objB = statoCorrente.equipaggiamento[slotB] || null;
+        const checkAsuB = puoAndareInSlotEquip(oggettoOrigine, slotB);
+        if (!checkAsuB.valido) {
+            mostraAvvisoCompatibilita(checkAsuB.motivo);
+            return;
+        }
+        if (objB) {
+            const checkBsuA = puoAndareInSlotEquip(objB, slotA);
+            if (!checkBsuA.valido) {
+                mostraAvvisoCompatibilita(checkBsuA.motivo);
+                return;
+            }
+        }
 
+        nascondiAvvisoCompatibilita();
         const nuovoEquip = { ...statoCorrente.equipaggiamento };
-        const objB = nuovoEquip[slotB] || null;
         nuovoEquip[slotA] = objB;
-        nuovoEquip[slotB] = objA;
+        nuovoEquip[slotB] = oggettoOrigine;
 
         statoCorrente.equipaggiamento = nuovoEquip;
         salvaStatoSuFirebase(database, stanzaId, mioNome);
@@ -375,10 +464,9 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
     if (origine.from === "zaino" && destinazione.to === "zaino") {
         const idxA = origine.index;
         const idxB = destinazione.index;
-        if (typeof idxA !== "number" || typeof idxB !== "number" || idxA === idxB || !statoCorrente.zaino[idxA]) {
-            return;
-        }
+        if (typeof idxA !== "number" || typeof idxB !== "number" || idxA === idxB) return;
 
+        nascondiAvvisoCompatibilita();
         const nuovoZaino = [...statoCorrente.zaino];
         const [spostato] = nuovoZaino.splice(idxA, 1);
         const targetPos = Math.min(nuovoZaino.length, idxB);
@@ -390,10 +478,20 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
     }
 }
 
-function evidenziaDropZone(el, attiva) {
+function valutaDestinazionePerOrigine(origine, zone) {
+    const obj = getOggettoDaOrigine(origine);
+    if (!obj || !zone) return true;
+    if (zone.dataset.dropType === "equip") {
+        return puoAndareInSlotEquip(obj, zone.dataset.slot).valido;
+    }
+    return true;
+}
+
+function evidenziaDropZone(el, attiva, consentita = true) {
     if (!el) return;
     if (attiva) {
-        el.style.boxShadow = "0 0 0 2.5px #ffcc00";
+        const colore = consentita ? "#ffcc00" : "#ff4d4d";
+        el.style.boxShadow = `0 0 0 2.5px ${colore}`;
         el.style.transform = "scale(1.03)";
     } else {
         el.style.boxShadow = "";
@@ -405,7 +503,6 @@ function collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal) {
     let dragOrigine = null;
     let ultimaDropEvidenziata = null;
 
-    // --- DESKTOP (HTML5 Drag & Drop) ---
     contenitore.querySelectorAll('.slot-zaino-box:not(.vuoto)').forEach(el => {
         el.addEventListener("dragstart", (e) => {
             const index = parseInt(el.dataset.index, 10);
@@ -441,12 +538,13 @@ function collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal) {
     contenitore.querySelectorAll('.drop-zone-inv').forEach(zone => {
         zone.addEventListener("dragover", (e) => {
             e.preventDefault();
-            e.dataTransfer.dropEffect = "move";
+            const consentita = valutaDestinazionePerOrigine(dragOrigine, zone);
+            e.dataTransfer.dropEffect = consentita ? "move" : "none";
             if (ultimaDropEvidenziata && ultimaDropEvidenziata !== zone) {
                 evidenziaDropZone(ultimaDropEvidenziata, false);
             }
             ultimaDropEvidenziata = zone;
-            evidenziaDropZone(zone, true);
+            evidenziaDropZone(zone, true, consentita);
         });
 
         zone.addEventListener("dragleave", () => {
@@ -476,7 +574,6 @@ function collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal) {
         });
     });
 
-    // --- MOBILE / TOUCH (Pointer Events con Ghost trascinabile) ---
     let ghostEl = null;
     let touchState = null;
 
@@ -516,7 +613,6 @@ function collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal) {
             ghostEl.style.top = `${e.clientY - 28}px`;
         }
 
-        // Trova la drop-zone sotto il dito nascondendo temporaneamente il ghost
         if (ghostEl) ghostEl.style.display = "none";
         const target = document.elementFromPoint(e.clientX, e.clientY);
         if (ghostEl) ghostEl.style.display = "flex";
@@ -526,7 +622,10 @@ function collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal) {
             evidenziaDropZone(ultimaDropEvidenziata, false);
         }
         ultimaDropEvidenziata = dropZone;
-        if (dropZone) evidenziaDropZone(dropZone, true);
+        if (dropZone) {
+            const consentita = valutaDestinazionePerOrigine(touchState.origine, dropZone);
+            evidenziaDropZone(dropZone, true, consentita);
+        }
     };
 
     const onPointerUpTouch = (e) => {
@@ -540,7 +639,6 @@ function collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal) {
 
         if (!state.moved) {
             rimuoviGhost();
-            // Tap semplice -> apre il pannello azioni
             if (state.origine.from === "zaino") {
                 const obj = statoCorrente.zaino[state.origine.index];
                 if (obj) mostraAzioniZaino(obj, state.origine.index, database, stanzaId, mioNome, modal);
@@ -654,6 +752,7 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
                 </div>
                 <div style="font-size: 12px; color: #ccc; margin-top: 3px;">
                     Tipo: <b>${oggetto.tipo || "Oggetto"}</b> &bull; Peso unitario: <b>${pesoUnit}</b> &bull; Peso totale: <b>${pesoTot}</b>
+                    ${oggetto.costo ? ` &bull; Costo: <b>${oggetto.costo}</b>` : ""}
                     ${oggetto.danno ? ` &bull; Danno: <b>${oggetto.danno}</b>` : ""}
                     ${oggetto.ca ? ` &bull; CA: <b>${oggetto.ca}</b>` : ""}
                 </div>
@@ -713,6 +812,7 @@ function mostraAzioniEquipaggiato(oggetto, slotKey, database, stanzaId, mioNome,
                 </div>
                 <div style="font-size: 12px; color: #ccc; margin-top: 3px;">
                     Peso: <b>${formattaPeso(getPesoOggetto(oggetto))}</b>
+                    ${oggetto.costo ? ` &bull; Costo: <b>${oggetto.costo}</b>` : ""}
                     ${oggetto.danno ? ` &bull; Danno: <b>${oggetto.danno}</b>` : ""}
                     ${oggetto.ca ? ` &bull; CA: <b>${oggetto.ca}</b>` : ""}
                 </div>
