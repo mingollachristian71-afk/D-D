@@ -299,6 +299,17 @@ const TUTTE_LE_ABILITA = [
     "Sopravvivenza", "Storia"
 ];
 
+const NOMI_CARATTERISTICHE = {
+    forza: "Forza",
+    costituzione: "Costituzione",
+    destrezza: "Destrezza",
+    intelligenza: "Intelligenza",
+    saggezza: "Saggezza",
+    carisma: "Carisma"
+};
+
+const TUTTE_LE_CARATTERISTICHE = Object.keys(NOMI_CARATTERISTICHE);
+
 const abilitaClassi = {
     "Barbaro": {
         scelte: 2,
@@ -414,108 +425,200 @@ const abilitaRazze = {
     }
 };
 
-const bonusCaratteristicheRazze = {
+// Configurazione boost fissi e boost a scelta per razza e variante
+const regoleBoostRazze = {
     "Umano": {
-        base: { forza: 1, costituzione: 1, destrezza: 1, intelligenza: 1, saggezza: 1, carisma: 1 },
         varianti: {
-            "Umano Standard": { forza: 1, costituzione: 1, destrezza: 1, intelligenza: 1, saggezza: 1, carisma: 1 },
-            "Umano Variante": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" }
+            "Umano Standard": {
+                fissi: { forza: 1, costituzione: 1, destrezza: 1, intelligenza: 1, saggezza: 1, carisma: 1 },
+                scelte: []
+            },
+            "Umano Variante": {
+                fissi: {},
+                scelte: [
+                    { id: "var_1", valore: 1, etichetta: "Primo +1", consentite: TUTTE_LE_CARATTERISTICHE },
+                    { id: "var_2", valore: 1, etichetta: "Secondo +1", consentite: TUTTE_LE_CARATTERISTICHE }
+                ]
+            }
         }
     },
     "Elfo": {
-        base: { destrezza: 2 },
+        fissi: { destrezza: 2 },
         varianti: {
-            "Elfo Alto": { intelligenza: 1 },
-            "Elfo dei Boschi": { saggezza: 1 },
-            "Elfo Scuro": { carisma: 1 }
+            "Elfo Alto": { fissi: { intelligenza: 1 }, scelte: [] },
+            "Elfo dei Boschi": { fissi: { saggezza: 1 }, scelte: [] },
+            "Elfo Scuro": { fissi: { carisma: 1 }, scelte: [] }
         }
     },
     "Nano": {
-        base: { costituzione: 2 },
+        fissi: { costituzione: 2 },
         varianti: {
-            "Nano delle Colline": { saggezza: 1 },
-            "Nano delle Montagne": { forza: 1 }
+            "Nano delle Colline": { fissi: { saggezza: 1 }, scelte: [] },
+            "Nano delle Montagne": { fissi: { forza: 1 }, scelte: [] }
         }
     },
     "Halfling": {
-        base: { destrezza: 2 },
+        fissi: { destrezza: 2 },
         varianti: {
-            "Halfling Piedelesto": { carisma: 1 },
-            "Halfling Cuorforte": { costituzione: 1 }
+            "Halfling Piedelesto": { fissi: { carisma: 1 }, scelte: [] },
+            "Halfling Cuorforte": { fissi: { costituzione: 1 }, scelte: [] }
         }
     },
     "Gnomo": {
-        base: { intelligenza: 2 },
+        fissi: { intelligenza: 2 },
         varianti: {
-            "Gnomo delle Foreste": { destrezza: 1 },
-            "Gnomo delle Rocce": { costituzione: 1 }
+            "Gnomo delle Foreste": { fissi: { destrezza: 1 }, scelte: [] },
+            "Gnomo delle Rocce": { fissi: { costituzione: 1 }, scelte: [] }
         }
     },
     "Mezzelfo": {
-        base: { carisma: 2 },
+        fissi: { carisma: 2 },
         varianti: {
-            "Mezzelfo Standard": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2" }
+            "Mezzelfo Standard": {
+                fissi: {},
+                scelte: [
+                    { id: "mez_1", valore: 1, etichetta: "Primo +1", consentite: ["forza", "costituzione", "destrezza", "intelligenza", "saggezza"] },
+                    { id: "mez_2", valore: 1, etichetta: "Secondo +1", consentite: ["forza", "costituzione", "destrezza", "intelligenza", "saggezza"] }
+                ]
+            }
         }
     },
     "Mezzorco": {
-        base: { forza: 2, costituzione: 1 },
+        fissi: { forza: 2, costituzione: 1 },
         varianti: {
-            "Mezzorco Standard": {}
+            "Mezzorco Standard": { fissi: {}, scelte: [] }
         }
     },
     "Tiefling": {
-        base: { carisma: 2, intelligenza: 1 },
         varianti: {
-            "Tiefling Standard (Asmodeus)": {}
+            "Tiefling Standard (Asmodeus)": { fissi: { carisma: 2, intelligenza: 1 }, scelte: [] },
+            "Baalzebul": { fissi: { carisma: 2, intelligenza: 1 }, scelte: [] },
+            "Dispater": { fissi: { carisma: 2, intelligenza: 1 }, scelte: [] },
+            "Fierna": { fissi: { carisma: 2, intelligenza: 1 }, scelte: [] },
+            "Glasya": { fissi: { carisma: 2, intelligenza: 1 }, scelte: [] },
+            "Levistus": { fissi: { carisma: 2, intelligenza: 1 }, scelte: [] },
+            "Mammon": { fissi: { carisma: 2, intelligenza: 1 }, scelte: [] },
+            "Mephistopheles": { fissi: { carisma: 2, intelligenza: 1 }, scelte: [] }
         }
     },
     "Dragonide": {
-        base: { forza: 2, carisma: 1 },
-        varianti: {
-            "Dragonide Nero": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Blu": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Ottone": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Bronzo": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Rame": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Oro": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Verde": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Rosso": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Argento": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
-            "Dragonide Bianco": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" }
+        fissi: {},
+        varianteDefault: {
+            fissi: {},
+            scelte: [
+                { id: "drag_2", valore: 2, etichetta: "Boost +2 (o primo +1)", consentite: TUTTE_LE_CARATTERISTICHE },
+                { id: "drag_1", valore: 1, etichetta: "Boost +1 (o secondo +1)", consentite: TUTTE_LE_CARATTERISTICHE }
+            ]
         }
     },
     "Orco": {
-        base: {},
+        fissi: {},
         varianti: {
-            "Orco Standard": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" }
+            "Orco Standard": {
+                fissi: {},
+                scelte: [
+                    { id: "orco_2", valore: 2, etichetta: "Boost +2 (o primo +1)", consentite: TUTTE_LE_CARATTERISTICHE },
+                    { id: "orco_1", valore: 1, etichetta: "Boost +1 (o secondo +1)", consentite: TUTTE_LE_CARATTERISTICHE }
+                ]
+            }
         }
     }
 };
 
+function ottieniRegolaBoostAttuale(razza, variante) {
+    const cfg = regoleBoostRazze[razza];
+    if (!cfg) return { fissi: {}, scelte: [] };
+
+    const varCfg = (variante && cfg.varianti && cfg.varianti[variante])
+        ? cfg.varianti[variante]
+        : (cfg.varianteDefault || { fissi: {}, scelte: [] });
+
+    const fissi = { ...(cfg.fissi || {}), ...(varCfg.fissi || {}) };
+    const scelte = Array.isArray(varCfg.scelte) ? varCfg.scelte : [];
+    return { fissi, scelte };
+}
+
+function leggiBoostSceltiDallaUI() {
+    const scelti = {};
+    document.querySelectorAll('.select-boost-razza').forEach(sel => {
+        if (sel.value) {
+            scelti[sel.dataset.boostId] = {
+                caratteristica: sel.value,
+                valore: Number(sel.dataset.boostValore)
+            };
+        }
+    });
+    return scelti;
+}
+
+function aggiornaControlliBoostRazza() {
+    const razzaSelezionata = document.getElementById('razzaPG').value;
+    const varianteSelezionata = document.getElementById('varianteRazzaPG').value;
+    const container = document.getElementById('boostRazzaContainer');
+    if (!container) return;
+
+    const { scelte } = ottieniRegolaBoostAttuale(razzaSelezionata, varianteSelezionata);
+
+    if (!razzaSelezionata || scelte.length === 0) {
+        container.style.display = 'none';
+        container.innerHTML = "";
+        aggiornaBonusCaratteristicheUI();
+        return;
+    }
+
+    let html = `<h4>Scegli dove assegnare i boost della razza/variante</h4><div style="display: flex; flex-wrap: wrap; gap: 12px;">`;
+    scelte.forEach(item => {
+        const opzioni = item.consentite
+            .map(stat => `<option value="${stat}">${NOMI_CARATTERISTICHE[stat]}</option>`)
+            .join("");
+        html += `
+            <div>
+                <label>${item.etichetta} (+${item.valore}):
+                    <select class="select-boost-razza" data-boost-id="${item.id}" data-boost-valore="${item.valore}">
+                        <option value="">-</option>
+                        ${opzioni}
+                    </select>
+                </label>
+            </div>
+        `;
+    });
+    html += `</div>`;
+
+    container.innerHTML = html;
+    container.style.display = 'block';
+
+    container.querySelectorAll('.select-boost-razza').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+            const scelta = e.target.value;
+            if (scelta) {
+                const giaUsata = Array.from(container.querySelectorAll('.select-boost-razza'))
+                    .some(altro => altro !== e.target && altro.value === scelta);
+                if (giaUsata) {
+                    alert("Hai già assegnato un boost a questa caratteristica!");
+                    e.target.value = "";
+                }
+            }
+            aggiornaBonusCaratteristicheUI();
+        });
+    });
+
+    aggiornaBonusCaratteristicheUI();
+}
+
 function calcolaBonusCaratteristiche(razza, variante) {
     const totale = {};
-    const configRazza = bonusCaratteristicheRazze[razza];
-    if (!configRazza) return totale;
+    const { fissi } = ottieniRegolaBoostAttuale(razza, variante);
 
-    const applicaValore = (stat, val) => {
-        if (typeof val === "number") {
-            if (typeof totale[stat] === "number") {
-                totale[stat] += val;
-            } else if (!totale[stat]) {
-                totale[stat] = val;
-            }
-        } else if (typeof val === "string") {
-            totale[stat] = val;
+    Object.entries(fissi).forEach(([stat, val]) => {
+        totale[stat] = (totale[stat] || 0) + Number(val);
+    });
+
+    const scelti = leggiBoostSceltiDallaUI();
+    Object.values(scelti).forEach(({ caratteristica, valore }) => {
+        if (caratteristica) {
+            totale[caratteristica] = (totale[caratteristica] || 0) + Number(valore);
         }
-    };
-
-    if (configRazza.base) {
-        Object.entries(configRazza.base).forEach(([stat, val]) => applicaValore(stat, val));
-    }
-
-    if (variante && configRazza.varianti && configRazza.varianti[variante]) {
-        Object.entries(configRazza.varianti[variante]).forEach(([stat, val]) => applicaValore(stat, val));
-    }
+    });
 
     return totale;
 }
@@ -528,10 +631,8 @@ function aggiornaBonusCaratteristicheUI() {
     document.querySelectorAll('.bonus-caratteristica').forEach(span => {
         const stat = span.dataset.bonusFor;
         const val = bonusCalcolati[stat];
-        if (typeof val === "number") {
-            span.textContent = `(${val >= 0 ? "+" + val : val})`;
-        } else if (typeof val === "string") {
-            span.textContent = `(${val})`;
+        if (typeof val === "number" && val !== 0) {
+            span.textContent = `(${val > 0 ? "+" + val : val})`;
         } else {
             span.textContent = "";
         }
@@ -643,7 +744,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da guerriero dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Costituzione</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Addestrare Animali, Atletica, Intimidire, Intuizione, Percezione, Sopravvivenza, Storia</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Addestramento Animali, Atletica, Intimidire, Intuizione, Percezione, Sopravvivenza, Storia</p>
         <p><b>Competenze nelle Armi e Armature:</b> Tutte le armature (leggere, medie, pesanti), scudi; tutte le armi semplici e da guerra</p>
     `,
     "Ladro": `
@@ -877,7 +978,7 @@ function aggiornaTendinaVariantiRazza() {
             boxVariante.innerHTML = "";
             boxVariante.dataset.varianteAttuale = "";
         }
-        aggiornaBonusCaratteristicheUI();
+        aggiornaControlliBoostRazza();
         return;
     }
 
@@ -895,7 +996,7 @@ function aggiornaTendinaVariantiRazza() {
         boxVariante.dataset.varianteAttuale = "";
     }
 
-    aggiornaBonusCaratteristicheUI();
+    aggiornaControlliBoostRazza();
 }
 
 function aggiornaBoxVarianteRazza(toggleSeGiaVisibile = false) {
@@ -1059,7 +1160,7 @@ document.getElementById('razzaPG').addEventListener('change', () => {
 
 document.getElementById('varianteRazzaPG').addEventListener('change', () => {
     aggiornaBoxVarianteRazza(false);
-    aggiornaBonusCaratteristicheUI();
+    aggiornaControlliBoostRazza();
 });
 
 document.getElementById('btnInfoClasse').addEventListener('click', () => {
@@ -1097,6 +1198,7 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
     };
 
     const bonusRazzaApplicati = calcolaBonusCaratteristiche(razzaPG, varianteRazzaPG);
+    const scelteBoostRazza = leggiBoostSceltiDallaUI();
     const abilitaClasseSelezionate = Array.from(document.querySelectorAll('.chk-abilita-classe:checked')).map(c => c.value);
     const abilitaRazzaSelezionate = Array.from(document.querySelectorAll('.chk-abilita-razza:checked')).map(c => c.value);
     const abilitaRazzaFisse = (abilitaRazze[razzaPG] && abilitaRazze[razzaPG].fisse) ? abilitaRazze[razzaPG].fisse : [];
@@ -1111,6 +1213,7 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         razza: razzaPG,
         varianteRazza: varianteRazzaPG,
         bonusCaratteristicheRazza: bonusRazzaApplicati,
+        scelteBoostRazza: scelteBoostRazza,
         abilita: [...new Set([...abilitaRazzaFisse, ...abilitaClasseSelezionate, ...abilitaRazzaSelezionate])],
         statistiche: caratteristiche,
         creato: true
