@@ -17,23 +17,24 @@ const LISTA_CARATTERISTICHE = [
 
 const ELENCO_ABILITA_STANDARD = [
     "Acrobazia",
-    "Addestra Animali",
+    "Addestramento Animali",
     "Arcano",
     "Atletica",
+    "Falsificare",
     "Furtività",
     "Indagare",
-    "Intimidire",
+    "Inganno",
+    "Intimidazione",
     "Intrattenere",
+    "Intuizione",
     "Medicina",
     "Natura",
     "Percezione",
     "Persuasione",
-    "Raggirare",
-    "Religione",
     "Rapidità di Mano",
+    "Religione",
     "Sopravvivenza",
-    "Storia",
-    "intuizione"
+    "Storia"
 ];
 
 const REGOLE_PF_CLASSI = {
@@ -95,9 +96,7 @@ function normalizzaNomeAbilita(nome) {
     const pulito = String(nome || "").trim().replace(/\s+/g, " ");
     if (!pulito) return "";
     const match = ELENCO_ABILITA_STANDARD.find(a => a.toLowerCase() === pulito.toLowerCase());
-    if (match) {
-        return match.charAt(0).toUpperCase() + match.slice(1);
-    }
+    if (match) return match;
     return pulito.charAt(0).toUpperCase() + pulito.slice(1);
 }
 
@@ -136,9 +135,7 @@ function getAbilitaSceltePersonaggio(dati) {
         ...estraiNomiVoci(dati.abilita),
         ...estraiNomiVoci(dati.abilitaScelte),
         ...estraiNomiVoci(dati.scelteAbilita),
-        ...estraiNomiVoci(dati.competenzeAbilita),
-        ...estraiNomiVoci(dati.abilitaClasseScelte),
-        ...estraiNomiVoci(dati.abilitaRazzaScelte)
+        ...estraiNomiVoci(dati.competenzeAbilita)
     ];
 
     const normalizzate = grezze
