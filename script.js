@@ -388,7 +388,6 @@ const abilitaRazze = {};
 const descrizioniClassi = {
     "Barbaro": `
         <h4>Barbaro</h4>
-        <p><b>Dado Vita:</b> 1d12 per livello da barbaro</p>
         <p><b>Punti Ferita al 1° Livello:</b> 12 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +7 per ogni livello da barbaro dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Costituzione</p>
@@ -397,7 +396,6 @@ const descrizioniClassi = {
     `,
     "Bardo": `
         <h4>Bardo</h4>
-        <p><b>Dado Vita:</b> 1d8 per livello da bardo</p>
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da bardo dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Destrezza e Carisma</p>
@@ -407,7 +405,6 @@ const descrizioniClassi = {
     `,
     "Chierico": `
         <h4>Chierico</h4>
-        <p><b>Dado Vita:</b> 1d8 per livello da chierico</p>
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da chierico dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
@@ -416,7 +413,6 @@ const descrizioniClassi = {
     `,
     "Druido": `
         <h4>Druido</h4>
-        <p><b>Dado Vita:</b> 1d8 per livello da druido</p>
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da druido dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Intelligenza e Saggezza</p>
@@ -427,7 +423,6 @@ const descrizioniClassi = {
     `,
     "Guerriero": `
         <h4>Guerriero</h4>
-        <p><b>Dado Vita:</b> 1d10 per livello da guerriero</p>
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da guerriero dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Costituzione</p>
@@ -436,7 +431,6 @@ const descrizioniClassi = {
     `,
     "Ladro": `
         <h4>Ladro</h4>
-        <p><b>Dado Vita:</b> 1d8 per livello da ladro</p>
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da ladro dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Destrezza e Intelligenza</p>
@@ -447,7 +441,6 @@ const descrizioniClassi = {
     `,
     "Mago": `
         <h4>Mago</h4>
-        <p><b>Dado Vita:</b> 1d6 per livello da mago</p>
         <p><b>Punti Ferita al 1° Livello:</b> 6 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +4 per ogni livello da mago dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Intelligenza e Saggezza</p>
@@ -456,7 +449,6 @@ const descrizioniClassi = {
     `,
     "Monaco": `
         <h4>Monaco</h4>
-        <p><b>Dado Vita:</b> 1d8 per livello da monaco</p>
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da monaco dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Destrezza</p>
@@ -466,7 +458,6 @@ const descrizioniClassi = {
     `,
     "Paladino": `
         <h4>Paladino</h4>
-        <p><b>Dado Vita:</b> 1d10 per livello da paladino</p>
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da paladino dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
@@ -475,7 +466,6 @@ const descrizioniClassi = {
     `,
     "Ranger": `
         <h4>Ranger</h4>
-        <p><b>Dado Vita:</b> 1d10 per livello da ranger</p>
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da ranger dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Destrezza</p>
@@ -484,7 +474,6 @@ const descrizioniClassi = {
     `,
     "Stregone": `
         <h4>Stregone</h4>
-        <p><b>Dado Vita:</b> 1d6 per livello da stregone</p>
         <p><b>Punti Ferita al 1° Livello:</b> 6 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +4 per ogni livello da stregone dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Costituzione e Carisma</p>
@@ -493,7 +482,6 @@ const descrizioniClassi = {
     `,
     "Warlock": `
         <h4>Warlock</h4>
-        <p><b>Dado Vita:</b> 1d8 per livello da warlock</p>
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da warlock dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
