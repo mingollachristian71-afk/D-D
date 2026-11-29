@@ -1,4 +1,4 @@
-// scheda-eroe.js - Mostra all'eroe la sua scheda personale completa di caratteristiche, modificatori, PF, esperienza, limite Lv.20, ASI e Talenti
+// scheda-eroe.js - Mostra all'eroe la sua scheda personale completa di caratteristiche, modificatori, PF, esperienza, limite Lv.20, ASI, Abilità e Talenti
 
 import { ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
@@ -13,6 +13,27 @@ const LISTA_CARATTERISTICHE = [
     "intelligenza",
     "saggezza",
     "carisma"
+];
+
+const ELENCO_ABILITA_STANDARD = [
+    "Acrobazia",
+    "Addestra Animali",
+    "Arcano",
+    "Atletica",
+    "Furtività",
+    "Indagare",
+    "Intimidire",
+    "Intrattenere",
+    "Medicina",
+    "Natura",
+    "Percezione",
+    "Persuasione",
+    "Raggirare",
+    "Religione",
+    "Rapidità di Mano",
+    "Sopravvivenza",
+    "Storia",
+    "intuizione"
 ];
 
 const REGOLE_PF_CLASSI = {
@@ -69,6 +90,98 @@ const TALENTI_PER_RAZZA = {
     "Dragonide": ["Soffio Draconico", "Scaglie Protettive", "Orgoglio del Drago"],
     "Tiefling": ["Retaggio Infernale", "Resistenza delle Fiamme", "Fascino Oscuro"]
 };
+
+function normalizzaNomeAbilita(nome) {
+    const pulito = String(nome || "").trim().replace(/\s+/g, " ");
+    if (!pulito) return "";
+    const match = ELENCO_ABILITA_STANDARD.find(a => a.toLowerCase() === pulito.toLowerCase());
+    if (match) {
+        return match.charAt(0).toUpperCase() + match.slice(1);
+    }
+    return pulito.charAt(0).toUpperCase() + pulito.slice(1);
+}
+
+function estraiNomiVoci(campo) {
+    if (!campo) return [];
+    if (Array.isArray(campo)) {
+        return campo.map(item => {
+            if (typeof item === "string") return item.trim();
+            if (item && typeof item === "object") {
+                return (item.nome || item.titolo || item.abilita || item.talento || item.descrizione || "").toString().trim();
+            }
+            return "";
+        }).filter(Boolean);
+    }
+    if (typeof campo === "object") {
+        return Object.entries(campo).map(([k, v]) => {
+            if (v === false || v === null || v === undefined) return "";
+            if (typeof v === "string") return v.trim() || k;
+            if (typeof v === "object") {
+                if (v.selezionata === false || v.attiva === false || v.competenza === false) return "";
+                return (v.nome || v.titolo || v.abilita || v.talento || v.descrizione || k).toString().trim();
+            }
+            return k;
+        }).filter(Boolean);
+    }
+    if (typeof campo === "string") {
+        return campo.split(",").map(s => s.trim()).filter(Boolean);
+    }
+    return [];
+}
+
+function getAbilitaSceltePersonaggio(dati) {
+    if (!dati) return [];
+
+    const grezze = [
+        ...estraiNomiVoci(dati.abilita),
+        ...estraiNomiVoci(dati.abilitaScelte),
+        ...estraiNomiVoci(dati.scelteAbilita),
+        ...estraiNomiVoci(dati.competenzeAbilita),
+        ...estraiNomiVoci(dati.abilitaClasseScelte),
+        ...estraiNomiVoci(dati.abilitaRazzaScelte)
+    ];
+
+    const normalizzate = grezze
+        .map(normalizzaNomeAbilita)
+        .filter(Boolean);
+
+    return Array.from(new Set(normalizzate));
+}
+
+function getTalentiPosseduti(dati) {
+    if (!dati) return [];
+    const daCampoTalenti = estraiNomiVoci(dati.talenti);
+    const daScelteASI = [];
+
+    if (dati.scelteLivelloASI && typeof dati.scelteLivelloASI === "object") {
+        Object.values(dati.scelteLivelloASI).forEach(scelta => {
+            if (!scelta) return;
+            if (scelta.talento) {
+                daScelteASI.push(String(scelta.talento).trim());
+            } else if (scelta.tipo === "talento" && scelta.descrizione) {
+                const pulito = String(scelta.descrizione).replace(/^Talento:\s*/i, "").trim();
+                if (pulito) daScelteASI.push(pulito);
+            }
+        });
+    }
+
+    return Array.from(new Set([...daCampoTalenti, ...daScelteASI]));
+}
+
+function getStoricoScelteASI(dati) {
+    if (!dati || !dati.scelteLivelloASI || typeof dati.scelteLivelloASI !== "object") {
+        return [];
+    }
+
+    return Object.entries(dati.scelteLivelloASI)
+        .map(([liv, scelta]) => {
+            if (!scelta) return null;
+            const desc = scelta.descrizione || scelta.talento || scelta.tipo || "";
+            if (!desc) return null;
+            return `Liv. ${liv}: ${desc}`;
+        })
+        .filter(Boolean);
+}
 
 function getTalentiDisponibili(classe, razza) {
     const diClasse = TALENTI_PER_CLASSE[classe] || [];
@@ -137,13 +250,13 @@ function calcolaPFMassimi(dati, livello) {
     // 1° livello: base di classe + modificatore Costituzione (+ eventuale bonus razza per livello)
     const pfLivello1 = Math.max(1, regola.base1 + modCos + bonusCollinaPerLivello);
 
-    // Livelli 2+: incremento fisso di classe per ogni livello aggiuntivo (ignora Costituzione)
+    // Livelli 2+: incremento fisso di classe per ogni livello aggiuntivo (+ eventuale bonus razza per livello)
     const incrementoPerLivello = Math.max(1, regola.perLivello + bonusCollinaPerLivello);
     const livelliAggiuntivi = Math.max(0, liv - 1);
     const pfExtra = livelliAggiuntivi * incrementoPerLivello;
 
     return {
-        pfMax: pfLivello1 + pfExtra,
+        pfMax: Math.max(1, pfLivello1 + pfExtra),
         pfLivello1,
         incrementoPerLivello,
         base1: regola.base1,
@@ -157,14 +270,14 @@ function getLivelliASIPendenti(dati, livelloAttuale) {
     return LIVELLI_ASI_TALENTO.filter(liv => liv <= livelloAttuale && !scelteSalvate[String(liv)]);
 }
 
-function renderizzaPannelloASI(livelliPendenti, dati, onConfermaScelta) {
+function renderizzaPannelloASI(livelliPendenti, dati) {
     if (!livelliPendenti || livelliPendenti.length === 0) {
         return "";
     }
 
     const livelloDaConfigurare = livelliPendenti[0];
     const talentiDisponibili = getTalentiDisponibili(dati.classe, dati.razza);
-    const talentiGiaPosseduti = Array.isArray(dati.talenti) ? dati.talenti : [];
+    const talentiGiaPosseduti = getTalentiPosseduti(dati);
     const talentiFiltrati = talentiDisponibili.filter(t => !talentiGiaPosseduti.includes(t));
     const listaTalentiFinale = talentiFiltrati.length > 0 ? talentiFiltrati : talentiDisponibili;
 
@@ -254,7 +367,10 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
 
     const percentualeXP = isLivelloMax ? 100 : Math.min(100, Math.round((xpAttuali / SOGLIA_XP_LEVEL_UP) * 100));
     const livelliASIPendenti = getLivelliASIPendenti(dati, livelloAttuale);
-    const talentiPosseduti = Array.isArray(dati.talenti) ? dati.talenti : [];
+
+    const talentiPosseduti = getTalentiPosseduti(dati);
+    const abilitaPossedute = getAbilitaSceltePersonaggio(dati);
+    const storicoASI = getStoricoScelteASI(dati);
 
     let cardsCaratteristicheHtml = "";
     let trovate = false;
@@ -284,9 +400,19 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
         cardsCaratteristicheHtml += `<span style="color: #888;">Nessuna caratteristica registrata.</span>`;
     }
 
-    const talentiHtml = talentiPosseduti.length > 0
-        ? talentiPosseduti.map(t => `<span style="background: #222; border: 1px solid #666; border-radius: 4px; padding: 5px 10px; font-size: 14px; color: #ffcc00;">${t}</span>`).join("")
-        : `<span style="color: #888;">Nessun talento acquisito finora.</span>`;
+    const badgesTalentiHtml = talentiPosseduti.length > 0
+        ? talentiPosseduti.map(t => `<span style="background: #222; border: 1px solid #ffcc00; border-radius: 4px; padding: 5px 10px; font-size: 14px; color: #ffcc00;">${t}</span>`).join("")
+        : `<span style="color: #888; font-size: 13px;">Nessun talento scelto finora.</span>`;
+
+    const badgesAbilitaHtml = abilitaPossedute.length > 0
+        ? abilitaPossedute.map(a => `<span style="background: #222; border: 1px solid #66ccff; border-radius: 4px; padding: 5px 10px; font-size: 14px; color: #66ccff;">${a}</span>`).join("")
+        : `<span style="color: #888; font-size: 13px;">Nessuna abilità scelta finora.</span>`;
+
+    const storicoHtml = storicoASI.length > 0
+        ? `<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #444; font-size: 13px; color: #ccc;">
+               <b>Scelte Livello ASI/Talento:</b> ${storicoASI.join(" • ")}
+           </div>`
+        : "";
 
     contenuto.innerHTML = `
         <div style="background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 20px;">
@@ -317,10 +443,20 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
             </div>
 
             <div style="margin-top: 20px; background: #333; padding: 15px; border-radius: 5px;">
-                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Talenti:</h4>
-                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                    ${talentiHtml}
+                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Abilità e Talenti:</h4>
+                <div style="margin-bottom: 12px;">
+                    <div style="font-size: 13px; color: #bbb; margin-bottom: 6px;"><b>Abilità scelte:</b></div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        ${badgesAbilitaHtml}
+                    </div>
                 </div>
+                <div>
+                    <div style="font-size: 13px; color: #bbb; margin-bottom: 6px;"><b>Talenti:</b></div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        ${badgesTalentiHtml}
+                    </div>
+                </div>
+                ${storicoHtml}
             </div>
 
             ${renderizzaPannelloASI(livelliASIPendenti, dati)}
@@ -374,7 +510,7 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
             btnConfermaASI.addEventListener("click", () => {
                 const tipoSelezionato = contenuto.querySelector('input[name="tipo-scelta-asi"]:checked')?.value || "plus2";
                 const nuovoBonusASI = { ...(dati.bonusASI || {}) };
-                const nuoviTalenti = Array.isArray(dati.talenti) ? [...dati.talenti] : [];
+                const nuoviTalenti = getTalentiPosseduti(dati);
                 const nuoveScelteASI = { ...(dati.scelteLivelloASI || {}) };
 
                 let descrizioneScelta = "";
@@ -415,7 +551,7 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
                     scelteLivelloASI: nuoveScelteASI
                 };
 
-                // Ricalcola PF massimi (ad es. se Costituzione è aumentata via ASI)
+                // Ricalcola PF massimi in base al modificatore Costituzione aggiornato
                 const nuovaInfoPF = calcolaPFMassimi(datiConScelta, livelloAttuale);
                 const diffPF = Math.max(0, nuovaInfoPF.pfMax - pfMaxCalcolati);
                 const nuoviPFAttuali = Math.min(nuovaInfoPF.pfMax, pfAttuali + diffPF);
@@ -439,7 +575,9 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
                 const msgBox = document.getElementById("messaggio-level-up");
                 if (msgBox) {
                     msgBox.style.color = "#ffcc00";
-                    msgBox.textContent = `Scelta salvata per il Livello ${livelloDaConfigurare}: ${descrizioneScelta}.`;
+                    msgBox.textContent =
+                        `Scelta salvata per il Livello ${livelloDaConfigurare}: ${descrizioneScelta}.` +
+                        (diffPF > 0 ? ` PF massimi aumentati di +${diffPF} PF (ora ${nuovaInfoPF.pfMax} PF)!` : "");
                 }
 
                 if (database && stanzaId && mioNome) {
