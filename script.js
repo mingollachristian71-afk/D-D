@@ -396,8 +396,23 @@ const abilitaClassi = {
     }
 };
 
-// Popolabile man mano che aggiungiamo le razze che concedono abilità extra o a scelta
-const abilitaRazze = {};
+// Configurazione abilità fisse o selezionabili per ciascuna razza
+const abilitaRazze = {
+    "Umano": {
+        scelte: 1,
+        lista: [...TUTTE_LE_ABILITA]
+    },
+    "Elfo": {
+        fisse: ["Percezione"]
+    },
+    "Mezzelfo": {
+        scelte: 2,
+        lista: [...TUTTE_LE_ABILITA]
+    },
+    "Mezzorco": {
+        fisse: ["Intimidazione"]
+    }
+};
 
 const descrizioniClassi = {
     "Barbaro": `
@@ -440,7 +455,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Costituzione</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Addestrare Animali, Arcana, Intimidire, Intuizione, Natura, Percezione e Sopravvivenza</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Addestramento Animali, Arcana, Intimidire, Intuizione, Natura, Percezione e Sopravvivenza</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici</p>
         <p><b>Privilegio di Classe:</b> L'evocatore può soggiogare delle creature per rievocarle in seguito; più il nemico è ferito più è facile il soggiogamento, ma è impossibile soggiogare persone anche se nemiche. Si possono usare un massimo di 3 soggiogamenti riusciti ogni giorno e si resettano ogni riposo lungo fino ad un massimo di 9 creature soggiogate. Una creatura soggiogata può sempre essere liberata in ogni momento anche in battaglia ma a discapito di un'azione bonus. Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale ai punti ferita aggiuntivi temporanei dati all'evocatore e dal momento che i pf aggiuntivi scendono a 0 la creatura viene dichiarata morta e non può più essere evocata fino al prossimo riposo lungo, ma se l'evocatore possiede 2 o più creature uguali (2 lupi, 2 scheletri, ecc.) può evocarle simultaneamente aggiungendo un d10 per i pf per ogni creatura evocata.</p>
     `,
@@ -449,7 +464,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da guerriero dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Costituzione</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Addestrare Animali, Atletica, Intimidire, Intuizione, Percezione, Sopravvivenza, Storia</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Addestramento Animali, Atletica, Intimidire, Intuizione, Percezione, Sopravvivenza, Storia</p>
         <p><b>Competenze nelle Armi e Armature:</b> Tutte le armature (leggere, medie, pesanti), scudi; tutte le armi semplici e da guerra</p>
     `,
     "Ladro": `
@@ -524,17 +539,146 @@ const descrizioniClassi = {
 };
 
 const descrizioniRazze = {
-    "Nano": "<h4>Nano</h4><p><b>Bonus:</b> +2 Costituzione.</p>",
-    "Elfo": "<h4>Elfo</h4><p><b>Bonus:</b> +2 Destrezza.</p>",
-    "Halfling": "<h4>Halfling</h4><p><b>Bonus:</b> +2 Destrezza.</p>",
-    "Umano": "<h4>Umano</h4><p><b>Bonus:</b> +1 a tutte le caratteristiche.</p>",
-    "Dragonide Blu": "<h4>Dragonide Blu</h4><p><b>Bonus:</b> +2 Forza, +1 Carisma.</p>",
-    "Dragonide Rosso": "<h4>Dragonide Rosso</h4><p><b>Bonus:</b> +2 Forza, +1 Carisma.</p>",
-    "Dragonide Bianco": "<h4>Dragonide Bianco</h4><p><b>Bonus:</b> +2 Forza, +1 Carisma.</p>",
-    "Gnomo": "<h4>Gnomo</h4><p><b>Bonus:</b> +2 Intelligenza.</p>",
-    "Mezzelfo": "<h4>Mezzelfo</h4><p><b>Bonus:</b> +2 Carisma e +1 a due caratteristiche a scelta.</p>",
-    "Mezzorco": "<h4>Mezzorco</h4><p><b>Bonus:</b> +2 Forza, +1 Costituzione.</p>",
-    "Tiefling": "<h4>Tiefling</h4><p><b>Bonus:</b> +2 Carisma, +1 Intelligenza.</p>"
+    "Umano": `
+        <h4>Umano</h4>
+        <p>L'Umano è la razza più versatile di D&D, priva di punti di forza specializzati ma capace di adattarsi a qualsiasi ruolo grazie alla spinta sui punteggi di caratteristica o ai talenti. Esistono due opzioni ufficiali tra cui scegliere:</p>
+        <p><b>Opzione A: Umano Standard</b></p>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +1 a tutti e sei i punteggi di caratteristica (Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma). È eccellente per classi che dipendono da molte caratteristiche (come il Monaco o il Paladino).</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e un altro linguaggio a tua scelta.</p>
+        <p><b>Abilità:</b> Ottieni la competenza in 1 abilità a tua scelta tra quelle disponibili nella lista generale del gioco.</p>
+        <p><b>Opzione B: Umano Variante</b></p>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +1 a due punteggi di caratteristica a tua scelta (differenti tra loro).</p>
+        <p><b>Abilità:</b> Ottieni la competenza in 1 abilità a tua scelta tra quelle della lista di classe.</p>
+        <p><b>Talento:</b> Ottieni 1 Talento a tua scelta (sbloccando potenziali build uniche fin dal 1° livello, come Maestro delle Armi Aggiuntive, Allerta o Iniziato alla Magia).</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e un altro linguaggio a tua scelta.</p>
+    `,
+    "Elfo": `
+        <h4>Elfo</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +2 a Destrezza.</p>
+        <p><b>Età:</b> Raggiungono l'età adulta intorno ai 100 anni e possono vivere fino a circa 750 anni.</p>
+        <p><b>Taglia:</b> Media. La tua altezza varia da circa 1,50 a oltre 1,80 metri.</p>
+        <p><b>Velocità:</b> 9 metri per turno.</p>
+        <p><b>Scurovisione:</b> Grazie al tuo sangue fatato, godi di una vista superiore al buio e nelle condizioni di luce debole. Puoi vedere fino a 18 metri in luce debole come se fosse luce viva, e nell'oscurità come se fosse luce debole (vedrai in scala di grigi).</p>
+        <p><b>Ascoltare i Sogni / Trance:</b> Gli elfi non hanno bisogno di dormire. Meditano profondamente per 4 ore al giorno (questo stato è chiamato Trance). Durante la trance compi sogni che sono esercizi mentali diventati riflessi nel corso degli anni; così facendo, ottieni lo stesso beneficio che un umano ottiene da 8 ore di sonno.</p>
+        <p><b>Sensibilizzazione Fatata:</b> Hai Vantaggio ai Tiri Salvezza per non essere Affascinato, e la magia non può metterti a dormire.</p>
+        <p><b>Tratti Razziali (Keen Senses):</b> Ottieni la competenza nell'abilità Percezione.</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e il Silvano.</p>
+        <p><b>A partire dal 1° livello, puoi scegliere una delle seguenti Sottoclassi (stirpi elfiche), ognuna con tratti unici:</b></p>
+        <p><b>A. Elfo Alto:</b> +1 a Intelligenza. Trucchetto: conosci 1 trucchetto a tua scelta tratto dalla lista degli incantesimi da Mago (Intelligenza è la caratteristica da incantatore). Linguaggio Extra: un linguaggio extra a tua scelta. Addestramento alle Armi Elfiche: competenza con spada lunga, spada corta, arco corto e arco lungo.</p>
+        <p><b>B. Elfo dei Boschi:</b> +1 a Saggezza. Velocità dell'Elfo dei Boschi: la tua velocità di movimento di base sale a 10,5 metri. Mascherarsi tra i Fogliami: puoi tentare di nasconderti anche quando sei solo debolmente oscurato da fenomeni naturali come fogliame, pioggia battente, neve, nebbia o altro fogliame naturale. Addestramento alle Armi Elfiche: competenza con spada lunga, spada corta, arco corto e arco lungo.</p>
+        <p><b>C. Elfo Scuro:</b> +1 a Carisma. Scurovisione Superiore: gittata di 36 metri (invece di 18). Sensibilità alla Luce del Sole: mentre sei alla luce del sole diretta, hai Svantaggio ai tiri per colpire e alle prove di Saggezza (Percezione) basate sulla vista. Magia dei Drow: conosci il trucchetto Luce Danzante; al 3° livello puoi lanciare Fuoco Faerie 1 volta per Riposo Lungo; al 5° livello puoi lanciare Oscurità 1 volta per Riposo Lungo (Carisma è la caratteristica da incantatore). Addestramento alle Armi Drow: competenza con stocco, spada corta e balestre a mano.</p>
+    `,
+    "Nano": `
+        <h4>Nano</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +2 a Costituzione.</p>
+        <p><b>Età:</b> I nani maturano alla stessa velocità degli umani, ma sono considerati giovani fino all'età di 50 anni. Vivono in media circa 350 anni.</p>
+        <p><b>Taglia:</b> Media. La tua altezza varia tra i 1,20 e i 1,50 metri.</p>
+        <p><b>Velocità:</b> 7,5 metri per turno (la tua velocità non viene ridotta quando indossi un'armatura pesante).</p>
+        <p><b>Scurovisione:</b> Puoi vedere fino a 18 metri in luce debole come se fosse luce viva, e nell'oscurità come se fosse luce debole (in scala di grigi).</p>
+        <p><b>Resilienza Nana:</b> Hai Vantaggio ai Tiri Salvezza contro i Veleni e ottieni Resistenza ai danni da veleno (il veleno ti fa la metà del danno).</p>
+        <p><b>Addestramento alle Armi Nane:</b> Ottieni la competenza con l'ascia da guerra, l'ascia bipenne, il martello da guerra e il martello pesante.</p>
+        <p><b>Competenza negli Strumenti:</b> Ottieni la competenza in un set di strumenti da artigiano a tua scelta tra: strumenti da scultore, rifinitore di gemme o fabbro.</p>
+        <p><b>Competenza nella Pietra (Stonecunning):</b> Quando effettui una prova di Intelligenza (Storia) legata all'origine di una lavorazione in pietra, puoi aggiungere al tiro il doppio del tuo Bonus di Competenza.</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e il Nanico.</p>
+        <p><b>A partire dal 1° livello, puoi scegliere una delle seguenti Sottoclassi (stirpi nane):</b></p>
+        <p><b>A. Nano delle Colline:</b> +1 a Saggezza. Tenacia Nana: i tuoi Punti Ferita massimi aumentano di 1, e aumentano di 1 ogni volta che sali di livello.</p>
+        <p><b>B. Nano delle Montagne:</b> +1 a Forza. Addestramento alle Armature Nane: ottieni la competenza nelle armature leggere e medie.</p>
+    `,
+    "Halfling": `
+        <h4>Halfling</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +2 a Destrezza.</p>
+        <p><b>Età:</b> Gli halfling raggiungono la maturità intorno ai 20 anni e vivono in media fino a circa 150 anni.</p>
+        <p><b>Taglia:</b> Piccola (la tua altezza si aggira intorno ai 90 centimetri).</p>
+        <p><b>Velocità:</b> 7,5 metri per turno.</p>
+        <p><b>Fortunati (Lucky):</b> Quando tiri un 1 con un d20 per un tiro per colpire, una prova di abilità o un tiro salvezza, puoi ritirare il dado, ma devi obbligatoriamente usare il nuovo risultato.</p>
+        <p><b>Bravi (Brave):</b> Hai Vantaggio ai Tiri Salvezza contro la condizione di Spaventato.</p>
+        <p><b>Agilità da Halfling (Halfling Nimbleness):</b> Puoi muoverti attraverso lo spazio di qualsiasi creatura che sia di una taglia superiore alla tua (quindi Media o superiore).</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e il Halfling.</p>
+        <p><b>A partire dal 1° livello, puoi scegliere una delle seguenti Sottoclassi (stirpi halfling):</b></p>
+        <p><b>A. Halfling Piedelesto:</b> +1 a Carisma. Furtività Naturale (Naturally Stealthy): puoi tentare di nasconderti anche quando sei celato unicamente da una creatura che sia almeno di una taglia più grande di te.</p>
+        <p><b>B. Halfling Cuorforte:</b> +1 a Costituzione. Resilienza dei Cuorforte: ottieni Vantaggio ai Tiri Salvezza contro i veleni e Resistenza ai danni da veleno.</p>
+    `,
+    "Gnomo": `
+        <h4>Gnomo</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +2 a Intelligenza.</p>
+        <p><b>Età:</b> Gli gnomi maturano alla stessa velocità degli umani e possono vivere fino a circa 350-500 anni.</p>
+        <p><b>Taglia:</b> Piccola (la tua altezza varia tra i 90 e i 120 centimetri).</p>
+        <p><b>Velocità:</b> 7,5 metri per turno.</p>
+        <p><b>Scurovisione:</b> Puoi vedere fino a 18 metri in luce debole come se fosse luce viva, e nell'oscurità come se fosse luce debole (in scala di grigi).</p>
+        <p><b>Astuzia Gnomica (Gnome Cunning):</b> Hai Vantaggio a tutti i Tiri Salvezza su Intelligenza, Saggezza e Carisma contro la magia.</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e lo Gnomico.</p>
+        <p><b>A partire dal 1° livello, puoi scegliere una delle seguenti Sottoclassi (stirpi gnomiche):</b></p>
+        <p><b>A. Gnomo delle Foreste:</b> +1 a Destrezza. Illusionista Naturale: conosci il trucchetto Illusione Minore (Minor Illusion), con Intelligenza come caratteristica da incantatore. Parlare con Piccole Bestie: mediante suoni e gesti, puoi comunicare idee semplici a piccole bestie (come scoiattoli, tassi, conigli o uccelli).</p>
+        <p><b>B. Gnomo delle Rocce:</b> +1 a Costituzione. Esperto Artigiano (Artificer's Lore): quando effettui una prova di Intelligenza (Storia) legata ad oggetti magici, alchemici o tecnologici, puoi aggiungere al tiro il doppio del tuo Bonus di Competenza. Tinker (Costruttore): ottieni la competenza negli strumenti da artigiano (strumenti da costruttore); con un'ora di lavoro e 10 mo di materiali grezzi, puoi costruire un minuscolo dispositivo meccanico a scelta (es. un giocattolo a carica, un accendino o un carillon), che funziona per 24 ore o finché non lo smonti.</p>
+    `,
+    "Mezzelfo": `
+        <h4>Mezzelfo</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +2 a Carisma e +1 a altri due punteggi di caratteristica a tua scelta (diversi tra loro).</p>
+        <p><b>Età:</b> I mezzelfi maturano alla stessa velocità degli umani e raggiungono l'età adulta intorno ai 20 anni. Vivono però molto più a lungo, spesso superando i 180 anni.</p>
+        <p><b>Taglia:</b> Media. L'altezza è simile a quella degli umani (tra 1,50 e 1,80 metri).</p>
+        <p><b>Velocità:</b> 9 metri per turno.</p>
+        <p><b>Scurovisione:</b> Grazie al tuo sangue elfico, godi di una vista superiore al buio e nelle condizioni di luce debole (fino a 18 metri in scala di grigi).</p>
+        <p><b>Ascendenza Fatata (Fey Ancestry):</b> Hai Vantaggio ai Tiri Salvezza per non essere Affascinato, e la magia non può metterti a dormire.</p>
+        <p><b>Versilità nelle Abilità (Skill Versatility):</b> Ottieni la competenza in 2 abilità a tua scelta.</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune, l'Elfico e un linguaggio extra a tua scelta.</p>
+    `,
+    "Mezzorco": `
+        <h4>Mezzorco</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +2 a Forza e +1 a Costituzione.</p>
+        <p><b>Età:</b> I mezzorchi maturano prima degli umani, raggiungendo l'età adulta intorno ai 14 anni. Invecchiano anche rapidamente, vivendo raramente oltre i 75 anni.</p>
+        <p><b>Taglia:</b> Media (di solito più alti e massicci degli umani, tra l'1,80 e i 2,10 metri).</p>
+        <p><b>Velocità:</b> 9 metri per turno.</p>
+        <p><b>Scurovisione:</b> Puoi vedere fino a 18 metri in luce debole come se fosse luce viva, e nell'oscurità come se fosse luce debole (in scala di grigi).</p>
+        <p><b>Minaccioso (Menacing):</b> Ottieni la competenza nell'abilità Intimidazione.</p>
+        <p><b>Resilienza Sferzata (Relentless Endurance):</b> Quando vieni ridotto a 0 Punti Ferita ma non vieni ucciso all'istante, puoi scegliere di scendere a 1 Punti Ferita anziché a 0. Puoi usare questa capacità una volta per Riposo Lungo.</p>
+        <p><b>Attacchi Selvaggi (Savage Attacks):</b> Quando metti a segno un colpo critico con un attacco con arma da mischia, puoi tirare un dado dei danni extra dell'arma e aggiungerlo ai danni extra del critico (es. con un'ascia che fa 1d12, tiri 3d12 invece di 2d12).</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e l'Orco.</p>
+    `,
+    "Tiefling": `
+        <h4>Tiefling</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +2 a Carisma e +1 a Intelligenza (nella versione classica del Manuale del Giocatore).</p>
+        <p><b>Età:</b> I tiefling maturano alla stessa velocità degli umani, ma vivono leggermente più a lungo (spesso superano i 100 anni).</p>
+        <p><b>Taglia:</b> Media.</p>
+        <p><b>Velocità:</b> 9 metri per turno.</p>
+        <p><b>Scurovisione:</b> Puoi vedere fino a 18 metri in luce debole come se fosse luce viva, e nell'oscurità come se fosse luce debole (in scala di grigi).</p>
+        <p><b>Resistenza Infernale (Hellish Resistance):</b> Ottieni la Resistenza ai danni da fuoco (subisci la metà dei danni da fuoco).</p>
+        <p><b>Eredità Infernale (Legacy):</b> Conosci il trucchetto Taumaturgia (Thaumaturgy). Quando raggiungi il 3° livello, puoi lanciare l'incantesimo Eufonia Infernale (Hellish Rebuke) come incantesimo di 2° livello 1 volta per Riposo Lungo. Quando raggiungi il 5° livello, puoi lanciare Oscurità 1 volta per Riposo Lungo. Il Carisma è la tua caratteristica da incantatore per queste magie.</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e l'Infernale.</p>
+        <p><b>Varianti di Stirpe Infernale (Opzionali):</b> A seconda del Signore dei Nove Inferi da cui discende la tua linea di sangue, puoi sostituire la magia base dell'Eredità Infernale con una specifica (es. discendenza di Asmodeus, Baalzebul, Dispater, Fierna, Glasya, Levistus, Mammon o Mephistopheles), ottenendo incantesimi differenti legati al controllo, all'illusione o al fuoco.</p>
+    `,
+    "Dragonide": `
+        <h4>Dragonide</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +2 a Forza e +1 a Carisma (nella versione classica del Manuale del Giocatore, oppure puoi usare la flessibilità moderna di distribuire +2/+1 o +1/+1/+1).</p>
+        <p><b>Età:</b> I dragonidi crescono molto rapidamente, raggiungendo la camminata e l'indipendenza a 3 anni, e l'età adulta intorno ai 15 anni. Vivono fino a circa 80 anni.</p>
+        <p><b>Taglia:</b> Media (pesanti e muscolosi, spesso alti oltre 1,80 metri).</p>
+        <p><b>Velocità:</b> 9 metri per turno.</p>
+        <p><b>Ascendenza Draconica (Draconic Ancestry):</b> Scegli un tipo di drago dalla tabella sottostante. La tua arma a soffio e la tua resistenza ai danni dipendono dal drago scelto.</p>
+        <p><b>Arma a Soffio (Breath Weapon):</b> Con un'azione, puoi esalare un'abilità elementare. Il tipo di energia dipende dalla tua discendenza. Ogni creatura nell'area dell'esalazione deve effettuare un Tiro Salvezza (di solito su Destrezza o Costituzione, CD = 8 + tuo Modificatore di Costituzione + Bonus di Competenza). Subisce 2d6 danni (il danno sale ai livelli superiori, es. 3d6 al 6°, 4d6 all'11° e 5d6 al 16°) se fallisce, o la metà se lo supera. Usabile 1 volta per Riposo Breve o Lungo.</p>
+        <p><b>Resistenza ai Danni:</b> Ottieni la Resistenza al tipo di danno associato alla tua ascendenza draconica.</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e il Draconico.</p>
+        <p><b>Tabella dell'Ascendenza Draconica (Opzioni):</b><br>
+        - Nero: Acido | Linea di 1,5 x 9 metri (TS Destrezza)<br>
+        - Blu: Fulmine | Linea di 1,5 x 9 metri (TS Destrezza)<br>
+        - Ottone: Fuoco | Linea di 1,5 x 9 metri (TS Destrezza)<br>
+        - Bronzo: Fulmine | Linea di 1,5 x 9 metri (TS Destrezza)<br>
+        - Rame: Acido | Linea di 1,5 x 9 metri (TS Destrezza)<br>
+        - Oro: Fuoco | Cono di 4,5 metri (TS Destrezza)<br>
+        - Verde: Veleno | Cono di 4,5 metri (TS Costituzione)<br>
+        - Rosso: Fuoco | Cono di 4,5 metri (TS Destrezza)<br>
+        - Argento: Freddo | Cono di 4,5 metri (TS Costituzione)<br>
+        - Bianco: Freddo | Cono di 4,5 metri (TS Costituzione)</p>
+    `,
+    "Orco": `
+        <h4>Orco</h4>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> Puoi aumentare un punteggio di +2 e un altro di +1, oppure tre punteggi di +1 a tua scelta (seguendo i canoni di flessibilità moderna). Tradizionalmente sono focalizzati su Forza e Costituzione.</p>
+        <p><b>Età:</b> Gli orchi maturano rapidamente, raggiungendo l'età adulta intorno ai 12 anni, e vivono fino a circa 50 anni.</p>
+        <p><b>Taglia:</b> Media (forti, massicci e imponenti).</p>
+        <p><b>Velocità:</b> 9 metri per turno.</p>
+        <p><b>Scurovisione:</b> Puoi vedere fino a 18 metri in luce debole come se fosse luce viva, e nell'oscurità come se fosse luce debole (in scala di grigi).</p>
+        <p><b>Aggressività (Adrenaline Rush / Aggressive):</b> Puoi usare un'Azione Bonus per muoverti fino alla tua velocità verso un nemico ostile che puoi vedere. Quando usi questa capacità, guadagni Punti Ferita Temporanei pari al tuo Bonus di Competenza (utilizzabile un numero di volte pari al tuo Bonus di Competenza per Riposo Lungo).</p>
+        <p><b>Resistenza Implacabile (Relentless Endurance):</b> Quando vieni ridotto a 0 Punti Ferita ma non vieni ucciso all'istante, puoi scegliere di scendere a 1 Punto Ferita anziché a 0. Puoi usare questa capacità una volta per Riposo Lungo.</p>
+        <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e l'Orco.</p>
+    `
 };
 
 function aggiornaListaAbilitaScelta() {
