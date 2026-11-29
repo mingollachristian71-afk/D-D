@@ -24,6 +24,21 @@ const OGGETTI_INIZIALI = [
     }
 ];
 
+function estraiIdStanzaDaLink(link = window.location.href) {
+    if (!link) return "";
+    try {
+        const url = new URL(link, window.location.origin);
+        const param = url.searchParams.get("stanza");
+        if (param) {
+            const matchParam = String(param).match(/(\d+)\s*$/);
+            if (matchParam) return matchParam[1];
+        }
+    } catch (_) {}
+
+    const matchFinale = String(link).match(/[?&]stanza=(\d+)(?:[&#]|$)|(\d{6,})\s*$/);
+    return matchFinale ? (matchFinale[1] || matchFinale[2]) : "";
+}
+
 function getIconaTipo(tipo) {
     const t = String(tipo || "").toLowerCase();
     if (t.includes("arma")) return "⚔️";
@@ -67,14 +82,15 @@ function calcolaPesoTotalePG(datiPG) {
 }
 
 function risolviStanzaId(stanzaPassata) {
-    if (stanzaPassata && String(stanzaPassata).trim() !== "") {
-        return String(stanzaPassata).trim();
-    }
-    const daUrl = new URLSearchParams(window.location.search).get("stanza");
-    if (daUrl && daUrl.trim() !== "") return daUrl.trim();
+    const daPassata = estraiIdStanzaDaLink(stanzaPassata) || String(stanzaPassata || "").trim();
+    if (daPassata) return daPassata;
 
-    const daStorage = localStorage.getItem("stanzaIdAttuale") || localStorage.getItem("ultimaStanzaDnd");
-    if (daStorage && daStorage.trim() !== "") return daStorage.trim();
+    const daUrl = estraiIdStanzaDaLink(window.location.href);
+    if (daUrl) return daUrl;
+
+    const storageVal = localStorage.getItem("idStanzaPredefinita") || localStorage.getItem("stanzaIdAttuale") || localStorage.getItem("ultimaStanzaDnd") || "";
+    const daStorage = estraiIdStanzaDaLink(storageVal) || storageVal.trim();
+    if (daStorage) return daStorage;
 
     return "";
 }
@@ -179,6 +195,11 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         stanzaId = risolviStanzaId(arg1);
     }
 
+    if (stanzaId) {
+        localStorage.setItem("idStanzaPredefinita", stanzaId);
+        localStorage.setItem("stanzaIdAttuale", stanzaId);
+    }
+
     let catalogo = [...OGGETTI_INIZIALI];
     let giocatori = [];
 
@@ -238,7 +259,6 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             `;
         }).join("");
 
-        // Cancellazione oggetto dal catalogo
         contenitore.querySelectorAll('.btn-elimina-oggetto').forEach(btn => {
             btn.addEventListener('click', () => {
                 const objId = btn.dataset.objId;
@@ -251,7 +271,6 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             });
         });
 
-        // Assegnazione oggetto ai PG selezionati
         contenitore.querySelectorAll('.btn-assegna-oggetto').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const objId = btn.dataset.objId;
@@ -409,7 +428,8 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         document.getElementById('btn-aggiorna-pg').addEventListener('click', async () => {
             const valInput = document.getElementById('input-stanza-master')?.value.trim();
             if (valInput) {
-                stanzaId = valInput;
+                stanzaId = estraiIdStanzaDaLink(valInput) || valInput;
+                localStorage.setItem("idStanzaPredefinita", stanzaId);
                 localStorage.setItem("stanzaIdAttuale", stanzaId);
             }
             giocatori = await caricaGiocatoriStanza(database, stanzaId);
