@@ -73,14 +73,18 @@ function calcolaPFMassimi(dati, livello) {
     const liv = Math.max(1, parseInt(livello, 10) || 1);
     const bonusCollinaPerLivello = (dati && dati.varianteRazza === "Nano delle Colline") ? 1 : 0;
 
+    // 1° livello: base di classe + modificatore Costituzione (+ eventuale bonus razza per livello)
     const pfLivello1 = Math.max(1, regola.base1 + modCos + bonusCollinaPerLivello);
+
+    // Livelli 2+: incremento fisso di classe per ogni livello aggiuntivo (ignora Costituzione)
+    const incrementoPerLivello = Math.max(1, regola.perLivello + bonusCollinaPerLivello);
     const livelliAggiuntivi = Math.max(0, liv - 1);
-    const pfExtra = livelliAggiuntivi * Math.max(1, regola.perLivello + modCos + bonusCollinaPerLivello);
+    const pfExtra = livelliAggiuntivi * incrementoPerLivello;
 
     return {
         pfMax: pfLivello1 + pfExtra,
         pfLivello1,
-        incrementoPerLivello: Math.max(1, regola.perLivello + modCos + bonusCollinaPerLivello),
+        incrementoPerLivello,
         base1: regola.base1,
         perLivello: regola.perLivello,
         modCos
@@ -146,7 +150,7 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
                         ${pfAttuali} / ${pfMaxCalcolati} PF <span style="font-size: 13px; color: #ccc; font-weight: normal;">(Livello ${livelloAttuale})</span>
                     </div>
                     <div style="font-size: 12px; color: #bbb; margin-top: 4px;">
-                        Base 1° liv: ${infoPF.base1} (${infoPF.modCos >= 0 ? "+" + infoPF.modCos : infoPF.modCos} Cos) &bull; +${infoPF.incrementoPerLivello} PF per livello successivo
+                        Base 1° liv: ${infoPF.base1} (${infoPF.modCos >= 0 ? "+" + infoPF.modCos : infoPF.modCos} Cos) &bull; +${infoPF.incrementoPerLivello} PF fissi per livello successivo
                     </div>
                 </div>
             </div>
