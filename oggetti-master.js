@@ -1,4 +1,4 @@
-// oggetti-master.js - Gestisce il catalogo oggetti, creazione rapida e assegnazione con peso ai PG su Firebase
+// oggetti-master.js - Catalogo oggetti, creazione con costo e peso, cancellazione e assegnazione ai PG su Firebase
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
@@ -66,43 +66,68 @@ function calcolaPesoTotalePG(datiPG) {
     return Math.round(totale * 100) / 100;
 }
 
+function risolviStanzaId(stanzaPassata) {
+    if (stanzaPassata && String(stanzaPassata).trim() !== "") {
+        return String(stanzaPassata).trim();
+    }
+    const daUrl = new URLSearchParams(window.location.search).get("stanza");
+    if (daUrl && daUrl.trim() !== "") return daUrl.trim();
+
+    const daStorage = localStorage.getItem("stanzaIdAttuale") || localStorage.getItem("ultimaStanzaDnd");
+    if (daStorage && daStorage.trim() !== "") return daStorage.trim();
+
+    return "";
+}
+
 async function caricaGiocatoriStanza(database, stanzaId) {
     if (!database || !stanzaId) return [];
     const snap = await get(child(ref(database), `stanze/${stanzaId}`));
     const stanza = snap.val();
     if (!stanza) return [];
 
-    const nomiSet = new Set();
+    const mappaPG = new Map();
+
+    // 1. Legge tutti i personaggi già presenti sotto stanze/<id>/personaggi
     if (stanza.personaggi && typeof stanza.personaggi === "object") {
-        Object.keys(stanza.personaggi).forEach(nome => {
-            if (nome && nome !== "Master") nomiSet.add(nome);
+        Object.entries(stanza.personaggi).forEach(([chiave, pg]) => {
+            if (!chiave || chiave === "Master") return;
+            const dati = (pg && typeof pg === "object") ? pg : {};
+            mappaPG.set(chiave, {
+                chiaveFirebase: chiave,
+                nomePG: dati.nomePG || chiave,
+                classe: dati.classe || "",
+                pesoAttuale: calcolaPesoTotalePG(dati)
+            });
         });
     }
+
+    // 2. Integra anche i giocatori registrati sotto stanze/<id>/giocatori
     if (stanza.giocatori && typeof stanza.giocatori === "object") {
         Object.entries(stanza.giocatori).forEach(([nome, ruolo]) => {
-            if (nome && nome !== "Master" && ruolo !== "Master") nomiSet.add(nome);
+            if (!nome || nome === "Master" || ruolo === "Master") return;
+            if (!mappaPG.has(nome)) {
+                const dati = (stanza.personaggi && stanza.personaggi[nome]) || {};
+                mappaPG.set(nome, {
+                    chiaveFirebase: nome,
+                    nomePG: dati.nomePG || nome,
+                    classe: dati.classe || "",
+                    pesoAttuale: calcolaPesoTotalePG(dati)
+                });
+            }
         });
     }
 
-    return Array.from(nomiSet).map(nome => {
-        const pg = (stanza.personaggi && stanza.personaggi[nome]) || {};
-        return {
-            nomeGiocatore: nome,
-            nomePG: pg.nomePG || nome,
-            classe: pg.classe || "",
-            pesoAttuale: calcolaPesoTotalePG(pg)
-        };
-    });
+    return Array.from(mappaPG.values());
 }
 
-async function assegnaOggettoAPG(database, stanzaId, elencoNomiPG, oggettoBase, quantita) {
+async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase, quantita) {
     const qta = Math.max(1, parseInt(quantita, 10) || 1);
     const pesoUnit = Math.max(0, parseFloat(String(oggettoBase.peso ?? 0).replace(",", ".")) || 0);
 
-    for (const nomePG of elencoNomiPG) {
-        const pgPath = `stanze/${stanzaId}/personaggi/${nomePG}`;
+    for (const chiavePG of elencoChiaviPG) {
+        const pgPath = `stanze/${stanzaId}/personaggi/${chiavePG}`;
         const snap = await get(child(ref(database), pgPath));
-        const datiPG = snap.val() || { nomePG };
+        const datiPG = snap.val() || { nomePG: chiavePG };
 
         const zainoAttuale = normalizzaArrayZaino(datiPG.inventarioZaino || datiPG.inventario);
         const indiceEsistente = zainoAttuale.findIndex(
@@ -113,7 +138,8 @@ async function assegnaOggettoAPG(database, stanzaId, elencoNomiPG, oggettoBase, 
             const vecchiaQta = Math.max(1, parseInt(zainoAttuale[indiceEsistente].quantita, 10) || 1);
             zainoAttuale[indiceEsistente] = {
                 ...zainoAttuale[indiceEsistente],
-                quantita: vecchiaQta + qta
+                quantita: vecchiaQta + qta,
+                costo: oggettoBase.costo || zainoAttuale[indiceEsistente].costo || ""
             };
         } else {
             zainoAttuale.push({
@@ -122,17 +148,17 @@ async function assegnaOggettoAPG(database, stanzaId, elencoNomiPG, oggettoBase, 
                 tipo: oggettoBase.tipo || "Oggetto",
                 peso: pesoUnit,
                 quantita: qta,
+                costo: oggettoBase.costo || "",
                 descrizione: oggettoBase.descrizione || "",
                 danno: oggettoBase.danno || "",
                 ca: oggettoBase.ca || ""
             });
         }
 
-        const datiAggiornatiPerCalcolo = {
+        const nuovoPesoAttuale = calcolaPesoTotalePG({
             ...datiPG,
             inventarioZaino: zainoAttuale
-        };
-        const nuovoPesoAttuale = calcolaPesoTotalePG(datiAggiornatiPerCalcolo);
+        });
 
         await update(ref(database, pgPath), {
             inventarioZaino: zainoAttuale,
@@ -143,14 +169,14 @@ async function assegnaOggettoAPG(database, stanzaId, elencoNomiPG, oggettoBase, 
 
 export function apriSchermataOggettiMaster(arg1, arg2) {
     let database = null;
-    let stanzaId = null;
+    let stanzaId = "";
 
-    if (arg1 && typeof arg1 === "object" && typeof arg2 === "string") {
+    if (arg1 && typeof arg1 === "object") {
         database = arg1;
-        stanzaId = arg2;
+        stanzaId = risolviStanzaId(arg2);
     } else {
         database = getDatabase();
-        stanzaId = new URLSearchParams(window.location.search).get("stanza");
+        stanzaId = risolviStanzaId(arg1);
     }
 
     let catalogo = [...OGGETTI_INIZIALI];
@@ -167,6 +193,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             !q ||
             o.nome.toLowerCase().includes(q) ||
             (o.tipo || "").toLowerCase().includes(q) ||
+            (o.costo || "").toLowerCase().includes(q) ||
             (o.descrizione || "").toLowerCase().includes(q)
         );
 
@@ -176,16 +203,24 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         }
 
         contenitore.innerHTML = filtrati.map((obj, idx) => {
-            const pesoTotEsempio = Math.round((obj.peso || 0) * 100) / 100;
+            const pesoUnit = Math.round((parseFloat(obj.peso) || 0) * 100) / 100;
             return `
                 <div class="oggetto-item" data-obj-id="${obj.id}" style="background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 14px; margin-bottom: 14px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                         <h3 style="color: #ff9900; margin: 0;">${getIconaTipo(obj.tipo)} ${obj.nome}</h3>
-                        <span style="background: #1b2a38; border: 1px solid #66ccff; color: #66ccff; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">
-                            Peso: ${pesoTotEsempio} kg
-                        </span>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="background: #1b2a38; border: 1px solid #66ccff; color: #66ccff; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">
+                                Peso: ${pesoUnit} kg
+                            </span>
+                            <button type="button" class="btn-elimina-oggetto" data-obj-id="${obj.id}" title="Elimina oggetto dal catalogo"
+                                    style="background: #8b2626; color: #fff; border: 1px solid #d9534f; border-radius: 4px; padding: 3px 9px; cursor: pointer; font-size: 12px; font-weight: bold;">
+                                🗑️ Elimina
+                            </button>
+                        </div>
                     </div>
-                    <p style="color: #ccc; font-size: 13px; margin: 6px 0;"><b>Tipo:</b> ${obj.tipo || "Oggetto"} &bull; <b>Costo:</b> ${obj.costo || "-"}</p>
+                    <p style="color: #ccc; font-size: 13px; margin: 6px 0;">
+                        <b>Tipo:</b> ${obj.tipo || "Oggetto"} &bull; <b>Costo:</b> <span style="color: #ffcc00;">${obj.costo || "-"}</span>
+                    </p>
                     ${obj.comeOttenere ? `<p style="color: #bbb; font-size: 13px; margin: 4px 0;"><b>Come si ottiene:</b> ${obj.comeOttenere}</p>` : ""}
                     <p style="color: #eee; font-size: 13px; margin: 6px 0 10px 0;">${obj.descrizione || ""}</p>
 
@@ -203,6 +238,20 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             `;
         }).join("");
 
+        // Cancellazione oggetto dal catalogo
+        contenitore.querySelectorAll('.btn-elimina-oggetto').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const objId = btn.dataset.objId;
+                const oggettoScelto = catalogo.find(o => o.id === objId);
+                if (!oggettoScelto) return;
+                if (!confirm(`Vuoi eliminare "${oggettoScelto.nome}" dal catalogo?`)) return;
+
+                catalogo = catalogo.filter(o => o.id !== objId);
+                renderizzaCatalogo(document.getElementById('input-ricerca-oggetti')?.value || "");
+            });
+        });
+
+        // Assegnazione oggetto ai PG selezionati
         contenitore.querySelectorAll('.btn-assegna-oggetto').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const objId = btn.dataset.objId;
@@ -217,25 +266,26 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                     return;
                 }
 
+                const stanzaAttiva = risolviStanzaId(stanzaId);
+                if (!database || !stanzaAttiva) {
+                    alert("ID stanza non trovato! Inseriscilo nel campo 'ID Stanza' qui sopra.");
+                    return;
+                }
+
                 const card = btn.closest('.oggetto-item');
                 const inputQta = card ? card.querySelector('.qta-oggetto-master') : null;
                 const qta = inputQta ? Math.max(1, parseInt(inputQta.value, 10) || 1) : 1;
 
-                if (!database || !stanzaId) {
-                    alert("Stanza o database non trovati nell'URL.");
-                    return;
-                }
-
                 btn.disabled = true;
                 btn.textContent = "Assegnazione...";
                 try {
-                    await assegnaOggettoAPG(database, stanzaId, selezionati, oggettoScelto, qta);
-                    giocatori = await caricaGiocatoriStanza(database, stanzaId);
+                    await assegnaOggettoAPG(database, stanzaAttiva, selezionati, oggettoScelto, qta);
+                    giocatori = await caricaGiocatoriStanza(database, stanzaAttiva);
                     renderizzaListaPG();
                     const statoBox = document.getElementById('stato-assegnazione-master');
                     if (statoBox) {
                         statoBox.style.color = "#7bed9f";
-                        statoBox.textContent = `Assegnato "${oggettoScelto.nome}" (x${qta}, ${Math.round(oggettoScelto.peso * qta * 100) / 100} kg totali) a: ${selezionati.join(", ")}.`;
+                        statoBox.textContent = `Assegnato "${oggettoScelto.nome}" (x${qta}, ${Math.round((parseFloat(oggettoScelto.peso) || 0) * qta * 100) / 100} kg totali) a: ${selezionati.join(", ")}.`;
                     }
                 } catch (err) {
                     console.error("Errore assegnazione oggetto:", err);
@@ -250,22 +300,26 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
 
     const renderizzaListaPG = () => {
         const boxPG = document.getElementById('lista-pg-assegnazione');
+        const inputStanza = document.getElementById('input-stanza-master');
+        if (inputStanza && inputStanza.value !== stanzaId) {
+            inputStanza.value = stanzaId;
+        }
         if (!boxPG) return;
 
         if (!stanzaId) {
-            boxPG.innerHTML = `<span style="color: #ff9999; font-size: 13px;">Nessun ID stanza trovato nell'URL (?stanza=...).</span>`;
+            boxPG.innerHTML = `<span style="color: #ff9999; font-size: 13px;">Nessun ID stanza rilevato. Inserisci l'ID stanza qui sopra e premi "Aggiorna PG".</span>`;
             return;
         }
 
         if (giocatori.length === 0) {
-            boxPG.innerHTML = `<span style="color: #aaa; font-size: 13px;">Nessun giocatore presente nella stanza al momento.</span>`;
+            boxPG.innerHTML = `<span style="color: #aaa; font-size: 13px;">Nessun PG trovato nella stanza <b>${stanzaId}</b>. Verifica che i giocatori siano entrati o abbiano creato il PG, poi clicca "Aggiorna PG".</span>`;
             return;
         }
 
         boxPG.innerHTML = giocatori.map(g => `
             <label style="display: inline-flex; align-items: center; gap: 6px; background: #1e1e1e; border: 1px solid #555; border-radius: 5px; padding: 6px 10px; cursor: pointer; font-size: 13px;">
-                <input type="checkbox" class="chk-pg-destinatario" value="${g.nomeGiocatore}">
-                <span><b>${g.nomePG}</b> (${g.nomeGiocatore})</span>
+                <input type="checkbox" class="chk-pg-destinatario" value="${g.chiaveFirebase}">
+                <span><b>${g.nomePG}</b>${g.classe ? ` (${g.classe})` : ""}</span>
                 <span style="color: #66ccff; font-size: 11px;">[${g.pesoAttuale} kg]</span>
             </label>
         `).join("");
@@ -290,7 +344,13 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             <!-- Selezione PG destinatari -->
             <div style="background: #2a2416; border: 1.5px solid #ffcc00; border-radius: 8px; padding: 12px 14px; margin-top: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-                    <b style="color: #ffcc00; font-size: 14px;">1. Seleziona uno o più PG destinatari:</b>
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <b style="color: #ffcc00; font-size: 14px;">1. Seleziona PG:</b>
+                        <label style="font-size: 12px; color: #ccc;">Stanza:
+                            <input type="text" id="input-stanza-master" placeholder="ID stanza"
+                                   style="width: 130px; padding: 3px 6px; background: #181818; color: #fff; border: 1px solid #666; border-radius: 4px; margin-left: 4px;">
+                        </label>
+                    </div>
                     <div style="display: flex; gap: 6px;">
                         <button type="button" id="btn-seleziona-tutti-pg" style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 3px 8px; font-size: 12px; cursor: pointer;">Tutti</button>
                         <button type="button" id="btn-deseleziona-tutti-pg" style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 3px 8px; font-size: 12px; cursor: pointer;">Nessuno</button>
@@ -303,11 +363,11 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 <div id="stato-assegnazione-master" style="margin-top: 8px; font-size: 13px; color: #7bed9f;"></div>
             </div>
 
-            <!-- Crea oggetto rapido con peso -->
+            <!-- Crea oggetto rapido con costo e peso -->
             <div style="background: #282828; border: 1px solid #444; border-radius: 8px; padding: 12px 14px; margin-top: 14px;">
-                <b style="color: #ff9900; font-size: 14px; display: block; margin-bottom: 8px;">2. Oppure crea un nuovo oggetto con peso:</b>
+                <b style="color: #ff9900; font-size: 14px; display: block; margin-bottom: 8px;">2. Crea un nuovo oggetto con costo e peso:</b>
                 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-                    <input type="text" id="nuovo-obj-nome" placeholder="Nome oggetto (es. Scudo di Ferro)" style="flex: 1; min-width: 160px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
+                    <input type="text" id="nuovo-obj-nome" placeholder="Nome oggetto (es. Scudo di Ferro)" style="flex: 1.2; min-width: 150px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                     <select id="nuovo-obj-tipo" style="padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                         <option value="Oggetto">Oggetto</option>
                         <option value="Arma">Arma</option>
@@ -316,15 +376,16 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                         <option value="Amuleto">Amuleto</option>
                         <option value="Consumabile">Consumabile</option>
                     </select>
+                    <input type="text" id="nuovo-obj-costo" placeholder="Costo (es. 25 Oro)" style="width: 125px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #ffcc00;">
                     <input type="number" id="nuovo-obj-peso" step="0.1" min="0" placeholder="Peso (kg)" style="width: 105px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
-                    <input type="text" id="nuovo-obj-desc" placeholder="Descrizione / effetti" style="flex: 1.5; min-width: 180px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
+                    <input type="text" id="nuovo-obj-desc" placeholder="Descrizione / effetti" style="flex: 1.5; min-width: 170px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                     <button type="button" id="btn-aggiungi-obj-catalogo" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 7px 12px; cursor: pointer; font-weight: bold;">+ Aggiungi al catalogo</button>
                 </div>
             </div>
 
             <!-- Barra di ricerca -->
             <div style="margin: 14px 0;">
-                <input type="text" id="input-ricerca-oggetti" placeholder="Cerca un oggetto (es. Spada, Pozione, Armatura...)" style="width: 100%; padding: 10px; font-size: 15px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+                <input type="text" id="input-ricerca-oggetti" placeholder="Cerca un oggetto (es. Spada, Pozione, Armatura, Oro...)" style="width: 100%; padding: 10px; font-size: 15px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
             </div>
 
             <!-- Contenitore delle voci -->
@@ -346,6 +407,11 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         });
 
         document.getElementById('btn-aggiorna-pg').addEventListener('click', async () => {
+            const valInput = document.getElementById('input-stanza-master')?.value.trim();
+            if (valInput) {
+                stanzaId = valInput;
+                localStorage.setItem("stanzaIdAttuale", stanzaId);
+            }
             giocatori = await caricaGiocatoriStanza(database, stanzaId);
             renderizzaListaPG();
         });
@@ -353,6 +419,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         document.getElementById('btn-aggiungi-obj-catalogo').addEventListener('click', () => {
             const nomeInput = document.getElementById('nuovo-obj-nome');
             const tipoInput = document.getElementById('nuovo-obj-tipo');
+            const costoInput = document.getElementById('nuovo-obj-costo');
             const pesoInput = document.getElementById('nuovo-obj-peso');
             const descInput = document.getElementById('nuovo-obj-desc');
 
@@ -361,6 +428,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 alert("Inserisci il nome dell'oggetto.");
                 return;
             }
+            const costo = (costoInput?.value || "").trim() || "-";
             const peso = Math.max(0, parseFloat(String(pesoInput?.value ?? 0).replace(",", ".")) || 0);
             const tipo = tipoInput?.value || "Oggetto";
             const descrizione = (descInput?.value || "").trim();
@@ -369,12 +437,13 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 id: `custom_${Date.now()}`,
                 nome,
                 tipo,
+                costo,
                 peso,
-                costo: "-",
                 descrizione
             });
 
             if (nomeInput) nomeInput.value = "";
+            if (costoInput) costoInput.value = "";
             if (pesoInput) pesoInput.value = "";
             if (descInput) descInput.value = "";
 
@@ -387,6 +456,9 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
     } else {
         modalOggetti.style.display = 'block';
     }
+
+    const inputStanzaEl = document.getElementById('input-stanza-master');
+    if (inputStanzaEl) inputStanzaEl.value = stanzaId;
 
     renderizzaCatalogo(document.getElementById('input-ricerca-oggetti')?.value || "");
     caricaGiocatoriStanza(database, stanzaId).then(lista => {
