@@ -279,10 +279,10 @@ document.getElementById('btnEntraStanza').addEventListener('click', () => {
     }
 });
 
-document.querySelectorAll('.stat').forEach(select => {
+document.querySelectorAll('#caratteristiche-container .stat').forEach(select => {
     select.addEventListener('change', (e) => {
         const val = e.target.value;
-        document.querySelectorAll('.stat').forEach(s => {
+        document.querySelectorAll('#caratteristiche-container .stat').forEach(s => {
             if (s !== e.target && s.value === val && val !== "") {
                 alert("Valore già assegnato!");
                 e.target.value = "";
@@ -414,6 +414,130 @@ const abilitaRazze = {
     }
 };
 
+const bonusCaratteristicheRazze = {
+    "Umano": {
+        base: { forza: 1, costituzione: 1, destrezza: 1, intelligenza: 1, saggezza: 1, carisma: 1 },
+        varianti: {
+            "Umano Standard": { forza: 1, costituzione: 1, destrezza: 1, intelligenza: 1, saggezza: 1, carisma: 1 },
+            "Umano Variante": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" }
+        }
+    },
+    "Elfo": {
+        base: { destrezza: 2 },
+        varianti: {
+            "Elfo Alto": { intelligenza: 1 },
+            "Elfo dei Boschi": { saggezza: 1 },
+            "Elfo Scuro": { carisma: 1 }
+        }
+    },
+    "Nano": {
+        base: { costituzione: 2 },
+        varianti: {
+            "Nano delle Colline": { saggezza: 1 },
+            "Nano delle Montagne": { forza: 1 }
+        }
+    },
+    "Halfling": {
+        base: { destrezza: 2 },
+        varianti: {
+            "Halfling Piedelesto": { carisma: 1 },
+            "Halfling Cuorforte": { costituzione: 1 }
+        }
+    },
+    "Gnomo": {
+        base: { intelligenza: 2 },
+        varianti: {
+            "Gnomo delle Foreste": { destrezza: 1 },
+            "Gnomo delle Rocce": { costituzione: 1 }
+        }
+    },
+    "Mezzelfo": {
+        base: { carisma: 2 },
+        varianti: {
+            "Mezzelfo Standard": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2" }
+        }
+    },
+    "Mezzorco": {
+        base: { forza: 2, costituzione: 1 },
+        varianti: {
+            "Mezzorco Standard": {}
+        }
+    },
+    "Tiefling": {
+        base: { carisma: 2, intelligenza: 1 },
+        varianti: {
+            "Tiefling Standard (Asmodeus)": {}
+        }
+    },
+    "Dragonide": {
+        base: { forza: 2, carisma: 1 },
+        varianti: {
+            "Dragonide Nero": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Blu": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Ottone": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Bronzo": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Rame": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Oro": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Verde": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Rosso": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Argento": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" },
+            "Dragonide Bianco": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" }
+        }
+    },
+    "Orco": {
+        base: {},
+        varianti: {
+            "Orco Standard": { forza: "+1 / +2", costituzione: "+1 / +2", destrezza: "+1 / +2", intelligenza: "+1 / +2", saggezza: "+1 / +2", carisma: "+1 / +2" }
+        }
+    }
+};
+
+function calcolaBonusCaratteristiche(razza, variante) {
+    const totale = {};
+    const configRazza = bonusCaratteristicheRazze[razza];
+    if (!configRazza) return totale;
+
+    const applicaValore = (stat, val) => {
+        if (typeof val === "number") {
+            if (typeof totale[stat] === "number") {
+                totale[stat] += val;
+            } else if (!totale[stat]) {
+                totale[stat] = val;
+            }
+        } else if (typeof val === "string") {
+            totale[stat] = val;
+        }
+    };
+
+    if (configRazza.base) {
+        Object.entries(configRazza.base).forEach(([stat, val]) => applicaValore(stat, val));
+    }
+
+    if (variante && configRazza.varianti && configRazza.varianti[variante]) {
+        Object.entries(configRazza.varianti[variante]).forEach(([stat, val]) => applicaValore(stat, val));
+    }
+
+    return totale;
+}
+
+function aggiornaBonusCaratteristicheUI() {
+    const razzaSelezionata = document.getElementById('razzaPG').value;
+    const varianteSelezionata = document.getElementById('varianteRazzaPG').value;
+    const bonusCalcolati = calcolaBonusCaratteristiche(razzaSelezionata, varianteSelezionata);
+
+    document.querySelectorAll('.bonus-caratteristica').forEach(span => {
+        const stat = span.dataset.bonusFor;
+        const val = bonusCalcolati[stat];
+        if (typeof val === "number") {
+            span.textContent = `(${val >= 0 ? "+" + val : val})`;
+        } else if (typeof val === "string") {
+            span.textContent = `(${val})`;
+        } else {
+            span.textContent = "";
+        }
+    });
+}
+
 const variantiRazze = {
     "Umano": {
         "Umano Standard": "<h4>Umano Standard</h4><p><b>Aumento Caratteristiche:</b> +1 a tutte e sei le caratteristiche.</p><p><b>Abilità:</b> 1 abilità a scelta dalla lista generale.</p><p><b>Linguaggi:</b> Comune e 1 linguaggio a scelta.</p>",
@@ -434,7 +558,7 @@ const variantiRazze = {
     },
     "Gnomo": {
         "Gnomo delle Foreste": "<h4>Gnomo delle Foreste</h4><p><b>Aumento Caratteristica:</b> +1 Destrezza.</p><p><b>Illusionista Naturale:</b> Conosci Illusione Minore (Intelligenza).</p><p><b>Parlare con Piccole Bestie:</b> Comunichi idee semplici a piccole bestie tramite suoni e gesti.</p>",
-        "Gnomo delle Rocce": "<h4>Gnomo delle Rocce</h4><p><b>Aumento Caratteristica:</b> +1 Costituzione.</p><p><b>Esperto Artigiano:</b> Doppio Bonus di Competenza su Storia legata a oggetti magici, alchemici o tecnologici.</p><p><b>Tinker (Costruttore):</b> Strumenti da costruttore; con 1 ora e 10 mo costruisci un minuscolo dispositivo meccanico (durata 24 ore).</p>"
+        "Gnomo delle Rocce": "<h4>Gnomo delle Rocce</h4><p><b>Aumento Caratteristica:</b> +1 Costituzione.</p><p><b>Esperto Artigiano:</b> Doppio Bonus di Competenza su Storia legata a oggetti magici, alchemici o tecnologici.</p><p><b>Tinker (Costruttore):</b> Strumenti da costruttore; con 1 ora e 10 mo costruisci un minuscolo dispositivo meccanico a scelta (durata 24 ore).</p>"
     },
     "Mezzelfo": {
         "Mezzelfo Standard": "<h4>Mezzelfo Standard</h4><p>+2 Carisma e +1 a due caratteristiche diverse a scelta, Scurovisione, Ascendenza Fatata, Versilità nelle Abilità (2 abilità a scelta) e Comune, Elfico + 1 linguaggio extra.</p>"
@@ -510,7 +634,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Costituzione</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Addestramento Animali, Arcana, Intimidire, Intuizione, Natura, Percezione e Sopravvivenza</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Addestrare Animali, Arcana, Intimidire, Intuizione, Natura, Percezione e Sopravvivenza</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici</p>
         <p><b>Privilegio di Classe:</b> L'evocatore può soggiogare delle creature per rievocarle in seguito; più il nemico è ferito più è facile il soggiogamento, ma è impossibile soggiogare persone anche se nemiche. Si possono usare un massimo di 3 soggiogamenti riusciti ogni giorno e si resettano ogni riposo lungo fino ad un massimo di 9 creature soggiogate. Una creatura soggiogata può sempre essere liberata in ogni momento anche in battaglia ma a discapito di un'azione bonus. Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale ai punti ferita aggiuntivi temporanei dati all'evocatore e dal momento che i pf aggiuntivi scendono a 0 la creatura viene dichiarata morta e non può più essere evocata fino al prossimo riposo lungo, ma se l'evocatore possiede 2 o più creature uguali (2 lupi, 2 scheletri, ecc.) può evocarle simultaneamente aggiungendo un d10 per i pf per ogni creatura evocata.</p>
     `,
@@ -519,7 +643,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da guerriero dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Costituzione</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Addestramento Animali, Atletica, Intimidire, Intuizione, Percezione, Sopravvivenza, Storia</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Addestrare Animali, Atletica, Intimidire, Intuizione, Percezione, Sopravvivenza, Storia</p>
         <p><b>Competenze nelle Armi e Armature:</b> Tutte le armature (leggere, medie, pesanti), scudi; tutte le armi semplici e da guerra</p>
     `,
     "Ladro": `
@@ -753,6 +877,7 @@ function aggiornaTendinaVariantiRazza() {
             boxVariante.innerHTML = "";
             boxVariante.dataset.varianteAttuale = "";
         }
+        aggiornaBonusCaratteristicheUI();
         return;
     }
 
@@ -769,6 +894,8 @@ function aggiornaTendinaVariantiRazza() {
         boxVariante.innerHTML = "";
         boxVariante.dataset.varianteAttuale = "";
     }
+
+    aggiornaBonusCaratteristicheUI();
 }
 
 function aggiornaBoxVarianteRazza(toggleSeGiaVisibile = false) {
@@ -932,6 +1059,7 @@ document.getElementById('razzaPG').addEventListener('change', () => {
 
 document.getElementById('varianteRazzaPG').addEventListener('change', () => {
     aggiornaBoxVarianteRazza(false);
+    aggiornaBonusCaratteristicheUI();
 });
 
 document.getElementById('btnInfoClasse').addEventListener('click', () => {
@@ -968,6 +1096,7 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         carisma: selectStats[5].value
     };
 
+    const bonusRazzaApplicati = calcolaBonusCaratteristiche(razzaPG, varianteRazzaPG);
     const abilitaClasseSelezionate = Array.from(document.querySelectorAll('.chk-abilita-classe:checked')).map(c => c.value);
     const abilitaRazzaSelezionate = Array.from(document.querySelectorAll('.chk-abilita-razza:checked')).map(c => c.value);
     const abilitaRazzaFisse = (abilitaRazze[razzaPG] && abilitaRazze[razzaPG].fisse) ? abilitaRazze[razzaPG].fisse : [];
@@ -981,6 +1110,7 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         classe: classePG,
         razza: razzaPG,
         varianteRazza: varianteRazzaPG,
+        bonusCaratteristicheRazza: bonusRazzaApplicati,
         abilita: [...new Set([...abilitaRazzaFisse, ...abilitaClasseSelezionate, ...abilitaRazzaSelezionate])],
         statistiche: caratteristiche,
         creato: true
