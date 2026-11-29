@@ -442,6 +442,7 @@ const descrizioniClassi = {
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Costituzione</p>
         <p><b>2 Competenze nelle Abilità tra:</b> Addestrare Animali, Arcana, Intimidire, Intuizione, Natura, Percezione e Sopravvivenza</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici</p>
+        <p><b>Privilegio di Classe:</b> L'evocatore può soggiogare delle creature per rievocarle in seguito; più il nemico è ferito più è facile il soggiogamento, ma è impossibile soggiogare persone anche se nemiche. Si possono usare un massimo di 3 soggiogamenti riusciti ogni giorno e si resettano ogni riposo lungo fino ad un massimo di 9 creature soggiogate. Una creatura soggiogata può sempre essere liberata in ogni momento anche in battaglia ma a discapito di un'azione bonus. Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale ai punti ferita aggiuntivi temporanei dati all'evocatore e dal momento che i pf aggiuntivi scendono a 0 la creatura viene dichiarata morta e non può più essere evocata fino al prossimo riposo lungo, ma se l'evocatore possiede 2 o più creature uguali (2 lupi, 2 scheletri, ecc.) può evocarle simultaneamente aggiungendo un d10 per i pf per ogni creatura evocata.</p>
     `,
     "Guerriero": `
         <h4>Guerriero</h4>
@@ -486,6 +487,7 @@ const descrizioniClassi = {
         <p><b>2 Competenze nelle Abilità tra:</b> Religione, Arcano, Intuizione, Persuasione, Storia, Percezione</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature Leggere, Armature Medie; Armi Semplici</p>
         <p><b>Strumenti:</b> 1 strumento da artigiano a scelta o Kit da Erboristeria</p>
+        <p><b>Eredità Divina:</b> L'oracolo possiede il potere degli dei ovvero tramite un contratto stipulato con una divinità, può invocarla usando l'abilità "eredità divina" e dal momento che l'oracolo invoca una divinità diventa in grado di usare la tecnica riportata nella scheda enciclopedia della suddetta divinità.</p>
     `,
     "Paladino": `
         <h4>Paladino</h4>
