@@ -1,8 +1,19 @@
-// scheda-eroe.js - Mostra all'eroe la sua scheda personale completa di caratteristiche, modificatori, PF ed esperienza
+// scheda-eroe.js - Mostra all'eroe la sua scheda personale completa di caratteristiche, modificatori, PF, esperienza, limite Lv.20, ASI e Talenti
 
 import { ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
 const SOGLIA_XP_LEVEL_UP = 100;
+const LIVELLO_MASSIMO = 20;
+const LIVELLI_ASI_TALENTO = [4, 8, 12, 16, 19];
+
+const LISTA_CARATTERISTICHE = [
+    "forza",
+    "destrezza",
+    "costituzione",
+    "intelligenza",
+    "saggezza",
+    "carisma"
+];
 
 const REGOLE_PF_CLASSI = {
     "Barbaro": { base1: 12, perLivello: 7 },
@@ -20,6 +31,50 @@ const REGOLE_PF_CLASSI = {
     "Mago": { base1: 6, perLivello: 4 },
     "Stregone": { base1: 6, perLivello: 4 }
 };
+
+const TALENTI_GENERALI = [
+    "Allerta",
+    "Attacco Poderoso",
+    "Mobile",
+    "Resiliente",
+    "Robustezza",
+    "Osservatore"
+];
+
+const TALENTI_PER_CLASSE = {
+    "Barbaro": ["Furia Implacabile", "Istinto Predatorio", "Colpo Brutale", "Pelle d'Acciaio"],
+    "Guerriero": ["Maestro d'Armi", "Parata Maestosa", "Tattico da Guerra", "Seconda Wind Tattico"],
+    "Paladino": ["Aura di Devozione", "Punizione Divina Potenziata", "Scudo della Fede", "Giuramento Saldo"],
+    "Ranger": ["Cacciatore Implacabile", "Passo Silenzioso", "Tiro Preciso", "Segugio Esperto"],
+    "Bardo": ["Ispirazione Risonante", "Parola Tagliente", "Versatilità Artistica", "Maestro dell'Inganno"],
+    "Chierico": ["Canalizzazione Radiosa", "Fede Incrollabile", "Guaritore Supremo", "Guardiano del Tempio"],
+    "Druido": ["Forma Selvatica Superiore", "Armonia della Natura", "Furia Elementale", "Custode dei Boschi"],
+    "Evocatore": ["Legame Eidolon Potenziato", "Evocazione Rapida", "Sinergia Arcana", "Maestro dei Famigli"],
+    "Ladro": ["Attacco Furtivo Letale", "Fuga Rapida", "Mani Veloci", "Schivata Prodigiosa"],
+    "Monaco": ["Colpo di Ki Potenziato", "Passo del Vento", "Riflessi del Drago", "Disciplina Interiore"],
+    "Oracolo": ["Rivelazione Mistica", "Maledizione del Fato", "Voce del Destino", "Grazia Divina"],
+    "Warlock": ["Patto Oscuro Potenziato", "Deflagrazione Occulta", "Dono del Patrono", "Sussurro dell'Abisso"],
+    "Mago": ["Incantatore di Guerra", "Studioso Arcano", "Rituale Rapido", "Padronanza della Scuola"],
+    "Stregone": ["Metamagia Flessibile", "Sangue Magico", "Flusso Arcano", "Scintilla Innata"]
+};
+
+const TALENTI_PER_RAZZA = {
+    "Umano": ["Versatilità Umana", "Ambizione Senza Limiti", "Spirito Adattabile"],
+    "Nano": ["Resilienza Nanica", "Maestria della Pietra", "Sangue di Montagna"],
+    "Elfo": ["Precisione Elfica", "Trance Vigile", "Grazia delle Foreste"],
+    "Halfling": ["Fortuna degli Halfling", "Passo Leggero", "Coraggio del Piccolo Popolo"],
+    "Gnomo": ["Astuzia Gnomica", "Ingegneria Curiosa", "Amico delle Bestie"],
+    "Mezzelfo": ["Diplomatico Nato", "Eredità Mista", "Occhio Versatilità"],
+    "Mezzorco": ["Tenacia Orca", "Impatto Brutale", "Urlo Intimidatorio"],
+    "Dragonide": ["Soffio Draconico", "Scaglie Protettive", "Orgoglio del Drago"],
+    "Tiefling": ["Retaggio Infernale", "Resistenza delle Fiamme", "Fascino Oscuro"]
+};
+
+function getTalentiDisponibili(classe, razza) {
+    const diClasse = TALENTI_PER_CLASSE[classe] || [];
+    const diRazza = TALENTI_PER_RAZZA[razza] || [];
+    return Array.from(new Set([...diClasse, ...diRazza, ...TALENTI_GENERALI]));
+}
 
 function calcolaModificatoreNumero(valoreTotale) {
     const num = parseInt(valoreTotale, 10);
@@ -54,13 +109,19 @@ function getBonusRazzaCaratteristica(dati, car) {
     return 0;
 }
 
+function getBonusASICaratteristica(dati, car) {
+    if (!dati || !dati.bonusASI || dati.bonusASI[car] === undefined) return 0;
+    const val = parseInt(dati.bonusASI[car], 10);
+    return isNaN(val) ? 0 : val;
+}
+
 function getPunteggioTotaleCaratteristica(dati, car) {
     const stats = (dati && dati.statistiche) || {};
     const raw = stats[car];
     if (raw === undefined || raw === "") return null;
     const baseNum = parseInt(raw, 10);
     if (isNaN(baseNum)) return null;
-    return baseNum + getBonusRazzaCaratteristica(dati, car);
+    return baseNum + getBonusRazzaCaratteristica(dati, car) + getBonusASICaratteristica(dati, car);
 }
 
 function calcolaPFMassimi(dati, livello) {
@@ -70,7 +131,7 @@ function calcolaPFMassimi(dati, livello) {
     const cosTotale = getPunteggioTotaleCaratteristica(dati, "costituzione");
     const modCos = cosTotale !== null ? calcolaModificatoreNumero(cosTotale) : 0;
 
-    const liv = Math.max(1, parseInt(livello, 10) || 1);
+    const liv = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livello, 10) || 1));
     const bonusCollinaPerLivello = (dati && dati.varianteRazza === "Nano delle Colline") ? 1 : 0;
 
     // 1° livello: base di classe + modificatore Costituzione (+ eventuale bonus razza per livello)
@@ -91,6 +152,87 @@ function calcolaPFMassimi(dati, livello) {
     };
 }
 
+function getLivelliASIPendenti(dati, livelloAttuale) {
+    const scelteSalvate = (dati && dati.scelteLivelloASI) || {};
+    return LIVELLI_ASI_TALENTO.filter(liv => liv <= livelloAttuale && !scelteSalvate[String(liv)]);
+}
+
+function renderizzaPannelloASI(livelliPendenti, dati, onConfermaScelta) {
+    if (!livelliPendenti || livelliPendenti.length === 0) {
+        return "";
+    }
+
+    const livelloDaConfigurare = livelliPendenti[0];
+    const talentiDisponibili = getTalentiDisponibili(dati.classe, dati.razza);
+    const talentiGiaPosseduti = Array.isArray(dati.talenti) ? dati.talenti : [];
+    const talentiFiltrati = talentiDisponibili.filter(t => !talentiGiaPosseduti.includes(t));
+    const listaTalentiFinale = talentiFiltrati.length > 0 ? talentiFiltrati : talentiDisponibili;
+
+    const opzioniStatHtml = LISTA_CARATTERISTICHE.map(car =>
+        `<option value="${car}">${car.charAt(0).toUpperCase() + car.slice(1)}</option>`
+    ).join("");
+
+    const opzioniTalentiHtml = listaTalentiFinale.map(talento =>
+        `<option value="${talento}">${talento}</option>`
+    ).join("");
+
+    return `
+        <div id="pannello-asi-talento" style="margin-top: 20px; background: #3b2f1b; border: 2px solid #ffcc00; border-radius: 6px; padding: 15px;">
+            <h4 style="margin: 0 0 6px 0; color: #ffcc00; font-size: 16px;">
+                Incremento Caratteristica o Talento — Livello ${livelloDaConfigurare}
+                ${livelliPendenti.length > 1 ? `<span style="font-size: 12px; color: #ddd;">(Ancora ${livelliPendenti.length} scelte in sospeso)</span>` : ""}
+            </h4>
+            <p style="margin: 0 0 12px 0; font-size: 13px; color: #eee;">
+                Scegli una delle opzioni disponibili: <b>+2</b> a una caratteristica, <b>+1</b> a due caratteristiche diverse, oppure <b>1 Talento</b>.
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <input type="radio" name="tipo-scelta-asi" value="plus2" checked>
+                    <span>+2 a una caratteristica</span>
+                </label>
+                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <input type="radio" name="tipo-scelta-asi" value="plus1x2">
+                    <span>+1 a due caratteristiche</span>
+                </label>
+                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <input type="radio" name="tipo-scelta-asi" value="talento">
+                    <span>Scegli 1 Talento</span>
+                </label>
+            </div>
+
+            <div id="opzione-asi-plus2" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
+                <label for="select-asi-stat-2" style="font-size: 13px;">Caratteristica (+2):</label>
+                <select id="select-asi-stat-2" style="background: #222; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px;">
+                    ${opzioniStatHtml}
+                </select>
+            </div>
+
+            <div id="opzione-asi-plus1x2" style="display: none; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
+                <label for="select-asi-stat-1a" style="font-size: 13px;">Prima stat (+1):</label>
+                <select id="select-asi-stat-1a" style="background: #222; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px;">
+                    ${opzioniStatHtml}
+                </select>
+                <label for="select-asi-stat-1b" style="font-size: 13px;">Seconda stat (+1):</label>
+                <select id="select-asi-stat-1b" style="background: #222; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px;">
+                    ${opzioniStatHtml}
+                </select>
+            </div>
+
+            <div id="opzione-asi-talento" style="display: none; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
+                <label for="select-asi-talento" style="font-size: 13px;">Talento (${dati.classe || "Classe"} / ${dati.razza || "Razza"}):</label>
+                <select id="select-asi-talento" style="background: #222; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; min-width: 220px;">
+                    ${opzioniTalentiHtml}
+                </select>
+            </div>
+
+            <button type="button" id="btn-conferma-asi" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-weight: bold;">
+                Conferma scelta Livello ${livelloDaConfigurare}
+            </button>
+        </div>
+    `;
+}
+
 function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati) {
     const nomePG = dati.nomePG || mioNome;
     const classe = dati.classe || "Non specificata";
@@ -100,39 +242,51 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
     const obiettivo = dati.obiettivo || "Nessun obiettivo.";
     const stats = dati.statistiche || {};
 
-    const livelloAttuale = Math.max(1, parseInt(dati.livello, 10) || 1);
-    const xpAttuali = Math.max(0, parseInt(dati.xp, 10) || 0);
+    const livelloAttuale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(dati.livello, 10) || 1));
+    const isLivelloMax = livelloAttuale >= LIVELLO_MASSIMO;
+    const xpAttuali = isLivelloMax ? 0 : Math.max(0, parseInt(dati.xp, 10) || 0);
+
     const infoPF = calcolaPFMassimi(dati, livelloAttuale);
     const pfMaxCalcolati = infoPF.pfMax;
     const pfAttuali = (dati.pfAttuali !== undefined && dati.pfAttuali !== null)
         ? Math.min(pfMaxCalcolati, Math.max(0, parseInt(dati.pfAttuali, 10) || 0))
         : pfMaxCalcolati;
 
-    const percentualeXP = Math.min(100, Math.round((xpAttuali / SOGLIA_XP_LEVEL_UP) * 100));
+    const percentualeXP = isLivelloMax ? 100 : Math.min(100, Math.round((xpAttuali / SOGLIA_XP_LEVEL_UP) * 100));
+    const livelliASIPendenti = getLivelliASIPendenti(dati, livelloAttuale);
+    const talentiPosseduti = Array.isArray(dati.talenti) ? dati.talenti : [];
 
     let cardsCaratteristicheHtml = "";
-    const listaCaratteristiche = ['forza', 'destrezza', 'costituzione', 'intelligenza', 'saggezza', 'carisma'];
     let trovate = false;
 
-    listaCaratteristiche.forEach(car => {
+    LISTA_CARATTERISTICHE.forEach(car => {
         const val = stats[car];
         if (val !== undefined && val !== "") {
             trovate = true;
             const valNum = parseInt(val, 10) || 10;
             const bonusRazza = getBonusRazzaCaratteristica(dati, car);
-            const totale = valNum + bonusRazza;
+            const bonusASI = getBonusASICaratteristica(dati, car);
+            const totale = valNum + bonusRazza + bonusASI;
             const mod = formattaModificatore(totale);
+
             const tagRazza = bonusRazza !== 0
                 ? ` <span style="color: #66ccff; font-weight: bold;">${bonusRazza > 0 ? "+" + bonusRazza : bonusRazza}r</span>`
                 : "";
+            const tagASI = bonusASI !== 0
+                ? ` <span style="color: #7bed9f; font-weight: bold;">${bonusASI > 0 ? "+" + bonusASI : bonusASI}asi</span>`
+                : "";
 
-            cardsCaratteristicheHtml += `<div style="background: #222; padding: 8px 12px; border-radius: 4px; border: 1px solid #555; font-size: 16px;"><b>${car.toUpperCase()}:</b> ${valNum}${tagRazza} <span style="color: #ffcc00;">(${mod})</span></div>`;
+            cardsCaratteristicheHtml += `<div style="background: #222; padding: 8px 12px; border-radius: 4px; border: 1px solid #555; font-size: 16px;"><b>${car.toUpperCase()}:</b> ${valNum}${tagRazza}${tagASI} <span style="color: #ffcc00;">(${mod})</span></div>`;
         }
     });
 
     if (!trovate) {
         cardsCaratteristicheHtml += `<span style="color: #888;">Nessuna caratteristica registrata.</span>`;
     }
+
+    const talentiHtml = talentiPosseduti.length > 0
+        ? talentiPosseduti.map(t => `<span style="background: #222; border: 1px solid #666; border-radius: 4px; padding: 5px 10px; font-size: 14px; color: #ffcc00;">${t}</span>`).join("")
+        : `<span style="color: #888;">Nessun talento acquisito finora.</span>`;
 
     contenuto.innerHTML = `
         <div style="background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 20px;">
@@ -147,7 +301,7 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
                 <div>
                     <h4 style="margin: 0 0 6px 0; color: #ff9900; font-size: 16px;">Punti Vita (Classe: ${classe}):</h4>
                     <div style="font-size: 20px; font-weight: bold; color: #7bed9f;">
-                        ${pfAttuali} / ${pfMaxCalcolati} PF <span style="font-size: 13px; color: #ccc; font-weight: normal;">(Livello ${livelloAttuale})</span>
+                        ${pfAttuali} / ${pfMaxCalcolati} PF <span style="font-size: 13px; color: #ccc; font-weight: normal;">(Livello ${livelloAttuale}/${LIVELLO_MASSIMO})</span>
                     </div>
                     <div style="font-size: 12px; color: #bbb; margin-top: 4px;">
                         Base 1° liv: ${infoPF.base1} (${infoPF.modCos >= 0 ? "+" + infoPF.modCos : infoPF.modCos} Cos) &bull; +${infoPF.incrementoPerLivello} PF fissi per livello successivo
@@ -163,29 +317,145 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
             </div>
 
             <div style="margin-top: 20px; background: #333; padding: 15px; border-radius: 5px;">
-                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Esperienza (XP) e Progressione Livello:</h4>
+                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Talenti:</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    ${talentiHtml}
+                </div>
+            </div>
+
+            ${renderizzaPannelloASI(livelliASIPendenti, dati)}
+
+            <div style="margin-top: 20px; background: #333; padding: 15px; border-radius: 5px;">
+                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Esperienza (XP) e Progressione Livello (Max Lv. ${LIVELLO_MASSIMO}):</h4>
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
-                    <div><b>Livello:</b> <span style="color: #ffcc00; font-size: 17px; font-weight: bold;">${livelloAttuale}</span></div>
-                    <div><b>XP:</b> <span id="valore-xp-attuale" style="color: #66ccff; font-weight: bold;">${xpAttuali}</span> / ${SOGLIA_XP_LEVEL_UP} XP per level-up</div>
+                    <div><b>Livello:</b> <span style="color: #ffcc00; font-size: 17px; font-weight: bold;">${livelloAttuale}</span> / ${LIVELLO_MASSIMO}</div>
+                    <div>
+                        <b>XP:</b> <span id="valore-xp-attuale" style="color: #66ccff; font-weight: bold;">${xpAttuali}</span>
+                        ${isLivelloMax ? " (Livello Massimo Raggiunto)" : ` / ${SOGLIA_XP_LEVEL_UP} XP per level-up`}
+                    </div>
                 </div>
 
                 <div style="width: 100%; background: #222; border: 1px solid #555; border-radius: 6px; height: 14px; overflow: hidden; margin-bottom: 12px;">
-                    <div style="width: ${percentualeXP}%; height: 100%; background: #ffcc00; transition: width 0.2s ease;"></div>
+                    <div style="width: ${percentualeXP}%; height: 100%; background: ${isLivelloMax ? "#7bed9f" : "#ffcc00"}; transition: width 0.2s ease;"></div>
                 </div>
 
                 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-                    <input type="number" id="input-aggiungi-xp" min="1" placeholder="XP da aggiungere" style="background: #222; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px 10px; width: 150px;">
-                    <button id="btn-aggiungi-xp" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; cursor: pointer; font-weight: bold;">Aggiungi XP</button>
-                    <button type="button" class="btn-rapido-xp" data-xp="25" style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+25 XP</button>
-                    <button type="button" class="btn-rapido-xp" data-xp="50" style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+50 XP</button>
-                    <button type="button" class="btn-rapido-xp" data-xp="100" style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+100 XP</button>
+                    <input type="number" id="input-aggiungi-xp" min="1" placeholder="XP da aggiungere" ${isLivelloMax ? "disabled" : ""} style="background: #222; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px 10px; width: 150px;">
+                    <button id="btn-aggiungi-xp" ${isLivelloMax ? "disabled" : ""} style="background: ${isLivelloMax ? "#555" : "#28a745"}; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; cursor: ${isLivelloMax ? "not-allowed" : "pointer"}; font-weight: bold;">Aggiungi XP</button>
+                    <button type="button" class="btn-rapido-xp" data-xp="25" ${isLivelloMax ? "disabled" : ""} style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: ${isLivelloMax ? "not-allowed" : "pointer"};">+25 XP</button>
+                    <button type="button" class="btn-rapido-xp" data-xp="50" ${isLivelloMax ? "disabled" : ""} style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: ${isLivelloMax ? "not-allowed" : "pointer"};">+50 XP</button>
+                    <button type="button" class="btn-rapido-xp" data-xp="100" ${isLivelloMax ? "disabled" : ""} style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: ${isLivelloMax ? "not-allowed" : "pointer"};">+100 XP</button>
                 </div>
-                <div id="messaggio-level-up" style="margin-top: 10px; font-size: 13px; color: #7bed9f;"></div>
+                <div id="messaggio-level-up" style="margin-top: 10px; font-size: 13px; color: #7bed9f;">
+                    ${isLivelloMax ? `Hai raggiunto il livello massimo (${LIVELLO_MASSIMO}). Non è possibile salire oltre.` : ""}
+                </div>
             </div>
         </div>
     `;
 
+    // Listener radio e conferma ASI / Talento
+    if (livelliASIPendenti.length > 0) {
+        const livelloDaConfigurare = livelliASIPendenti[0];
+        const radios = contenuto.querySelectorAll('input[name="tipo-scelta-asi"]');
+        const boxPlus2 = document.getElementById("opzione-asi-plus2");
+        const boxPlus1x2 = document.getElementById("opzione-asi-plus1x2");
+        const boxTalento = document.getElementById("opzione-asi-talento");
+
+        radios.forEach(radio => {
+            radio.addEventListener("change", () => {
+                boxPlus2.style.display = radio.value === "plus2" ? "flex" : "none";
+                boxPlus1x2.style.display = radio.value === "plus1x2" ? "flex" : "none";
+                boxTalento.style.display = radio.value === "talento" ? "flex" : "none";
+            });
+        });
+
+        const btnConfermaASI = document.getElementById("btn-conferma-asi");
+        if (btnConfermaASI) {
+            btnConfermaASI.addEventListener("click", () => {
+                const tipoSelezionato = contenuto.querySelector('input[name="tipo-scelta-asi"]:checked')?.value || "plus2";
+                const nuovoBonusASI = { ...(dati.bonusASI || {}) };
+                const nuoviTalenti = Array.isArray(dati.talenti) ? [...dati.talenti] : [];
+                const nuoveScelteASI = { ...(dati.scelteLivelloASI || {}) };
+
+                let descrizioneScelta = "";
+
+                if (tipoSelezionato === "plus2") {
+                    const stat2 = document.getElementById("select-asi-stat-2")?.value;
+                    if (!stat2) return;
+                    nuovoBonusASI[stat2] = (parseInt(nuovoBonusASI[stat2], 10) || 0) + 2;
+                    descrizioneScelta = `+2 a ${stat2.toUpperCase()}`;
+                } else if (tipoSelezionato === "plus1x2") {
+                    const stat1a = document.getElementById("select-asi-stat-1a")?.value;
+                    const stat1b = document.getElementById("select-asi-stat-1b")?.value;
+                    if (!stat1a || !stat1b || stat1a === stat1b) {
+                        alert("Seleziona due caratteristiche diverse per applicare +1 a ciascuna.");
+                        return;
+                    }
+                    nuovoBonusASI[stat1a] = (parseInt(nuovoBonusASI[stat1a], 10) || 0) + 1;
+                    nuovoBonusASI[stat1b] = (parseInt(nuovoBonusASI[stat1b], 10) || 0) + 1;
+                    descrizioneScelta = `+1 a ${stat1a.toUpperCase()} e +1 a ${stat1b.toUpperCase()}`;
+                } else if (tipoSelezionato === "talento") {
+                    const talentoScelto = document.getElementById("select-asi-talento")?.value;
+                    if (!talentoScelto) return;
+                    if (!nuoviTalenti.includes(talentoScelto)) {
+                        nuoviTalenti.push(talentoScelto);
+                    }
+                    descrizioneScelta = `Talento: ${talentoScelto}`;
+                }
+
+                nuoveScelteASI[String(livelloDaConfigurare)] = {
+                    tipo: tipoSelezionato,
+                    descrizione: descrizioneScelta
+                };
+
+                const datiConScelta = {
+                    ...dati,
+                    bonusASI: nuovoBonusASI,
+                    talenti: nuoviTalenti,
+                    scelteLivelloASI: nuoveScelteASI
+                };
+
+                // Ricalcola PF massimi (ad es. se Costituzione è aumentata via ASI)
+                const nuovaInfoPF = calcolaPFMassimi(datiConScelta, livelloAttuale);
+                const diffPF = Math.max(0, nuovaInfoPF.pfMax - pfMaxCalcolati);
+                const nuoviPFAttuali = Math.min(nuovaInfoPF.pfMax, pfAttuali + diffPF);
+
+                const aggiornamenti = {
+                    bonusASI: nuovoBonusASI,
+                    talenti: nuoviTalenti,
+                    scelteLivelloASI: nuoveScelteASI,
+                    pfMax: nuovaInfoPF.pfMax,
+                    pfAttuali: nuoviPFAttuali
+                };
+
+                const datiFinali = {
+                    ...datiConScelta,
+                    pfMax: nuovaInfoPF.pfMax,
+                    pfAttuali: nuoviPFAttuali
+                };
+
+                renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, datiFinali);
+
+                const msgBox = document.getElementById("messaggio-level-up");
+                if (msgBox) {
+                    msgBox.style.color = "#ffcc00";
+                    msgBox.textContent = `Scelta salvata per il Livello ${livelloDaConfigurare}: ${descrizioneScelta}.`;
+                }
+
+                if (database && stanzaId && mioNome) {
+                    update(ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`), aggiornamenti).catch((err) => {
+                        console.error("Errore salvataggio scelta ASI/Talento:", err);
+                    });
+                }
+            });
+        }
+    }
+
     const gestisciAggiuntaXP = (quantita) => {
+        if (livelloAttuale >= LIVELLO_MASSIMO) {
+            return;
+        }
+
         const aggiunta = parseInt(quantita, 10);
         if (isNaN(aggiunta) || aggiunta <= 0) {
             alert("Inserisci una quantità di XP maggiore di 0.");
@@ -196,10 +466,15 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
         let nuoviXP = xpAttuali + aggiunta;
         let livelliSaliti = 0;
 
-        while (nuoviXP >= SOGLIA_XP_LEVEL_UP) {
+        while (nuoviXP >= SOGLIA_XP_LEVEL_UP && nuovoLivello < LIVELLO_MASSIMO) {
             nuoviXP -= SOGLIA_XP_LEVEL_UP;
             nuovoLivello += 1;
             livelliSaliti += 1;
+        }
+
+        if (nuovoLivello >= LIVELLO_MASSIMO) {
+            nuovoLivello = LIVELLO_MASSIMO;
+            nuoviXP = 0;
         }
 
         const vecchiaInfoPF = calcolaPFMassimi(dati, livelloAttuale);
@@ -224,8 +499,12 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
         const msgBox = document.getElementById("messaggio-level-up");
         if (msgBox) {
             if (livelliSaliti > 0) {
+                const sbloccatoASI = LIVELLI_ASI_TALENTO.some(l => l > livelloAttuale && l <= nuovoLivello);
                 msgBox.style.color = "#ffcc00";
-                msgBox.textContent = `LEVEL UP! Sei salito al livello ${nuovoLivello} (+${livelliSaliti} liv) e i tuoi PF massimi sono aumentati di +${guadagnoPF} PF (ora ${nuovaInfoPF.pfMax} PF)!`;
+                msgBox.textContent =
+                    `LEVEL UP! Sei salito al livello ${nuovoLivello} (+${livelliSaliti} liv) e i tuoi PF massimi sono aumentati di +${guadagnoPF} PF (ora ${nuovaInfoPF.pfMax} PF)!` +
+                    (sbloccatoASI ? " Hai sbloccato una scelta Incremento Caratteristica o Talento!" : "") +
+                    (nuovoLivello === LIVELLO_MASSIMO ? " Hai raggiunto il livello massimo (20)." : "");
             } else {
                 msgBox.style.color = "#7bed9f";
                 msgBox.textContent = `Aggiunti ${aggiunta} XP. Mancano ${SOGLIA_XP_LEVEL_UP - nuoviXP} XP al prossimo livello.`;
@@ -297,7 +576,12 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
             return;
         }
 
-        renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati);
+        const livelloClamped = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(dati.livello, 10) || 1));
+        const datiNormalizzati = livelloClamped !== dati.livello
+            ? { ...dati, livello: livelloClamped, xp: livelloClamped >= LIVELLO_MASSIMO ? 0 : (parseInt(dati.xp, 10) || 0) }
+            : dati;
+
+        renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, datiNormalizzati);
     }).catch((error) => {
         console.error("Errore caricamento scheda eroe:", error);
         contenuto.innerHTML = '<p style="color: #d9534f;">Errore nel recupero dei dati della tua scheda.</p>';
