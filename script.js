@@ -842,7 +842,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da paladino dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Atletica, Intimidire, Intuizione, Medicina, Religione e Persuasione</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Atletica, Intimidazione, Intuizione, Medicina, Religione e Persuasione</p>
         <p><b>Competenze nelle Armi e Armature:</b> Tutte le armature (leggere, medie, pesanti), scudi; armi semplici e armi da guerra</p>
     `,
     "Ranger": `
@@ -858,7 +858,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 6 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +4 per ogni livello da stregone dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Costituzione e Carisma</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Inganno, Intimidire, Intuizione, Persuasione e Religione</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Inganno, Intimidazione, Intuizione, Persuasione e Religione</p>
         <p><b>Competenze nelle Armi e Armature:</b> Nessuna armatura; dardi, pugnali, fionde, bastoni ferrati e balestre leggere</p>
     `,
     "Warlock": `
