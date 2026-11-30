@@ -2,11 +2,11 @@
 
 import { ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-const SOGLIA_XP_LEVEL_UP = 100;
-const LIVELLO_MASSIMO = 20;
+export const SOGLIA_XP_LEVEL_UP = 100;
+export const LIVELLO_MASSIMO = 20;
 const LIVELLI_ASI_TALENTO = [4, 8, 12, 16, 19];
 
-const LISTA_CARATTERISTICHE = [
+export const LISTA_CARATTERISTICHE = [
     "forza",
     "destrezza",
     "costituzione",
@@ -186,18 +186,18 @@ function getTalentiDisponibili(classe, razza) {
     return Array.from(new Set([...diClasse, ...diRazza, ...TALENTI_GENERALI]));
 }
 
-function calcolaModificatoreNumero(valoreTotale) {
+export function calcolaModificatoreNumero(valoreTotale) {
     const num = parseInt(valoreTotale, 10);
     if (isNaN(num)) return 0;
     return Math.floor((num - 10) / 2);
 }
 
-function formattaModificatore(valoreTotale) {
+export function formattaModificatore(valoreTotale) {
     const mod = calcolaModificatoreNumero(valoreTotale);
     return mod >= 0 ? "+" + mod + "m" : mod + "m";
 }
 
-function getBonusRazzaCaratteristica(dati, car) {
+export function getBonusRazzaCaratteristica(dati, car) {
     if (!dati) return 0;
 
     if (dati.bonusCaratteristicheRazza && dati.bonusCaratteristicheRazza[car] !== undefined) {
@@ -219,13 +219,13 @@ function getBonusRazzaCaratteristica(dati, car) {
     return 0;
 }
 
-function getBonusASICaratteristica(dati, car) {
+export function getBonusASICaratteristica(dati, car) {
     if (!dati || !dati.bonusASI || dati.bonusASI[car] === undefined) return 0;
     const val = parseInt(dati.bonusASI[car], 10);
     return isNaN(val) ? 0 : val;
 }
 
-function getPunteggioTotaleCaratteristica(dati, car) {
+export function getPunteggioTotaleCaratteristica(dati, car) {
     const stats = (dati && dati.statistiche) || {};
     const raw = stats[car];
     if (raw === undefined || raw === "") return null;
@@ -234,7 +234,7 @@ function getPunteggioTotaleCaratteristica(dati, car) {
     return baseNum + getBonusRazzaCaratteristica(dati, car) + getBonusASICaratteristica(dati, car);
 }
 
-function calcolaPFMassimi(dati, livello) {
+export function calcolaPFMassimi(dati, livello) {
     const classe = (dati && dati.classe) || "";
     const regola = REGOLE_PF_CLASSI[classe] || { base1: 8, perLivello: 5 };
 
