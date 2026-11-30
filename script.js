@@ -1280,6 +1280,4 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         alert("Errore durante il salvataggio: " + error.message);
     });
 });
-```[cite: 7]
 
-Carica questo `script.js` insieme a `dadi.js` e fai un ricaricamento forzato (`Ctrl + F5`) nel browser: ora quando clicchi su **Lancia Dadi** vengono passati `database`, `idStanzaAttiva` e `mioNome` così i lanci appaiono e si aggiornano in tempo reale per tutti i giocatori e per il Master[cite: 7].
