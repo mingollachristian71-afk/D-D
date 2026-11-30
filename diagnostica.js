@@ -11,6 +11,7 @@ import {
     getBonusASICaratteristica,
     calcolaPFMassimi
 } from "./scheda-eroe.js";
+import { calcolaClasseArmatura } from "./ca-classi.js";
 
 let unsubscribeDiagnostica = null;
 let databaseAttivo = null;
@@ -71,6 +72,8 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
         ? Math.min(pfMaxCalcolati, Math.max(0, parseInt(dati.pfAttuali, 10) || 0))
         : pfMaxCalcolati;
 
+    const infoCA = calcolaClasseArmatura(dati);
+
     const righeCaratteristiche = LISTA_CARATTERISTICHE.map(car => {
         const raw = stats[car];
         if (raw === undefined || raw === "") {
@@ -108,6 +111,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
     }).join("");
 
     const chiaveCodificata = encodeURIComponent(chiaveGiocatore);
+    const modCosLabel = infoPF.modCos >= 0 ? `+${infoPF.modCos}` : `${infoPF.modCos}`;
 
     return `
         <div class="card-diagnostica-pg" data-pg-key="${chiaveCodificata}" style="flex: 1 1 300px; max-width: 420px; background: #2b2b2b; border: 1px solid #555; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">
@@ -117,13 +121,25 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                 <div style="font-size: 12px; color: #bbb; margin-top: 2px;">${razza}${varianteRazza} &bull; ${classe}</div>
             </div>
 
-            <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px;">
-                <div style="font-size: 12px; color: #ff9900; font-weight: bold; margin-bottom: 4px;">Punti Vita:</div>
-                <div style="font-size: 19px; font-weight: bold; color: #7bed9f;">
-                    ${pfAttuali} / ${pfMaxCalcolati} PF
+            <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px;">
+                <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px;">
+                    <div style="font-size: 12px; color: #ff9900; font-weight: bold; margin-bottom: 4px;">Punti Vita:</div>
+                    <div style="font-size: 19px; font-weight: bold; color: #7bed9f;">
+                        ${pfAttuali} / ${pfMaxCalcolati} PF
+                    </div>
+                    <div style="font-size: 11px; color: #bbb; margin-top: 4px;">
+                        1° liv: ${infoPF.base1} (${modCosLabel} Cos) &bull; Liv. 2+: ${infoPF.perLivello} (${modCosLabel} Cos)/liv
+                    </div>
                 </div>
-                <div style="font-size: 11px; color: #bbb; margin-top: 4px;">
-                    1° liv: ${infoPF.base1} (${infoPF.modCos >= 0 ? "+" + infoPF.modCos : infoPF.modCos} Cos) &bull; +${infoPF.incrementoPerLivello}/liv extra
+
+                <div style="background: #222; border: 1px solid #ffcc00; border-radius: 6px; padding: 10px 12px;">
+                    <div style="font-size: 12px; color: #ffcc00; font-weight: bold; margin-bottom: 4px;">Classe Armatura:</div>
+                    <div style="font-size: 20px; font-weight: bold; color: #fff;">
+                        CA ${infoCA.ca}
+                    </div>
+                    <div style="font-size: 11px; color: #bbb; margin-top: 4px;">
+                        ${infoCA.dettaglioTesto}
+                    </div>
                 </div>
             </div>
 
