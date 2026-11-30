@@ -354,7 +354,7 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
 
     const livelloAttuale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(dati.livello, 10) || 1));
     const isLivelloMax = livelloAttuale >= LIVELLO_MASSIMO;
-    const xpAttuali = isLivelloMax ? 0 : Math.max(0, parseInt(dati.xp, 10) || 0);
+    const xpAttuali = Math.max(0, parseInt(dati.xp, 10) || 0);
 
     const infoPF = calcolaPFMassimi(dati, livelloAttuale);
     const pfMaxCalcolati = infoPF.pfMax;
@@ -459,28 +459,23 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
             ${renderizzaPannelloASI(livelliASIPendenti, dati)}
 
             <div style="margin-top: 20px; background: #333; padding: 15px; border-radius: 5px;">
-                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Esperienza (XP) e Progressione Livello (Max Lv. ${LIVELLO_MASSIMO}):</h4>
+                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Esperienza (XP) e Livello (Max Lv. ${LIVELLO_MASSIMO}):</h4>
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
                     <div><b>Livello:</b> <span style="color: #ffcc00; font-size: 17px; font-weight: bold;">${livelloAttuale}</span> / ${LIVELLO_MASSIMO}</div>
                     <div>
                         <b>XP:</b> <span id="valore-xp-attuale" style="color: #66ccff; font-weight: bold;">${xpAttuali}</span>
-                        ${isLivelloMax ? " (Livello Massimo Raggiunto)" : ` / ${SOGLIA_XP_LEVEL_UP} XP per level-up`}
+                        ${isLivelloMax ? " (Livello Massimo Raggiunto)" : ` / ${SOGLIA_XP_LEVEL_UP} XP`}
                     </div>
                 </div>
 
-                <div style="width: 100%; background: #222; border: 1px solid #555; border-radius: 6px; height: 14px; overflow: hidden; margin-bottom: 12px;">
+                <div style="width: 100%; background: #222; border: 1px solid #555; border-radius: 6px; height: 14px; overflow: hidden; margin-bottom: 8px;">
                     <div style="width: ${percentualeXP}%; height: 100%; background: ${isLivelloMax ? "#7bed9f" : "#ffcc00"}; transition: width 0.2s ease;"></div>
                 </div>
 
-                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-                    <input type="number" id="input-aggiungi-xp" min="1" placeholder="XP da aggiungere" ${isLivelloMax ? "disabled" : ""} style="background: #222; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px 10px; width: 150px;">
-                    <button id="btn-aggiungi-xp" ${isLivelloMax ? "disabled" : ""} style="background: ${isLivelloMax ? "#555" : "#28a745"}; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; cursor: ${isLivelloMax ? "not-allowed" : "pointer"}; font-weight: bold;">Aggiungi XP</button>
-                    <button type="button" class="btn-rapido-xp" data-xp="25" ${isLivelloMax ? "disabled" : ""} style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: ${isLivelloMax ? "not-allowed" : "pointer"};">+25 XP</button>
-                    <button type="button" class="btn-rapido-xp" data-xp="50" ${isLivelloMax ? "disabled" : ""} style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: ${isLivelloMax ? "not-allowed" : "pointer"};">+50 XP</button>
-                    <button type="button" class="btn-rapido-xp" data-xp="100" ${isLivelloMax ? "disabled" : ""} style="background: #444; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: ${isLivelloMax ? "not-allowed" : "pointer"};">+100 XP</button>
-                </div>
-                <div id="messaggio-level-up" style="margin-top: 10px; font-size: 13px; color: #7bed9f;">
-                    ${isLivelloMax ? `Hai raggiunto il livello massimo (${LIVELLO_MASSIMO}). Non è possibile salire oltre.` : ""}
+                <div id="messaggio-level-up" style="font-size: 13px; color: #ccc;">
+                    ${isLivelloMax
+                        ? `Hai raggiunto il livello massimo (${LIVELLO_MASSIMO}).`
+                        : "L'avanzamento di livello automatico da scheda è disattivato."}
                 </div>
             </div>
         </div>
@@ -585,87 +580,6 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
             });
         }
     }
-
-    const gestisciAggiuntaXP = (quantita) => {
-        if (livelloAttuale >= LIVELLO_MASSIMO) {
-            return;
-        }
-
-        const aggiunta = parseInt(quantita, 10);
-        if (isNaN(aggiunta) || aggiunta <= 0) {
-            alert("Inserisci una quantità di XP maggiore di 0.");
-            return;
-        }
-
-        let nuovoLivello = livelloAttuale;
-        let nuoviXP = xpAttuali + aggiunta;
-        let livelliSaliti = 0;
-
-        while (nuoviXP >= SOGLIA_XP_LEVEL_UP && nuovoLivello < LIVELLO_MASSIMO) {
-            nuoviXP -= SOGLIA_XP_LEVEL_UP;
-            nuovoLivello += 1;
-            livelliSaliti += 1;
-        }
-
-        if (nuovoLivello >= LIVELLO_MASSIMO) {
-            nuovoLivello = LIVELLO_MASSIMO;
-            nuoviXP = 0;
-        }
-
-        const vecchiaInfoPF = calcolaPFMassimi(dati, livelloAttuale);
-        const nuovaInfoPF = calcolaPFMassimi(dati, nuovoLivello);
-        const guadagnoPF = Math.max(0, nuovaInfoPF.pfMax - vecchiaInfoPF.pfMax);
-        const nuoviPFAttuali = Math.min(nuovaInfoPF.pfMax, pfAttuali + guadagnoPF);
-
-        const aggiornamenti = {
-            livello: nuovoLivello,
-            xp: nuoviXP,
-            pfMax: nuovaInfoPF.pfMax,
-            pfAttuali: nuoviPFAttuali
-        };
-
-        const datiAggiornati = {
-            ...dati,
-            ...aggiornamenti
-        };
-
-        renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, datiAggiornati);
-
-        const msgBox = document.getElementById("messaggio-level-up");
-        if (msgBox) {
-            if (livelliSaliti > 0) {
-                const sbloccatoASI = LIVELLI_ASI_TALENTO.some(l => l > livelloAttuale && l <= nuovoLivello);
-                msgBox.style.color = "#ffcc00";
-                msgBox.textContent =
-                    `LEVEL UP! Sei salito al livello ${nuovoLivello} (+${livelliSaliti} liv) e i tuoi PF massimi sono aumentati di +${guadagnoPF} PF (ora ${nuovaInfoPF.pfMax} PF)!` +
-                    (sbloccatoASI ? " Hai sbloccato una scelta Incremento Caratteristica o Talento!" : "") +
-                    (nuovoLivello === LIVELLO_MASSIMO ? " Hai raggiunto il livello massimo (20)." : "");
-            } else {
-                msgBox.style.color = "#7bed9f";
-                msgBox.textContent = `Aggiunti ${aggiunta} XP. Mancano ${SOGLIA_XP_LEVEL_UP - nuoviXP} XP al prossimo livello.`;
-            }
-        }
-
-        if (database && stanzaId && mioNome) {
-            update(ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`), aggiornamenti).catch((err) => {
-                console.error("Errore salvataggio XP/Livello:", err);
-            });
-        }
-    };
-
-    const btnAggiungiXP = document.getElementById("btn-aggiungi-xp");
-    const inputAggiungiXP = document.getElementById("input-aggiungi-xp");
-    if (btnAggiungiXP && inputAggiungiXP) {
-        btnAggiungiXP.addEventListener("click", () => {
-            gestisciAggiuntaXP(inputAggiungiXP.value);
-        });
-    }
-
-    document.querySelectorAll(".btn-rapido-xp").forEach(btn => {
-        btn.addEventListener("click", () => {
-            gestisciAggiuntaXP(btn.dataset.xp);
-        });
-    });
 }
 
 export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
