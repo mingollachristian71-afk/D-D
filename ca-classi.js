@@ -1,4 +1,4 @@
-// ca-classi.js - Base CA fissa a 10 per tutte le classi e calcolo CA da equipaggiamento
+// ca-classi.js - Base CA fissa a 10 per classe, Destrezza, armature, scudi e amuleti
 
 export const CA_BASE_CLASSE = 10;
 
@@ -29,6 +29,31 @@ function normalizzaTipoEquip(oggetto) {
     return "oggetto";
 }
 
+function classificaCategoriaArmatura(armatura) {
+    if (!armatura || typeof armatura !== "object") return "leggera";
+    const testo = `${armatura.tipo || ""} ${armatura.categoria || ""} ${armatura.nome || ""} ${armatura.descrizione || ""}`.toLowerCase();
+
+    if (
+        testo.includes("pesante") ||
+        testo.includes("piastre") ||
+        testo.includes("corazza a piastre") ||
+        testo.includes("maglia") && testo.includes("pesante")
+    ) {
+        return "pesante";
+    }
+
+    if (
+        testo.includes("media") ||
+        testo.includes("mezza") ||
+        testo.includes("scaglie") ||
+        testo.includes("giaco")
+    ) {
+        return "media";
+    }
+
+    return "leggera";
+}
+
 function estraiValoreCAOggetto(oggetto) {
     if (!oggetto || typeof oggetto !== "object") return 0;
 
@@ -46,7 +71,6 @@ function estraiValoreCAOggetto(oggetto) {
         }
     }
 
-    // Fallback: se il campo CA non è valorizzato, cerca "+X CA" nella descrizione
     const desc = String(oggetto.descrizione || "");
     const matchDesc = desc.match(/([+-]\d+)\s*(?:alla\s*)?ca\b/i);
     if (matchDesc) {
@@ -55,6 +79,37 @@ function estraiValoreCAOggetto(oggetto) {
     }
 
     return 0;
+}
+
+function calcolaModificatoreCaratteristica(datiPG, nomeCar) {
+    if (!datiPG || !datiPG.statistiche) return 0;
+    const raw = datiPG.statistiche[nomeCar];
+    if (raw === undefined || raw === "") return 0;
+
+    const baseNum = parseInt(raw, 10);
+    if (isNaN(baseNum)) return 0;
+
+    let bonusRazza = 0;
+    if (datiPG.bonusCaratteristicheRazza && datiPG.bonusCaratteristicheRazza[nomeCar] !== undefined) {
+        bonusRazza = parseInt(datiPG.bonusCaratteristicheRazza[nomeCar], 10) || 0;
+    } else if (datiPG.scelteBoostRazza && typeof datiPG.scelteBoostRazza === "object") {
+        Object.values(datiPG.scelteBoostRazza).forEach(scelta => {
+            if (scelta && scelta.caratteristica === nomeCar) {
+                bonusRazza += parseInt(scelta.valore, 10) || 0;
+            }
+        });
+    }
+
+    const bonusASI = (datiPG.bonusASI && datiPG.bonusASI[nomeCar] !== undefined)
+        ? (parseInt(datiPG.bonusASI[nomeCar], 10) || 0)
+        : 0;
+
+    const totale = baseNum + bonusRazza + bonusASI;
+    return Math.floor((totale - 10) / 2);
+}
+
+function formattaSegno(num) {
+    return num >= 0 ? `+${num}` : `${num}`;
 }
 
 export function getBaseCAClasse(classe) {
@@ -66,52 +121,90 @@ export function getBaseCAClasse(classe) {
 
 export function calcolaClasseArmatura(datiPG) {
     const dati = datiPG || {};
-    const baseClasse = getBaseCAClasse(dati.classe);
+    const classe = dati.classe || "";
+    const baseClasse = getBaseCAClasse(classe);
     const eq = (dati.equipaggiamento && typeof dati.equipaggiamento === "object") ? dati.equipaggiamento : {};
 
-    const dettagli = [`Base ${baseClasse}`];
-    let bonusTotale = 0;
+    const modDes = calcolaModificatoreCaratteristica(dati, "destrezza");
+    const modCos = calcolaModificatoreCaratteristica(dati, "costituzione");
+    const modSag = calcolaModificatoreCaratteristica(dati, "saggezza");
 
-    // 1. Armatura indossata
-    if (eq.armatura && typeof eq.armatura === "object") {
-        const caArmatura = estraiValoreCAOggetto(eq.armatura);
-        if (caArmatura !== 0) {
-            bonusTotale += caArmatura;
-            dettagli.push(`${caArmatura >= 0 ? `+${caArmatura}` : caArmatura} (${eq.armatura.nome || "Armatura"})`);
+    const dettagli = [];
+    let caParziale = 0;
+
+    const armatura = (eq.armatura && typeof eq.armatura === "object") ? eq.armatura : null;
+    const seconda = (eq.armaSecondaria && typeof eq.armaSecondaria === "object") ? eq.armaSecondaria : null;
+    const haScudo = Boolean(seconda && normalizzaTipoEquip(seconda) === "scudo");
+
+    if (armatura) {
+        const valoreArmatura = estraiValoreCAOggetto(armatura);
+        const categoriaArm = classificaCategoriaArmatura(armatura);
+
+        // Se il valore inserito sull'armatura è <= 5 lo trattiamo come bonus relativo, altrimenti come CA base dell'armatura
+        const caBaseArm = valoreArmatura > 5
+            ? valoreArmatura
+            : (baseClasse + valoreArmatura);
+
+        caParziale = caBaseArm;
+        dettagli.push(`${armatura.nome || "Armatura"} (${caBaseArm})`);
+
+        if (categoriaArm === "leggera") {
+            caParziale += modDes;
+            dettagli.push(`${formattaSegno(modDes)} Des`);
+        } else if (categoriaArm === "media") {
+            const desApplicata = Math.min(2, modDes);
+            caParziale += desApplicata;
+            dettagli.push(`${formattaSegno(desApplicata)} Des (max +2)`);
+        } else {
+            dettagli.push("0 Des (pesante)");
+        }
+    } else {
+        // Sezione senza armatura: base classe (10) + modificatore Destrezza
+        caParziale = baseClasse + modDes;
+        dettagli.push(`Base ${baseClasse}`);
+        dettagli.push(`${formattaSegno(modDes)} Des`);
+
+        if (classe === "Barbaro") {
+            caParziale += modCos;
+            dettagli.push(`${formattaSegno(modCos)} Cos`);
+        } else if (classe === "Monaco" && !haScudo) {
+            caParziale += modSag;
+            dettagli.push(`${formattaSegno(modSag)} Sag`);
         }
     }
 
-    // 2. Scudo in mano secondaria (oppure oggetto con CA in armaSecondaria)
-    if (eq.armaSecondaria && typeof eq.armaSecondaria === "object") {
-        const tipoSec = normalizzaTipoEquip(eq.armaSecondaria);
-        const caSec = estraiValoreCAOggetto(eq.armaSecondaria);
+    // Scudo in mano secondaria (o oggetto con CA nella mano secondaria)
+    if (seconda) {
+        const tipoSec = normalizzaTipoEquip(seconda);
+        const caSec = estraiValoreCAOggetto(seconda);
         if (tipoSec === "scudo" && caSec === 0) {
-            bonusTotale += 2;
-            dettagli.push(`+2 (${eq.armaSecondaria.nome || "Scudo"})`);
+            caParziale += 2;
+            dettagli.push(`+2 (${seconda.nome || "Scudo"})`);
         } else if (caSec !== 0) {
-            bonusTotale += caSec;
-            dettagli.push(`${caSec >= 0 ? `+${caSec}` : caSec} (${eq.armaSecondaria.nome || "Secondaria"})`);
+            caParziale += caSec;
+            dettagli.push(`${formattaSegno(caSec)} (${seconda.nome || "Secondaria"})`);
         }
     }
 
-    // 3. Amuleti equipaggiati (amuleto1, amuleto2, amuleto3)
+    // Amuleti equipaggiati (amuleto1, amuleto2, amuleto3)
     ["amuleto1", "amuleto2", "amuleto3"].forEach((slotAmuleto, idx) => {
         const amuleto = eq[slotAmuleto];
         if (amuleto && typeof amuleto === "object") {
             const caAmuleto = estraiValoreCAOggetto(amuleto);
             if (caAmuleto !== 0) {
-                bonusTotale += caAmuleto;
-                dettagli.push(`${caAmuleto >= 0 ? `+${caAmuleto}` : caAmuleto} (${amuleto.nome || `Amuleto ${idx + 1}`})`);
+                caParziale += caAmuleto;
+                dettagli.push(`${formattaSegno(caAmuleto)} (${amuleto.nome || `Amuleto ${idx + 1}`})`);
             }
         }
     });
 
-    const caTotale = Math.max(0, baseClasse + bonusTotale);
+    const caTotale = Math.max(0, caParziale);
 
     return {
         ca: caTotale,
         baseClasse,
-        bonusTotale,
+        modDes,
+        bonusTotale: caTotale - baseClasse,
         dettaglioTesto: dettagli.join(" ")
     };
 }
