@@ -1,6 +1,7 @@
-// scheda-eroe.js - Mostra all'eroe la sua scheda personale completa di caratteristiche, modificatori, PF, esperienza, limite Lv.20, ASI, Abilità e Talenti
+// scheda-eroe.js - Mostra all'eroe la sua scheda personale completa di caratteristiche, modificatori, CA, PF, esperienza, limite Lv.20, ASI, Abilità e Talenti
 
 import { ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+import { calcolaClasseArmatura } from "./ca-classi.js";
 
 export const SOGLIA_XP_LEVEL_UP = 100;
 export const LIVELLO_MASSIMO = 20;
@@ -244,18 +245,16 @@ export function calcolaPFMassimi(dati, livello) {
     const liv = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livello, 10) || 1));
     const bonusCollinaPerLivello = (dati && dati.varianteRazza === "Nano delle Colline") ? 1 : 0;
 
-    // 1° livello: base di classe + modificatore Costituzione (+ eventuale bonus razza per livello)
     const pfLivello1 = Math.max(1, regola.base1 + modCos + bonusCollinaPerLivello);
-
-    // Livelli 2+: incremento fisso di classe per ogni livello aggiuntivo (+ eventuale bonus razza per livello)
-    const incrementoPerLivello = Math.max(1, regola.perLivello + bonusCollinaPerLivello);
+    const pfSingoloLivelloSuperiore = Math.max(1, regola.perLivello + modCos + bonusCollinaPerLivello);
     const livelliAggiuntivi = Math.max(0, liv - 1);
-    const pfExtra = livelliAggiuntivi * incrementoPerLivello;
+    const pfExtra = livelliAggiuntivi * pfSingoloLivelloSuperiore;
 
     return {
         pfMax: Math.max(1, pfLivello1 + pfExtra),
         pfLivello1,
-        incrementoPerLivello,
+        pfSingoloLivelloSuperiore,
+        incrementoPerLivello: pfSingoloLivelloSuperiore,
         base1: regola.base1,
         perLivello: regola.perLivello,
         modCos
@@ -362,6 +361,8 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
         ? Math.min(pfMaxCalcolati, Math.max(0, parseInt(dati.pfAttuali, 10) || 0))
         : pfMaxCalcolati;
 
+    const infoCA = calcolaClasseArmatura(dati);
+
     const percentualeXP = isLivelloMax ? 100 : Math.min(100, Math.round((xpAttuali / SOGLIA_XP_LEVEL_UP) * 100));
     const livelliASIPendenti = getLivelliASIPendenti(dati, livelloAttuale);
 
@@ -411,6 +412,8 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
            </div>`
         : "";
 
+    const modCosLabel = infoPF.modCos >= 0 ? `+${infoPF.modCos}` : `${infoPF.modCos}`;
+
     contenuto.innerHTML = `
         <div style="background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 20px;">
             <h3 style="color: #ffcc00; margin-top: 0; border-bottom: 1px solid #444; padding-bottom: 8px;">
@@ -427,8 +430,14 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
                         ${pfAttuali} / ${pfMaxCalcolati} PF <span style="font-size: 13px; color: #ccc; font-weight: normal;">(Livello ${livelloAttuale}/${LIVELLO_MASSIMO})</span>
                     </div>
                     <div style="font-size: 12px; color: #bbb; margin-top: 4px;">
-                        Base 1° liv: ${infoPF.base1} (${infoPF.modCos >= 0 ? "+" + infoPF.modCos : infoPF.modCos} Cos) &bull; +${infoPF.incrementoPerLivello} PF fissi per livello successivo
+                        1° liv: ${infoPF.base1} (${modCosLabel} Cos) &bull; Liv. 2+: ${infoPF.perLivello} (${modCosLabel} Cos)/liv
                     </div>
+                </div>
+
+                <div style="background: #222; border: 1.5px solid #ffcc00; border-radius: 6px; padding: 10px 16px; min-width: 170px;">
+                    <div style="font-size: 12px; color: #ffcc00; font-weight: bold; text-transform: uppercase;">Classe Armatura</div>
+                    <div style="font-size: 22px; font-weight: bold; color: #fff; margin-top: 2px;">CA ${infoCA.ca}</div>
+                    <div style="font-size: 11px; color: #bbb; margin-top: 2px;">${infoCA.dettaglioTesto}</div>
                 </div>
             </div>
             
@@ -481,7 +490,6 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
         </div>
     `;
 
-    // Listener radio e conferma ASI / Talento
     if (livelliASIPendenti.length > 0) {
         const livelloDaConfigurare = livelliASIPendenti[0];
         const radios = contenuto.querySelectorAll('input[name="tipo-scelta-asi"]');
@@ -543,7 +551,6 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
                     scelteLivelloASI: nuoveScelteASI
                 };
 
-                // Ricalcola PF massimi in base al modificatore Costituzione aggiornato
                 const nuovaInfoPF = calcolaPFMassimi(datiConScelta, livelloAttuale);
                 const diffPF = Math.max(0, nuovaInfoPF.pfMax - pfMaxCalcolati);
                 const nuoviPFAttuali = Math.min(nuovaInfoPF.pfMax, pfAttuali + diffPF);
