@@ -78,11 +78,12 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         };
     }
 
-    // --- NUOVO PULSANTE DADI (Accessibile a tutti) ---
+    // --- NUOVO PULSANTE DADI (Accessibile a tutti con sincronizzazione live) ---
     const btnDadi = document.getElementById('btn-dadi');
     if (btnDadi) {
         btnDadi.onclick = () => {
-            apriSchermataDadi();
+            const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
+            apriSchermataDadi(database, idStanzaAttiva, mioNome);
         };
     }
 
@@ -788,7 +789,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Costituzione</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Addestrare Animali, Arcana, Intimidire, Intuizione, Natura, Percezione e Sopravvivenza</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Addestramento Animali, Arcana, Intimidire, Intuizione, Natura, Percezione e Sopravvivenza</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici</p>
         <p><b>Privilegio di Classe:</b> L'evocatore può soggiogare delle creature per rievocarle in seguito; più il nemico è ferito più è facile il soggiogamento, ma è impossibile soggiogare persone anche se nemiche. Si possono usare un massimo di 3 soggiogamenti riusciti ogni giorno e si resettano ogni riposo lungo fino ad un massimo di 9 creature soggiogate. Una creatura soggiogata può sempre essere liberata in ogni momento anche in battaglia ma a discapito di un'azione bonus. Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale ai punti ferita aggiuntivi temporanei dati all'evocatore e dal momento che i pf aggiuntivi scendono a 0 la creatura viene dichiarata morta e non può più essere evocata fino al prossimo riposo lungo, ma se l'evocatore possiede 2 o più creature uguali (2 lupi, 2 scheletri, ecc.) può evocarle simultaneamente aggiungendo un d10 per i pf per ogni creatura evocata.</p>
     `,
@@ -928,7 +929,7 @@ const descrizioniRazze = {
         <p><b>Agilità da Halfling (Halfling Nimbleness):</b> Puoi muoverti attraverso lo spazio di qualsiasi creatura che sia di una taglia superiore alla tua (quindi Media o superiore).</p>
         <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e il Halfling.</p>
         <p><b>A partire dal 1° livello, puoi scegliere una delle seguenti Sottoclassi (stirpi halfling):</b></p>
-        <p><b>A. Halfling Piedelesto:</b> +1 a Carisma. Furtività Naturale (Naturally Stealthy): puoi tentare di nasconderti anche quando sei celato unicamente da una creatura che sia almeno di una taglia più grande di te.</p>
+        <p><b>A. Halfling Piedelesto:</b> +1 a Carisma. Furtività Naturale (Naturally Stealthy): puoi tentare di nasconderti anche celato unicamente da una creatura che sia almeno di una taglia più grande di te.</p>
         <p><b>B. Halfling Cuorforte:</b> +1 a Costituzione. Resilienza dei Cuorforte: ottieni Vantaggio ai Tiri Salvezza contro i veleni e Resistenza ai danni da veleno.</p>
     `,
     "Gnomo": `
@@ -1279,3 +1280,6 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         alert("Errore durante il salvataggio: " + error.message);
     });
 });
+```[cite: 7]
+
+Carica questo `script.js` insieme a `dadi.js` e fai un ricaricamento forzato (`Ctrl + F5`) nel browser: ora quando clicchi su **Lancia Dadi** vengono passati `database`, `idStanzaAttiva` e `mioNome` così i lanci appaiono e si aggiornano in tempo reale per tutti i giocatori e per il Master[cite: 7].
