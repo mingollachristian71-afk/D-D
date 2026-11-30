@@ -175,7 +175,7 @@ function costruisciSfondoETrattiMappa() {
 
     return `
         <img id="img-mappa-mondo" src="${PERCORSO_IMMAGINE_MAPPA}" alt="Mappa del Mondo" draggable="false"
-             style="width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; pointer-events: none;">
+             style="width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none;">
         <svg id="svg-tratti-mappa" viewBox="0 0 100 100" preserveAspectRatio="none"
              style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3;">
             <g id="layer-tratti-mappa">${lineeTratti}</g>
@@ -316,7 +316,7 @@ export function apriMappa(arg1, arg2) {
             position: fixed; top: 5%; left: 6%; width: 88%; height: 90%;
             background: #1c1c1c; color: #fff; padding: 18px 20px; border-radius: 10px;
             box-shadow: 0 0 30px rgba(0,0,0,0.88); z-index: 1000; display: flex; flex-direction: column;
-            font-family: sans-serif; box-sizing: border-box;
+            font-family: sans-serif; box-sizing: border-box; user-select: none;
         `;
 
         modalMappa.innerHTML = `
@@ -343,7 +343,7 @@ export function apriMappa(arg1, arg2) {
 
             <div id="barra-nuovo-luogo" style="display: none; background: #282419; border: 1px solid #ffcc00; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <span style="font-size: 13px; color: #ffcc00; font-weight: bold;">Clicca un punto della mappa per posizionarci:</span>
-                <input type="text" id="input-nuovo-luogo-nome" placeholder="Nome (es. Baia d'Argento)" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
+                <input type="text" id="input-nuovo-luogo-nome" placeholder="Nome (es. Baia d'Argento)" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff; user-select: text;">
                 <select id="select-nuovo-luogo-tipo" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
                     <option value="Città">Città</option>
                     <option value="Pianura">Pianura</option>
@@ -351,11 +351,11 @@ export function apriMappa(arg1, arg2) {
                     <option value="Foresta">Foresta</option>
                     <option value="Oceano">Oceano</option>
                 </select>
-                <input type="text" id="input-nuovo-luogo-desc" placeholder="Breve nota sul luogo" style="flex: 1; min-width: 160px; padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
+                <input type="text" id="input-nuovo-luogo-desc" placeholder="Breve nota sul luogo" style="flex: 1; min-width: 160px; padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff; user-select: text;">
             </div>
 
-            <div id="viewport-mappa-mondo" style="flex: 1; min-height: 260px; position: relative; background: #12283d; border: 2px solid #444; border-radius: 8px; overflow: hidden; touch-action: none;">
-                <div id="canvas-mappa-trasformabile" style="position: relative; width: 100%; height: 100%; transform-origin: center center; will-change: transform;"></div>
+            <div id="viewport-mappa-mondo" style="flex: 1; min-height: 260px; position: relative; background: #12283d; border: 2px solid #444; border-radius: 8px; overflow: hidden; touch-action: none; user-select: none;">
+                <div id="canvas-mappa-trasformabile" style="position: relative; width: 100%; height: 100%; transform-origin: center center; will-change: transform; user-select: none;"></div>
             </div>
 
             <div id="dettaglio-luogo-mappa" style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 10px 14px; margin-top: 10px;"></div>
@@ -417,6 +417,10 @@ export function apriMappa(arg1, arg2) {
             impostaZoomMappa(scalaMappa + delta);
         }, { passive: false });
 
+        viewport.addEventListener("dragstart", (e) => {
+            e.preventDefault();
+        });
+
         document.getElementById("btn-modo-esplora").addEventListener("click", () => {
             modalitaEditor = "esplora";
             aggiornaBottoniModalita();
@@ -465,6 +469,7 @@ export function apriMappa(arg1, arg2) {
             if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
 
             if (modalitaEditor === "esplora") {
+                e.preventDefault();
                 staTrascinandoMappa = true;
                 dragStartX = e.clientX - offsetXMappa;
                 dragStartY = e.clientY - offsetYMappa;
@@ -503,6 +508,7 @@ export function apriMappa(arg1, arg2) {
             }
 
             if (modalitaEditor === "disegna") {
+                e.preventDefault();
                 staDisegnando = true;
                 trattoCorrente = [coords];
             }
@@ -510,6 +516,12 @@ export function apriMappa(arg1, arg2) {
 
         window.addEventListener("pointermove", (e) => {
             if (staTrascinandoMappa && modalitaEditor === "esplora") {
+                if (e.buttons === 0 && e.pointerType === "mouse") {
+                    staTrascinandoMappa = false;
+                    applicaTrasformazioneMappa(false);
+                    if (viewport) viewport.style.cursor = "grab";
+                    return;
+                }
                 offsetXMappa = e.clientX - dragStartX;
                 offsetYMappa = e.clientY - dragStartY;
                 applicaTrasformazioneMappa(true);
@@ -544,6 +556,7 @@ export function apriMappa(arg1, arg2) {
 
         window.addEventListener("pointerup", rilasciaPuntatore);
         window.addEventListener("pointercancel", rilasciaPuntatore);
+        window.addEventListener("dragend", rilasciaPuntatore);
         window.addEventListener("blur", rilasciaPuntatore);
 
         aggiornaBottoniModalita();
