@@ -1,6 +1,8 @@
-// mappa.js - Mappa del mondo in locale (localStorage) + sincronizzazione Firebase solo su richiesta
+// mappa.js - Mappa del mondo con immagine ./mappa.png in locale (localStorage) + sincronizzazione Firebase solo su richiesta
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+
+const PERCORSO_IMMAGINE_MAPPA = "./mappa.png";
 
 const LUOGHI_PREDEFINITI = [
     {
@@ -170,73 +172,19 @@ async function sincronizzaSuFirebase(database, stanzaId) {
     }
 }
 
-function costruisciSVGDelMondo() {
+function costruisciSfondoETrattiMappa() {
     const lineeTratti = (statoMappa.tratti || [])
         .map(tratto => {
-            const pts = tratto.map(p => `${(p.x * 10).toFixed(1)},${(p.y * 6).toFixed(1)}`).join(" ");
-            return `<polyline points="${pts}" fill="none" stroke="#ff9900" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />`;
+            const pts = tratto.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
+            return `<polyline points="${pts}" fill="none" stroke="#ff9900" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />`;
         })
         .join("");
 
     return `
-        <svg id="svg-mappa-mondo" viewBox="0 0 1000 600" style="width: 100%; height: 100%; display: block; user-select: none;">
-            <defs>
-                <linearGradient id="gradOceano" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#143d66" />
-                    <stop offset="55%" stop-color="#1b548a" />
-                    <stop offset="100%" stop-color="#113354" />
-                </linearGradient>
-                <linearGradient id="gradPianura" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#7da856" />
-                    <stop offset="100%" stop-color="#5d873c" />
-                </linearGradient>
-                <linearGradient id="gradCosta" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#d8c38a" />
-                    <stop offset="100%" stop-color="#bfa66b" />
-                </linearGradient>
-            </defs>
-
-            <rect x="0" y="0" width="1000" height="600" fill="url(#gradOceano)" />
-            <path d="M0,470 Q180,445 360,485 T720,475 T1000,495 L1000,600 L0,600 Z" fill="#1f639e" opacity="0.55" />
-            <text x="145" y="210" fill="#9ad0ff" font-size="22" font-style="italic" opacity="0.7">Oceano Occidentale</text>
-            <text x="510" y="545" fill="#9ad0ff" font-size="20" font-style="italic" opacity="0.7">Mare del Sud</text>
-
-            <path d="M210,120 Q340,75 520,95 Q710,70 845,155 Q915,245 865,375 Q790,465 620,445 Q470,480 310,435 Q195,380 185,260 Q175,175 210,120 Z"
-                  fill="url(#gradCosta)" stroke="#8c7342" stroke-width="3" />
-
-            <path d="M235,145 Q350,105 515,122 Q685,100 815,175 Q875,250 830,360 Q760,435 610,418 Q470,448 325,408 Q225,360 218,255 Q212,190 235,145 Z"
-                  fill="url(#gradPianura)" stroke="#47692d" stroke-width="2" />
-
-            <path d="M885,435 Q945,420 965,465 Q950,515 895,505 Q865,475 885,435 Z"
-                  fill="url(#gradPianura)" stroke="#8c7342" stroke-width="2.5" />
-
-            <path d="M350,155 Q395,215 365,275 Q335,330 250,378"
-                  fill="none" stroke="#3988cc" stroke-width="7" stroke-linecap="round" opacity="0.85" />
-
-            <g fill="#7c7670" stroke="#4d4843" stroke-width="2">
-                <polygon points="560,185 600,115 640,185" />
-                <polygon points="620,190 665,105 710,190" />
-                <polygon points="680,195 720,130 760,195" />
-                <polygon points="645,235 685,165 725,235" />
-            </g>
-            <g fill="#f0f6fc" opacity="0.85">
-                <polygon points="600,115 586,140 614,140" />
-                <polygon points="665,105 649,134 681,134" />
-                <polygon points="720,130 707,153 733,153" />
-            </g>
-
-            <g fill="#2d5a27" stroke="#1b3818" stroke-width="1.5">
-                <circle cx="455" cy="235" r="18" />
-                <circle cx="480" cy="225" r="21" />
-                <circle cx="505" cy="240" r="17" />
-                <circle cx="472" cy="255" r="19" />
-                <circle cx="435" cy="255" r="15" />
-            </g>
-
-            <text x="315" y="210" fill="#e9f5d8" font-size="18" font-weight="bold" opacity="0.8">Pianure Centrali</text>
-            <text x="445" y="292" fill="#d8f0c0" font-size="15" font-style="italic" opacity="0.85">Selva Verde</text>
-            <text x="615" y="255" fill="#e6e2dc" font-size="15" font-weight="bold" opacity="0.85">Picchi Alti</text>
-
+        <img id="img-mappa-mondo" src="${PERCORSO_IMMAGINE_MAPPA}" alt="Mappa del Mondo" draggable="false"
+             style="width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; pointer-events: none;">
+        <svg id="svg-tratti-mappa" viewBox="0 0 100 100" preserveAspectRatio="none"
+             style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3;">
             <g id="layer-tratti-mappa">${lineeTratti}</g>
         </svg>
     `;
@@ -304,8 +252,8 @@ function renderizzaMappaInterattiva(stanzaId) {
     }).join("");
 
     stage.innerHTML = `
-        ${costruisciSVGDelMondo()}
-        <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none;">
+        ${costruisciSfondoETrattiMappa()}
+        <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 4;">
             ${markersHtml}
         </div>
     `;
@@ -336,14 +284,14 @@ function aggiornaAnteprimaTratto() {
     const layerTratti = document.getElementById("layer-tratti-mappa");
     if (!layerTratti || trattoCorrente.length < 2) return;
 
-    const pts = trattoCorrente.map(p => `${(p.x * 10).toFixed(1)},${(p.y * 6).toFixed(1)}`).join(" ");
+    const pts = trattoCorrente.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
     let anteprima = document.getElementById("tratto-anteprima-attivo");
     if (!anteprima) {
         anteprima = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
         anteprima.setAttribute("id", "tratto-anteprima-attivo");
         anteprima.setAttribute("fill", "none");
         anteprima.setAttribute("stroke", "#ffcc00");
-        anteprima.setAttribute("stroke-width", "4");
+        anteprima.setAttribute("stroke-width", "0.7");
         anteprima.setAttribute("stroke-linecap", "round");
         anteprima.setAttribute("stroke-linejoin", "round");
         layerTratti.appendChild(anteprima);
