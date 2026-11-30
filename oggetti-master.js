@@ -1,4 +1,4 @@
-// oggetti-master.js - Catalogo oggetti, creazione con costo e peso, cancellazione e assegnazione ai PG su Firebase
+// oggetti-master.js - Catalogo oggetti, creazione con costo, peso e CA, cancellazione e assegnazione ai PG su Firebase
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
@@ -9,6 +9,7 @@ const OGGETTI_INIZIALI = [
         tipo: "Arma",
         peso: 1.5,
         costo: "15 Oro",
+        ca: 0,
         danno: "1d8 taglienti",
         comeOttenere: "Fabbro, armeria o bottino di guardia.",
         descrizione: "Una lama bilanciata a una o due mani. Pesa 1,5 kg."
@@ -19,6 +20,7 @@ const OGGETTI_INIZIALI = [
         tipo: "Consumabile",
         peso: 0.5,
         costo: "50 Oro",
+        ca: 0,
         comeOttenere: "Acquistabile negli empori cittadini o trovata nei forzieri.",
         descrizione: "Ripristina 4d4 + 4 Punti Vita all'istante. Pesa 0,5 kg."
     }
@@ -103,7 +105,6 @@ async function caricaGiocatoriStanza(database, stanzaId) {
 
     const mappaPG = new Map();
 
-    // 1. Legge tutti i personaggi già presenti sotto stanze/<id>/personaggi
     if (stanza.personaggi && typeof stanza.personaggi === "object") {
         Object.entries(stanza.personaggi).forEach(([chiave, pg]) => {
             if (!chiave || chiave === "Master") return;
@@ -117,7 +118,6 @@ async function caricaGiocatoriStanza(database, stanzaId) {
         });
     }
 
-    // 2. Integra anche i giocatori registrati sotto stanze/<id>/giocatori
     if (stanza.giocatori && typeof stanza.giocatori === "object") {
         Object.entries(stanza.giocatori).forEach(([nome, ruolo]) => {
             if (!nome || nome === "Master" || ruolo === "Master") return;
@@ -139,6 +139,7 @@ async function caricaGiocatoriStanza(database, stanzaId) {
 async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase, quantita) {
     const qta = Math.max(1, parseInt(quantita, 10) || 1);
     const pesoUnit = Math.max(0, parseFloat(String(oggettoBase.peso ?? 0).replace(",", ".")) || 0);
+    const caVal = parseInt(oggettoBase.ca ?? oggettoBase.bonusCA ?? 0, 10) || 0;
 
     for (const chiavePG of elencoChiaviPG) {
         const pgPath = `stanze/${stanzaId}/personaggi/${chiavePG}`;
@@ -147,7 +148,7 @@ async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase
 
         const zainoAttuale = normalizzaArrayZaino(datiPG.inventarioZaino || datiPG.inventario);
         const indiceEsistente = zainoAttuale.findIndex(
-            item => item.nome === oggettoBase.nome && (parseFloat(item.peso) || 0) === pesoUnit
+            item => item.nome === oggettoBase.nome && (parseFloat(item.peso) || 0) === pesoUnit && (parseInt(item.ca, 10) || 0) === caVal
         );
 
         if (indiceEsistente >= 0) {
@@ -155,7 +156,8 @@ async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase
             zainoAttuale[indiceEsistente] = {
                 ...zainoAttuale[indiceEsistente],
                 quantita: vecchiaQta + qta,
-                costo: oggettoBase.costo || zainoAttuale[indiceEsistente].costo || ""
+                costo: oggettoBase.costo || zainoAttuale[indiceEsistente].costo || "",
+                ca: caVal
             };
         } else {
             zainoAttuale.push({
@@ -167,7 +169,7 @@ async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase
                 costo: oggettoBase.costo || "",
                 descrizione: oggettoBase.descrizione || "",
                 danno: oggettoBase.danno || "",
-                ca: oggettoBase.ca || ""
+                ca: caVal
             });
         }
 
@@ -225,11 +227,13 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
 
         contenitore.innerHTML = filtrati.map((obj, idx) => {
             const pesoUnit = Math.round((parseFloat(obj.peso) || 0) * 100) / 100;
+            const caVal = parseInt(obj.ca ?? obj.bonusCA ?? 0, 10) || 0;
             return `
                 <div class="oggetto-item" data-obj-id="${obj.id}" style="background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 14px; margin-bottom: 14px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                         <h3 style="color: #ff9900; margin: 0;">${getIconaTipo(obj.tipo)} ${obj.nome}</h3>
-                        <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            ${caVal !== 0 ? `<span style="background: #2b2414; border: 1px solid #ffcc00; color: #ffcc00; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">CA: ${caVal >= 0 ? `+${caVal}` : caVal}</span>` : ""}
                             <span style="background: #1b2a38; border: 1px solid #66ccff; color: #66ccff; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">
                                 Peso: ${pesoUnit} kg
                             </span>
@@ -360,7 +364,6 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 <button id="chiudi-oggetti-master" style="background: #d9534f; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
             </div>
 
-            <!-- Selezione PG destinatari -->
             <div style="background: #2a2416; border: 1.5px solid #ffcc00; border-radius: 8px; padding: 12px 14px; margin-top: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
                     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
@@ -382,11 +385,10 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 <div id="stato-assegnazione-master" style="margin-top: 8px; font-size: 13px; color: #7bed9f;"></div>
             </div>
 
-            <!-- Crea oggetto rapido con costo e peso -->
             <div style="background: #282828; border: 1px solid #444; border-radius: 8px; padding: 12px 14px; margin-top: 14px;">
-                <b style="color: #ff9900; font-size: 14px; display: block; margin-bottom: 8px;">2. Crea un nuovo oggetto con costo e peso:</b>
+                <b style="color: #ff9900; font-size: 14px; display: block; margin-bottom: 8px;">2. Crea un nuovo oggetto con costo, peso e CA:</b>
                 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-                    <input type="text" id="nuovo-obj-nome" placeholder="Nome oggetto (es. Scudo di Ferro)" style="flex: 1.2; min-width: 150px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
+                    <input type="text" id="nuovo-obj-nome" placeholder="Nome oggetto (es. Amuleto Protezione)" style="flex: 1.2; min-width: 150px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                     <select id="nuovo-obj-tipo" style="padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                         <option value="Oggetto">Oggetto</option>
                         <option value="Arma">Arma</option>
@@ -395,19 +397,18 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                         <option value="Amuleto">Amuleto</option>
                         <option value="Consumabile">Consumabile</option>
                     </select>
-                    <input type="text" id="nuovo-obj-costo" placeholder="Costo (es. 25 Oro)" style="width: 125px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #ffcc00;">
-                    <input type="number" id="nuovo-obj-peso" step="0.1" min="0" placeholder="Peso (kg)" style="width: 105px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
+                    <input type="text" id="nuovo-obj-costo" placeholder="Costo (es. 25 Oro)" style="width: 120px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #ffcc00;">
+                    <input type="number" id="nuovo-obj-peso" step="0.1" min="0" placeholder="Peso (kg)" style="width: 95px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
+                    <input type="number" id="nuovo-obj-ca" step="1" placeholder="CA (+1 / 0)" style="width: 95px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #ffcc00;">
                     <input type="text" id="nuovo-obj-desc" placeholder="Descrizione / effetti" style="flex: 1.5; min-width: 170px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                     <button type="button" id="btn-aggiungi-obj-catalogo" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 7px 12px; cursor: pointer; font-weight: bold;">+ Aggiungi al catalogo</button>
                 </div>
             </div>
 
-            <!-- Barra di ricerca -->
             <div style="margin: 14px 0;">
                 <input type="text" id="input-ricerca-oggetti" placeholder="Cerca un oggetto (es. Spada, Pozione, Armatura, Oro...)" style="width: 100%; padding: 10px; font-size: 15px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
             </div>
 
-            <!-- Contenitore delle voci -->
             <div id="contenitore-oggetti-master"></div>
         `;
 
@@ -441,6 +442,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             const tipoInput = document.getElementById('nuovo-obj-tipo');
             const costoInput = document.getElementById('nuovo-obj-costo');
             const pesoInput = document.getElementById('nuovo-obj-peso');
+            const caInput = document.getElementById('nuovo-obj-ca');
             const descInput = document.getElementById('nuovo-obj-desc');
 
             const nome = (nomeInput?.value || "").trim();
@@ -450,6 +452,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             }
             const costo = (costoInput?.value || "").trim() || "-";
             const peso = Math.max(0, parseFloat(String(pesoInput?.value ?? 0).replace(",", ".")) || 0);
+            const ca = parseInt(String(caInput?.value ?? 0), 10) || 0;
             const tipo = tipoInput?.value || "Oggetto";
             const descrizione = (descInput?.value || "").trim();
 
@@ -459,12 +462,14 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 tipo,
                 costo,
                 peso,
+                ca,
                 descrizione
             });
 
             if (nomeInput) nomeInput.value = "";
             if (costoInput) costoInput.value = "";
             if (pesoInput) pesoInput.value = "";
+            if (caInput) caInput.value = "";
             if (descInput) descInput.value = "";
 
             renderizzaCatalogo(document.getElementById('input-ricerca-oggetti')?.value || "");
