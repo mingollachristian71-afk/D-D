@@ -1,4 +1,4 @@
-// mappa.js - Mappa del mondo con immagine ./mappa.png, zoom, pan e gestione libera dei pin
+// mappa.js - Mappa del mondo con immagine ./mappa.png, zoom, pan fluido e gestione libera dei pin
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
@@ -144,11 +144,12 @@ async function sincronizzaSuFirebase(database, stanzaId) {
     }
 }
 
-function applicaTrasformazioneMappa() {
+function applicaTrasformazioneMappa(duranteTrascinamento = false) {
     const canvas = document.getElementById("canvas-mappa-trasformabile");
     const labelZoom = document.getElementById("etichetta-zoom-mappa");
     if (canvas) {
-        canvas.style.transform = `translate(${offsetXMappa}px, ${offsetYMappa}px) scale(${scalaMappa})`;
+        canvas.style.transition = duranteTrascinamento ? "none" : "transform 0.06s ease-out";
+        canvas.style.transform = `translate3d(${offsetXMappa}px, ${offsetYMappa}px, 0) scale(${scalaMappa})`;
     }
     if (labelZoom) {
         labelZoom.textContent = `${Math.round(scalaMappa * 100)}%`;
@@ -161,7 +162,7 @@ function impostaZoomMappa(nuovaScala) {
         offsetXMappa = 0;
         offsetYMappa = 0;
     }
-    applicaTrasformazioneMappa();
+    applicaTrasformazioneMappa(false);
 }
 
 function costruisciSfondoETrattiMappa() {
@@ -248,7 +249,7 @@ function renderizzaMappaInterattiva(stanzaId) {
         </div>
     `;
 
-    applicaTrasformazioneMappa();
+    applicaTrasformazioneMappa(staTrascinandoMappa);
 
     canvas.querySelectorAll(".pin-luogo-mappa").forEach(btn => {
         btn.style.pointerEvents = "auto";
@@ -354,7 +355,7 @@ export function apriMappa(arg1, arg2) {
             </div>
 
             <div id="viewport-mappa-mondo" style="flex: 1; min-height: 260px; position: relative; background: #12283d; border: 2px solid #444; border-radius: 8px; overflow: hidden; touch-action: none;">
-                <div id="canvas-mappa-trasformabile" style="position: relative; width: 100%; height: 100%; transform-origin: center center; transition: transform 0.06s ease-out;"></div>
+                <div id="canvas-mappa-trasformabile" style="position: relative; width: 100%; height: 100%; transform-origin: center center; will-change: transform;"></div>
             </div>
 
             <div id="dettaglio-luogo-mappa" style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 10px 14px; margin-top: 10px;"></div>
@@ -407,7 +408,7 @@ export function apriMappa(arg1, arg2) {
             scalaMappa = 1;
             offsetXMappa = 0;
             offsetYMappa = 0;
-            applicaTrasformazioneMappa();
+            applicaTrasformazioneMappa(false);
         });
 
         viewport.addEventListener("wheel", (e) => {
@@ -455,16 +456,19 @@ export function apriMappa(arg1, arg2) {
         });
 
         document.getElementById("chiudi-mappa-gioco").addEventListener("click", () => {
+            staTrascinandoMappa = false;
+            staDisegnando = false;
             modalMappa.style.display = "none";
         });
 
         viewport.addEventListener("pointerdown", (e) => {
+            if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+
             if (modalitaEditor === "esplora") {
                 staTrascinandoMappa = true;
                 dragStartX = e.clientX - offsetXMappa;
                 dragStartY = e.clientY - offsetYMappa;
                 viewport.style.cursor = "grabbing";
-                viewport.setPointerCapture?.(e.pointerId);
                 return;
             }
 
@@ -501,15 +505,14 @@ export function apriMappa(arg1, arg2) {
             if (modalitaEditor === "disegna") {
                 staDisegnando = true;
                 trattoCorrente = [coords];
-                viewport.setPointerCapture?.(e.pointerId);
             }
         });
 
-        viewport.addEventListener("pointermove", (e) => {
+        window.addEventListener("pointermove", (e) => {
             if (staTrascinandoMappa && modalitaEditor === "esplora") {
                 offsetXMappa = e.clientX - dragStartX;
                 offsetYMappa = e.clientY - dragStartY;
-                applicaTrasformazioneMappa();
+                applicaTrasformazioneMappa(true);
                 return;
             }
 
@@ -522,7 +525,10 @@ export function apriMappa(arg1, arg2) {
         const rilasciaPuntatore = () => {
             if (staTrascinandoMappa) {
                 staTrascinandoMappa = false;
-                viewport.style.cursor = modalitaEditor === "esplora" ? "grab" : "crosshair";
+                applicaTrasformazioneMappa(false);
+                if (viewport) {
+                    viewport.style.cursor = modalitaEditor === "esplora" ? "grab" : "crosshair";
+                }
             }
 
             if (staDisegnando) {
@@ -536,8 +542,9 @@ export function apriMappa(arg1, arg2) {
             }
         };
 
-        viewport.addEventListener("pointerup", rilasciaPuntatore);
-        viewport.addEventListener("pointercancel", rilasciaPuntatore);
+        window.addEventListener("pointerup", rilasciaPuntatore);
+        window.addEventListener("pointercancel", rilasciaPuntatore);
+        window.addEventListener("blur", rilasciaPuntatore);
 
         aggiornaBottoniModalita();
     }
