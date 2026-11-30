@@ -11,6 +11,7 @@ import { apriSchermataInventarioEroe } from './inventario-eroe.js';
 import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
+import { apriSchermataDiagnostica } from './diagnostica.js';
 
 function estraiIdStanzaDaLink(link = window.location.href) {
     try {
@@ -25,8 +26,21 @@ function estraiIdStanzaDaLink(link = window.location.href) {
     const matchFinale = String(link || "").match(/[?&]stanza=(\d+)(?:[&#]|$)|(\d{6,})\s*$/);
     return matchFinale ? (matchFinale[1] || matchFinale[2]) : "";
 }
+
+function ottieniIdStanzaAttivo(fallbackStanzaId = "") {
+    return (
+        fallbackStanzaId ||
+        estraiIdStanzaDaLink(window.location.href) ||
+        stanzaIdDaUrl ||
+        localStorage.getItem('idStanzaPredefinita') ||
+        ""
+    );
+}
+
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
-function inizializzaPulsantiGioco() {
+function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
+    const idStanzaCorrente = ottieniIdStanzaAttivo(stanzaIdAttiva);
+
     const btnEnciclopedia = document.getElementById('btn-enciclopedia');
     if (btnEnciclopedia) {
         btnEnciclopedia.onclick = () => {
@@ -60,7 +74,7 @@ function inizializzaPulsantiGioco() {
     if (btnAppunti) {
         btnAppunti.onclick = () => {
             const isMaster = (mioNome === "Master");
-            apriSchermataAppunti(database, stanzaIdDaUrl, mioNome, isMaster);
+            apriSchermataAppunti(database, idStanzaCorrente, mioNome, isMaster);
         };
     }
 
@@ -72,7 +86,7 @@ function inizializzaPulsantiGioco() {
         };
     }
 
-  // --- PULSANTE MAPPA (Accessibile a PG e Master) ---
+    // --- PULSANTE MAPPA (Accessibile a PG e Master) ---
     const btnMappa =
         document.getElementById('btn-mappa') ||
         document.getElementById('btnMappa') ||
@@ -84,19 +98,16 @@ function inizializzaPulsantiGioco() {
     if (btnMappa) {
         btnMappa.style.display = 'inline-block';
         btnMappa.onclick = () => {
-            const idStanzaAttiva =
-                estraiIdStanzaDaLink(window.location.href) ||
-                stanzaIdDaUrl ||
-                localStorage.getItem('idStanzaPredefinita') ||
-                "";
+            const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
             apriMappa(database, idStanzaAttiva);
         };
     } else {
         console.warn("Pulsante mappa non trovato nel DOM");
     }
 
-    // --- PULSANTI OGGETTI / INVENTARIO ---
+    // --- PULSANTI OGGETTI / INVENTARIO / SCHEDA / DIAGNOSTICA ---
     const btnOggettiMaster = document.getElementById('btn-oggetti-master');
+    const btnDiagnostica = document.getElementById('btn-diagnostica');
     const btnInventarioEroe = document.getElementById('btn-inventario-eroe');
     const btnSchedaEroe = document.getElementById('btn-scheda-eroe');
 
@@ -104,6 +115,13 @@ function inizializzaPulsantiGioco() {
         if (btnOggettiMaster) {
             btnOggettiMaster.style.display = 'inline-block';
             btnOggettiMaster.onclick = () => apriSchermataOggettiMaster();
+        }
+        if (btnDiagnostica) {
+            btnDiagnostica.style.display = 'inline-block';
+            btnDiagnostica.onclick = () => {
+                const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
+                apriSchermataDiagnostica(database, idStanzaAttiva);
+            };
         }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'none';
@@ -115,16 +133,20 @@ function inizializzaPulsantiGioco() {
         if (btnOggettiMaster) {
             btnOggettiMaster.style.display = 'none';
         }
+        if (btnDiagnostica) {
+            btnDiagnostica.style.display = 'none';
+        }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'inline-block';
             btnInventarioEroe.onclick = () => apriSchermataInventarioEroe(mioNome);
         }
         if (btnSchedaEroe) {
             btnSchedaEroe.style.display = 'inline-block';
-            btnSchedaEroe.onclick = () => apriSchermataSchedaEroe(database, stanzaIdDaUrl, mioNome);
+            btnSchedaEroe.onclick = () => apriSchermataSchedaEroe(database, idStanzaCorrente, mioNome);
         }
     }
 }
+
 const firebaseConfig = {
     apiKey: "AIzaSyAZq5MjHGMUJm6r_zZWvToPl76vbwVVJnU",
     authDomain: "dnd-toolset-ac6d4.firebaseapp.com",
@@ -140,8 +162,8 @@ const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 const analytics = getAnalytics(app);
 
-let isListening = false; 
-let mioNome = localStorage.getItem('mioNomeDnd') || ""; 
+let isListening = false;
+let mioNome = localStorage.getItem('mioNomeDnd') || "";
 const params = new URLSearchParams(window.location.search);
 const stanzaIdDaUrl = params.get('stanza');
 
@@ -186,7 +208,7 @@ if (mioNome === "Master" && stanzaIdDaUrl) {
 
 function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
     if (!dati || !dati.giocatori) return;
-    
+
     const isMaster = (mioNome === "Master");
     nascondiTutteSchermate();
 
@@ -213,7 +235,7 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
                 update(ref(database, 'stanze/' + stanzaId), { stato: 'creazione' });
             });
         }
-    } 
+    }
     else if (dati.stato === 'creazione') {
         if (isMaster) {
             document.getElementById('home-screen').style.display = 'block';
@@ -238,7 +260,7 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
             }
         } else {
             const haCreatoPG = dati.personaggi && dati.personaggi[mioNome] && dati.personaggi[mioNome].creato;
-            
+
             if (haCreatoPG) {
                 document.getElementById('home-screen').style.display = 'block';
                 document.getElementById('home-screen').innerHTML = `<h2>Personaggio salvato!</h2><p>In attesa che il Master avvii la sessione di gioco...</p>`;
@@ -252,7 +274,7 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         const giocoScreen = document.getElementById('gioco-screen');
         if (giocoScreen) {
             giocoScreen.style.display = 'block';
-            inizializzaPulsantiGioco();
+            inizializzaPulsantiGioco(stanzaId);
         }
     }
 }
@@ -271,10 +293,10 @@ document.getElementById('btnCreaAvventura').addEventListener('click', () => {
 
     const stanzaRef = ref(database, 'stanze/' + idStanzaCorrente);
     const linkStanza = window.location.href.split('?')[0] + "?stanza=" + idStanzaCorrente;
-    
+
     const datiIniziali = {
         nome: nomeAvventura,
-        giocatori: { "Master": "Master" }, 
+        giocatori: { "Master": "Master" },
         stato: 'attesa'
     };
 
@@ -294,7 +316,7 @@ document.getElementById('btnCreaAvventura').addEventListener('click', () => {
 document.getElementById('btnEntraStanza').addEventListener('click', () => {
     mioNome = document.getElementById('inputNomeGiocatore').value;
     if (mioNome.trim() === "") return alert("Inserisci un nome!");
-    
+
     localStorage.setItem('mioNomeDnd', mioNome);
 
     document.getElementById('login-giocatore-screen').style.display = 'none';
@@ -844,7 +866,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da warlock dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Saggezza e Carisma</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Storia, Indagare, Intimidire, Natura, Religione e Inganno</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Storia, Indagare, Intimidazione, Natura, Religione e Inganno</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere; armi semplici</p>
     `
 };
@@ -941,7 +963,7 @@ const descrizioniRazze = {
         <p><b>Velocità:</b> 9 metri per turno.</p>
         <p><b>Scurovisione:</b> Puoi vedere fino a 18 metri in luce debole come se fosse luce viva, e nell'oscurità come se fosse luce debole (in scala di grigi).</p>
         <p><b>Minaccioso (Menacing):</b> Ottieni la competenza nell'abilità Intimidazione.</p>
-        <p><b>Resilienza Sferzata (Relentless Endurance):</b> Quando vieni ridotto a 0 Punti Ferita ma non vieni ucciso all'istante, puoi scegliere di scendere a 1 Punti Ferita anziché a 0. Puoi usare questa capacità una volta per Riposo Lungo.</p>
+        <p><b>Resilienza Sferzata (Relentless Endurance):</b> Quando vieni ridotto a 0 Punti Ferita ma non vieni ucciso all'istante, puoi scegliere di scendere a 1 Punto Ferita anziché a 0. Puoi usare questa capacità una volta per Riposo Lungo.</p>
         <p><b>Attacchi Selvaggi (Savage Attacks):</b> Quando metti a segno un colpo critico con un attacco con arma da mischia, puoi tirare un dado dei danni extra dell'arma e aggiungerlo ai danni extra del critico (es. con un'ascia che fa 1d12, tiri 3d12 invece di 2d12).</p>
         <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e l'Orco.</p>
     `,
@@ -1235,7 +1257,7 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
     const abilitaRazzaFisse = (abilitaRazze[razzaPG] && abilitaRazze[razzaPG].fisse) ? abilitaRazze[razzaPG].fisse : [];
 
     const pgRef = ref(database, 'stanze/' + stanzaIdDaUrl + '/personaggi/' + mioNome);
-    
+
     set(pgRef, {
         nomePG: nomePG,
         descrizione: descrizionePG,
