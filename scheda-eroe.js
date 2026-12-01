@@ -627,6 +627,9 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
 
     get(child(ref(database), 'stanze/' + stanzaId + '/personaggi/' + mioNome)).then((snapshot) => {
         const dati = snapshot.val();
+        if (dati) {
+            impostaProfiloPGAbilita(dati);
+        }
 
         if (!dati) {
             contenuto.innerHTML = '<p style="color: #aaa;">Nessun dato trovato per il tuo personaggio in questa sessione.</p>';
