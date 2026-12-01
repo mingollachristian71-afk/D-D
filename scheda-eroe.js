@@ -2,7 +2,7 @@
 
 import { ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import { calcolaClasseArmatura } from "./ca-classi.js";
-
+import { impostaProfiloPGAbilita } from "./abilita-pg.js";
 export const SOGLIA_XP_LEVEL_UP = 100;
 export const LIVELLO_MASSIMO = 20;
 const LIVELLI_ASI_TALENTO = [4, 8, 12, 16, 19];
