@@ -343,6 +343,7 @@ function renderizzaPannelloASI(livelliPendenti, dati) {
 }
 
 function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati) {
+    impostaProfiloPGAbilita(dati);
     const nomePG = dati.nomePG || mioNome;
     const classe = dati.classe || "Non specificata";
     const razza = dati.razza || "Non specificata";
