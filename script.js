@@ -366,6 +366,13 @@ const NOMI_CARATTERISTICHE = {
 const TUTTE_LE_CARATTERISTICHE = Object.keys(NOMI_CARATTERISTICHE);
 
 const abilitaClassi = {
+    "Artefice": {
+        scelte: 2,
+        lista: [
+            "Arcano", "Storia", "Indagare", "Medicina",
+            "Percezione", "Furtività", "Rapidità di Mano"
+        ]
+    },
     "Barbaro": {
         scelte: 2,
         lista: [
@@ -750,6 +757,15 @@ const variantiRazze = {
 };
 
 const descrizioniClassi = {
+    "Artefice": `
+        <h4>Artefice</h4>
+        <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
+        <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da artefice dopo il 1°</p>
+        <p><b>Competenze nei Tiri Salvezza:</b> Costituzione e Intelligenza</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Arcano, Storia, Indagare, Medicina, Percezione, Furtività e Rapidità di Mano</p>
+        <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi; armi semplici</p>
+        <p><b>Strumenti:</b> Strumenti da ladro, strumenti da artista o un set di strumenti da artigiano a scelta, più uno strumento da artigiano aggiuntivo</p>
+    `,
     "Barbaro": `
         <h4>Barbaro</h4>
         <p><b>Punti Ferita al 1° Livello:</b> 12 + il tuo modificatore di Costituzione</p>
@@ -1273,6 +1289,11 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         statistiche: caratteristiche,
         creato: true
     }).then(() => {
+        impostaProfiloPGAbilita({
+         classe: classePG,
+         razza: razzaPG,
+         varianteRazza: varianteRazzaPG
+     });
         alert("Personaggio salvato con successo!");
         document.getElementById('creazione-personaggio-screen').style.display = 'none';
         document.getElementById('home-screen').style.display = 'block';
