@@ -66,6 +66,7 @@ const TALENTI_GENERALI = [
 ];
 
 const TALENTI_PER_CLASSE = {
+    "Artefice": ["Artigiano Geniale", "Infusione Rapida", "Maestro dei Costrutti", "Mente Analitica"],
     "Barbaro": ["Furia Implacabile", "Istinto Predatorio", "Colpo Brutale", "Pelle d'Acciaio"],
     "Guerriero": ["Maestro d'Armi", "Parata Maestosa", "Tattico da Guerra", "Seconda Wind Tattico"],
     "Paladino": ["Aura di Devozione", "Punizione Divina Potenziata", "Scudo della Fede", "Giuramento Saldo"],
