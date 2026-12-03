@@ -12,6 +12,7 @@ import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
 import { apriSchermataDiagnostica } from './diagnostica.js';
+import { apriSchermataAbilita, impostaProfiloPGAbilita } from './abilita-pg.js';
 
 function estraiIdStanzaDaLink(link = window.location.href) {
     try {
