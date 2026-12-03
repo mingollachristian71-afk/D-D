@@ -2,7 +2,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/fireba
 import { getDatabase, ref, set, get, onValue, update, child } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-analytics.js";
 import { apriSchermataRegole } from './rules.js';
-import { apriSchermataAbilita } from './abilities.js';
 import { apriSchermataEnciclopedia } from './encyclopedia.js';
 import { apriSchermataBestiario } from './bestiario.js';
 import { apriSchermataAppunti, raccogliESalvaAppunti } from './appunti.js';
@@ -181,15 +180,22 @@ function nascondiTutteSchermate() {
 const btnChiudi = document.getElementById('btnChiudiDisclaimer');
 if (btnChiudi) {
     btnChiudi.addEventListener('click', () => {
-        const disclaimer = document.getElementById('disclaimer-screen');
-        if (disclaimer) disclaimer.style.display = 'none';
+        nascondiTutteSchermate();
 
         if (stanzaIdDaUrl) {
             if (mioNome === "Master" || mioNome !== "") {
-                isListening = true;
-                onValue(ref(database, 'stanze/' + stanzaIdDaUrl), (snapshot) => {
-                    aggiornaUIStanza(snapshot.val(), stanzaIdDaUrl);
-                });
+                if (!isListening) {
+                    isListening = true;
+                    onValue(ref(database, 'stanze/' + stanzaIdDaUrl), (snapshot) => {
+                        const val = snapshot.val();
+                        if (val && val.giocatori) {
+                            aggiornaUIStanza(val, stanzaIdDaUrl);
+                        } else {
+                            const homeScr = document.getElementById('home-screen');
+                            if (homeScr) homeScr.style.display = 'block';
+                        }
+                    });
+                }
             } else {
                 const loginScr = document.getElementById('login-giocatore-screen');
                 if (loginScr) loginScr.style.display = 'block';
@@ -204,7 +210,10 @@ if (btnChiudi) {
 if (mioNome === "Master" && stanzaIdDaUrl) {
     isListening = true;
     onValue(ref(database, 'stanze/' + stanzaIdDaUrl), (snapshot) => {
-        aggiornaUIStanza(snapshot.val(), stanzaIdDaUrl);
+        const val = snapshot.val();
+        if (val && val.giocatori) {
+            aggiornaUIStanza(val, stanzaIdDaUrl);
+        }
     });
 }
 
@@ -348,10 +357,10 @@ document.querySelectorAll('#caratteristiche-container .stat').forEach(select => 
 
 const TUTTE_LE_ABILITA = [
     "Acrobazia", "Addestramento Animali", "Arcano", "Atletica",
-    "Furtività", "Indagare", "Inganno", "Intimidazione",
-    "Intrattenere", "Medicina", "Natura", "Percezione",
-    "Persuasione", "Rapidità di Mano", "Religione", "Intuizione",
-    "Sopravvivenza", "Storia"
+    "Falsificare", "Furtività", "Indagare", "Inganno",
+    "Intimidazione", "Intrattenere", "Intuizione", "Medicina",
+    "Natura", "Percezione", "Persuasione", "Rapidità di Mano",
+    "Religione", "Sopravvivenza", "Storia"
 ];
 
 const NOMI_CARATTERISTICHE = {
@@ -1290,10 +1299,10 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         creato: true
     }).then(() => {
         impostaProfiloPGAbilita({
-         classe: classePG,
-         razza: razzaPG,
-         varianteRazza: varianteRazzaPG
-     });
+            classe: classePG,
+            razza: razzaPG,
+            varianteRazza: varianteRazzaPG
+        });
         alert("Personaggio salvato con successo!");
         document.getElementById('creazione-personaggio-screen').style.display = 'none';
         document.getElementById('home-screen').style.display = 'block';
@@ -1302,4 +1311,4 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         alert("Errore durante il salvataggio: " + error.message);
     });
 });
-
+```[cite: 7, 10]
