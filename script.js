@@ -2,6 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/fireba
 import { getDatabase, ref, set, get, onValue, update, child } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-analytics.js";
 import { apriSchermataRegole } from './rules.js';
+import { apriSchermataAbilita } from './abilities.js';
 import { apriSchermataEnciclopedia } from './encyclopedia.js';
 import { apriSchermataBestiario } from './bestiario.js';
 import { apriSchermataAppunti, raccogliESalvaAppunti } from './appunti.js';
@@ -11,7 +12,6 @@ import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
 import { apriSchermataDiagnostica } from './diagnostica.js';
-import { apriSchermataAbilita, impostaProfiloPGAbilita } from './abilita-pg.js';
 
 function estraiIdStanzaDaLink(link = window.location.href) {
     try {
@@ -1298,11 +1298,6 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         statistiche: caratteristiche,
         creato: true
     }).then(() => {
-        impostaProfiloPGAbilita({
-            classe: classePG,
-            razza: razzaPG,
-            varianteRazza: varianteRazzaPG
-        });
         alert("Personaggio salvato con successo!");
         document.getElementById('creazione-personaggio-screen').style.display = 'none';
         document.getElementById('home-screen').style.display = 'block';
