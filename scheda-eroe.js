@@ -2,7 +2,6 @@
 
 import { ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import { calcolaClasseArmatura } from "./ca-classi.js";
-import { impostaProfiloPGAbilita } from "./abilita-pg.js";
 export const SOGLIA_XP_LEVEL_UP = 100;
 export const LIVELLO_MASSIMO = 20;
 const LIVELLI_ASI_TALENTO = [4, 8, 12, 16, 19];
@@ -345,7 +344,6 @@ function renderizzaPannelloASI(livelliPendenti, dati) {
 }
 
 function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati) {
-    impostaProfiloPGAbilita(dati);
     const nomePG = dati.nomePG || mioNome;
     const classe = dati.classe || "Non specificata";
     const razza = dati.razza || "Non specificata";
@@ -629,10 +627,6 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
 
     get(child(ref(database), 'stanze/' + stanzaId + '/personaggi/' + mioNome)).then((snapshot) => {
         const dati = snapshot.val();
-        if (dati) {
-            impostaProfiloPGAbilita(dati);
-        }
-
         if (!dati) {
             contenuto.innerHTML = '<p style="color: #aaa;">Nessun dato trovato per il tuo personaggio in questa sessione.</p>';
             return;
