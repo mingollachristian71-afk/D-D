@@ -39,6 +39,7 @@ const ELENCO_ABILITA_STANDARD = [
 ];
 
 const REGOLE_PF_CLASSI = {
+    "Artefice": { base1: 8, perLivello: 5 },
     "Barbaro": { base1: 12, perLivello: 7 },
     "Guerriero": { base1: 10, perLivello: 6 },
     "Paladino": { base1: 10, perLivello: 6 },
