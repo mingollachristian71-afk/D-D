@@ -1,21 +1,26 @@
 // abilities.js - Gestisce la schermata delle abilità con struttura a zone per classe, tag e filtri Classe/Razza
 
 const databaseAbilita = [
-    // --- ABILITÀ DEL BARBARO ---
-    { nome: "Furia", tipo: "Barbaro", categoria: "classe", livello: 1, tag: ["Combattimento", "Difesa", "Lv. 1"], descrizione: "Entra in una furia feroce: ottieni resistenza ai danni taglienti, contundenti e penetranti, vantaggio alle prove di Forza e bonus ai danni in mischia." },
-    { nome: "Difesa Senza Armatura", tipo: "Barbaro", categoria: "classe", livello: 1, tag: ["CA", "Difesa", "Lv. 1"], descrizione: "Quando non indossi armature, la tua CA è 10 + modificatore di Destrezza + modificatore di Costituzione (puoi usare uno scudo)." },
-    { nome: "Attacco Irruento", tipo: "Barbaro", categoria: "classe", livello: 2, tag: ["Attacco", "Forza", "Lv. 2"], descrizione: "Ottieni vantaggio ai tiri per colpire in mischia basati su Forza nel tuo turno, ma i tiri contro di te hanno vantaggio." },
-    { nome: "Pericolo Scampato", tipo: "Barbaro", categoria: "classe", livello: 2, tag: ["Tiri Salvezza", "Destrezza", "Lv. 2"], descrizione: "Ottieni vantaggio ai tiri salvezza di Destrezza contro effetti che puoi vedere (se non sei accecato, stordito o assordato)." },
-    { nome: "Cammino Primitivo", tipo: "Barbaro", categoria: "classe", livello: 3, tag: ["Sottoclasse", "Furia", "Lv. 3"], descrizione: "Scegli una sottoclasse (es. Berserker o Totem Guerriero) che plasma la natura della tua furia." },
-    { nome: "Incremento Caratteristica (Barbaro)", tipo: "Barbaro", categoria: "classe", livello: 4, tag: ["ASI", "Talento", "Lv. 4-19"], descrizione: "Aumenta i punteggi di caratteristica o ottieni un talento (ai livelli 4, 8, 12, 16 e 19)." },
-    { nome: "Attacco Extra", tipo: "Barbaro", categoria: "classe", livello: 5, tag: ["Attacco", "Azione", "Lv. 5"], descrizione: "Puoi attaccare due volte, anziché una, quando effettui l'azione di Attacco nel tuo turno." },
-    { nome: "Movimento Veloce", tipo: "Barbaro", categoria: "classe", livello: 5, tag: ["Velocità", "Mobilità", "Lv. 5"], descrizione: "La tua velocità di movimento aumenta di 3 metri quando non indossi un'armatura pesante." },
-    { nome: "Istinto Ferale", tipo: "Barbaro", categoria: "classe", livello: 7, tag: ["Iniziativa", "Furia", "Lv. 7"], descrizione: "Ottieni vantaggio ai tiri di Iniziativa e puoi agire nel primo turno anche se sorpreso, purché entri in furia." },
-    { nome: "Critico Brutale", tipo: "Barbaro", categoria: "classe", livello: 9, tag: ["Critico", "Danni", "Lv. 9"], descrizione: "Aggiungi dadi extra per i danni dell'arma quando metti a segno un colpo critico in mischia (da 1 a 3 dadi in base al livello)." },
-    { nome: "Irremovibile", tipo: "Barbaro", categoria: "classe", livello: 11, tag: ["Sopravvivenza", "Costituzione", "Lv. 11"], descrizione: "Se scendi a 0 PF in furia puoi superare un TS di Costituzione per scendere a 1 PF anziché cadere privo di sensi." },
-    { nome: "Furia Persistente", tipo: "Barbaro", categoria: "classe", livello: 15, tag: ["Furia", "Durata", "Lv. 15"], descrizione: "La tua furia termina solo se cadi privo di sensi o se decidi tu stesso di interromperla." },
-    { nome: "Potenza Vigorosa", tipo: "Barbaro", categoria: "classe", livello: 18, tag: ["Forza", "Prove", "Lv. 18"], descrizione: "Se il totale di una tua prova di Forza è inferiore al tuo punteggio di Forza, puoi usare quel punteggio." },
-    { nome: "Campione Primordiale", tipo: "Barbaro", categoria: "classe", livello: 20, tag: ["Forza", "Costituzione", "Lv. 20"], descrizione: "I tuoi punteggi di Forza e Costituzione aumentano di 4 e il loro limite massimo passa da 20 a 24." },
+    // --- ABILITÀ DEL BARBARO (LIVELLI 1–20 + SOTTOCLASSI) ---
+    { nome: "Ira (Rage)", tipo: "Barbaro", categoria: "classe", livello: 1, tag: ["Ira", "Forza", "Difesa", "Lv. 1"], descrizione: "Azione Bonus: vantaggio prove/TS su Forza, +2 danni in mischia con Forza (+3 al Lv. 9, +4 al Lv. 16), resistenza a contundenti/perforanti/taglienti. Dura 1 min (10 round); termina se non attacchi o subisci danni dal turno precedente (salvo Ira Persistente al Lv. 15). Usi: 2 al Lv. 1, 3 al Lv. 3, 4 al Lv. 6, 5 al Lv. 12, 6 al Lv. 17, infiniti al Lv. 20." },
+    { nome: "Difesa Senza Armatura", tipo: "Barbaro", categoria: "classe", livello: 1, tag: ["CA", "Difesa", "Lv. 1"], descrizione: "CA = 10 + Mod. Destrezza + Mod. Costituzione (scudo consentito). Non funziona se indossi armature (leggera, media o pesante)." },
+    { nome: "Competenza nelle Abilità", tipo: "Barbaro", categoria: "classe", livello: 1, tag: ["Competenza", "Abilità", "Lv. 1"], descrizione: "Scegli 2 abilità dalla lista di classe e aggiungi il Bonus di Competenza (+2 al Lv. 1, fino a +6 al Lv. 17)." },
+    { nome: "Attacco Irruento", tipo: "Barbaro", categoria: "classe", livello: 2, tag: ["Attacco", "Forza", "Lv. 2"], descrizione: "Dichiari prima del primo attacco del turno (nessun costo): vantaggio su attacchi in mischia con Forza nel turno, ma chi ti attacca ha vantaggio fino all'inizio del tuo prossimo turno." },
+    { nome: "Percezione del Pericolo", tipo: "Barbaro", categoria: "classe", livello: 2, tag: ["Tiri Salvezza", "Destrezza", "Lv. 2"], descrizione: "Vantaggio nei TS su Destrezza contro effetti/minacce visibili (trappole, soffii, incantesimi). Non funziona se Accecato, Assordato o Incapacitato." },
+    { nome: "Scelta del Cammino Primordiale", tipo: "Barbaro", categoria: "classe", livello: 3, tag: ["Sottoclasse", "Lv. 3"], descrizione: "Scegli 1 dei 9 Cammini Primordiali e ottieni il privilegio di 3° livello (scala ai Lv. 6, 10 e 14)." },
+    { nome: "Conoscenza Primordiale (Opzione Tasha)", tipo: "Barbaro", categoria: "classe", livello: 3, tag: ["Abilità", "Forza", "Lv. 3"], descrizione: "1 abilità extra dalla lista di classe; in Ira puoi usare il Mod. Forza per Atletica, Intimidire, Percezione, Sopravvivenza o Addestrare Animali (Natura resta legata all'Intelligenza)." },
+    { nome: "Incremento dei Punteggi di Caratteristica / Talento (Barbaro)", tipo: "Barbaro", categoria: "classe", livello: 4, tag: ["ASI", "Talento", "Lv. 4-19"], descrizione: "Ai Lv. 4, 8, 12, 16 e 19 scegli: +2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento (limite naturale 20 salvo Campione Primordiale)." },
+    { nome: "Attacco Extra", tipo: "Barbaro", categoria: "classe", livello: 5, tag: ["Attacco", "Azione", "Lv. 5"], descrizione: "Con l'azione di Attacco effettui 2 attacchi anziché 1 (non vale per Azione Bonus o Reazione)." },
+    { nome: "Movimento Veloce", tipo: "Barbaro", categoria: "classe", livello: 5, tag: ["Velocità", "Mobilità", "Lv. 5"], descrizione: "Velocità di movimento +3 m (non funziona in armatura pesante)." },
+    { nome: "Incremento Usi di Ira (Lv. 6)", tipo: "Barbaro", categoria: "classe", livello: 6, tag: ["Ira", "Usi", "Lv. 6"], descrizione: "Usi dell'Ira per Riposo Lungo da 3 a 4 (più eventuale privilegio di 6° livello del Cammino)." },
+    { nome: "Istinto Ferino", tipo: "Barbaro", categoria: "classe", livello: 7, tag: ["Iniziativa", "Ira", "Lv. 7"], descrizione: "Vantaggio all'Iniziativa; se Sorpreso puoi agire normalmente nel 1° turno entrando in Ira come prima azione (se non Incapacitato)." },
+    { nome: "Balzo Istintivo (Opzione Tasha)", tipo: "Barbaro", categoria: "classe", livello: 7, tag: ["Mobilità", "Ira", "Lv. 7"], descrizione: "Quando entri in Ira con Azione Bonus, puoi muoverti fino a metà della tua velocità come parte della stessa Azione Bonus." },
+    { nome: "Critico Brutale", tipo: "Barbaro", categoria: "classe", livello: 9, tag: ["Critico", "Danni", "Lv. 9-17"], descrizione: "Su Colpo Critico in mischia aggiungi +1 dado base dell'arma al Lv. 9, +2 dadi al Lv. 13, +3 dadi al Lv. 17 (1 singolo dado base per volta, es. 1d12 o 1d6)." },
+    { nome: "Incremento Usi di Ira (Lv. 12)", tipo: "Barbaro", categoria: "classe", livello: 12, tag: ["Ira", "Usi", "Lv. 12"], descrizione: "Usi dell'Ira per Riposo Lungo da 4 a 5 (più ASI/Talento di 12° livello)." },
+    { nome: "Privilegio di Sottoclasse (14° Livello)", tipo: "Barbaro", categoria: "classe", livello: 14, tag: ["Sottoclasse", "Lv. 14"], descrizione: "Sblocchi il privilegio avanzato di 14° livello del tuo Cammino Primordiale." },
+    { nome: "Ira Persistente", tipo: "Barbaro", categoria: "classe", livello: 15, tag: ["Ira", "Durata", "Lv. 15"], descrizione: "L'Ira dura per tutti i 10 round (1 min) senza bisogno di attaccare o subire danni; termina solo se svieni/scendi a 0 PF o la interrompi volontariamente." },
+    { nome: "Potenza Indomabile", tipo: "Barbaro", categoria: "classe", livello: 18, tag: ["Forza", "Prove", "Lv. 18"], descrizione: "Se il totale di una prova di Forza (dado + modificatori) è inferiore al tuo punteggio di Forza, lo sostituisci con il valore del punteggio di Forza." },
+    { nome: "Campione Primordiale", tipo: "Barbaro", categoria: "classe", livello: 20, tag: ["Forza", "Costituzione", "Lv. 20"], descrizione: "FOR e COS +4 e limite massimo portato da 20 a 24 (+2 mod., +2 colpire/danni mischia FOR, +2 CA senza armatura, +40 PF massimi immediati) e usi dell'Ira illimitati." },
 
     // --- ABILITÀ, INCANTESIMI E INFUSIONI DELL'ARTEFICE ---
     { nome: "Magia degli Strumenti", tipo: "Artefice", categoria: "classe", livello: 1, tag: ["Intelligenza", "Strumenti", "Lv. 1"], descrizione: "Con 1 Azione e strumenti da artigiano in cui sei competente (senza costi di materiali aggiuntivi), incanta fino a un numero di oggetti minuscoli non magici pari al Mod. Intelligenza (durata 8 ore o fino a disattivazione; max oggetti attivi simultanei pari a Mod. INT, min. 1) per emettere luce, suoni registrati, odori/rumori o messaggi visivi/scritti." },
@@ -119,27 +124,75 @@ const progressioneArteficeCompleta = [
     ]}
 ];
 
-const progressioneBarbaroEsempio = [
-    { livello: 1, nota: "Furia, Difesa Senza Armatura" },
-    { livello: 2, nota: "Attacco Irruento, Pericolo Scampato" },
-    { livello: 3, nota: "Cammino Primitivo (Sottoclasse: Berserker, Totem Guerriero, ecc.)" },
-    { livello: 4, nota: "Incremento Caratteristica / Talento" },
-    { livello: 5, nota: "Attacco Extra, Movimento Veloce" },
-    { livello: 6, nota: "Privilegio di Sottoclasse (6° Livello)" },
-    { livello: 7, nota: "Istinto Ferale" },
-    { livello: 8, nota: "Incremento Caratteristica / Talento" },
-    { livello: 9, nota: "Critico Brutale (1 dado extra)" },
-    { livello: 10, nota: "Privilegio di Sottoclasse (10° Livello)" },
-    { livello: 11, nota: "Irremovibile" },
-    { livello: 12, nota: "Incremento Caratteristica / Talento" },
-    { livello: 13, nota: "Critico Brutale (2 dadi extra)" },
-    { livello: 14, nota: "Privilegio di Sottoclasse (14° Livello)" },
-    { livello: 15, nota: "Furia Persistente" },
-    { livello: 16, nota: "Incremento Caratteristica / Talento" },
-    { livello: 17, nota: "Critico Brutale (3 dadi extra)" },
-    { livello: 18, nota: "Potenza Vigorosa" },
-    { livello: 19, nota: "Incremento Caratteristica / Talento" },
-    { livello: 20, nota: "Campione Primordiale (+4 FOR e COS, max 24)" }
+const progressioneBarbaroCompleta = [
+    { livello: 1, ira: "2 usi (+2 danni)", privilegi: [
+        { titolo: "Ira (Rage)", testo: "Azione Bonus: vantaggio prove/TS su Forza, +2 danni in mischia con Forza (1 volta per colpo), resistenza a contundenti/perforanti/taglienti. Dura 1 min (10 round); termina se non attacchi o subisci danni dal turno precedente, o con Azione Bonus. Niente incantesimi/concentrazione o armatura pesante. 2 usi (Riposo Lungo)." },
+        { titolo: "Difesa Senza Armatura", testo: "CA = 10 + Mod. Destrezza + Mod. Costituzione (scudo consentito). Non funziona con alcuna armatura." },
+        { titolo: "Competenza nelle Abilità", testo: "Scegli 2 abilità dalla lista di classe e aggiungi il Bonus di Competenza (+2 al Lv. 1, fino a +6 al Lv. 17)." }
+    ]},
+    { livello: 2, ira: "2 usi (+2 danni)", privilegi: [
+        { titolo: "Attacco Irruento", testo: "Prima del primo attacco del turno (nessun costo): vantaggio su attacchi in mischia con Forza nel turno; chi ti attacca ha vantaggio fino all'inizio del tuo prossimo turno." },
+        { titolo: "Percezione del Pericolo", testo: "Vantaggio nei TS su Destrezza contro effetti visibili (trappole, soffii, incantesimi). Non funziona se Accecato, Assordato o Incapacitato." }
+    ]},
+    { livello: 3, ira: "3 usi (+2 danni)", privilegi: [
+        { titolo: "Scelta del Cammino Primordiale (Sottoclasse)", testo: "Scegli 1 dei 9 cammini e ottieni il privilegio base di 3° livello (scala ai Lv. 6, 10 e 14)." },
+        { titolo: "Conoscenza Primordiale (Opzione Tasha)", testo: "1 abilità extra dalla lista di classe; in Ira puoi usare il Mod. Forza per Atletica, Intimidire, Percezione, Sopravvivenza o Addestrare Animali (Natura resta legata all'Intelligenza)." }
+    ]},
+    { livello: 4, ira: "3 usi (+2 danni)", privilegi: [
+        { titolo: "Incremento dei Punteggi di Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento (limite naturale 20)." }
+    ]},
+    { livello: 5, ira: "3 usi (+2 danni)", privilegi: [
+        { titolo: "Attacco Extra", testo: "Con l'azione di Attacco effettui 2 attacchi anziché 1 (non vale per Azione Bonus o Reazione)." },
+        { titolo: "Movimento Veloce", testo: "Velocità di movimento +3 m (non funziona in armatura pesante)." }
+    ]},
+    { livello: 6, ira: "4 usi (+2 danni)", privilegi: [
+        { titolo: "Incremento Usi di Ira", testo: "Usi dell'Ira per Riposo Lungo da 3 a 4 (più eventuale privilegio di 6° livello del Cammino)." }
+    ]},
+    { livello: 7, ira: "4 usi (+2 danni)", privilegi: [
+        { titolo: "Istinto Ferino", testo: "Vantaggio all'Iniziativa; se Sorpreso puoi agire normalmente nel 1° turno entrando in Ira come prima azione (se non Incapacitato)." },
+        { titolo: "Balzo Istintivo (Opzione Tasha)", testo: "Quando entri in Ira con Azione Bonus, puoi muoverti fino a metà della tua velocità come parte della stessa Azione Bonus." }
+    ]},
+    { livello: 8, ira: "4 usi (+2 danni)", privilegi: [
+        { titolo: "Incremento dei Punteggi di Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento." }
+    ]},
+    { livello: 9, ira: "4 usi (+3 danni)", privilegi: [
+        { titolo: "Critico Brutale (1 dado extra)", testo: "Su Colpo Critico in mischia aggiungi 1 singolo dado extra del dado base dell'arma usata (es. +1d12 su 1d12, +1d6 su 2d6)." }
+    ]},
+    { livello: 10, ira: "4 usi (+3 danni)", privilegi: [
+        { titolo: "Privilegio di Sottoclasse (10° Livello)", testo: "Avanzamento/privilegio del Cammino Primordiale scelto (dove previsto)." }
+    ]},
+    { livello: 11, ira: "4 usi (+3 danni)", privilegi: [
+        { titolo: "Avanzamento di Classe", testo: "Bonus di competenza e progressione verso il 12° livello." }
+    ]},
+    { livello: 12, ira: "5 usi (+3 danni)", privilegi: [
+        { titolo: "Incremento Usi di Ira", testo: "Usi dell'Ira per Riposo Lungo da 4 a 5." },
+        { titolo: "Incremento dei Punteggi di Caratteristica / Talento", testo: "Stessa scelta dei livelli 4/8/16/19." }
+    ]},
+    { livello: 13, ira: "5 usi (+3 danni)", privilegi: [
+        { titolo: "Critico Brutale (2 dadi extra)", testo: "Su Colpo Critico in mischia aggiungi 2 dadi extra del dado base dell'arma usata." }
+    ]},
+    { livello: 14, ira: "5 usi (+3 danni)", privilegi: [
+        { titolo: "Privilegio di Sottoclasse (14° Livello)", testo: "Sblocchi il privilegio avanzato di 14° livello del tuo Cammino Primordiale." }
+    ]},
+    { livello: 15, ira: "5 usi (+3 danni)", privilegi: [
+        { titolo: "Ira Persistente", testo: "L'Ira dura per tutti i 10 round (1 min) senza bisogno di attaccare o subire danni; termina solo se svieni/scendi a 0 PF o la interrompi volontariamente." }
+    ]},
+    { livello: 16, ira: "5 usi (+4 danni)", privilegi: [
+        { titolo: "Incremento dei Punteggi di Caratteristica / Talento", testo: "Stessa scelta dei livelli 4/8/12/19 (e bonus danni Ira a +4)." }
+    ]},
+    { livello: 17, ira: "6 usi (+4 danni)", privilegi: [
+        { titolo: "Incremento Usi di Ira", testo: "Usi dell'Ira per Riposo Lungo da 5 a 6." },
+        { titolo: "Critico Brutale (3 dadi extra)", testo: "Su Colpo Critico in mischia aggiungi 3 dadi extra del dado base dell'arma usata." }
+    ]},
+    { livello: 18, ira: "6 usi (+4 danni)", privilegi: [
+        { titolo: "Potenza Indomabile", testo: "Se il totale di una prova di Forza (dado + modificatori) è inferiore al tuo punteggio di Forza, lo sostituisci con il valore del tuo punteggio di Forza." }
+    ]},
+    { livello: 19, ira: "6 usi (+4 danni)", privilegi: [
+        { titolo: "Incremento dei Punteggi di Caratteristica / Talento", testo: "Stessa scelta dei livelli 4/8/12/16." }
+    ]},
+    { livello: 20, ira: "Infiniti (+4 danni)", privilegi: [
+        { titolo: "Campione Primordiale", testo: "FOR e COS +4 e limite massimo portato da 20 a 24 (+2 mod., +2 colpire/danni mischia FOR, +2 CA senza armatura, +40 PF massimi immediati). Usi dell'Ira illimitati." }
+    ]}
 ];
 
 const zonaTrucchettiArteficeHtml = `
@@ -257,6 +310,85 @@ const zonaSottoclassiEVantaggiArteficeHtml = `
     </div>
 `;
 
+const zonaSottoclassiEVantaggiBarbaroHtml = `
+    <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.45;">
+        <b style="color: #ff7675; font-size: 13px;">Vantaggi & Regole Chiave del Barbaro</b>
+        <ul style="margin: 5px 0 0 18px; padding: 0;">
+            <li><b>Ira (Lv. 1+):</b> Azione Bonus; vantaggio prove/TS su Forza, +2 danni in mischia con Forza (+3 al Lv. 9, +4 al Lv. 16, 1 volta per colpo), resistenza a contundenti/perforanti/taglienti. Dura 1 min (10 round); termina se non attacchi o subisci danni dal turno precedente (salvo <i>Ira Persistente</i> al Lv. 15). Niente incantesimi/concentrazione o armatura pesante.</li>
+            <li><b>Difesa Senza Armatura (Lv. 1):</b> CA = 10 + Mod. Destrezza + Mod. Costituzione (scudo ammesso; nessuna armatura).</li>
+            <li><b>Attacco Irruento (Lv. 2):</b> Vantaggio su attacchi in mischia con Forza nel turno; i nemici hanno vantaggio contro di te fino all'inizio del tuo prossimo turno.</li>
+            <li><b>Percezione del Pericolo (Lv. 2):</b> Vantaggio nei TS su Destrezza contro minacce visibili (non attivo se Accecato, Assordato o Incapacitato).</li>
+            <li><b>Conoscenza Primordiale (Lv. 3, Tasha) & Balzo Istintivo (Lv. 7, Tasha):</b> 1 abilità extra e Mod. Forza su Atletica, Intimidire, Percezione, Sopravvivenza o Addestrare Animali in Ira; ingresso in Ira con Azione Bonus consente movimento fino a metà velocità.</li>
+            <li><b>Istinto Ferino (Lv. 7), Critico Brutale (Lv. 9/13/17), Ira Persistente (Lv. 15), Potenza Indomabile (Lv. 18) & Campione Primordiale (Lv. 20):</b> Vantaggio Iniziativa e azione in sorpresa entrando in Ira; +1/+2/+3 dadi base arma sui critici in mischia; durata piena 10 round; sostituzione prove Forza col punteggio Forza; al Lv. 20 FOR/COS +4 (max 24, +2 mod., +2 colpire/danni mischia FOR, +2 CA base, +40 PF max) e Ire infinite.</li>
+        </ul>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.4;">
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #ff7675;">1. Cammino del Berserker</h5>
+            <p style="margin: 0 0 5px 0;"><b>Frenesia (Lv. 3):</b> In Ira puoi fare 1 attacco in mischia con arma come Azione Bonus in ogni turno successivo a quello di attivazione. A fine Ira subisci 1 livello di affaticamento (rimosso con Riposo Lungo).</p>
+            <p style="margin: 0 0 5px 0;"><b>Ira Sconsiderata / Senza Paura (Lv. 6):</b> Durante l'Ira sei immune ad Affascinato e Spaventato (gli stati preesistenti vengono sospesi per la durata dell'Ira e riprendono se l'Ira finisce prima della loro scadenza).</p>
+            <p style="margin: 0;"><b>Ritorsione (Lv. 14):</b> Quando subisci danni da una creatura entro 1,5 m, puoi usare la Reazione (1 volta/round) per fare 1 attacco in mischia con arma contro di lei.</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #ff9900;">2. Cammino del Guerriero Totemico</h5>
+            <p style="margin: 0 0 5px 0;"><b>Totem Spirituale (Lv. 3):</b> Animale totemico con bonus in Ira (es. <i>Orso</i>: resistenza a tutti i danni tranne psichici; inoltre <i>Aquila</i>, <i>Lupo</i>, <i>Alce</i> o <i>Tigre</i>).</p>
+            <p style="margin: 0 0 5px 0;"><b>Aspetto della Bestia (Lv. 6 — 1 opzione permanente):</b> <i>Orso:</i> x2 capacità di carico + vantaggio prove Forza per spingere/sollevare/tirare/spezzare; <i>Aquila:</i> vista nitida fino a 1 km, niente svantaggio Percezione visiva in penombra; <i>Lupo:</i> tracciamento a passo veloce e Furtività a velocità normale; <i>Alce:</i> x2 velocità di viaggio a piedi del gruppo (se cosciente/non incapacitato); <i>Tigre:</i> competenza in 2 tra Atletica, Acrobazia, Furtività e Sopravvivenza.</p>
+            <p style="margin: 0;"><b>Sintonia Totemica (Lv. 14 — in Ira, 1 opzione):</b> <i>Orso:</i> svantaggio ai nemici entro 1,5 m verso bersagli diversi da te (o altro barbaro con il privilegio); <i>Aquila:</i> velocità di volo pari a quella a piedi (cadi se termini il turno in aria senza appoggio); <i>Lupo:</i> con colpo in mischia su Grande o inferiore, Azione Bonus per farla cadere A Terra; <i>Alce:</i> almeno 6 m in linea retta prima di colpire + Azione Bonus per travolgere (TS Forza, 1d12 + Mod. FOR contundenti e A Terra se fallisce); <i>Tigre:</i> almeno 6 m in linea retta prima di un attacco in mischia per 1 attacco in mischia extra come Azione Bonus.</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #66ccff;">3. Cammino del Guardiano Ancestrale</h5>
+            <p style="margin: 0 0 5px 0;"><b>Protettori Ancestrali (Lv. 3):</b> In Ira, il primo bersaglio colpito nel turno ha svantaggio contro bersagli diversi da te fino all'inizio del tuo prossimo turno, e i bersagli diversi da te hanno resistenza ai danni di quel nemico.</p>
+            <p style="margin: 0 0 5px 0;"><b>Scudo Spirituale (Lv. 6):</b> In Ira, quando un alleato visibile entro 9 m subisce danni, con Reazione riduci quei danni di 2d6 (non su te stesso).</p>
+            <p style="margin: 0;"><b>Antenati Vendicativi (Lv. 14):</b> Quando usi <i>Scudo Spirituale</i> con Reazione, l'attaccante subisce danni da forza pari ai danni prevenuti.</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #7bed9f;">4. Cammino dell'Araldo delle Tempeste</h5>
+            <p style="margin: 0 0 5px 0;"><b>Aura della Tempesta (Lv. 3):</b> In Ira emani un'aura di 3 m legata all'ambiente (es. <i>Tundra</i>: all'attivazione o come Azione Bonus nei turni successivi, 2 danni da freddo a creatura scelta nell'aura al Lv. 3, scalando ai livelli superiori).</p>
+            <p style="margin: 0 0 5px 0;"><b>Anima della Tempesta (Lv. 6 — 1 ambiente permanente, anche fuori dall'Ira):</b> <i>Deserto:</i> resistenza fuoco + 1 Azione per incendiare un oggetto non indossato/trasportato toccato; <i>Mare:</i> resistenza fulmine + respirare sott'acqua e velocità nuoto 9 m; <i>Tundra:</i> resistenza freddo + 1 Azione per congelare un cubo d'acqua non occupato di 1,5 m per 1 ora.</p>
+            <p style="margin: 0;"><b>Rabbia della Tempesta (Lv. 14 — in Ira):</b> <i>Deserto:</i> colpito in mischia entro 1,5 m, con Reazione TS Destrezza (CD 8 + Comp. + Mod. COS) o danni da fuoco pari a metà livello Barbaro (es. 7 al Lv. 14); <i>Mare:</i> colpo in mischia nel turno, con Reazione TS Forza o bersaglio A Terra; <i>Tundra:</i> attivando/usando l'Aura (Azione Bonus), 1 creatura entro 3 m con TS Forza fallito ha velocità 0 fino all'inizio del tuo prossimo turno.</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #ffcc00;">5. Cammino dello Zelota</h5>
+            <p style="margin: 0 0 5px 0;"><b>Furia Divina (Lv. 3):</b> In Ira, il primo bersaglio colpito nel turno con un'arma subisce 1d6 + metà livello Barbaro danni extra (radianti o necrotici, scelti alla creazione).</p>
+            <p style="margin: 0 0 5px 0;"><b>Focalizzazione Fanatica (Lv. 6):</b> Se fallisci un TS in Ira, puoi ritirare il d20 e usare il secondo risultato (1 volta per Ira; si ricarica uscendo e rientrando in Ira).</p>
+            <p style="margin: 0;"><b>Rabbia Oltre la Morte (Lv. 14):</b> Scendere a 0 PF in Ira non ti fa svenire né ti rende Incapacitato (fallimenti ai TS morte restano se subisci danni a 0 PF). Muori solo se sei ancora a 0 PF quando termina l'Ira (se ricevi almeno 1 PF di cura prima, sopravvivi).</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #c586c0;">6. Cammino della Magia Selvaggia</h5>
+            <p style="margin: 0 0 5px 0;"><b>Aumento Selvaggio / Ira Instabile (Lv. 3):</b> Entrando in Ira tiri 1d8 (e con <i>Ira Instabile</i> — 1 Azione, usi = Bonus Competenza per Riposo Lungo — puoi attivare/cambiare effetto): 1) esplosione luminosa (danni radianti in 1,5 m, TS Costituzione); 2) teletrasporto fino a 9 m con Azione Bonus; 3) aura che infligge danni/cura a fine turno; 4) arma luminosa (danni forza, proprietà Leggera/Lancio 6/18 m); 5) proiezione protettiva (danni forza a chi ti colpisce); 6) ostacolo/tentacoli arcani in 3 m (terreno difficile); 7) impulso/dardo magico a distanza; 8) resistenza casuale o scintilla arcana. Dura per l'Ira (o per quanto indicato dall'effetto).</p>
+            <p style="margin: 0 0 5px 0;"><b>Infusione Magica (Lv. 6):</b> Con 1 Azione tocchi te o una creatura (usi = Bonus Competenza per Riposo Lungo): <i>Opzione A:</i> +1d3 a prove di caratteristica e tiri per colpire per 10 min; <i>Opzione B:</i> recupera 1 slot incantesimo speso di livello pari a 1d3.</p>
+            <p style="margin: 0;"><b>Aumento Controllato (Lv. 14):</b> Sulla tabella tiri 2d8 e scegli quale risultato applicare; se i due dadi mostrano lo stesso numero, scegli qualsiasi effetto da 1 a 8.</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #569cd6;">7. Cammino della Bestia</h5>
+            <p style="margin: 0 0 5px 0;"><b>Forma Bestiale (Lv. 3):</b> Entrando in Ira manifesti un'arma naturale (mischia con Forza, dura per l'Ira): <i>Morso</i> (1d8 perforanti + recuperi PF = Mod. COS se sotto metà PF, 1/turno), <i>Artigli</i> (1d6 taglienti + 1 attacco extra con Artiglio nella stessa azione, 1/turno) o <i>Coda</i> (1d8 perforanti, portata 3 m + Reazione +1d8 CA contro un colpo che ti colpisce).</p>
+            <p style="margin: 0 0 5px 0;"><b>Anima Bestiale (Lv. 6):</b> Armi naturali magiche; a Riposo Breve o Lungo scegli 1 adattamento: nuoto pari a velocità + respirazione sott'acqua, scalata pari a velocità + pareti/soffitti senza prove, oppure salto con prova Atletica sommata in metri alla distanza.</p>
+            <p style="margin: 0;"><b>Richiamo della Caccia (Lv. 14):</b> Entrando in Ira scegli fino a Mod. COS alleati (min. 1) entro 9 m (usi = Bonus Competenza per Riposo Lungo): +10 PF temp. e +1d6 danni extra 1/turno finché hanno quei PF temp.; ottieni +5 PF temp. immediati per ogni alleato che accetta.</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #dcdcaa;">8. Cammino del Gigante</h5>
+            <p style="margin: 0 0 5px 0;"><b>Miglioramento della Stazza (Lv. 3):</b> Entrando in Ira (se c'è spazio) taglia Grande, portata attacchi in mischia +1,5 m e puoi lanciare creature Piccole o Medie: tiro per colpire a distanza con Forza (o TS su Forza contro CD 8 + Comp. + Mod. FOR), gittata fino a 9 m, infligge 1d6 + Mod. FOR danni contundenti e lascia il bersaglio Prono se colpito/fallisce.</p>
+            <p style="margin: 0 0 5px 0;"><b>Elemento Elementale (Lv. 6):</b> Entrando in Ira o con Azione Bonus in Ira, infondi l'arma con Acido, Freddo, Fuoco, Fulmine o Tuono: +1d6 danni extra del tipo scelto e Lancio (6/18 m) con ritorno immediato in mano dopo un attacco a distanza.</p>
+            <p style="margin: 0;"><b>Colosso Infuriato (Lv. 14):</b> In Ira (se c'è spazio): taglia Enorme, portata attacchi +3 m totali, danno extra di <i>Elemento Elementale</i> a 2d6 e lancio di creature fino alla taglia Grande (fino a 18 m, 2d6 + Mod. FOR danni contundenti e Prono).</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #f44747;">9. Cammino del Nano da Mischia / Maglio (Battlerager)</h5>
+            <p style="margin: 0 0 5px 0;"><b>Armatura Chiodata (Lv. 3):</b> Ottieni/indossi un'armatura media chiodata speciale; in Ira con l'azione di Attacco puoi fare 1 attacco in mischia con le punte dell'armatura come Azione Bonus (1d4 + Mod. FOR perforanti, con Forza per colpire e danni).</p>
+            <p style="margin: 0 0 5px 0;"><b>Abbandono Sconsiderato (Lv. 6):</b> Usando <i>Attacco Irruento</i> in Ira ottieni PF temporanei pari a Mod. Costituzione (min. 1), che svaniscono al termine dell'Ira.</p>
+            <p style="margin: 0;"><b>Ritorsione Chiodata (Lv. 14):</b> Indossando l'armatura chiodata in Ira, se una creatura entro 1,5 m ti colpisce in mischia subisce 3 danni perforanti fissi.</p>
+        </div>
+    </div>
+`;
+
 export function apriSchermataAbilita(isMaster) {
     let modalAbilita = document.getElementById('modal-abilita');
 
@@ -288,9 +420,17 @@ export function apriSchermataAbilita(isMaster) {
         </div>
     `).join('');
 
-    const progressioneBarbaroHtml = progressioneBarbaroEsempio.map(step => `
-        <div style="background: #252525; border: 1px solid #3d3d3d; border-radius: 5px; padding: 8px 10px; font-size: 12px;">
-            <strong style="color: #ff7675;">Lv. ${step.livello}:</strong> <span>${step.nota}</span>
+    const progressioneBarbaroHtml = progressioneBarbaroCompleta.map(step => `
+        <div class="blocco-livello-barbaro" style="background: #252525; border: 1px solid #444; border-left: 4px solid #ff7675; border-radius: 6px; padding: 10px 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <strong style="color: #ff7675; font-size: 14px;">Livello ${step.livello}</strong>
+                <span style="font-size: 11px; background: #383838; color: #ffcc00; padding: 2px 7px; border-radius: 4px;">Ira: ${step.ira}</span>
+            </div>
+            ${step.privilegi.map(p => `
+                <div style="font-size: 12px; line-height: 1.4; margin-top: 4px;">
+                    <b style="color: #ff9999;">${p.titolo}:</b> <span>${p.testo}</span>
+                </div>
+            `).join('')}
         </div>
     `).join('');
 
@@ -325,7 +465,6 @@ export function apriSchermataAbilita(isMaster) {
                 <span style="font-weight: bold; color: #ffcc00; font-size: 15px;">classe: Artefice</span>
             </div>
 
-            <!-- 1. TRUcchetti -->
             <div style="border: 2px solid #7bed9f; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
                 <div style="display: inline-block; border: 1.5px solid #7bed9f; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #7bed9f; font-size: 13px;">
                     trucchetti
@@ -335,7 +474,6 @@ export function apriSchermataAbilita(isMaster) {
                 </div>
             </div>
 
-            <!-- 2. INCANTESIMI -->
             <div style="border: 2px solid #66ccff; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
                 <div style="display: inline-block; border: 1.5px solid #66ccff; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #66ccff; font-size: 13px;">
                     incantesimi
@@ -345,7 +483,6 @@ export function apriSchermataAbilita(isMaster) {
                 </div>
             </div>
 
-            <!-- 3. PROGRESSIONE LIVELLI -->
             <div style="border: 2px solid #ffcc00; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
                 <div style="display: inline-block; border: 1.5px solid #ffcc00; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ffcc00; font-size: 13px;">
                     progressione livelli
@@ -355,7 +492,6 @@ export function apriSchermataAbilita(isMaster) {
                 </div>
             </div>
 
-            <!-- 4. SOTTOCLASSI E VANTAGGI -->
             <div style="border: 2px solid #ff9900; border-radius: 6px; padding: 12px; background: #222;">
                 <div style="display: inline-block; border: 1.5px solid #ff9900; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ff9900; font-size: 13px;">
                     sottoclassi e vanatggi
@@ -366,41 +502,41 @@ export function apriSchermataAbilita(isMaster) {
             </div>
         </section>
 
-        <!-- RIQUADRO CLASSE DI ESEMPIO: BARBARO -->
-        <section id="sezione-barbaro-esempio" style="margin-bottom: 22px; background: #1e1e1e; border: 2px solid #666; border-radius: 8px; padding: 14px;">
+        <!-- RIQUADRO CLASSE: BARBARO -->
+        <section id="sezione-barbaro-esempio" style="margin-bottom: 22px; background: #1e1e1e; border: 2px solid #ff7675; border-radius: 8px; padding: 14px;">
             <div style="display: inline-block; border: 2px solid #ff7675; background: #2a1919; padding: 5px 14px; border-radius: 5px; margin-bottom: 14px;">
-                <span style="font-weight: bold; color: #ff7675; font-size: 15px;">classe: (esempio) Barbaro</span>
+                <span style="font-weight: bold; color: #ff7675; font-size: 15px;">classe: Barbaro</span>
             </div>
 
             <div style="border: 1.5px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #222;">
                 <div style="display: inline-block; border: 1px solid #777; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ccc; font-size: 12.5px;">
                     trucchetti
                 </div>
-                <div id="zona-trucchetti-barbaro" style="font-size: 12px; color: #aaa;">Nessun trucchetto (classe non incantatrice base).</div>
+                <div id="zona-trucchetti-barbaro" style="font-size: 12px; color: #aaa;">Nessun trucchetto base per la classe Barbaro (salvo talenti, oggetti o regole del tavolo).</div>
             </div>
 
             <div style="border: 1.5px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #222;">
                 <div style="display: inline-block; border: 1px solid #777; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ccc; font-size: 12.5px;">
                     incantesimi
                 </div>
-                <div id="zona-incantesimi-barbaro" style="font-size: 12px; color: #aaa;">Nessun incantesimo (classe non incantatrice base).</div>
+                <div id="zona-incantesimi-barbaro" style="font-size: 12px; color: #aaa;">Nessun incantesimo base per la classe Barbaro (non puoi lanciare incantesimi né mantenere la concentrazione mentre sei in Ira).</div>
             </div>
 
-            <div style="border: 1.5px solid #ff7675; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #222;">
-                <div style="display: inline-block; border: 1px solid #ff7675; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ff7675; font-size: 12.5px;">
+            <div style="border: 2px solid #ff7675; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #ff7675; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ff7675; font-size: 13px;">
                     progressione livelli
                 </div>
-                <div id="zona-livelli-barbaro" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;">
+                <div id="zona-livelli-barbaro" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
                     ${progressioneBarbaroHtml}
                 </div>
             </div>
 
-            <div style="border: 1.5px solid #ff9900; border-radius: 6px; padding: 10px 12px; background: #222;">
-                <div style="display: inline-block; border: 1px solid #ff9900; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ff9900; font-size: 12.5px;">
+            <div style="border: 2px solid #ff9900; border-radius: 6px; padding: 12px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #ff9900; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ff9900; font-size: 13px;">
                     sottoclassi e vanatggi
                 </div>
-                <div id="zona-sottoclassi-barbaro" style="font-size: 12px; line-height: 1.4;">
-                    <b>Cammino Primitivo (Lv. 3):</b> Scegli una sottoclasse (es. Berserker o Totem Guerriero) che plasma la natura della tua furia; privilegi di sottoclasse a salire e vantaggi legati a Furia, Difesa Senza Armatura, Pericolo Scampato, Istinto Ferale e Campione Primordiale.
+                <div id="zona-sottoclassi-barbaro">
+                    ${zonaSottoclassiEVantaggiBarbaroHtml}
                 </div>
             </div>
         </section>
