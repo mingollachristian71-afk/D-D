@@ -1,4 +1,4 @@
-// abilities.js - Gestisce la schermata delle abilità con trucchetti, incantesimi, infusioni, progressione livelli (1-20), tag e filtri Classe/Razza
+// abilities.js - Gestisce la schermata delle abilità con struttura a zone per classe, tag e filtri Classe/Razza
 
 const databaseAbilita = [
     // --- ABILITÀ DEL BARBARO ---
@@ -47,75 +47,6 @@ const databaseAbilita = [
     { nome: "Resistenza Nanica", tipo: "Nano", categoria: "razza", livello: 1, tag: ["Veleno", "Resistenza", "Razza"], descrizione: "Vantaggio ai tiri salvezza contro il veleno e resistenza ai danni da veleno." },
     { nome: "Soffio di Ghiaccio", tipo: "Dragonide Bianco", categoria: "razza", livello: 1, tag: ["Freddo", "Cono", "Razza"], descrizione: "Emetti un soffio congelante in un cono che infligge danni da freddo." }
 ];
-
-const sezionePreLivello1Artefice = `
-    <div style="background: #232323; border: 1px solid #454545; border-radius: 6px; padding: 12px; margin-bottom: 14px;">
-        <h4 style="margin: 0 0 8px 0; color: #7bed9f; font-size: 14px;">Trucchetti e Incantesimi (Danni, Cure, Effetti e Scaling)</h4>
-        <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc;">
-            <b>Trucchetti (scaling al livello totale del personaggio):</b> 1d al Lv. 1, 2d al Lv. 5, 3d al Lv. 11, 4d al Lv. 17.
-        </p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.4;">
-            <div style="background: #1b1b1b; padding: 8px; border-radius: 5px; border: 1px solid #333;">
-                <b style="color: #ffcc00;">Trucchetti</b>
-                <ul style="margin: 5px 0 0 16px; padding: 0;">
-                    <li><b>Fiamma Sacra:</b> 1d8 danni radianti (TS Destrezza per negare; ignora copertura).</li>
-                    <li><b>Fiotto d'Acido:</b> 1d6 danni da acido su 1 creatura o su 2 creature entro 1,5 m l'una dall'altra (TS Destrezza per negare).</li>
-                    <li><b>Dardo di Fuoco:</b> 1d10 danni da fuoco con tiro per colpire a distanza con incantesimo (può incendiare oggetti non indossati).</li>
-                    <li><b>Raggio di Gelo:</b> 1d8 danni da freddo con tiro per colpire a distanza con incantesimo + riduce velocità di 3 m fino al prossimo turno.</li>
-                    <li><b>Riparare:</b> Nessun danno; ripara rottura/strappo in un oggetto o ripara un costrutto/cannone alleato senza consumare slot incantesimo.</li>
-                    <li><b>Prestidigitazione:</b> Nessun danno; piccoli effetti sensoriali, accende/spegne piccole fiamme, pulisce/sporca fino a 30 cm, gingilli o marchi innocui.</li>
-                    <li><b>Mano Magica:</b> Nessun danno; mano spettrale a distanza per manipolare oggetti o aprire porte/contenitori.</li>
-                    <li><b>Guida:</b> Nessun danno (Concentrazione); aggiunge 1d4 a una prova di caratteristica di una creatura consenziente entro il turno successivo.</li>
-                </ul>
-            </div>
-
-            <div style="background: #1b1b1b; padding: 8px; border-radius: 5px; border: 1px solid #333;">
-                <b style="color: #66ccff;">1° Livello</b>
-                <ul style="margin: 5px 0 0 16px; padding: 0;">
-                    <li><b>Cura Ferite:</b> Cura 1d8 + Mod. Intelligenza PF; +1d8 PF per livello di slot sopra il 1°.</li>
-                    <li><b>Dardo Incantato:</b> 3 dardi automatici a vista da 1d4 + 1 danni da forza ciascuno; +1 dardo per livello di slot sopra il 1°.</li>
-                    <li><b>Unto:</b> Nessun danno diretto; area scivolosa (TS Destrezza per non cadere proni), se incendiata 2d4 danni da fuoco a chi entra/termina il turno nell'area; nessun aumento con slot superiori.</li>
-                    <li><b>Identificare / Allarme / Scudo della Fede / Ritirata Strategica / Cavalcatura:</b> Nessun danno; info magica, allarme, +2 CA (Scudo della Fede, Conc.), movimento rapido (Ritirata Strategica, Conc.) o cavalcatura; nessun aumento con slot superiori.</li>
-                    <li><b>Extra Sottoclassi (1° liv.):</b> <i>Scudo</i> (Reazione se colpito: +5 CA fino all'inizio del tuo turno; non costa slot extra); <i>Onde d'Urto</i> (2d8 forza/tuono in cono e spinta, TS Costituzione dimezza; +1d8/liv.); <i>Tuononda</i> (2d8 tuono in mischia, TS Costituzione dimezza; +1d8/liv.); <i>Eroismo</i> (Conc.: Mod. INT PF temp. a inizio turno e immunità paura); <i>Marchio del Cacciatore</i> (Conc.: +1d6 danni extra su bersaglio marchiato).</li>
-                </ul>
-            </div>
-
-            <div style="background: #1b1b1b; padding: 8px; border-radius: 5px; border: 1px solid #333;">
-                <b style="color: #66ccff;">2° Livello</b>
-                <ul style="margin: 5px 0 0 16px; padding: 0;">
-                    <li><b>Riscaldare il Metallo:</b> 2d8 danni da fuoco a inizio turno di chi tocca/indossa l'oggetto metallico riscaldato (Conc.; TS Costituzione per reggere senza lasciarlo); +1d8 danni da fuoco per livello di slot sopra il 2°.</li>
-                    <li><b>Frantumare:</b> 3d8 danni da tuono in area (TS Costituzione per dimezzare); +1d8 danni da tuono per livello di slot sopra il 2°.</li>
-                    <li><b>Raggio Rovente:</b> Fino a 3 raggi a distanza (tiro per colpire con incantesimo ciascuno) da 2d6 danni da fuoco; +1 raggio per livello di slot sopra il 2°.</li>
-                    <li><b>Ristorare Inferiore / Vedere Invisibilità / Invisibilità:</b> Nessun danno; rimuove condizioni/malattie minori o percezione/invisibilità; con <i>Invisibilità</i> (Conc.) +1 bersaglio per livello di slot sopra il 2°, nessun aumento di danni.</li>
-                    <li><b>Extra Sottoclassi (2° liv.):</b> <i>Specchio Oscuro</i> (3 duplicati illusori che assorbono colpi; 1 min senza conc.); <i>Marca del Castigo</i> (Conc.: attacco in mischia +2d6 danni radianti extra e illumina/marchia il bersaglio).</li>
-                </ul>
-            </div>
-
-            <div style="background: #1b1b1b; padding: 8px; border-radius: 5px; border: 1px solid #333;">
-                <b style="color: #66ccff;">3° – 5° Livello</b>
-                <ul style="margin: 5px 0 0 16px; padding: 0;">
-                    <li><b>3° Livello:</b> <i>Palla di Fuoco</i> (8d6 fuoco in raggio 6 m, TS Destrezza dimezza; +1d6/liv.); <i>Fulmine</i> (8d6 fulmine su linea 30 m x 1,5 m, TS Destrezza dimezza; +1d6/liv.); <i>Dissolvi Magie / Glifo di Interdizione / Respirare sott'Acqua / Volare</i> (nessun danno diretto salvo effetti caricati in Glifo; Dissolvi Magie alza solo soglia dissoluzione automatica; Volare richiede Conc.).</li>
-                    <li><b>4° Livello:</b> <i>Scudo di Fuoco</i> (chi colpisce in mischia entro 1,5 m subisce 2d8 fuoco o freddo e resistenza al tipo opposto; +1d8/liv.); <i>Fabbricare / Libertà di Movimento / Evoca Costrutto</i> (nessun danno diretto; Evoca Costrutto scala parametri/attacchi con lo slot).</li>
-                    <li><b>5° Livello:</b> <i>Animare Oggetti</i> (Conc.: fino a 10 oggetti con attacchi propri — Minuscoli 1d4+4, Piccoli 1d8+2, Medi 2d6+1, Grandi 2d12+0; +2 oggetti per livello di slot sopra il 5° se accessibile); <i>Ristorazione Maggiore / Creazione / Cerchio di Teletrasporto / Conoscenza delle Leggende</i> (nessun danno diretto né aumento danno).</li>
-                </ul>
-            </div>
-        </div>
-
-        <h4 style="margin: 12px 0 6px 0; color: #ffcc00; font-size: 14px;">Lista Infusioni (Come si creano, cosa richiedono e scaling al Liv. 10)</h4>
-        <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc;">
-            <b>Requisiti e creazione:</b> Richiedono un oggetto <b>non magico</b> idoneo e strumenti da artigiano; <b>0 slot incantesimo</b> e nessun costo extra per infondere l'oggetto base. Si applicano a fine Riposo Lungo rispettando il limite di oggetti infusi attivi (2 al Lv. 2, 3 al Lv. 6, 4 al Lv. 10, 5 al Lv. 14, 6 al Lv. 18) e la sintonia dove indicata. Dal <b>Liv. 10</b> i bonus numerici base passano da <b>+1 a +2</b> (e con <i>Esperto negli Oggetti Magici</i> tempi dimezzati e costi in oro a 1/4 per oggetti comuni/non comuni).
-        </p>
-        <ul style="margin: 0 0 0 18px; padding: 0; font-size: 12px; line-height: 1.45;">
-            <li><b>Arma Potenziata:</b> Arma non magica; +1 a tiri per colpire e danni (+2 al Lv. 10), diventa magica.</li>
-            <li><b>Difesa Potenziata:</b> Armatura o scudo non magico; +1 alla CA (+2 al Lv. 10).</li>
-            <li><b>Focus Arcano Potenziato:</b> Verga, bastone o bacchetta (o focus dedicato); +1 ai tiri per colpire con incantesimi (+2 al Lv. 10) e ignora la mezza copertura.</li>
-            <li><b>Repulsore di Scudo:</b> Scudo non magico (richiede sintonia); +1 alla CA (+2 al Lv. 10) e 4 cariche (recupera 1d4 all'alba): con Reazione quando colpito in mischia spinge l'attaccante fino a 4,5 m (1 carica) o infligge 2d6 danni da forza (1 carica).</li>
-            <li><b>Stivali del Sentiero (Infusione extra, richiede sintonia):</b> Stivali non magici; velocità di camminata +3 m (o +4,5 m dal Lv. 10) e teletrasporto fino a 4,5 m in spazio visibile non occupato come Azione Bonus (1 volta per Riposo Lungo; 2 volte dal Lv. 10).</li>
-            <li><b>Manto di Protezione (Infusione extra, richiede sintonia):</b> Mantello o cappa non magica; +1 alla CA e +1 a tutti i Tiri Salvezza (+2 CA e +2 ai TS al Lv. 10).</li>
-            <li><b>Riproduzione di Oggetto Magico (Infusione extra):</b> Oggetto comune/non comune non consumabile (es. Borsa Conservante o Occhiali da Vista Notturna); crea una replica magica funzionante finché l'infusione è attiva (non richiede slot incantesimo).</li>
-        </ul>
-    </div>
-`;
 
 const progressioneArteficeCompleta = [
     { livello: 1, slot: "2 slot di 1°", privilegi: [
@@ -211,38 +142,109 @@ const progressioneBarbaroEsempio = [
     { livello: 20, nota: "Campione Primordiale (+4 FOR e COS, max 24)" }
 ];
 
-const dettaglioSottoclassiArtefice = `
-    <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 12px;">
-            <h4 style="margin: 0 0 6px 0; color: #7bed9f;">1. Alchimista</h4>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Strumenti:</b> Strumenti da alchimista (o Strumento Giusto per il Lavoro).</p>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Incantesimi (Lv. 3):</b> Cura Ferite, Ristorare Inferiore (e tematici a salire, es. Ristorazione Maggiore).</p>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Elisir Sperimentali:</b> 1 gratis a fine Riposo Lungo (extra spendendo 1 slot). Durano fino al prossimo Riposo Lungo; uso con 1 Azione (effetto 1 min salvo indicato): 1) Guarigione 2d4 + Mod. INT PF; 2) Rapidità +3 m velocità; 3) Resilienza +1 CA; 4) Audacia +1d4 tiri per colpire/TS; 5) Volo 3 m; 6) Trasformazione 2d6 + Mod. INT PF temp. (1 ora).</p>
-            <p style="margin: 0; font-size: 12px; color: #bbb;"><b>Lv. 5/9/15:</b> Alchimia Magistrale, Elisir Rinvigorenti, Maestro Chimico.</p>
-        </div>
+const zonaTrucchettiArteficeHtml = `
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc;">
+        <b>Scaling al livello totale del personaggio:</b> 1d al Lv. 1, 2d al Lv. 5, 3d al Lv. 11, 4d al Lv. 17.
+    </p>
+    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.45;">
+        <li><b>Fiamma Sacra:</b> 1d8 danni radianti (TS su Destrezza per negare; ignora copertura).</li>
+        <li><b>Fiotto d'Acido:</b> 1d6 danni da acido su 1 creatura o su 2 creature entro 1,5 m l'una dall'altra (TS su Destrezza per negare).</li>
+        <li><b>Dardo di Fuoco:</b> 1d10 danni da fuoco con tiro per colpire a distanza con incantesimo (può incendiare oggetti non indossati).</li>
+        <li><b>Raggio di Gelo:</b> 1d8 danni da freddo con tiro per colpire a distanza con incantesimo + riduce la velocità del bersaglio di 3 m fino al tuo prossimo turno.</li>
+        <li><b>Riparare:</b> Nessun danno; ripara una rottura o uno strappo in un oggetto (o ripara un costrutto/cannone alleato senza consumare slot incantesimo).</li>
+        <li><b>Prestidigitazione:</b> Nessun danno; piccoli effetti sensoriali, accende/spegne piccole fiamme, pulisce/sporca oggetti fino a 30 cm, crea gingilli o marchi innocui.</li>
+        <li><b>Mano Magica:</b> Nessun danno; mano spettrale a distanza per manipolare oggetti o aprire porte/contenitori.</li>
+        <li><b>Guida:</b> Nessun danno (Concentrazione); aggiunge 1d4 a una prova di caratteristica di una creatura consenziente entro il turno successivo.</li>
+    </ul>
+`;
 
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 12px;">
-            <h4 style="margin: 0 0 6px 0; color: #ff9900;">2. Artigliere</h4>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Strumenti:</b> Strumenti da falegname o da fabbro.</p>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Incantesimi (Lv. 3):</b> Onde d'Urto / Scudo e Raggio Rovente / Frantumare.</p>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Cannone Arcano:</b> 1 Azione per schierare (1 attivo al Lv. 3, 1 gratis a Riposo Lungo, poi 1 slot; dura 1 ora; CA 18, PF = 5 x liv. Artefice). Azione Bonus per attivare: Lanciafiamme (cono/linea 4,5 m, TS DES, 2d8 fuoco), Balista (attacco incantesimo entro 36 m, 2d8 forza + spinta 1,5 m), Protettore (1d8 + Mod. INT PF temp. entro 3 m).</p>
-            <p style="margin: 0; font-size: 12px; color: #bbb;"><b>Lv. 5/9/15:</b> Focus d'Attacco Arcano (+1d8), Cannone Esplosivo, doppio cannone e copertura entro 3 m.</p>
+const zonaIncantesimiArteficeHtml = `
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.4;">
+        <div style="background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333;">
+            <b style="color: #66ccff;">1° Livello</b>
+            <ul style="margin: 5px 0 0 16px; padding: 0;">
+                <li><b>Cura Ferite:</b> Cura 1d8 + Mod. Intelligenza PF; +1d8 PF per ogni livello di slot sopra il 1°.</li>
+                <li><b>Dardo Incantato:</b> 3 dardi automatici a vista da 1d4 + 1 danni da forza ciascuno; +1 dardo per ogni livello di slot sopra il 1°.</li>
+                <li><b>Unto:</b> Nessun danno diretto; crea area scivolosa (TS su Destrezza per non cadere proni) che, se incendiata, infligge 2d4 danni da fuoco a chi entra o termina il turno nell'area; nessun aumento di danni o area con slot superiori.</li>
+                <li><b>Identificare / Allarme / Scudo della Fede / Ritirata Strategica / Cavalcatura:</b> Nessun danno; informazione magica, allarme, +2 CA (Scudo della Fede, Concentrazione), movimento rapido (Ritirata Strategica, Concentrazione) o cavalcatura; nessun aumento con slot superiori.</li>
+                <li><b>Extra sottoclassi (1° liv.):</b> <i>Scudo</i> (Reazione se colpito: +5 CA fino all'inizio del tuo turno; non costa slot aggiuntivi oltre quello di lancio); <i>Onde d'Urto</i> (2d8 danni da forza/tuono in cono e spinta, TS Costituzione per dimezzare; +1d8 per livello di slot sopra il 1°); <i>Tuononda</i> (2d8 danni da tuono in mischia, TS Costituzione per dimezzare; +1d8 per livello sopra il 1°); <i>Eroismo</i> (Concentrazione: Mod. INT PF temporanei all'inizio di ogni turno e immunità alla paura); <i>Marchio del Cacciatore</i> (Concentrazione: +1d6 danni extra ai colpi sul bersaglio marchiato).</li>
+            </ul>
         </div>
-
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 12px;">
-            <h4 style="margin: 0 0 6px 0; color: #66ccff;">3. Mastro di Ferri</h4>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Incantesimi (Lv. 3):</b> Scudo, Marchio del Cacciatore / Eroismo e Marca del Castigo / Riscaldare il Metallo.</p>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Difensore d'Acciaio:</b> Costrutto Taglia Media (CA 15, PF = 2 + Mod. INT + 5 x liv. Artefice, vel. 12 m). Azione Bonus per muovere e attaccare (1d8 + Mod. INT forza); Reazione Deviare Attacco entro 1,5 m. Usa Mod. INT per colpire e danni con armi magiche.</p>
-            <p style="margin: 0; font-size: 12px; color: #bbb;"><b>Lv. 5/9/15:</b> Attacco Extra, Colpo Arcano, Difensore Perfezionato.</p>
+        <div style="background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333;">
+            <b style="color: #66ccff;">2° Livello</b>
+            <ul style="margin: 5px 0 0 16px; padding: 0;">
+                <li><b>Riscaldare il Metallo:</b> 2d8 danni da fuoco all'inizio del turno di chi tocca/indossa l'oggetto metallico riscaldato (Concentrazione; TS su Costituzione per reggere senza lasciarlo); +1d8 danni da fuoco per ogni livello di slot sopra il 2°.</li>
+                <li><b>Frantumare:</b> 3d8 danni da tuono in area (TS su Costituzione per dimezzare); +1d8 danni da tuono per ogni livello di slot sopra il 2°.</li>
+                <li><b>Raggio Rovente:</b> Fino a 3 raggi a distanza (ognuno con tiro per colpire con incantesimo) da 2d6 danni da fuoco ciascuno; +1 raggio per ogni livello di slot sopra il 2°.</li>
+                <li><b>Ristorare Inferiore / Vedere Invisibilità / Invisibilità:</b> Nessun danno; rimuove condizioni/malattie minori o percezione/invisibilità; con Invisibilità (Concentrazione) puoi aggiungere +1 bersaglio per livello di slot sopra il 2°, nessun aumento di danni.</li>
+                <li><b>Extra sottoclassi (2° liv.):</b> <i>Specchio Oscuro</i> (crea 3 duplicati illusori che assorbono colpi; dura 1 minuto senza concentrazione); <i>Marca del Castigo</i> (Concentrazione: attacco in mischia infligge +2d6 danni radianti extra e illumina/marchia il bersaglio).</li>
+            </ul>
         </div>
+        <div style="background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333;">
+            <b style="color: #66ccff;">3° Livello</b>
+            <ul style="margin: 5px 0 0 16px; padding: 0;">
+                <li><b>Palla di Fuoco:</b> 8d6 danni da fuoco in raggio di 6 m (TS su Destrezza per dimezzare); +1d6 danni da fuoco per ogni livello di slot sopra il 3°.</li>
+                <li><b>Fulmine:</b> 8d6 danni da fulmine su linea 30 m x 1,5 m (TS su Destrezza per dimezzare); +1d6 danni da fulmine per ogni livello di slot sopra il 3°.</li>
+                <li><b>Dissolvi Magie / Glifo di Interdizione / Respirare sott'Acqua / Volare:</b> Nessun danno diretto (salvo effetti caricati in Glifo di Interdizione); Dissolvi Magie aumenta solo il livello massimo degli incantesimi dissolvibili automaticamente senza prova; Volare richiede Concentrazione.</li>
+            </ul>
+        </div>
+        <div style="background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333;">
+            <b style="color: #66ccff;">4° e 5° Livello</b>
+            <ul style="margin: 5px 0 0 16px; padding: 0;">
+                <li><b>4° Livello — Scudo di Fuoco:</b> Nessun danno immediato; chi colpisce in mischia entro 1,5 m subisce 2d8 danni da fuoco o freddo e ottieni resistenza al tipo opposto; +1d8 danni per ogni livello di slot sopra il 4°.</li>
+                <li><b>4° Livello — Fabbricare / Libertà di Movimento / Evoca Costrutto:</b> Nessun danno diretto; creazione oggetti non magici, libertà di movimento o evocazione costrutto (Concentrazione); con Evoca Costrutto scalano i parametri/attacchi del costrutto secondo l'incantesimo.</li>
+                <li><b>5° Livello — Animare Oggetti:</b> Nessun danno diretto (Concentrazione); anima fino a 10 oggetti con attacchi propri (danni per taglia: Minuscoli 1d4+4, Piccoli 1d8+2, Medi 2d6+1, Grandi 2d12+0); +2 oggetti animati per livello di slot sopra il 5° (se accessibile tramite pergamene/oggetti o regole estese).</li>
+                <li><b>5° Livello — Ristorazione Maggiore / Creazione / Cerchio di Teletrasporto / Conoscenza delle Leggende:</b> Nessun danno; cure/rimozioni avanzate, creazione temporanea, spostamento o informazioni; nessun aumento di danno.</li>
+            </ul>
+        </div>
+    </div>
+`;
 
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 12px;">
-            <h4 style="margin: 0 0 6px 0; color: #ffcc00;">4. Armaiolo</h4>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Incantesimi (Lv. 3):</b> Dardo Incantato / Tuononda e Specchio Oscuro / Frantumare.</p>
-            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Armatura Arcana:</b> Funziona da Focus Arcano, niente requisiti di Forza e vestizione/svestizione rapida. <i>Guardiano:</i> Guanto Fulminante (1d8 + Mod. INT fulmine + svantaggio vs altri) e Campo Protettivo (PF temp. = liv. Artefice). <i>Infiltratore:</i> Lanciatore di Fulmini (27/90 m, 1d6 + Mod. INT fulmine, +1d6 con vantaggio) e +1,5 m vel. + vantaggio Furtività.</p>
-            <p style="margin: 0; font-size: 12px; color: #bbb;"><b>Lv. 5/9/15:</b> Attacco Extra, Modifiche dell'Armatura, Armatura Perfezionata.</p>
+const zonaSottoclassiEVantaggiArteficeHtml = `
+    <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px;">
+        <b style="color: #ffcc00; font-size: 13px;">Lista Infusioni & Vantaggi (Come si creano, cosa richiedono e scaling)</b>
+        <p style="margin: 4px 0 6px 0; font-size: 12px; color: #ccc;">
+            <b>Cosa richiedono e come si creano:</b> Richiedono un oggetto <b>non magico</b> idoneo e strumenti da artigiano; <b>0 slot incantesimo</b> e nessun costo extra per infondere l'oggetto base. Si applicano a fine Riposo Lungo rispettando il limite di oggetti infusi attivi (2 al Lv. 2, 3 al Lv. 6, 4 al Lv. 10, 5 al Lv. 14, 6 al Lv. 18) e la sintonia dove indicata. Dal <b>Lv. 10</b> i bonus numerici passano da <b>+1 a +2</b> (e con <i>Esperto negli Oggetti Magici</i> tempi dimezzati e costi in oro a 1/4 per oggetti comuni/non comuni).
+        </p>
+        <ul style="margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.45;">
+            <li><b>Arma Potenziata:</b> Arma non magica; +1 a tiri per colpire e danni (+2 al Lv. 10), diventa magica.</li>
+            <li><b>Difesa Potenziata:</b> Armatura o scudo non magico; +1 alla CA (+2 al Lv. 10).</li>
+            <li><b>Focus Arcano Potenziato:</b> Verga, bastone o bacchetta (o focus dedicato); +1 ai tiri per colpire con incantesimi (+2 al Lv. 10) e ignora la mezza copertura.</li>
+            <li><b>Repulsore di Scudo:</b> Scudo non magico (richiede sintonia); +1 alla CA (+2 al Lv. 10) e 4 cariche (recupera 1d4 all'alba): con Reazione quando colpito in mischia puoi spingere l'attaccante fino a 4,5 m (1 carica) o spendere 1 carica per infliggere 2d6 danni da forza.</li>
+            <li><b>Stivali del Sentiero (Infusione extra, richiede sintonia):</b> Stivali non magici; aumentano la velocità di camminata di 3 m (o 4,5 m dal Lv. 10) e permettono di teletrasportarti fino a 4,5 m in uno spazio visibile non occupato come Azione Bonus (1 volta per Riposo Lungo; 2 volte dal Lv. 10).</li>
+            <li><b>Manto di Protezione (Infusione extra, richiede sintonia):</b> Mantello o cappa non magica; concede +1 alla CA e +1 a tutti i Tiri Salvezza (salgono a +2 CA e +2 ai TS al Lv. 10).</li>
+            <li><b>Riproduzione di Oggetto Magico (Infusione extra):</b> Oggetto comune/non comune non consumabile (es. Borsa Conservante o Occhiali da Vista Notturna); crea una replica magica funzionante finché l'infusione è attiva (non richiede slot incantesimo).</li>
+        </ul>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px;">
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #7bed9f;">1. Alchimista</h5>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Strumenti:</b> Strumenti da alchimista (o Strumento Giusto per il Lavoro).</p>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Incantesimi (Lv. 3):</b> Cura Ferite, Ristorare Inferiore (e tematici a salire come Ristorazione Maggiore).</p>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Elisir Sperimentali:</b> 1 gratis a fine Riposo Lungo (extra spendendo 1 slot). Durano fino al prossimo Riposo Lungo; uso con 1 Azione (effetto 1 min salvo indicato): 1) Guarigione 2d4 + Mod. INT PF; 2) Rapidità +3 m velocità; 3) Resilienza +1 CA; 4) Audacia +1d4 tiri per colpire/TS; 5) Volo 3 m; 6) Trasformazione 2d6 + Mod. INT PF temp. (1 ora).</p>
+            <p style="margin: 0; font-size: 11.5px; color: #bbb;"><b>Bonus e Livelli:</b> Supporto curativo/buff; Lv. 5 Alchimia Magistrale, Lv. 9 Elisir Rinvigorenti, Lv. 15 Maestro Chimico.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #ff9900;">2. Artigliere</h5>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Strumenti:</b> Strumenti da falegname o da fabbro.</p>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Incantesimi (Lv. 3):</b> Onde d'Urto / Scudo e Raggio Rovente / Frantumare.</p>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Cannone Arcano:</b> 1 Azione per schierare (1 attivo al Lv. 3, 1 gratis a Riposo Lungo, poi 1 slot; dura 1 ora; CA 18, PF = 5 x liv. Artefice). Azione Bonus per attivare: Lanciafiamme (cono/linea 4,5 m, TS Destrezza, 2d8 fuoco), Balista (attacco incantesimo entro 36 m, 2d8 forza + spinta 1,5 m), Protettore (1d8 + Mod. INT PF temp. entro 3 m).</p>
+            <p style="margin: 0; font-size: 11.5px; color: #bbb;"><b>Bonus e Livelli:</b> Danno a distanza/area o PF temp. senza slot; Lv. 5 Focus d'Attacco Arcano (+1d8), Lv. 9 Cannone Esplosivo, Lv. 15 doppio cannone e copertura entro 3 m.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #66ccff;">3. Mastro di Ferri</h5>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Incantesimi (Lv. 3):</b> Scudo, Marchio del Cacciatore / Eroismo e Marca del Castigo / Riscaldare il Metallo.</p>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Difensore d'Acciaio:</b> Costrutto Taglia Media (CA 15, PF = 2 + Mod. INT + 5 x liv. Artefice, vel. 12 m). Azione Bonus per muovere e attaccare (1d8 + Mod. INT forza); Reazione Deviare Attacco entro 1,5 m. Usa Mod. INT per colpire e danni con armi magiche.</p>
+            <p style="margin: 0; font-size: 11.5px; color: #bbb;"><b>Bonus e Livelli:</b> Mod. INT in mischia con armi magiche; Lv. 5 Attacco Extra, Lv. 9 Colpo Arcano, Lv. 15 Difensore Perfezionato.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #ffcc00;">4. Armaiolo</h5>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Incantesimi (Lv. 3):</b> Dardo Incantato / Tuononda e Specchio Oscuro / Frantumare.</p>
+            <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Armatura Arcana:</b> Focus Arcano, niente requisiti di Forza e vestizione/svestizione rapida. <i>Guardiano:</i> Guanto Fulminante (1d8 + Mod. INT fulmine + svantaggio vs altri) e Campo Protettivo (PF temp. = liv. Artefice). <i>Infiltratore:</i> Lanciatore di Fulmini (27/90 m, 1d6 + Mod. INT fulmine, +1d6 con vantaggio) e +1,5 m vel. + vantaggio Furtività.</p>
+            <p style="margin: 0; font-size: 11.5px; color: #bbb;"><b>Bonus e Livelli:</b> Armatura modulare; Lv. 5 Attacco Extra, Lv. 9 Modifiche dell'Armatura, Lv. 15 Armatura Perfezionata.</p>
         </div>
     </div>
 `;
@@ -309,30 +311,89 @@ export function apriSchermataAbilita(isMaster) {
             </div>
         </div>
 
+        <!-- RIQUADRO CLASSE: ARTEFICE -->
         <section id="sezione-artefice-principale" style="margin-bottom: 20px; background: #1e1e1e; border: 2px solid #ffcc00; border-radius: 8px; padding: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #3a3a3a; padding-bottom: 8px; margin-bottom: 12px;">
-                <h3 style="margin: 0; color: #ffcc00; font-size: 17px;">Artefice — Trucchetti, Incantesimi, Infusioni & Progressione (Lv. 1–20 + Sottoclassi)</h3>
-                <span style="font-size: 12px; color: #bbb;">Base incantesimi/infusioni prima del Lv. 1 + progressione completa</span>
+            <div style="display: inline-block; border: 2px solid #ffcc00; background: #292412; padding: 5px 14px; border-radius: 5px; margin-bottom: 14px;">
+                <span style="font-weight: bold; color: #ffcc00; font-size: 15px;">classe: Artefice</span>
             </div>
 
-            ${sezionePreLivello1Artefice}
-
-            <h4 style="margin: 12px 0 8px 0; color: #ffcc00; font-size: 14px;">Progressione Livello per Livello (1–20)</h4>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
-                ${progressioneArteficeHtml}
+            <!-- 1. TRUcchetti -->
+            <div style="border: 2px solid #7bed9f; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #7bed9f; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #7bed9f; font-size: 13px;">
+                    trucchetti
+                </div>
+                <div id="zona-trucchetti-artefice">
+                    ${zonaTrucchettiArteficeHtml}
+                </div>
             </div>
 
-            <h4 style="margin: 14px 0 6px 0; color: #ffcc00; font-size: 14px;">Dettaglio Sottoclassi (Liv. 3, 5, 9, 15)</h4>
-            ${dettaglioSottoclassiArtefice}
+            <!-- 2. INCANTESIMI -->
+            <div style="border: 2px solid #66ccff; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #66ccff; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #66ccff; font-size: 13px;">
+                    incantesimi
+                </div>
+                <div id="zona-incantesimi-artefice">
+                    ${zonaIncantesimiArteficeHtml}
+                </div>
+            </div>
+
+            <!-- 3. PROGRESSIONE LIVELLI -->
+            <div style="border: 2px solid #ffcc00; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #ffcc00; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ffcc00; font-size: 13px;">
+                    progressione livelli
+                </div>
+                <div id="zona-livelli-artefice" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
+                    ${progressioneArteficeHtml}
+                </div>
+            </div>
+
+            <!-- 4. SOTTOCLASSI E VANTAGGI -->
+            <div style="border: 2px solid #ff9900; border-radius: 6px; padding: 12px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #ff9900; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ff9900; font-size: 13px;">
+                    sottoclassi e vanatggi
+                </div>
+                <div id="zona-sottoclassi-artefice">
+                    ${zonaSottoclassiEVantaggiArteficeHtml}
+                </div>
+            </div>
         </section>
 
+        <!-- RIQUADRO CLASSE DI ESEMPIO: BARBARO -->
         <section id="sezione-barbaro-esempio" style="margin-bottom: 22px; background: #1e1e1e; border: 2px solid #666; border-radius: 8px; padding: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #3a3a3a; padding-bottom: 8px; margin-bottom: 10px;">
-                <h3 style="margin: 0; color: #ff7675; font-size: 16px;">(Esempio) Barbaro — Progressione Livelli (1–20) & Sottoclassi</h3>
-                <span style="font-size: 12px; color: #bbb;">Cammino Primitivo (Lv. 3) e privilegi di sottoclasse</span>
+            <div style="display: inline-block; border: 2px solid #ff7675; background: #2a1919; padding: 5px 14px; border-radius: 5px; margin-bottom: 14px;">
+                <span style="font-weight: bold; color: #ff7675; font-size: 15px;">classe: (esempio) Barbaro</span>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;">
-                ${progressioneBarbaroHtml}
+
+            <div style="border: 1.5px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #222;">
+                <div style="display: inline-block; border: 1px solid #777; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ccc; font-size: 12.5px;">
+                    trucchetti
+                </div>
+                <div id="zona-trucchetti-barbaro" style="font-size: 12px; color: #aaa;">Nessun trucchetto (classe non incantatrice base).</div>
+            </div>
+
+            <div style="border: 1.5px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #222;">
+                <div style="display: inline-block; border: 1px solid #777; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ccc; font-size: 12.5px;">
+                    incantesimi
+                </div>
+                <div id="zona-incantesimi-barbaro" style="font-size: 12px; color: #aaa;">Nessun incantesimo (classe non incantatrice base).</div>
+            </div>
+
+            <div style="border: 1.5px solid #ff7675; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #222;">
+                <div style="display: inline-block; border: 1px solid #ff7675; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ff7675; font-size: 12.5px;">
+                    progressione livelli
+                </div>
+                <div id="zona-livelli-barbaro" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;">
+                    ${progressioneBarbaroHtml}
+                </div>
+            </div>
+
+            <div style="border: 1.5px solid #ff9900; border-radius: 6px; padding: 10px 12px; background: #222;">
+                <div style="display: inline-block; border: 1px solid #ff9900; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ff9900; font-size: 12.5px;">
+                    sottoclassi e vanatggi
+                </div>
+                <div id="zona-sottoclassi-barbaro" style="font-size: 12px; line-height: 1.4;">
+                    <b>Cammino Primitivo (Lv. 3):</b> Scegli una sottoclasse (es. Berserker o Totem Guerriero) che plasma la natura della tua furia; privilegi di sottoclasse a salire e vantaggi legati a Furia, Difesa Senza Armatura, Pericolo Scampato, Istinto Ferale e Campione Primordiale.
+                </div>
             </div>
         </section>
 
@@ -438,3 +499,6 @@ export function apriSchermataAbilita(isMaster) {
         inputRazza.addEventListener('input', aggiornaFiltriAbilita);
     }
 }
+```[cite: 3, 4, 5]
+
+Se ora anche la disposizione dei riquadri combacia con quello che avevi in mente, dimmi pure se vuoi ritoccare qualcosa oppure passare alla scheda.
