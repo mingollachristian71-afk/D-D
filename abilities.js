@@ -499,6 +499,3 @@ export function apriSchermataAbilita(isMaster) {
         inputRazza.addEventListener('input', aggiornaFiltriAbilita);
     }
 }
-```[cite: 3, 4, 5]
-
-Se ora anche la disposizione dei riquadri combacia con quello che avevi in mente, dimmi pure se vuoi ritoccare qualcosa oppure passare alla scheda.
