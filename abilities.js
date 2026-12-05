@@ -217,34 +217,42 @@ const zonaSottoclassiEVantaggiArteficeHtml = `
         </ul>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 5px 0; color: #7bed9f;">1. Alchimista</h5>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Strumenti:</b> Strumenti da alchimista (o Strumento Giusto per il Lavoro).</p>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Incantesimi (Lv. 3):</b> Cura Ferite, Ristorare Inferiore (e tematici a salire come Ristorazione Maggiore).</p>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Elisir Sperimentali:</b> 1 gratis a fine Riposo Lungo (extra spendendo 1 slot). Durano fino al prossimo Riposo Lungo; uso con 1 Azione (effetto 1 min salvo indicato): 1) Guarigione 2d4 + Mod. INT PF; 2) Rapidità +3 m velocità; 3) Resilienza +1 CA; 4) Audacia +1d4 tiri per colpire/TS; 5) Volo 3 m; 6) Trasformazione 2d6 + Mod. INT PF temp. (1 ora).</p>
-            <p style="margin: 0; font-size: 11.5px; color: #bbb;"><b>Bonus e Livelli:</b> Supporto curativo/buff; Lv. 5 Alchimia Magistrale, Lv. 9 Elisir Rinvigorenti, Lv. 15 Maestro Chimico.</p>
+            <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Lv. 5 — Alchimia Magistrale:</b> Con strumenti da alchimista come focus, aggiungi il Mod. Intelligenza a un tiro per i danni (fuoco, acido o veleno) o a un tiro di cura di un incantesimo da Artefice.</p>
+            <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Lv. 9 — Elisir Rinvigorenti:</b> Quando bevi o somministri un elisir, il bersaglio riceve anche 2d6 + Mod. Intelligenza PF temporanei; ottieni incantesimi sempre preparati di 3° livello tematici (es. Ristorazione Maggiore e Parola di Guarigione di Massa).</p>
+            <p style="margin: 0; font-size: 12px;"><b>Lv. 15 — Maestro Chimico:</b> Ottieni resistenza ai danni da acido e veleno, immunità alla condizione Avvelenato, e puoi lanciare Guarigione e Ristorazione Maggiore 1 volta al giorno ciascuno senza spendere slot incantesimo.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 5px 0; color: #ff9900;">2. Artigliere</h5>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Strumenti:</b> Strumenti da falegname o da fabbro.</p>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Incantesimi (Lv. 3):</b> Onde d'Urto / Scudo e Raggio Rovente / Frantumare.</p>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Cannone Arcano:</b> 1 Azione per schierare (1 attivo al Lv. 3, 1 gratis a Riposo Lungo, poi 1 slot; dura 1 ora; CA 18, PF = 5 x liv. Artefice). Azione Bonus per attivare: Lanciafiamme (cono/linea 4,5 m, TS Destrezza, 2d8 fuoco), Balista (attacco incantesimo entro 36 m, 2d8 forza + spinta 1,5 m), Protettore (1d8 + Mod. INT PF temp. entro 3 m).</p>
-            <p style="margin: 0; font-size: 11.5px; color: #bbb;"><b>Bonus e Livelli:</b> Danno a distanza/area o PF temp. senza slot; Lv. 5 Focus d'Attacco Arcano (+1d8), Lv. 9 Cannone Esplosivo, Lv. 15 doppio cannone e copertura entro 3 m.</p>
+            <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Lv. 5 — Focus d'Attacco Arcano:</b> Usando strumenti da falegname o fabbro come focus, aggiungi +1d8 ai danni di un incantesimo da Artefice lanciato.</p>
+            <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Lv. 9 — Cannone Esplosivo:</b> Gli attacchi del Cannone Arcano infliggono +1d8 danni aggiuntivi; con 1 Azione puoi far detonare il cannone per infliggere 3d8 danni da forza in un raggio di 6 m (TS Destrezza per dimezzare).</p>
+            <p style="margin: 0; font-size: 12px;"><b>Lv. 15 — Fortezza / Fuoco di Copertura Perfezionato:</b> Puoi avere fino a 2 Cannoni Arcani attivi contemporaneamente, e le creature entro 3 m dai tuoi cannoni ottengono Mezza Copertura (+2 CA e TS Destrezza).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 5px 0; color: #66ccff;">3. Mastro di Ferri</h5>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Incantesimi (Lv. 3):</b> Scudo, Marchio del Cacciatore / Eroismo e Marca del Castigo / Riscaldare il Metallo.</p>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Difensore d'Acciaio:</b> Costrutto Taglia Media (CA 15, PF = 2 + Mod. INT + 5 x liv. Artefice, vel. 12 m). Azione Bonus per muovere e attaccare (1d8 + Mod. INT forza); Reazione Deviare Attacco entro 1,5 m. Usa Mod. INT per colpire e danni con armi magiche.</p>
-            <p style="margin: 0; font-size: 11.5px; color: #bbb;"><b>Bonus e Livelli:</b> Mod. INT in mischia con armi magiche; Lv. 5 Attacco Extra, Lv. 9 Colpo Arcano, Lv. 15 Difensore Perfezionato.</p>
+            <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Lv. 5 — Attacco Extra:</b> Puoi attaccare due volte, anziché una, quando effettui l'azione di Attacco nel tuo turno.</p>
+            <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Lv. 9 — Colpo Arcano:</b> Quando colpisci con un'arma o con il Difensore d'Acciaio, puoi aggiungere +2d6 danni da forza extra oppure curare una creatura entro 9 m di 2d6 + Mod. Intelligenza PF (usi pari a Mod. INT per Riposo Lungo).</p>
+            <p style="margin: 0; font-size: 12px;"><b>Lv. 15 — Difensore Perfezionato:</b> Quando il Difensore usa Deviare Attacco, infligge anche 1d4 + Mod. Intelligenza danni da forza all'attaccante, e ottiene potenziamenti costrutto a CA, PF e danni.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 5px 0; color: #ffcc00;">4. Armaiolo</h5>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Incantesimi (Lv. 3):</b> Dardo Incantato / Tuononda e Specchio Oscuro / Frantumare.</p>
             <p style="margin: 0 0 5px 0; font-size: 12px;"><b>Armatura Arcana:</b> Focus Arcano, niente requisiti di Forza e vestizione/svestizione rapida. <i>Guardiano:</i> Guanto Fulminante (1d8 + Mod. INT fulmine + svantaggio vs altri) e Campo Protettivo (PF temp. = liv. Artefice). <i>Infiltratore:</i> Lanciatore di Fulmini (27/90 m, 1d6 + Mod. INT fulmine, +1d6 con vantaggio) e +1,5 m vel. + vantaggio Furtività.</p>
-            <p style="margin: 0; font-size: 11.5px; color: #bbb;"><b>Bonus e Livelli:</b> Armatura modulare; Lv. 5 Attacco Extra, Lv. 9 Modifiche dell'Armatura, Lv. 15 Armatura Perfezionata.</p>
+            <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Lv. 5 — Attacco Extra:</b> Puoi attaccare due volte, anziché una, quando effettui l'azione di Attacco nel tuo turno.</p>
+            <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Lv. 9 — Modifiche dell'Armatura:</b> L'Armatura Arcana può ospitare infusioni aggiuntive su parti separate (stivali, guanti, corazza, elmo) e migliora le capacità del modello attivo.</p>
+            <p style="margin: 0; font-size: 12px;"><b>Lv. 15 — Armatura Perfezionata:</b> Il Guanto Fulminante può attirare a sé una creatura Grande o inferiore entro 9 m con effetto magnetico; il Lanciatore di Fulmini espone/marca il bersaglio dando vantaggio agli attacchi successivi contro di lui.</p>
         </div>
     </div>
 `;
