@@ -1,4 +1,4 @@
-// abilities.js - Gestisce la schermata delle abilità con progressione livelli, tag e due barre di ricerca (Classe e Razza)
+// abilities.js - Gestisce la schermata delle abilità con trucchetti, incantesimi, infusioni, progressione livelli (1-20), tag e filtri Classe/Razza
 
 const databaseAbilita = [
     // --- ABILITÀ DEL BARBARO ---
@@ -17,23 +17,23 @@ const databaseAbilita = [
     { nome: "Potenza Vigorosa", tipo: "Barbaro", categoria: "classe", livello: 18, tag: ["Forza", "Prove", "Lv. 18"], descrizione: "Se il totale di una tua prova di Forza è inferiore al tuo punteggio di Forza, puoi usare quel punteggio." },
     { nome: "Campione Primordiale", tipo: "Barbaro", categoria: "classe", livello: 20, tag: ["Forza", "Costituzione", "Lv. 20"], descrizione: "I tuoi punteggi di Forza e Costituzione aumentano di 4 e il loro limite massimo passa da 20 a 24." },
 
-    // --- ABILITÀ DELL'ARTEFICE (LIVELLI 1–20 + SOTTOCLASSI) ---
+    // --- ABILITÀ, INCANTESIMI E INFUSIONI DELL'ARTEFICE ---
     { nome: "Magia degli Strumenti", tipo: "Artefice", categoria: "classe", livello: 1, tag: ["Intelligenza", "Strumenti", "Lv. 1"], descrizione: "Con 1 Azione e strumenti da artigiano in cui sei competente (senza costi di materiali aggiuntivi), incanta fino a un numero di oggetti minuscoli non magici pari al Mod. Intelligenza (durata 8 ore o fino a disattivazione; max oggetti attivi simultanei pari a Mod. INT, min. 1) per emettere luce, suoni registrati, odori/rumori o messaggi visivi/scritti." },
-    { nome: "Incantesimi da Artefice", tipo: "Artefice", categoria: "classe", livello: 1, tag: ["Incantesimi", "Rituale", "Lv. 1"], descrizione: "Usa l'Intelligenza come caratteristica da incantatore, conosce 2 trucchetti, prepara incantesimi giornalieri di 1° livello e può lanciare incantesimi con tag Rituale. Slot Lv. 1: 2 slot di 1° livello." },
+    { nome: "Incantesimi da Artefice", tipo: "Artefice", categoria: "classe", livello: 1, tag: ["Incantesimi", "Rituale", "Lv. 1"], descrizione: "Usa l'Intelligenza come caratteristica da incantatore, conosce 2 trucchetti (3 al Lv. 10), prepara incantesimi giornalieri di 1° livello e può lanciare incantesimi con tag Rituale. Slot Lv. 1: 2 slot di 1° livello." },
     { nome: "Focus Arcano", tipo: "Artefice", categoria: "classe", livello: 1, tag: ["Focus", "CD Incantesimi", "Lv. 1"], descrizione: "Può usare strumenti da artigiano competenti o un focus arcano per lanciare incantesimi da Artefice (CD = 8 + Comp. + Mod. INT)." },
-    { nome: "Infusioni Oggetti", tipo: "Artefice", categoria: "classe", livello: 2, tag: ["Infusioni", "Oggetti", "Lv. 2-18"], descrizione: "Impara 4 infusioni arcane su oggetti non magici e mantiene attivi fino a 2 oggetti infusi contemporaneamente (bonus numerici base +1). Scala ai livelli 6 (6 conosciute, 3 attive), 10 (8 conosciute, 4 attive, bonus +2), 14 (10 conosciute, 5 attive) e 18 (12 conosciute, 6 attive)." },
+    { nome: "Infusioni Oggetti", tipo: "Artefice", categoria: "classe", livello: 2, tag: ["Infusioni", "Oggetti", "Lv. 2-18"], descrizione: "Richiede oggetto non magico idoneo e strumenti da artigiano (0 slot incantesimo; si applica a fine Riposo Lungo). Impara 4 infusioni e mantiene attivi fino a 2 oggetti infusi (bonus base +1). Scala ai Lv. 6 (6/3), 10 (8/4, bonus +2), 14 (10/5) e 18 (12/6)." },
     { nome: "Specializzazione da Artefice", tipo: "Artefice", categoria: "classe", livello: 3, tag: ["Sottoclasse", "Lv. 3"], descrizione: "Sceglie la sottoclasse (Alchimista, Artigliere, Mastro di Ferri o Armaiolo), ottenendo incantesimi sempre preparati e la meccanica base di sottoclasse. Slot Lv. 3: 3 slot di 1° livello." },
     { nome: "Strumento Giusto per il Lavoro", tipo: "Artefice", categoria: "classe", livello: 3, tag: ["Strumenti", "Creazione", "Lv. 3"], descrizione: "Con 1 ora di lavoro crea magicamente un set completo di strumenti da artigiano a scelta." },
     { nome: "Incremento Caratteristica / Talento (Artefice)", tipo: "Artefice", categoria: "classe", livello: 4, tag: ["ASI", "Talento", "Lv. 4-19"], descrizione: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento (ai livelli 4, 8, 12, 16 e 19)." },
-    { nome: "Privilegio di Sottoclasse (5° Livello)", tipo: "Artefice", categoria: "classe", livello: 5, tag: ["Sottoclasse", "Slot 2°", "Lv. 5"], descrizione: "Alchimista (Alchimia Magistrale: +Mod. INT a danni fuoco/acido/veleno o cure con strumenti da alchimista), Artigliere (Focus d'Attacco Arcano: +1d8 ai danni di incantesimi con strumenti falegname/fabbro), Mastro di Ferri e Armaiolo (Attacco Extra). Slot Lv. 5: 4 slot di 1°, 2 slot di 2°." },
+    { nome: "Privilegio di Sottoclasse (5° Livello)", tipo: "Artefice", categoria: "classe", livello: 5, tag: ["Sottoclasse", "Slot 2°", "Lv. 5"], descrizione: "Alchimista (Alchimia Magistrale), Artigliere (Focus d'Attacco Arcano +1d8), Mastro di Ferri e Armaiolo (Attacco Extra). Slot Lv. 5: 4 slot di 1°, 2 slot di 2°." },
     { nome: "Maestria negli Strumenti", tipo: "Artefice", categoria: "classe", livello: 6, tag: ["Competenza", "Strumenti", "Lv. 6"], descrizione: "Raddoppia il bonus di competenza per le prove di caratteristica con uno strumento in cui sei competente." },
     { nome: "Genio del Flash", tipo: "Artefice", categoria: "classe", livello: 7, tag: ["Reazione", "Intelligenza", "Lv. 7"], descrizione: "Usa la Reazione per aggiungere il Mod. Intelligenza a una prova di caratteristica o a un tiro salvezza proprio o di una creatura entro 9 m (usi pari a Mod. INT per Riposo Lungo)." },
-    { nome: "Privilegio di Sottoclasse (9° Livello)", tipo: "Artefice", categoria: "classe", livello: 9, tag: ["Sottoclasse", "Slot 3°", "Lv. 9"], descrizione: "Alchimista (Elisir Rinvigorenti: +2d6 + Mod. INT PF temporanei con elisir e incantesimi tematici di 3°), Artigliere (Cannone Esplosivo: +1d8 danni o detonazione 3d8 forza in 6 m), Mastro di Ferri (Colpo Arcano: +2d6 forza o cura 2d6 + Mod. INT), Armaiolo (Modifiche dell'Armatura). Slot Lv. 9: 4 slot di 1°, 3 slot di 2°, 2 slot di 3°." },
+    { nome: "Privilegio di Sottoclasse (9° Livello)", tipo: "Artefice", categoria: "classe", livello: 9, tag: ["Sottoclasse", "Slot 3°", "Lv. 9"], descrizione: "Alchimista (Elisir Rinvigorenti), Artigliere (Cannone Esplosivo), Mastro di Ferri (Colpo Arcano), Armaiolo (Modifiche dell'Armatura). Slot Lv. 9: 4 slot di 1°, 3 slot di 2°, 2 slot di 3°." },
     { nome: "Esperto negli Oggetti Magici", tipo: "Artefice", categoria: "classe", livello: 10, tag: ["Sintonia", "Creazione", "Lv. 10"], descrizione: "Porta a 4 il limite di oggetti magici sintonizzati; dimezza tempi e riduce a un quarto i costi in oro per creare oggetti magici comuni o non comuni. Porta a 3 i trucchetti conosciuti." },
     { nome: "Oggetto Infonde-Incantesimi", tipo: "Artefice", categoria: "classe", livello: 11, tag: ["Incantesimi", "Oggetti", "Lv. 11"], descrizione: "A fine Riposo Lungo immette un incantesimo da Artefice di 1° o 2° livello (1 Azione) in un'arma o focus arcano; chi lo impugna può lanciarlo con 1 Azione (usando bonus/CD dell'Artefice, senza Concentrazione propria salvo scelta) per 2 x Mod. Intelligenza volte." },
     { nome: "Slot Incantesimo (4° Livello)", tipo: "Artefice", categoria: "classe", livello: 13, tag: ["Slot 4°", "Incantesimi", "Lv. 13"], descrizione: "Sblocca il 4° livello di incantesimi: 4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 1 slot di 4°." },
     { nome: "Maestro degli Oggetti Magici", tipo: "Artefice", categoria: "classe", livello: 14, tag: ["Sintonia", "Requisiti", "Lv. 14"], descrizione: "Porta a 5 il limite di oggetti magici sintonizzati e ignora i requisiti di classe, razza, incantesimo e livello per sintonizzarli o usarli." },
-    { nome: "Privilegio di Sottoclasse (15° Livello)", tipo: "Artefice", categoria: "classe", livello: 15, tag: ["Sottoclasse", "Lv. 15"], descrizione: "Alchimista (Maestro Chimico: resistenza acido/veleno, immunità Avvelenato, Guarigione e Ristorazione Maggiore 1/giorno senza slot), Artigliere (fino a 2 Cannoni Arcani attivi e Mezza Copertura entro 3 m), Mastro di Ferri (Difensore Perfezionato: +1d4 + Mod. INT danni forza su Deviare Attacco e potenziamento costrutto), Armaiolo (Armatura Perfezionata)." },
+    { nome: "Privilegio di Sottoclasse (15° Livello)", tipo: "Artefice", categoria: "classe", livello: 15, tag: ["Sottoclasse", "Lv. 15"], descrizione: "Alchimista (Maestro Chimico), Artigliere (fino a 2 Cannoni Arcani attivi e Mezza Copertura entro 3 m), Mastro di Ferri (Difensore Perfezionato), Armaiolo (Armatura Perfezionata)." },
     { nome: "Slot Incantesimo (5° Livello)", tipo: "Artefice", categoria: "classe", livello: 17, tag: ["Slot 5°", "Incantesimi", "Lv. 17"], descrizione: "Sblocca il 5° livello di incantesimi e porta a 3 quelli di 4°: 4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 1 slot di 5°." },
     { nome: "Padrone degli Oggetti Magici", tipo: "Artefice", categoria: "classe", livello: 18, tag: ["Sintonia", "Oggetti", "Lv. 18"], descrizione: "Porta a 6 il limite di oggetti magici sintonizzati contemporaneamente." },
     { nome: "Anima dell'Artificio", tipo: "Artefice", categoria: "classe", livello: 20, tag: ["Tiri Salvezza", "Reazione", "Lv. 20"], descrizione: "Ottiene +1 a tutti i Tiri Salvezza per ogni oggetto magico sintonizzato (fino a +6) e può usare la Reazione per porre fine a 1 infusione scendendo a 1 PF anziché a 0." },
@@ -48,188 +48,200 @@ const databaseAbilita = [
     { nome: "Soffio di Ghiaccio", tipo: "Dragonide Bianco", categoria: "razza", livello: 1, tag: ["Freddo", "Cono", "Razza"], descrizione: "Emetti un soffio congelante in un cono che infligge danni da freddo." }
 ];
 
+const sezionePreLivello1Artefice = `
+    <div style="background: #232323; border: 1px solid #454545; border-radius: 6px; padding: 12px; margin-bottom: 14px;">
+        <h4 style="margin: 0 0 8px 0; color: #7bed9f; font-size: 14px;">Trucchetti e Incantesimi (Danni, Cure, Effetti e Scaling)</h4>
+        <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc;">
+            <b>Trucchetti (scaling al livello totale del personaggio):</b> 1d al Lv. 1, 2d al Lv. 5, 3d al Lv. 11, 4d al Lv. 17.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.4;">
+            <div style="background: #1b1b1b; padding: 8px; border-radius: 5px; border: 1px solid #333;">
+                <b style="color: #ffcc00;">Trucchetti</b>
+                <ul style="margin: 5px 0 0 16px; padding: 0;">
+                    <li><b>Fiamma Sacra:</b> 1d8 danni radianti (TS Destrezza per negare; ignora copertura).</li>
+                    <li><b>Fiotto d'Acido:</b> 1d6 danni da acido su 1 creatura o su 2 creature entro 1,5 m l'una dall'altra (TS Destrezza per negare).</li>
+                    <li><b>Dardo di Fuoco:</b> 1d10 danni da fuoco con tiro per colpire a distanza con incantesimo (può incendiare oggetti non indossati).</li>
+                    <li><b>Raggio di Gelo:</b> 1d8 danni da freddo con tiro per colpire a distanza con incantesimo + riduce velocità di 3 m fino al prossimo turno.</li>
+                    <li><b>Riparare:</b> Nessun danno; ripara rottura/strappo in un oggetto o ripara un costrutto/cannone alleato senza consumare slot incantesimo.</li>
+                    <li><b>Prestidigitazione:</b> Nessun danno; piccoli effetti sensoriali, accende/spegne piccole fiamme, pulisce/sporca fino a 30 cm, gingilli o marchi innocui.</li>
+                    <li><b>Mano Magica:</b> Nessun danno; mano spettrale a distanza per manipolare oggetti o aprire porte/contenitori.</li>
+                    <li><b>Guida:</b> Nessun danno (Concentrazione); aggiunge 1d4 a una prova di caratteristica di una creatura consenziente entro il turno successivo.</li>
+                </ul>
+            </div>
+
+            <div style="background: #1b1b1b; padding: 8px; border-radius: 5px; border: 1px solid #333;">
+                <b style="color: #66ccff;">1° Livello</b>
+                <ul style="margin: 5px 0 0 16px; padding: 0;">
+                    <li><b>Cura Ferite:</b> Cura 1d8 + Mod. Intelligenza PF; +1d8 PF per livello di slot sopra il 1°.</li>
+                    <li><b>Dardo Incantato:</b> 3 dardi automatici a vista da 1d4 + 1 danni da forza ciascuno; +1 dardo per livello di slot sopra il 1°.</li>
+                    <li><b>Unto:</b> Nessun danno diretto; area scivolosa (TS Destrezza per non cadere proni), se incendiata 2d4 danni da fuoco a chi entra/termina il turno nell'area; nessun aumento con slot superiori.</li>
+                    <li><b>Identificare / Allarme / Scudo della Fede / Ritirata Strategica / Cavalcatura:</b> Nessun danno; info magica, allarme, +2 CA (Scudo della Fede, Conc.), movimento rapido (Ritirata Strategica, Conc.) o cavalcatura; nessun aumento con slot superiori.</li>
+                    <li><b>Extra Sottoclassi (1° liv.):</b> <i>Scudo</i> (Reazione se colpito: +5 CA fino all'inizio del tuo turno; non costa slot extra); <i>Onde d'Urto</i> (2d8 forza/tuono in cono e spinta, TS Costituzione dimezza; +1d8/liv.); <i>Tuononda</i> (2d8 tuono in mischia, TS Costituzione dimezza; +1d8/liv.); <i>Eroismo</i> (Conc.: Mod. INT PF temp. a inizio turno e immunità paura); <i>Marchio del Cacciatore</i> (Conc.: +1d6 danni extra su bersaglio marchiato).</li>
+                </ul>
+            </div>
+
+            <div style="background: #1b1b1b; padding: 8px; border-radius: 5px; border: 1px solid #333;">
+                <b style="color: #66ccff;">2° Livello</b>
+                <ul style="margin: 5px 0 0 16px; padding: 0;">
+                    <li><b>Riscaldare il Metallo:</b> 2d8 danni da fuoco a inizio turno di chi tocca/indossa l'oggetto metallico riscaldato (Conc.; TS Costituzione per reggere senza lasciarlo); +1d8 danni da fuoco per livello di slot sopra il 2°.</li>
+                    <li><b>Frantumare:</b> 3d8 danni da tuono in area (TS Costituzione per dimezzare); +1d8 danni da tuono per livello di slot sopra il 2°.</li>
+                    <li><b>Raggio Rovente:</b> Fino a 3 raggi a distanza (tiro per colpire con incantesimo ciascuno) da 2d6 danni da fuoco; +1 raggio per livello di slot sopra il 2°.</li>
+                    <li><b>Ristorare Inferiore / Vedere Invisibilità / Invisibilità:</b> Nessun danno; rimuove condizioni/malattie minori o percezione/invisibilità; con <i>Invisibilità</i> (Conc.) +1 bersaglio per livello di slot sopra il 2°, nessun aumento di danni.</li>
+                    <li><b>Extra Sottoclassi (2° liv.):</b> <i>Specchio Oscuro</i> (3 duplicati illusori che assorbono colpi; 1 min senza conc.); <i>Marca del Castigo</i> (Conc.: attacco in mischia +2d6 danni radianti extra e illumina/marchia il bersaglio).</li>
+                </ul>
+            </div>
+
+            <div style="background: #1b1b1b; padding: 8px; border-radius: 5px; border: 1px solid #333;">
+                <b style="color: #66ccff;">3° – 5° Livello</b>
+                <ul style="margin: 5px 0 0 16px; padding: 0;">
+                    <li><b>3° Livello:</b> <i>Palla di Fuoco</i> (8d6 fuoco in raggio 6 m, TS Destrezza dimezza; +1d6/liv.); <i>Fulmine</i> (8d6 fulmine su linea 30 m x 1,5 m, TS Destrezza dimezza; +1d6/liv.); <i>Dissolvi Magie / Glifo di Interdizione / Respirare sott'Acqua / Volare</i> (nessun danno diretto salvo effetti caricati in Glifo; Dissolvi Magie alza solo soglia dissoluzione automatica; Volare richiede Conc.).</li>
+                    <li><b>4° Livello:</b> <i>Scudo di Fuoco</i> (chi colpisce in mischia entro 1,5 m subisce 2d8 fuoco o freddo e resistenza al tipo opposto; +1d8/liv.); <i>Fabbricare / Libertà di Movimento / Evoca Costrutto</i> (nessun danno diretto; Evoca Costrutto scala parametri/attacchi con lo slot).</li>
+                    <li><b>5° Livello:</b> <i>Animare Oggetti</i> (Conc.: fino a 10 oggetti con attacchi propri — Minuscoli 1d4+4, Piccoli 1d8+2, Medi 2d6+1, Grandi 2d12+0; +2 oggetti per livello di slot sopra il 5° se accessibile); <i>Ristorazione Maggiore / Creazione / Cerchio di Teletrasporto / Conoscenza delle Leggende</i> (nessun danno diretto né aumento danno).</li>
+                </ul>
+            </div>
+        </div>
+
+        <h4 style="margin: 12px 0 6px 0; color: #ffcc00; font-size: 14px;">Lista Infusioni (Come si creano, cosa richiedono e scaling al Liv. 10)</h4>
+        <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc;">
+            <b>Requisiti e creazione:</b> Richiedono un oggetto <b>non magico</b> idoneo e strumenti da artigiano; <b>0 slot incantesimo</b> e nessun costo extra per infondere l'oggetto base. Si applicano a fine Riposo Lungo rispettando il limite di oggetti infusi attivi (2 al Lv. 2, 3 al Lv. 6, 4 al Lv. 10, 5 al Lv. 14, 6 al Lv. 18) e la sintonia dove indicata. Dal <b>Liv. 10</b> i bonus numerici base passano da <b>+1 a +2</b> (e con <i>Esperto negli Oggetti Magici</i> tempi dimezzati e costi in oro a 1/4 per oggetti comuni/non comuni).
+        </p>
+        <ul style="margin: 0 0 0 18px; padding: 0; font-size: 12px; line-height: 1.45;">
+            <li><b>Arma Potenziata:</b> Arma non magica; +1 a tiri per colpire e danni (+2 al Lv. 10), diventa magica.</li>
+            <li><b>Difesa Potenziata:</b> Armatura o scudo non magico; +1 alla CA (+2 al Lv. 10).</li>
+            <li><b>Focus Arcano Potenziato:</b> Verga, bastone o bacchetta (o focus dedicato); +1 ai tiri per colpire con incantesimi (+2 al Lv. 10) e ignora la mezza copertura.</li>
+            <li><b>Repulsore di Scudo:</b> Scudo non magico (richiede sintonia); +1 alla CA (+2 al Lv. 10) e 4 cariche (recupera 1d4 all'alba): con Reazione quando colpito in mischia spinge l'attaccante fino a 4,5 m (1 carica) o infligge 2d6 danni da forza (1 carica).</li>
+            <li><b>Stivali del Sentiero (Infusione extra, richiede sintonia):</b> Stivali non magici; velocità di camminata +3 m (o +4,5 m dal Lv. 10) e teletrasporto fino a 4,5 m in spazio visibile non occupato come Azione Bonus (1 volta per Riposo Lungo; 2 volte dal Lv. 10).</li>
+            <li><b>Manto di Protezione (Infusione extra, richiede sintonia):</b> Mantello o cappa non magica; +1 alla CA e +1 a tutti i Tiri Salvezza (+2 CA e +2 ai TS al Lv. 10).</li>
+            <li><b>Riproduzione di Oggetto Magico (Infusione extra):</b> Oggetto comune/non comune non consumabile (es. Borsa Conservante o Occhiali da Vista Notturna); crea una replica magica funzionante finché l'infusione è attiva (non richiede slot incantesimo).</li>
+        </ul>
+    </div>
+`;
+
 const progressioneArteficeCompleta = [
-    {
-        livello: 1,
-        slot: "2 slot di 1°",
-        privilegi: [
-            { titolo: "Magia degli Strumenti", testo: "Con 1 Azione e strumenti da artigiano in cui sei competente (senza costi di materiali aggiuntivi), incanta fino a un numero di oggetti minuscoli non magici pari al Mod. Intelligenza (durata 8 ore o fino a disattivazione; max oggetti attivi simultanei pari a Mod. INT, min. 1) per emettere luce, suoni registrati, odori/rumori o messaggi visivi/scritti." },
-            { titolo: "Incantesimi da Artefice", testo: "Usa l'Intelligenza come caratteristica da incantatore, conosce 2 trucchetti, prepara incantesimi giornalieri di 1° livello e può lanciare incantesimi con tag Rituale." },
-            { titolo: "Focus Arcano", testo: "Può usare strumenti da artigiano competenti o un focus arcano per lanciare incantesimi da Artefice (CD = 8 + Comp. + Mod. INT)." }
-        ]
-    },
-    {
-        livello: 2,
-        slot: "2 slot di 1°",
-        privilegi: [
-            { titolo: "Infusioni Oggetti", testo: "Impara 4 infusioni arcane su oggetti non magici e mantiene attivi fino a 2 oggetti infusi contemporaneamente (bonus numerici base +1)." }
-        ]
-    },
-    {
-        livello: 3,
-        slot: "3 slot di 1°",
-        privilegi: [
-            { titolo: "Specializzazione da Artefice", testo: "Sceglie la sottoclasse (Alchimista, Artigliere, Mastro di Ferri o Armaiolo), ottenendo incantesimi sempre preparati e la meccanica base di sottoclasse." },
-            { titolo: "Strumento Giusto per il Lavoro", testo: "Con 1 ora di lavoro crea magicamente un set completo di strumenti da artigiano a scelta." }
-        ]
-    },
-    {
-        livello: 4,
-        slot: "3 slot di 1°",
-        privilegi: [
-            { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento." }
-        ]
-    },
-    {
-        livello: 5,
-        slot: "4 slot di 1°, 2 slot di 2°",
-        privilegi: [
-            { titolo: "Privilegio di Sottoclasse (5° Livello)", testo: "Alchimista — Alchimia Magistrale (+Mod. INT a danni fuoco/acido/veleno o cure usando strumenti da alchimista come focus). Artigliere — Focus d'Attacco Arcano (+1d8 ai danni di incantesimi con strumenti falegname/fabbro). Mastro di Ferri e Armaiolo — Attacco Extra (2 attacchi con l'azione di Attacco)." }
-        ]
-    },
-    {
-        livello: 6,
-        slot: "4 slot di 1°, 2 slot di 2°",
-        privilegi: [
-            { titolo: "Maestria negli Strumenti", testo: "Raddoppia il bonus di competenza per le prove di caratteristica con uno strumento in cui sei competente." },
-            { titolo: "Infusioni Oggetti (6° Livello)", testo: "Porta a 6 le infusioni conosciute e a 3 gli oggetti infusi attivi contemporaneamente." }
-        ]
-    },
-    {
-        livello: 7,
-        slot: "4 slot di 1°, 2 slot di 2°",
-        privilegi: [
-            { titolo: "Genio del Flash", testo: "Usa la Reazione per aggiungere il Mod. Intelligenza a una prova di caratteristica o a un tiro salvezza proprio o di una creatura entro 9 m (usi pari a Mod. INT per Riposo Lungo)." }
-        ]
-    },
-    {
-        livello: 8,
-        slot: "4 slot di 1°, 3 slot di 2°",
-        privilegi: [
-            { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento." }
-        ]
-    },
-    {
-        livello: 9,
-        slot: "4 slot di 1°, 3 slot di 2°, 2 slot di 3°",
-        privilegi: [
-            { titolo: "Privilegio di Sottoclasse (9° Livello)", testo: "Alchimista — Elisir Rinvigorenti (+2d6 + Mod. INT PF temporanei con elisir e incantesimi tematici di 3°). Artigliere — Cannone Esplosivo (+1d8 danni o detonazione 3d8 forza in 6 m). Mastro di Ferri — Colpo Arcano (+2d6 forza o cura 2d6 + Mod. INT). Armaiolo — Modifiche dell'Armatura." }
-        ]
-    },
-    {
-        livello: 10,
-        slot: "4 slot di 1°, 3 slot di 2°, 2 slot di 3°",
-        privilegi: [
-            { titolo: "Esperto negli Oggetti Magici", testo: "Porta a 4 il limite di oggetti magici sintonizzati; dimezza tempi e riduce a un quarto i costi in oro per creare oggetti magici comuni o non comuni." },
-            { titolo: "Trucchetti Conosciuti (10° Livello)", testo: "Porta a 3 i trucchetti conosciuti da Artefice." },
-            { titolo: "Infusioni Oggetti (10° Livello)", testo: "Porta a 8 le infusioni conosciute, a 4 gli oggetti infusi attivi e aumenta a +2 i bonus numerici delle infusioni base." }
-        ]
-    },
-    {
-        livello: 11,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°",
-        privilegi: [
-            { titolo: "Oggetto Infonde-Incantesimi", testo: "A fine Riposo Lungo immette un incantesimo da Artefice di 1° o 2° livello (1 Azione) in un'arma o focus arcano; chi lo impugna può lanciarlo con 1 Azione (usando bonus/CD dell'Artefice, senza Concentrazione propria salvo scelta) per 2 x Mod. Intelligenza volte." }
-        ]
-    },
-    {
-        livello: 12,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°",
-        privilegi: [
-            { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento." }
-        ]
-    },
-    {
-        livello: 13,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 1 slot di 4°",
-        privilegi: [
-            { titolo: "Slot Incantesimo", testo: "Sblocca il 4° livello di incantesimi (1 slot di 4° livello)." }
-        ]
-    },
-    {
-        livello: 14,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 2 slot di 4°",
-        privilegi: [
-            { titolo: "Maestro degli Oggetti Magici", testo: "Porta a 5 il limite di oggetti magici sintonizzati e ignora i requisiti di classe, razza, incantesimo e livello per sintonizzarli o usarli." },
-            { titolo: "Infusioni Oggetti (14° Livello)", testo: "Porta a 10 le infusioni conosciute e a 5 gli oggetti infusi attivi contemporaneamente." }
-        ]
-    },
-    {
-        livello: 15,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 2 slot di 4°",
-        privilegi: [
-            { titolo: "Privilegio di Sottoclasse (15° Livello)", testo: "Alchimista — Maestro Chimico (resistenza acido/veleno, immunità Avvelenato, Guarigione e Ristorazione Maggiore 1/giorno senza slot). Artigliere — fino a 2 Cannoni Arcani attivi e Mezza Copertura entro 3 m. Mastro di Ferri — Difensore Perfezionato (+1d4 + Mod. INT danni forza su Deviare Attacco e potenziamento costrutto). Armaiolo — Armatura Perfezionata." }
-        ]
-    },
-    {
-        livello: 16,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 2 slot di 4°",
-        privilegi: [
-            { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento." }
-        ]
-    },
-    {
-        livello: 17,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 1 slot di 5°",
-        privilegi: [
-            { titolo: "Slot Incantesimo", testo: "Sblocca il 5° livello di incantesimi e porta a 3 quelli di 4°." }
-        ]
-    },
-    {
-        livello: 18,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 1 slot di 5°",
-        privilegi: [
-            { titolo: "Padrone degli Oggetti Magici", testo: "Porta a 6 il limite di oggetti magici sintonizzati contemporaneamente." },
-            { titolo: "Infusioni Oggetti (18° Livello)", testo: "Porta a 12 le infusioni conosciute e a 6 gli oggetti infusi attivi contemporaneamente." }
-        ]
-    },
-    {
-        livello: 19,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 2 slot di 5°",
-        privilegi: [
-            { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento (e 2° slot di 5°)." }
-        ]
-    },
-    {
-        livello: 20,
-        slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 2 slot di 5°",
-        privilegi: [
-            { titolo: "Anima dell'Artificio", testo: "Ottiene +1 a tutti i Tiri Salvezza per ogni oggetto magico sintonizzato (fino a +6) e può usare la Reazione per porre fine a 1 infusione scendendo a 1 PF anziché a 0." }
-        ]
-    }
+    { livello: 1, slot: "2 slot di 1°", privilegi: [
+        { titolo: "Magia degli Strumenti", testo: "Con 1 Azione e strumenti da artigiano in cui sei competente (senza costi di materiali aggiuntivi), incanta fino a un numero di oggetti minuscoli non magici pari al Mod. Intelligenza (durata 8 ore o fino a disattivazione; max oggetti attivi simultanei pari a Mod. INT, min. 1) per emettere luce, suoni registrati, odori/rumori o messaggi visivi/scritti." },
+        { titolo: "Incantesimi da Artefice", testo: "Usa l'Intelligenza come caratteristica da incantatore, conosce 2 trucchetti, prepara incantesimi giornalieri di 1° livello e può lanciare incantesimi con tag Rituale." },
+        { titolo: "Focus Arcano", testo: "Può usare strumenti da artigiano competenti o un focus arcano per lanciare incantesimi da Artefice (CD = 8 + Comp. + Mod. INT)." }
+    ]},
+    { livello: 2, slot: "2 slot di 1°", privilegi: [
+        { titolo: "Infusioni Oggetti", testo: "Impara 4 infusioni arcane su oggetti non magici e mantiene attivi fino a 2 oggetti infusi contemporaneamente (bonus numerici base +1)." }
+    ]},
+    { livello: 3, slot: "3 slot di 1°", privilegi: [
+        { titolo: "Specializzazione da Artefice", testo: "Sceglie la sottoclasse (Alchimista, Artigliere, Mastro di Ferri o Armaiolo), ottenendo incantesimi sempre preparati e la meccanica base di sottoclasse." },
+        { titolo: "Strumento Giusto per il Lavoro", testo: "Con 1 ora di lavoro crea magicamente un set completo di strumenti da artigiano a scelta." }
+    ]},
+    { livello: 4, slot: "3 slot di 1°", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento." }
+    ]},
+    { livello: 5, slot: "4 slot di 1°, 2 slot di 2°", privilegi: [
+        { titolo: "Privilegio di Sottoclasse (5° Livello)", testo: "Alchimista — Alchimia Magistrale (+Mod. INT a danni fuoco/acido/veleno o cure con strumenti da alchimista come focus). Artigliere — Focus d'Attacco Arcano (+1d8 ai danni di incantesimi con strumenti falegname/fabbro). Mastro di Ferri e Armaiolo — Attacco Extra (2 attacchi con l'azione di Attacco)." }
+    ]},
+    { livello: 6, slot: "4 slot di 1°, 2 slot di 2°", privilegi: [
+        { titolo: "Maestria negli Strumenti", testo: "Raddoppia il bonus di competenza per le prove di caratteristica con uno strumento in cui sei competente." },
+        { titolo: "Infusioni Oggetti (6° Livello)", testo: "Porta a 6 le infusioni conosciute e a 3 gli oggetti infusi attivi contemporaneamente." }
+    ]},
+    { livello: 7, slot: "4 slot di 1°, 2 slot di 2°", privilegi: [
+        { titolo: "Genio del Flash", testo: "Usa la Reazione per aggiungere il Mod. Intelligenza a una prova di caratteristica o a un tiro salvezza proprio o di una creatura entro 9 m (usi pari a Mod. INT per Riposo Lungo)." }
+    ]},
+    { livello: 8, slot: "4 slot di 1°, 3 slot di 2°", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento." }
+    ]},
+    { livello: 9, slot: "4 slot di 1°, 3 slot di 2°, 2 slot di 3°", privilegi: [
+        { titolo: "Privilegio di Sottoclasse (9° Livello)", testo: "Alchimista — Elisir Rinvigorenti (+2d6 + Mod. INT PF temporanei con elisir e incantesimi tematici di 3°). Artigliere — Cannone Esplosivo (+1d8 danni o detonazione 3d8 forza in 6 m). Mastro di Ferri — Colpo Arcano (+2d6 forza o cura 2d6 + Mod. INT). Armaiolo — Modifiche dell'Armatura." }
+    ]},
+    { livello: 10, slot: "4 slot di 1°, 3 slot di 2°, 2 slot di 3°", privilegi: [
+        { titolo: "Esperto negli Oggetti Magici", testo: "Porta a 4 il limite di oggetti magici sintonizzati; dimezza tempi e riduce a un quarto i costi in oro per creare oggetti magici comuni o non comuni." },
+        { titolo: "Trucchetti Conosciuti (10° Livello)", testo: "Porta a 3 i trucchetti conosciuti da Artefice." },
+        { titolo: "Infusioni Oggetti (10° Livello)", testo: "Porta a 8 le infusioni conosciute, a 4 gli oggetti infusi attivi e aumenta a +2 i bonus numerici delle infusioni base." }
+    ]},
+    { livello: 11, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°", privilegi: [
+        { titolo: "Oggetto Infonde-Incantesimi", testo: "A fine Riposo Lungo immette un incantesimo da Artefice di 1° o 2° livello (1 Azione) in un'arma o focus arcano; chi lo impugna può lanciarlo con 1 Azione (usando bonus/CD dell'Artefice, senza Concentrazione propria salvo scelta) per 2 x Mod. Intelligenza volte." }
+    ]},
+    { livello: 12, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento." }
+    ]},
+    { livello: 13, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 1 slot di 4°", privilegi: [
+        { titolo: "Slot Incantesimo", testo: "Sblocca il 4° livello di incantesimi (1 slot di 4° livello)." }
+    ]},
+    { livello: 14, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 2 slot di 4°", privilegi: [
+        { titolo: "Maestro degli Oggetti Magici", testo: "Porta a 5 il limite di oggetti magici sintonizzati e ignora i requisiti di classe, razza, incantesimo e livello per sintonizzarli o usarli." },
+        { titolo: "Infusioni Oggetti (14° Livello)", testo: "Porta a 10 le infusioni conosciute e a 5 gli oggetti infusi attivi contemporaneamente." }
+    ]},
+    { livello: 15, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 2 slot di 4°", privilegi: [
+        { titolo: "Privilegio di Sottoclasse (15° Livello)", testo: "Alchimista — Maestro Chimico (resistenza acido/veleno, immunità Avvelenato, Guarigione e Ristorazione Maggiore 1/giorno senza slot). Artigliere — fino a 2 Cannoni Arcani attivi e Mezza Copertura entro 3 m. Mastro di Ferri — Difensore Perfezionato (+1d4 + Mod. INT danni forza su Deviare Attacco e potenziamento costrutto). Armaiolo — Armatura Perfezionata." }
+    ]},
+    { livello: 16, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 2 slot di 4°", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento." }
+    ]},
+    { livello: 17, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 1 slot di 5°", privilegi: [
+        { titolo: "Slot Incantesimo", testo: "Sblocca il 5° livello di incantesimi e porta a 3 quelli di 4°." }
+    ]},
+    { livello: 18, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 1 slot di 5°", privilegi: [
+        { titolo: "Padrone degli Oggetti Magici", testo: "Porta a 6 il limite di oggetti magici sintonizzati contemporaneamente." },
+        { titolo: "Infusioni Oggetti (18° Livello)", testo: "Porta a 12 le infusioni conosciute e a 6 gli oggetti infusi attivi contemporaneamente." }
+    ]},
+    { livello: 19, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 2 slot di 5°", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche oppure 1 Talento (e 2° slot di 5°)." }
+    ]},
+    { livello: 20, slot: "4 slot di 1°, 3 slot di 2°, 3 slot di 3°, 3 slot di 4°, 2 slot di 5°", privilegi: [
+        { titolo: "Anima dell'Artificio", testo: "Ottiene +1 a tutti i Tiri Salvezza per ogni oggetto magico sintonizzato (fino a +6) e può usare la Reazione per porre fine a 1 infusione scendendo a 1 PF anziché a 0." }
+    ]}
+];
+
+const progressioneBarbaroEsempio = [
+    { livello: 1, nota: "Furia, Difesa Senza Armatura" },
+    { livello: 2, nota: "Attacco Irruento, Pericolo Scampato" },
+    { livello: 3, nota: "Cammino Primitivo (Sottoclasse: Berserker, Totem Guerriero, ecc.)" },
+    { livello: 4, nota: "Incremento Caratteristica / Talento" },
+    { livello: 5, nota: "Attacco Extra, Movimento Veloce" },
+    { livello: 6, nota: "Privilegio di Sottoclasse (6° Livello)" },
+    { livello: 7, nota: "Istinto Ferale" },
+    { livello: 8, nota: "Incremento Caratteristica / Talento" },
+    { livello: 9, nota: "Critico Brutale (1 dado extra)" },
+    { livello: 10, nota: "Privilegio di Sottoclasse (10° Livello)" },
+    { livello: 11, nota: "Irremovibile" },
+    { livello: 12, nota: "Incremento Caratteristica / Talento" },
+    { livello: 13, nota: "Critico Brutale (2 dadi extra)" },
+    { livello: 14, nota: "Privilegio di Sottoclasse (14° Livello)" },
+    { livello: 15, nota: "Furia Persistente" },
+    { livello: 16, nota: "Incremento Caratteristica / Talento" },
+    { livello: 17, nota: "Critico Brutale (3 dadi extra)" },
+    { livello: 18, nota: "Potenza Vigorosa" },
+    { livello: 19, nota: "Incremento Caratteristica / Talento" },
+    { livello: 20, nota: "Campione Primordiale (+4 FOR e COS, max 24)" }
 ];
 
 const dettaglioSottoclassiArtefice = `
-    <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+    <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 12px;">
             <h4 style="margin: 0 0 6px 0; color: #7bed9f;">1. Alchimista</h4>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Strumenti:</b> Strumenti da alchimista (o Strumento Giusto per il Lavoro).</p>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Incantesimi (Lv. 3):</b> Cura Ferite, Ristorare Inferiore (e tematici a salire, es. Ristorazione Maggiore).</p>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Elisir Sperimentali:</b> 1 gratis a fine Riposo Lungo (extra spendendo 1 slot). Durano fino al prossimo Riposo Lungo; uso con 1 Azione (effetto 1 min salvo indicato): 1) Guarigione 2d4 + Mod. INT PF; 2) Rapidità +3 m velocità; 3) Resilienza +1 CA; 4) Audacia +1d4 tiri per colpire/TS; 5) Volo 3 m; 6) Trasformazione 2d6 + Mod. INT PF temp. (1 ora).</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Strumenti:</b> Strumenti da alchimista (o Strumento Giusto per il Lavoro).</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Incantesimi (Lv. 3):</b> Cura Ferite, Ristorare Inferiore (e tematici a salire, es. Ristorazione Maggiore).</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Elisir Sperimentali:</b> 1 gratis a fine Riposo Lungo (extra spendendo 1 slot). Durano fino al prossimo Riposo Lungo; uso con 1 Azione (effetto 1 min salvo indicato): 1) Guarigione 2d4 + Mod. INT PF; 2) Rapidità +3 m velocità; 3) Resilienza +1 CA; 4) Audacia +1d4 tiri per colpire/TS; 5) Volo 3 m; 6) Trasformazione 2d6 + Mod. INT PF temp. (1 ora).</p>
             <p style="margin: 0; font-size: 12px; color: #bbb;"><b>Lv. 5/9/15:</b> Alchimia Magistrale, Elisir Rinvigorenti, Maestro Chimico.</p>
         </div>
 
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 12px;">
             <h4 style="margin: 0 0 6px 0; color: #ff9900;">2. Artigliere</h4>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Strumenti:</b> Strumenti da falegname o da fabbro.</p>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Incantesimi (Lv. 3):</b> Onde d'Urto / Scudo e Raggio Rovente / Frantumare.</p>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Cannone Arcano:</b> 1 Azione per schierare (1 attivo al Lv. 3, 1 gratis a Riposo Lungo, poi 1 slot; dura 1 ora; CA 18, PF = 5 x liv. Artefice). Azione Bonus per attivare: Lanciafiamme (cono/linea 4,5 m, TS DES, 2d8 fuoco), Balista (attacco incantesimo entro 36 m, 2d8 forza + spinta 1,5 m), Protettore (1d8 + Mod. INT PF temp. entro 3 m).</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Strumenti:</b> Strumenti da falegname o da fabbro.</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Incantesimi (Lv. 3):</b> Onde d'Urto / Scudo e Raggio Rovente / Frantumare.</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Cannone Arcano:</b> 1 Azione per schierare (1 attivo al Lv. 3, 1 gratis a Riposo Lungo, poi 1 slot; dura 1 ora; CA 18, PF = 5 x liv. Artefice). Azione Bonus per attivare: Lanciafiamme (cono/linea 4,5 m, TS DES, 2d8 fuoco), Balista (attacco incantesimo entro 36 m, 2d8 forza + spinta 1,5 m), Protettore (1d8 + Mod. INT PF temp. entro 3 m).</p>
             <p style="margin: 0; font-size: 12px; color: #bbb;"><b>Lv. 5/9/15:</b> Focus d'Attacco Arcano (+1d8), Cannone Esplosivo, doppio cannone e copertura entro 3 m.</p>
         </div>
 
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 12px;">
             <h4 style="margin: 0 0 6px 0; color: #66ccff;">3. Mastro di Ferri</h4>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Incantesimi (Lv. 3):</b> Scudo, Marchio del Cacciatore / Eroismo e Marca del Castigo / Riscaldare il Metallo.</p>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Difensore d'Acciaio:</b> Costrutto Taglia Media (CA 15, PF = 2 + Mod. INT + 5 x liv. Artefice, vel. 12 m). Azione Bonus per muovere e attaccare (1d8 + Mod. INT forza); Reazione Deviare Attacco entro 1,5 m. Usa Mod. INT per colpire e danni con armi magiche.</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Incantesimi (Lv. 3):</b> Scudo, Marchio del Cacciatore / Eroismo e Marca del Castigo / Riscaldare il Metallo.</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Difensore d'Acciaio:</b> Costrutto Taglia Media (CA 15, PF = 2 + Mod. INT + 5 x liv. Artefice, vel. 12 m). Azione Bonus per muovere e attaccare (1d8 + Mod. INT forza); Reazione Deviare Attacco entro 1,5 m. Usa Mod. INT per colpire e danni con armi magiche.</p>
             <p style="margin: 0; font-size: 12px; color: #bbb;"><b>Lv. 5/9/15:</b> Attacco Extra, Colpo Arcano, Difensore Perfezionato.</p>
         </div>
 
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 12px;">
             <h4 style="margin: 0 0 6px 0; color: #ffcc00;">4. Armaiolo</h4>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Incantesimi (Lv. 3):</b> Dardo Incantato / Tuononda e Specchio Oscuro / Frantumare.</p>
-            <p style="margin: 0 0 6px 0; font-size: 13px;"><b>Armatura Arcana:</b> Funziona da Focus Arcano, niente requisiti di Forza e vestizione/svestizione rapida. <i>Guardiano:</i> Guanto Fulminante (1d8 + Mod. INT fulmine + svantaggio vs altri) e Campo Protettivo (PF temp. = liv. Artefice). <i>Infiltratore:</i> Lanciatore di Fulmini (27/90 m, 1d6 + Mod. INT fulmine, +1d6 con vantaggio) e +1,5 m vel. + vantaggio Furtività.</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Strumenti:</b> Strumenti da fabbro.</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Incantesimi (Lv. 3):</b> Dardo Incantato / Tuononda e Specchio Oscuro / Frantumare.</p>
+            <p style="margin: 0 0 6px 0; font-size: 12.5px;"><b>Armatura Arcana:</b> Funziona da Focus Arcano, niente requisiti di Forza e vestizione/svestizione rapida. <i>Guardiano:</i> Guanto Fulminante (1d8 + Mod. INT fulmine + svantaggio vs altri) e Campo Protettivo (PF temp. = liv. Artefice). <i>Infiltratore:</i> Lanciatore di Fulmini (27/90 m, 1d6 + Mod. INT fulmine, +1d6 con vantaggio) e +1,5 m vel. + vantaggio Furtività.</p>
             <p style="margin: 0; font-size: 12px; color: #bbb;"><b>Lv. 5/9/15:</b> Attacco Extra, Modifiche dell'Armatura, Armatura Perfezionata.</p>
         </div>
     </div>
@@ -252,52 +264,79 @@ export function apriSchermataAbilita(isMaster) {
 
     const tuttiITag = Array.from(new Set(databaseAbilita.flatMap(item => item.tag || [])));
 
-    const progressioneHtml = progressioneArteficeCompleta.map(step => `
+    const progressioneArteficeHtml = progressioneArteficeCompleta.map(step => `
         <div class="blocco-livello-artefice" style="background: #252525; border: 1px solid #444; border-left: 4px solid #ffcc00; border-radius: 6px; padding: 10px 12px;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
                 <strong style="color: #ffcc00; font-size: 14px;">Livello ${step.livello}</strong>
                 <span style="font-size: 11px; background: #383838; color: #7bed9f; padding: 2px 7px; border-radius: 4px;">Slot: ${step.slot}</span>
             </div>
             ${step.privilegi.map(p => `
-                <div style="font-size: 12.5px; line-height: 1.4; margin-top: 4px;">
+                <div style="font-size: 12px; line-height: 1.4; margin-top: 4px;">
                     <b style="color: #66ccff;">${p.titolo}:</b> <span>${p.testo}</span>
                 </div>
             `).join('')}
         </div>
     `).join('');
 
+    const progressioneBarbaroHtml = progressioneBarbaroEsempio.map(step => `
+        <div style="background: #252525; border: 1px solid #3d3d3d; border-radius: 5px; padding: 8px 10px; font-size: 12px;">
+            <strong style="color: #ff7675;">Lv. ${step.livello}:</strong> <span>${step.nota}</span>
+        </div>
+    `).join('');
+
     const contenutoHTML = `
-        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 14px;">
-            <div style="flex: 1; min-width: 220px;">
-                <label style="display: block; margin-bottom: 5px; color: #4da6ff; font-weight: bold;">Cerca Classe:</label>
-                <input type="text" id="ricerca-classe" placeholder="Es. Artefice, Barbaro..." style="width: 100%; padding: 8px; font-size: 14px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+        <div style="border: 2px solid #555; border-radius: 8px; padding: 14px; margin-bottom: 18px; background: #1d1d1d;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px;">
+                <div style="flex: 1; min-width: 190px;">
+                    <label style="display: block; margin-bottom: 4px; color: #4da6ff; font-weight: bold; font-size: 13px;">Barra di ricerca (Classe):</label>
+                    <input type="text" id="ricerca-classe" placeholder="Es. Artefice, Barbaro..." style="width: 100%; padding: 8px; font-size: 13.5px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+                </div>
+                <div style="text-align: center; padding: 0 8px;">
+                    <span style="font-size: 16px; font-weight: bold; color: #ffcc00; letter-spacing: 0.5px;">ABILITÀ</span>
+                </div>
+                <div style="flex: 1; min-width: 190px;">
+                    <label style="display: block; margin-bottom: 4px; color: #4da6ff; font-weight: bold; font-size: 13px;">Barra di ricerca (Razza):</label>
+                    <input type="text" id="ricerca-razza" placeholder="Es. Dragonide Bianco, Elfo..." style="width: 100%; padding: 8px; font-size: 13.5px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+                </div>
             </div>
-            <div style="flex: 1; min-width: 220px;">
-                <label style="display: block; margin-bottom: 5px; color: #4da6ff; font-weight: bold;">Cerca Razza:</label>
-                <input type="text" id="ricerca-razza" placeholder="Es. Dragonide Bianco, Elfo..." style="width: 100%; padding: 8px; font-size: 14px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+
+            <div id="barra-tag-abilita" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                <span style="font-size: 12px; color: #bbb; margin-right: 4px;"><b>Tag:</b></span>
+                <button type="button" class="btn-tag-filtro" data-tag="" style="background: #4da6ff; color: #111; border: none; border-radius: 12px; padding: 3px 10px; font-size: 12px; font-weight: bold; cursor: pointer;">Tutti</button>
+                ${tuttiITag.map(tag => `
+                    <button type="button" class="btn-tag-filtro" data-tag="${tag.toLowerCase()}" style="background: #333; color: #eee; border: 1px solid #555; border-radius: 12px; padding: 3px 10px; font-size: 12px; cursor: pointer;">#${tag}</button>
+                `).join('')}
             </div>
         </div>
 
-        <div id="barra-tag-abilita" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 18px;">
-            <span style="font-size: 12px; color: #bbb; margin-right: 4px;"><b>Tag:</b></span>
-            <button type="button" class="btn-tag-filtro" data-tag="" style="background: #4da6ff; color: #111; border: none; border-radius: 12px; padding: 3px 10px; font-size: 12px; font-weight: bold; cursor: pointer;">Tutti</button>
-            ${tuttiITag.map(tag => `
-                <button type="button" class="btn-tag-filtro" data-tag="${tag.toLowerCase()}" style="background: #333; color: #eee; border: 1px solid #555; border-radius: 12px; padding: 3px 10px; font-size: 12px; cursor: pointer;">#${tag}</button>
-            `).join('')}
-        </div>
-
-        <section id="sezione-progressione-classi" style="margin-bottom: 22px; background: #1e1e1e; border: 1px solid #4a4a4a; border-radius: 8px; padding: 14px;">
+        <section id="sezione-artefice-principale" style="margin-bottom: 20px; background: #1e1e1e; border: 2px solid #ffcc00; border-radius: 8px; padding: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #3a3a3a; padding-bottom: 8px; margin-bottom: 12px;">
-                <h3 style="margin: 0; color: #ffcc00; font-size: 17px;">Progressione Completa Livelli (1–20) — Artefice</h3>
-                <span style="font-size: 12px; color: #bbb;">Privilegi base, slot incantesimi, infusioni e sottoclassi</span>
+                <h3 style="margin: 0; color: #ffcc00; font-size: 17px;">Artefice — Trucchetti, Incantesimi, Infusioni & Progressione (Lv. 1–20 + Sottoclassi)</h3>
+                <span style="font-size: 12px; color: #bbb;">Base incantesimi/infusioni prima del Lv. 1 + progressione completa</span>
             </div>
+
+            ${sezionePreLivello1Artefice}
+
+            <h4 style="margin: 12px 0 8px 0; color: #ffcc00; font-size: 14px;">Progressione Livello per Livello (1–20)</h4>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
-                ${progressioneHtml}
+                ${progressioneArteficeHtml}
             </div>
+
+            <h4 style="margin: 14px 0 6px 0; color: #ffcc00; font-size: 14px;">Dettaglio Sottoclassi (Liv. 3, 5, 9, 15)</h4>
             ${dettaglioSottoclassiArtefice}
         </section>
 
-        <h3 style="margin: 0 0 10px 0; color: #4da6ff; font-size: 16px;">Elenco Abilità e Privilegi</h3>
+        <section id="sezione-barbaro-esempio" style="margin-bottom: 22px; background: #1e1e1e; border: 2px solid #666; border-radius: 8px; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #3a3a3a; padding-bottom: 8px; margin-bottom: 10px;">
+                <h3 style="margin: 0; color: #ff7675; font-size: 16px;">(Esempio) Barbaro — Progressione Livelli (1–20) & Sottoclassi</h3>
+                <span style="font-size: 12px; color: #bbb;">Cammino Primitivo (Lv. 3) e privilegi di sottoclasse</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;">
+                ${progressioneBarbaroHtml}
+            </div>
+        </section>
+
+        <h3 style="margin: 0 0 10px 0; color: #4da6ff; font-size: 16px;">Elenco Abilità Filtrabili (Classe, Razza e Tag)</h3>
         <div id="risultati-ricerca-libera">
             ${databaseAbilita.map(item => {
                 const tags = Array.isArray(item.tag) ? item.tag : [];
@@ -339,7 +378,8 @@ export function apriSchermataAbilita(isMaster) {
 
     const inputClasse = document.getElementById('ricerca-classe');
     const inputRazza = document.getElementById('ricerca-razza');
-    const sezioneProgressione = document.getElementById('sezione-progressione-classi');
+    const sezioneArtefice = document.getElementById('sezione-artefice-principale');
+    const sezioneBarbaro = document.getElementById('sezione-barbaro-esempio');
     const bottoniTag = modalAbilita.querySelectorAll('.btn-tag-filtro');
     let tagAttivo = "";
 
@@ -357,9 +397,14 @@ export function apriSchermataAbilita(isMaster) {
         const testoRazza = inputRazza.value.toLowerCase().trim();
         const elementi = document.querySelectorAll('.abilita-filtro-item');
 
-        if (sezioneProgressione) {
-            const mostraProgressione = (testoClasse === "" && testoRazza === "") || testoClasse.includes("artefice");
-            sezioneProgressione.style.display = mostraProgressione ? "block" : "none";
+        if (sezioneArtefice) {
+            const mostraArtefice = (testoClasse === "" && testoRazza === "") || testoClasse.includes("artefice");
+            sezioneArtefice.style.display = mostraArtefice ? "block" : "none";
+        }
+
+        if (sezioneBarbaro) {
+            const mostraBarbaro = (testoClasse === "" && testoRazza === "") || testoClasse.includes("barbaro");
+            sezioneBarbaro.style.display = mostraBarbaro ? "block" : "none";
         }
 
         elementi.forEach(item => {
