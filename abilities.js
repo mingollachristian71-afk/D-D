@@ -69,7 +69,7 @@ export const databaseAbilita = [
 
     // --- DRUIDO ---
     { nome: "Linguaggio Druidico & Incantesimi da Druido", tipo: "Druido", categoria: "classe", livello: 1, descrizione: "Conosci il linguaggio segreto dei druidi e puoi lasciare messaggi nascosti. Caratteristica da incantatore: Saggezza (CD TS = 8 + Bonus di Competenza + Mod. SAG; attacco = Bonus di Competenza + Mod. SAG). Conosci 2 trucchetti (3 al Lv.4, 4 al Lv.10; 1d Lv.1, 2d Lv.5, 3d Lv.11, 4d Lv.17), prepari Mod. SAG + livello Druido (min. 1) incantesimi a fine Riposo Lungo e puoi lanciare come Rituale (+10 min, 0 slot) incantesimi preparati con tag Rituale. Focus Druidico sostituisce componenti M senza costo né consumo." },
-    { nome: "Forma Selvatica (Wild Shape) & Compagno Selvaggio", tipo: "Druido", categoria: "classe", livello: 2, descrizione: "1 Azione (0 slot): ti trasformi in una Bestia già vista per ore pari a metà livello Druido (arrotondato per difetto, min. 1 ora). Base Lv.2: GS max 1/4, niente volo/nuoto; mantieni INT/SAG/CAR, sostituisci FOR/DES/COS e ottieni PF della Bestia; non lanci incantesimi ma mantieni Concentrazione attiva. 2 usi per Riposo Breve o Lungo. Compagno Selvaggio (Tasha): 1 uso di Forma Selvatica per Evoca Famiglio (Folletto, senza M, durata = metà livello Druido ore, min. 1)." },
+    { nome: "Forma Selvatica (Wild Shape) & Compagno Selvaggio", tipo: "Druido", categoria: "classe", livello: 2, descrizione: "1 Azione (0 slot): ti trasformi in una Bestia già vista per ore pari a metà livello Druido (arrotondato per difetto, min. 1 ora). Base Lv.2: GS max 1/4, niente volo/nuoto; mantieni INT/SAG/CAR, sostituisci FOR/DES/COS e PF della Bestia; non lanci incantesimi ma mantieni Concentrazione attiva. 2 usi per Riposo Breve o Lungo. Compagno Selvaggio (Tasha): 1 uso di Forma Selvatica per Evoca Famiglio (Folletto, senza M, durata = metà livello Druido ore, min. 1)." },
     { nome: "Circolo Druidico", tipo: "Druido", categoria: "classe", livello: 2, descrizione: "Scegli un Circolo Druidico al Lv.2 (Luna, Terra, Spore, Stelle) ottenendo privilegi ai livelli 2, 6, 10 e 14 (e incantesimi di Circolo ai livelli 3, 5, 7 e 9 se previsti)." },
     { nome: "Miglioramento Forma Selvatica", tipo: "Druido", categoria: "classe", livello: 4, descrizione: "Al Lv.4: GS massimo 1/2 e velocità di nuoto consentita (niente volo). Al Lv.8: GS massimo 1 e velocità di volo e nuoto consentite." },
     { nome: "Senza Età & Incantesimi della Natura", tipo: "Druido", categoria: "classe", livello: 18, descrizione: "Senza Età: invecchi 10 volte più lentamente (1 anno fisico ogni 10 anni), niente invecchiamento magico o effetti dell'età. Incantesimi della Natura: lanci incantesimi da Druido in Forma Selvatica eseguendo componenti V e S in forma bestia (senza componenti M salvo privilegi/oggetti)." },
@@ -103,6 +103,23 @@ export const databaseAbilita = [
     { nome: "Abilità Affinata & Cieco Sesto Senso", tipo: "Ladro", categoria: "classe", livello: 11, descrizione: "Dal Lv.11: su prove di caratteristica con Bonus di Competenza, un d20 ≤ 9 vale 10. Dal Lv.14 (Cieco Sesto Senso): se puoi sentire, conosci la posizione di creature Nascoste o Invisibili entro 3 m." },
     { nome: "Mente Sdruccievole & Elusivo", tipo: "Ladro", categoria: "classe", livello: 15, descrizione: "Dal Lv.15: competenza nei TS su Saggezza. Dal Lv.18 (Elusivo): nessuna creatura ha Vantaggio contro di te salvo se sei Incapacitato." },
     { nome: "Colpo di Fortuna", tipo: "Ladro", categoria: "classe", livello: 20, descrizione: "Se un tuo attacco a portata manca o fallisci una prova di caratteristica, puoi trasformarlo in successo automatico (1 uso per Riposo Breve o Riposo Lungo)." },
+
+    // --- MAGO ---
+    { nome: "Incantesimi da Mago & Libro degli Incantesimi", tipo: "Mago", categoria: "classe", livello: 1, descrizione: "Caratteristica da incantatore: Intelligenza (CD TS = 8 + Bonus di Competenza + Mod. INT; attacco = Bonus di Competenza + Mod. INT). Inizi con 3 trucchetti (4 al Lv.4, 5 al Lv.10; 1d Lv.1, 2d Lv.5, 3d Lv.11, 4d Lv.17) e 6 incantesimi di 1° livello nel Libro (+2 per livello da Mago). Prepari Mod. INT + livello Mago (min. 1) incantesimi a Riposo Lungo e puoi lanciare come Rituale (+10 min, 0 slot) incantesimi con tag Rituale presenti nel libro anche senza averli preparati." },
+    { nome: "Recupero Arcano", tipo: "Mago", categoria: "classe", livello: 1, descrizione: "1 volta al giorno, a fine Riposo Breve, recuperi slot incantesimo spesi con somma livelli ≤ metà livello da Mago (arrotondato per eccesso; nessuno di 6° livello o superiore)." },
+    { nome: "Tradizione Arcana & Sapienza della Scuola", tipo: "Mago", categoria: "classe", livello: 2, descrizione: "Scegli 1 Tradizione Arcana al Lv.2 (privilegi ai livelli 2, 6, 10 e 14); costo in mo e tempo per trascrivere nel libro incantesimi della scuola scelta dimezzati." },
+    { nome: "Maestria negli Incantesimi", tipo: "Mago", categoria: "classe", livello: 18, descrizione: "Scegli 1 incantesimo di 1° liv. e 1 di 2° liv. dal libro: li lanci al livello base (1° e 2°) senza spendere slot finché li hai preparati (cambiabili dopo 8h di studio a Riposo Lungo)." },
+    { nome: "Incantesimi Firma", tipo: "Mago", categoria: "classe", livello: 20, descrizione: "Scegli 2 incantesimi di 3° liv. dal libro: sempre preparati fuori dal limite giornaliero, ciascuno lanciabile 1 volta al 3° liv. senza slot e ricaricabile a Riposo Breve o Lungo." },
+
+    // --- MONACO ---
+    { nome: "Difesa Senza Armatura & Arti Marziali", tipo: "Monaco", categoria: "classe", livello: 1, descrizione: "Senza armatura né scudo: CA = 10 + Mod. DES + Mod. SAG. Arti Marziali: padronanza colpi senz'armi e armi da monaco (armi semplici da mischia non a due mani/pesanti + spade corte); senza armatura/scudo usi DES per colpire/danni, dado 1d4 (1d6 Lv.5, 1d8 Lv.11, 1d10 Lv.17) e 1 colpo senz'armi con Azione Bonus dopo l'azione di Attacco." },
+    { nome: "Ki & Movimento Senza Armatura", tipo: "Monaco", categoria: "classe", livello: 2, descrizione: "Punti Ki pari al livello Monaco (ricarica a Riposo Breve o Lungo; CD = 8 + Comp. + Mod. SAG) per Raffica di Colpi, Difesa Paziente o Passo del Vento (1 Ki con Azione Bonus). Movimento senza armatura/scudo: +3 m (+4,5 m Lv.6, +6 m Lv.10, +7,5 m Lv.14, +9 m Lv.18)." },
+    { nome: "Tradizione Monastica, Deviare Proiettili & Caduta Lenta", tipo: "Monaco", categoria: "classe", livello: 3, descrizione: "Sottoclasse ai Lv.3, 6, 11 e 17. Deviare Proiettili: Reazione riduce danno attacco a distanza di 1d10 + Mod. DES + livello Monaco (se ridotto a 0 e afferrato con 1 mano libera, 1 Ki per rilanciarlo nella stessa Reazione). Dal Lv.4 Caduta Lenta: Reazione riduce danni caduta di 5 x livello Monaco." },
+    { nome: "Attacco Extra & Colpo Stordente", tipo: "Monaco", categoria: "classe", livello: 5, descrizione: "2 attacchi con l'azione di Attacco. Colpo Stordente: su colpo in mischia, 1 Ki e TS Costituzione contro CD Ki o il bersaglio resta Stordito fino alla fine del tuo prossimo turno." },
+    { nome: "Colpi Potenziati dal Ki, Evasione & Purezza della Mente", tipo: "Monaco", categoria: "classe", livello: 6, descrizione: "Lv.6: colpi senz'armi magici contro resistenze/immunità non magiche. Lv.7: Evasione (TS Destrezza per dimezzare danni = 0 su successo, metà su fallimento, non se Incapacitato) e Purezza della Mente (1 Azione, 0 Ki, termina Affascinato o Spaventato)." },
+    { nome: "Movimento Verticale/Liquidi, Purezza del Corpo & Lingua del Sole e della Luna", tipo: "Monaco", categoria: "classe", livello: 9, descrizione: "Lv.9: cammini su pareti/liquidi durante il turno senza armatura/scudo (cadi se termini lì senza appoggio). Lv.10: immune a veleno/malattie e non Avvelenato. Lv.13: comprendi tutte le lingue parlate e chi capisce almeno una lingua capisce ciò che dici." },
+    { nome: "Anima Diamantina & Corpo Senza Tempo", tipo: "Monaco", categoria: "classe", livello: 14, descrizione: "Lv.14: competenza in TUTTI i TS + spendi 1 Ki per ritirare un TS fallito (usi nuovo risultato). Lv.15: niente invecchiamento magico/naturale e nessun bisogno di cibo o acqua." },
+    { nome: "Corpo Vuoto & Sempiterno", tipo: "Monaco", categoria: "classe", livello: 18, descrizione: "Lv.18: Corpo Vuoto (1 Azione, 4 Ki: Invisibile + Resistenza a tutti i danni tranne forza per 1 min; 1 Azione, 8 Ki: Proiezione Astrale senza componenti M, solo te). Lv.20: a 0 Ki tirando Iniziativa recuperi subito 4 Ki." },
 
     // --- ALTRE CLASSI E RAZZE ---
     { nome: "Imposizione delle Mani", tipo: "Paladino", categoria: "classe", livello: 1, descrizione: "Riserva di potere curativo che guarisce ferite o rimuove malattie." },
@@ -511,7 +528,7 @@ const progressioneGuerrieroCompleta = [
         { titolo: "Recuperare Energie", testo: "Nel tuo turno con 1 Azione Bonus recuperi 1d10 + Livello da Guerriero PF (fino al massimo). 1 uso per Riposo Breve o Riposo Lungo." }
     ]},
     { livello: 2, slot: "Azione Impetuosa: 1 uso / Riposo Breve o Lungo", privilegi: [
-        { titolo: "Azione Impetuosa", testo: "Nel tuo turno effettui 1 Azione aggiuntiva oltre all'Azione normale e all'eventuale Azione Bonus (max 1 volta per turno; non dà Azioni Bonus o Reazioni extra). 1 uso per Riposo Breve o Riposo Lungo." }
+        { titolo: "Azione Impetuosa", testo: "Nel tuo turno effettui 1 Azione aggiuntiva oltre all'Azione normale e all'eventuale Azione Bonus (max 1 volta per turno; non dà Azioni Bonus o Reazioni extra). 1 uso per Riposo Breve o Lungo." }
     ]},
     { livello: 3, slot: "Archetipo Marziale (3° Livello)", privilegi: [
         { titolo: "Archetipo Marziale (Sottoclasse)", testo: "Scegli una sottoclasse e ottieni il privilegio di 3° livello (poi ottieni privilegi ai livelli 7, 10, 15 e 18)." }
@@ -633,6 +650,133 @@ const progressioneLadroCompleta = [
     ]}
 ];
 
+const progressioneMagoCompleta = [
+    { livello: 1, slot: "Slot: 2 di 1° liv. | 3 Trucchetti", privilegi: [
+        { titolo: "Incantesimi & Libro degli Incantesimi", testo: "Caratteristica: Intelligenza (CD TS = 8 + Comp. + Mod. INT; attacco = Comp. + Mod. INT). 3 trucchetti (1d Lv.1, 2d Lv.5, 3d Lv.11, 4d Lv.17), 6 incantesimi di 1° liv. nel libro (+2 per livello da Mago); prepari Mod. INT + livello Mago (min. 1) a Riposo Lungo. Rituali (+10 min, 0 slot) lanciabili dal libro anche senza averli preparati." },
+        { titolo: "Recupero Arcano", testo: "1/giorno a fine Riposo Breve recuperi slot spesi con somma livelli ≤ metà livello Mago (arrotondato per eccesso; nessuno di 6° liv.+)." }
+    ]},
+    { livello: 2, slot: "Slot: 3 di 1° liv. | Sottoclasse Lv.2", privilegi: [
+        { titolo: "Tradizione Arcana & Sapienza della Scuola", testo: "Scegli 1 Tradizione Arcana (privilegi ai Lv.2, 6, 10 e 14); costo in mo e tempo per trascrivere nel libro incantesimi della scuola scelta dimezzati." }
+    ]},
+    { livello: 3, slot: "Slot: 4 di 1°, 2 di 2° liv.", privilegi: [
+        { titolo: "Slot di 2° Livello", testo: "Sblocchi gli incantesimi di 2° livello (4 slot di 1° e 2 slot di 2°)." }
+    ]},
+    { livello: 4, slot: "Slot: 4 di 1°, 3 di 2° liv. | 4 Trucchetti", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento & Trucchetti (4)", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) o 1 Talento; conosci 4 trucchetti." }
+    ]},
+    { livello: 5, slot: "Slot: 4 di 1°, 3 di 2°, 2 di 3° liv.", privilegi: [
+        { titolo: "Slot di 3° Livello", testo: "Sblocchi gli incantesimi di 3° livello (2 slot di 3°)." }
+    ]},
+    { livello: 6, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3° liv. | Sottoclasse Lv.6", privilegi: [
+        { titolo: "Privilegio di Tradizione Arcana (6° Livello)", testo: "Sblocchi la seconda capacità della tua Tradizione Arcana." }
+    ]},
+    { livello: 7, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 1 di 4° liv.", privilegi: [
+        { titolo: "Slot di 4° Livello", testo: "Sblocchi gli incantesimi di 4° livello (1 slot di 4°)." }
+    ]},
+    { livello: 8, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 2 di 4° liv.", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento; slot di 4° liv. salgono a 2." }
+    ]},
+    { livello: 9, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 1 di 5° liv.", privilegi: [
+        { titolo: "Slot di 5° Livello", testo: "Sblocchi gli incantesimi di 5° livello (1 slot di 5°)." }
+    ]},
+    { livello: 10, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5° liv. | Sottoclasse Lv.10", privilegi: [
+        { titolo: "Privilegio di Tradizione Arcana (10° Livello) & Trucchetti (5)", testo: "Sblocchi la terza capacità della Tradizione Arcana; conosci 5 trucchetti e porti a 2 gli slot di 5° liv." }
+    ]},
+    { livello: 11, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6° liv.", privilegi: [
+        { titolo: "Slot di 6° Livello", testo: "Sblocchi gli incantesimi di 6° livello (1 slot di 6°)." }
+    ]},
+    { livello: 12, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6° liv.", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." }
+    ]},
+    { livello: 13, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7° liv.", privilegi: [
+        { titolo: "Slot di 7° Livello", testo: "Sblocchi gli incantesimi di 7° livello (1 slot di 7°)." }
+    ]},
+    { livello: 14, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7° liv. | Sottoclasse Lv.14", privilegi: [
+        { titolo: "Privilegio di Tradizione Arcana (14° Livello)", testo: "Sblocchi la capacità finale di 14° livello della tua Tradizione Arcana." }
+    ]},
+    { livello: 15, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7°, 1 di 8° liv.", privilegi: [
+        { titolo: "Slot di 8° Livello", testo: "Sblocchi gli incantesimi di 8° livello (1 slot di 8°)." }
+    ]},
+    { livello: 16, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7°, 1 di 8° liv.", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." }
+    ]},
+    { livello: 17, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
+        { titolo: "Slot di 9° Livello", testo: "Sblocchi gli incantesimi di 9° livello (1 slot di 9°)." }
+    ]},
+    { livello: 18, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 3 di 5°, 1 di 6°, 1 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
+        { titolo: "Maestria negli Incantesimi", testo: "1 incantesimo di 1° liv. e 1 di 2° liv. dal libro lanciabili al livello base senza slot finché preparati (cambiabili dopo 8h di studio a Riposo Lungo). Slot di 5° liv. salgono a 3." }
+    ]},
+    { livello: 19, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 3 di 5°, 2 di 6°, 1 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento; slot di 6° liv. salgono a 2." }
+    ]},
+    { livello: 20, slot: "Slot: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 3 di 5°, 2 di 6°, 2 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
+        { titolo: "Incantesimi Firma", testo: "2 incantesimi di 3° liv. dal libro sempre preparati e lanciabili 1 volta ciascuno al 3° liv. senza slot (ricarica a Riposo Breve o Lungo). Slot di 7° liv. salgono a 2." }
+    ]}
+];
+
+const progressioneMonacoCompleta = [
+    { livello: 1, slot: "Arti Marziali: 1d4 | CA: 10+DES+SAG", privilegi: [
+        { titolo: "Difesa Senza Armatura & Arti Marziali", testo: "Senza armatura né scudo: CA = 10 + Mod. DES + Mod. SAG. Arti Marziali: padronanza colpi senz'armi e armi da monaco (armi semplici da mischia non a due mani/pesanti + spade corte); senza armatura/scudo usi DES per colpire/danni, dado 1d4 e 1 colpo senz'armi con Azione Bonus dopo l'azione di Attacco." }
+    ]},
+    { livello: 2, slot: "Ki: 2 pt. | Movimento: +3 m", privilegi: [
+        { titolo: "Ki & Movimento Senza Armatura", testo: "Punti Ki = livello Monaco (ricarica a Riposo Breve o Lungo; CD = 8 + Comp. + Mod. SAG) per Raffica di Colpi (2 colpi senz'armi con Azione Bonus, 1 Ki), Difesa Paziente (Schivata con Azione Bonus, 1 Ki) o Passo del Vento (Disimpegno o Scatto con Azione Bonus + salto x2 nel turno, 1 Ki). Movimento senza armatura/scudo: +3 m." }
+    ]},
+    { livello: 3, slot: "Ki: 3 pt. | Deviare Proiettili", privilegi: [
+        { titolo: "Tradizione Monastica & Deviare Proiettili", testo: "Sottoclasse (privilegi ai Lv.3, 6, 11 e 17). Deviare Proiettili: Reazione riduce danno attacco a distanza di 1d10 + Mod. DES + livello Monaco; se ridotto a 0 e afferrato con 1 mano libera, 1 Ki per rilanciarlo nella stessa Reazione." }
+    ]},
+    { livello: 4, slot: "Ki: 4 pt. | Caduta Lenta", privilegi: [
+        { titolo: "ASI/Talento & Caduta Lenta", testo: "+2 a una caratteristica, +1 a due (max 20) o 1 Talento. Caduta Lenta: Reazione riduce danni da caduta di 5 x livello Monaco." }
+    ]},
+    { livello: 5, slot: "Ki: 5 pt. | Arti Marziali: 1d6", privilegi: [
+        { titolo: "Attacco Extra & Colpo Stordente", testo: "2 attacchi con l'azione di Attacco; dado Arti Marziali sale a 1d6. Colpo Stordente: su colpo in mischia, 1 Ki e TS Costituzione contro CD Ki o bersaglio Stordito fino a fine del tuo prossimo turno." }
+    ]},
+    { livello: 6, slot: "Ki: 6 pt. | Mov. +4,5 m | Sottoclasse Lv.6", privilegi: [
+        { titolo: "Colpi Potenziati dal Ki & Sottoclasse (6° Livello)", testo: "Colpi senz'armi contano come magici per superare resistenze/immunità non magiche; movimento +4,5 m; sblocchi il privilegio di 6° livello." }
+    ]},
+    { livello: 7, slot: "Ki: 7 pt. | Evasione", privilegi: [
+        { titolo: "Evasione & Purezza della Mente", testo: "Evasione: TS Destrezza per dimezzare danni = 0 danno su successo, metà su fallimento (non se Incapacitato). Purezza della Mente: 1 Azione (0 Ki) termina Affascinato o Spaventato." }
+    ]},
+    { livello: 8, slot: "Ki: 8 pt. | ASI / Talento", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." }
+    ]},
+    { livello: 9, slot: "Ki: 9 pt. | Pareti e Liquidi", privilegi: [
+        { titolo: "Miglioramento Movimento Senza Armatura", testo: "Senza armatura né scudo puoi muoverti su pareti verticali e liquidi durante il turno senza cadere (cadi se termini lì senza appoggio)." }
+    ]},
+    { livello: 10, slot: "Ki: 10 pt. | Mov. +6 m", privilegi: [
+        { titolo: "Purezza del Corpo", testo: "Immune a veleno e malattie e non puoi essere Avvelenato; movimento senza armatura/scudo sale a +6 m." }
+    ]},
+    { livello: 11, slot: "Ki: 11 pt. | Arti Marziali: 1d8 | Sottoclasse Lv.11", privilegi: [
+        { titolo: "Sottoclasse (11° Livello) & Arti Marziali (1d8)", testo: "Sblocchi il privilegio di 11° livello della tradizione; dado Arti Marziali sale a 1d8." }
+    ]},
+    { livello: 12, slot: "Ki: 12 pt. | ASI / Talento", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." }
+    ]},
+    { livello: 13, slot: "Ki: 13 pt. | Lingue Universali", privilegi: [
+        { titolo: "Lingua del Sole e della Luna", testo: "Comprendi tutte le lingue parlate e chi capisce almeno una lingua capisce ciò che dici (0 Ki/azioni)." }
+    ]},
+    { livello: 14, slot: "Ki: 14 pt. | Mov. +7,5 m | Anima Diamantina", privilegi: [
+        { titolo: "Anima Diamantina", testo: "Competenza in TUTTI i TS + spendi 1 Ki per ritirare un TS fallito (usi il nuovo risultato); movimento sale a +7,5 m." }
+    ]},
+    { livello: 15, slot: "Ki: 15 pt. | Corpo Senza Tempo", privilegi: [
+        { titolo: "Corpo Senza Tempo", testo: "Nessun invecchiamento magico o naturale e nessun bisogno di cibo o acqua." }
+    ]},
+    { livello: 16, slot: "Ki: 16 pt. | ASI / Talento", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." }
+    ]},
+    { livello: 17, slot: "Ki: 17 pt. | Arti Marziali: 1d10 | Sottoclasse Lv.17", privilegi: [
+        { titolo: "Sottoclasse (17° Livello) & Arti Marziali (1d10)", testo: "Sblocchi il privilegio finale di 17° livello; dado Arti Marziali sale a 1d10." }
+    ]},
+    { livello: 18, slot: "Ki: 18 pt. | Mov. +9 m | Corpo Vuoto", privilegi: [
+        { titolo: "Corpo Vuoto", testo: "1 Azione, 4 Ki: Invisibile + Resistenza a tutti i danni tranne forza per 1 min; 1 Azione, 8 Ki: Proiezione Astrale senza componenti M (solo te). Movimento sale a +9 m." }
+    ]},
+    { livello: 19, slot: "Ki: 19 pt. | ASI / Talento", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." }
+    ]},
+    { livello: 20, slot: "Ki: 20 pt. (Max) | Sempiterno", privilegi: [
+        { titolo: "Sempiterno", testo: "Quando tiri Iniziativa con 0 Punti Ki, recuperi immediatamente 4 Punti Ki." }
+    ]}
+];
+
 const zonaRegoleGeneraliArteficeHtml = `
     <div style="background: #181818; border: 1px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
         <div style="margin-bottom: 6px;"><b style="color: #ffcc00; font-size: 13px;">Regole Generali di Lancio, CD, Focus e Infusioni</b></div>
@@ -739,6 +883,30 @@ const zonaRegoleGeneraliLadroHtml = `
     </div>
 `;
 
+const zonaRegoleGeneraliMagoHtml = `
+    <div style="background: #181818; border: 1px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
+        <div style="margin-bottom: 6px;"><b style="color: #66ccff; font-size: 13px;">Regole Generali di Lancio, CD, Libro e Recupero Arcano</b></div>
+        <ul style="margin: 0; padding-left: 18px;">
+            <li><b>Caratteristica da Incantatore:</b> Intelligenza.</li>
+            <li><b>CD Tiro Salvezza & Bonus Attacco:</b> CD TS = <b>8 + Bonus di Competenza + Mod. Intelligenza</b>; Bonus di Attacco con incantesimo = <b>Bonus di Competenza + Mod. Intelligenza</b>.</li>
+            <li><b>Libro degli Incantesimi & Preparazione:</b> Inizi con <b>6 incantesimi di 1° livello</b> (+2 per livello da Mago; trascrizione di incantesimi trovati pagando oro e tempo). A fine <b>Riposo Lungo</b> prepari <b>Mod. Intelligenza + livello da Mago (min. 1)</b> incantesimi dal libro.</li>
+            <li><b>Rituali, Recupero Arcano & Concentrazione:</b> Puoi lanciare come <b>Rituale</b> (+10 min, 0 slot) qualsiasi incantesimo con tag <i>Rituale</i> presente nel libro, <b>anche se non preparato</b>. <i>Recupero Arcano</i> (1/giorno a fine Riposo Breve) recupera slot con somma livelli ≤ <b>metà livello da Mago (arrotondato per eccesso; nessuno di 6° liv.+)</b>. Max 1 incantesimo a <b>Concentrazione</b> attivo alla volta.</li>
+        </ul>
+    </div>
+`;
+
+const zonaRegoleGeneraliMonacoHtml = `
+    <div style="background: #181818; border: 1px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
+        <div style="margin-bottom: 6px;"><b style="color: #7bed9f; font-size: 13px;">Regole Generali di Arti Marziali, Ki, Difesa e Riposi</b></div>
+        <ul style="margin: 0; padding-left: 18px;">
+            <li><b>Caratteristiche Principali:</b> Destrezza (colpire/danni con Arti Marziali, CA senza armatura, TS Destrezza e abilità agili) e Saggezza (CA senza armatura e <b>CD del Ki = 8 + Bonus di Competenza + Mod. Saggezza</b>).</li>
+            <li><b>Difesa & Movimento Senza Armatura:</b> Senza armatura e senza scudo: CA = <b>10 + Mod. Destrezza + Mod. Saggezza</b> e velocità aumentata di <b>+3 m</b> (+4,5 m Lv.6, +6 m Lv.10, +7,5 m Lv.14, +9 m Lv.18; dal Lv.9 cammini su pareti/liquidi durante il turno, cadendo se termini lì senza appoggio).</li>
+            <li><b>Arti Marziali:</b> Colpi senz'armi e armi da monaco (armi semplici da mischia non a due mani/pesanti + spade corte): senza armatura/scudo usi DES per colpire/danni, dado <b>1d4</b> (1d6 Lv.5, 1d8 Lv.11, 1d10 Lv.17) e 1 colpo senz'armi con Azione Bonus dopo l'azione di Attacco.</li>
+            <li><b>Punti Ki:</b> Pari al livello da Monaco (2 al Lv.2 fino a 20 al Lv.20); si recuperano tutti a fine <b>Riposo Breve o Riposo Lungo</b> (più 4 Ki immediati tirando Iniziativa a 0 Ki dal Lv.20).</li>
+        </ul>
+    </div>
+`;
+
 const guidaComponentiRitualiSlotHtml = (caratteristicaNome, focusDescrizione) => `
     <div style="background: #181818; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
         <div style="margin-bottom: 6px;"><b style="color: #ffcc00;">Componenti d'incantesimo:</b></div>
@@ -777,6 +945,86 @@ const zonaTrucchettiBardoHtml = `
         <li><b>Luci Danzanti:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (un po' di fosforo, legno bruciato o lucciole) | Gittata: <b>36 m</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: nessun danno; crea fino a 4 luci grandi come torce che emettono luce fioca nel raggio di 3 m e si muovono fino a 18 m con Azione Bonus.</li>
         <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (un piccolo pezzo di filo di rame) | Gittata: <b>36 m</b> | Durata: <b>1 round</b> | Effetto: nessun danno; indichi una creatura entro gittata e le sussurri un messaggio; solo lei lo sente e può risponderti con un sussurro (1 round) udibile solo da te. Attraversa superfici solide ma è bloccato da 30 cm di pietra/metallo/piombo o da acqua corrente.</li>
         <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (due magneti) | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: nessun danno; ripara una singola rottura o strappo in un oggetto (es. catena spezzata, chiave rotta, veste strappata) fino a 30 cm in tutte le dimensioni, purché non ci sia più di 1 rottura/strappo. Non ripristina oggetti magici.</li>
+    </ul>
+`;
+
+const zonaTrucchettiArteficeHtml = `
+    ${guidaComponentiRitualiSlotHtml(
+        "Intelligenza",
+        "Per l'Artefice, puoi usare uno specifico set di strumenti da artigiano o da ladro in cui sei competente come focus arcano per le componenti <b>M</b> prive di costo in oro."
+    )}
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
+        <b>Regola dei Trucchetti:</b> si lanciano con <b>1 Azione</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
+    </p>
+    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;">
+        <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: <b>1d8 danni radianti</b> (TS Destrezza nega; ignora copertura).</li>
+        <li><b>Fiotto d'Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> (1 creatura o 2 creature adiacenti entro 1,5 m) | Durata: <b>Istantaneo</b> | Effetto: <b>1d6 danni da acido</b> per bersaglio (TS Destrezza nega).</li>
+        <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantaneo</b> | Effetto: tiro per colpire con incantesimo a distanza; se colpisce infligge <b>1d10 danni da fuoco</b> (oggetti infiammabili non indossati prendono fuoco se non trattenuti).</li>
+        <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> (malus velocità fino all'inizio del tuo prossimo turno) | Effetto: tiro per colpire con incantesimo a distanza; se colpisce infligge <b>1d8 danni da freddo</b> e riduce la velocità del bersaglio di <b>3 m</b> fino all'inizio del tuo prossimo turno.</li>
+        <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (due magneti) | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: ripara 1 singola rottura o strappo fino a 30 cm in un oggetto non magico.</li>
+        <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>Fino a 1 ora</b> | Effetto: effetti sensoriali innocui, accende/spegne piccole fiamme, pulisce/sporca piccoli oggetti o crea marchi/gingilli innocui per 1 ora.</li>
+        <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale fluttuante che manipola oggetti leggeri (fino a 5 kg), apre porte sbloccate o usa strumenti da ladro; non attacca.</li>
+        <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a 1 prova di caratteristica prima della fine della durata.</li>
+    </ul>
+`;
+
+const zonaTrucchettiChiericoHtml = `
+    ${guidaComponentiRitualiSlotHtml(
+        "Saggezza",
+        "Per il Chierico, puoi usare un Simbolo Sacro come focus per le componenti <b>M</b> prive di costo in oro."
+    )}
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
+        <b>Regola dei Trucchetti:</b> si lanciano con <b>1 Azione</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17. Dal Lv.8, se il Dominio concede <i>Incantesimi Potenti</i>, aggiungi +Mod. SAG ai danni dei trucchetti da Chierico (1 volta per bersaglio per lancio/turno).
+    </p>
+    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;">
+        <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: <b>1d8 danni radianti</b>; il bersaglio effettua un TS Destrezza (nega tutto il danno) e ignora i benefici di copertura (mezza o tre quarti).</li>
+        <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: nessun danno; 1 volta prima della fine della durata, il bersaglio può tirare <b>1d4</b> e aggiungerlo a una prova di caratteristica a sua scelta (dopo il d20, prima dell'esito).</li>
+        <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, M</b> (una lucciola o muschio fosforescente) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: nessun danno; l'oggetto toccato (max 3 m in ogni dimensione, non indossato/trasportato da creatura ostile a meno che non fallisca un TS Destrezza) emana luce brillante per 6 m e luce fioca per altri 6 m.</li>
+        <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (un piccolo mantello in miniatura) | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: nessun danno; 1 volta prima della fine della durata, il bersaglio può tirare <b>1d4</b> e aggiungerlo a un tiro salvezza a sua scelta (dopo il d20, prima dell'esito).</li>
+        <li><b>Taumaturgia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V</b> | Gittata: <b>9 m</b> | Durata: <b>Fino a 1 minuto</b> | Effetto: nessun danno; manifesti un piccolo miracolo (voce fino a 3x più forte, fiamme tremolanti/cambiano colore, vibrazioni innocue sul terreno, suono istantaneo, apertura/chiusura improvvisa di porte/finestre non bloccate o alterazione dell'aspetto degli occhi; max 3 effetti attivi).</li>
+        <li><b>Intimorire / Tolleranza al Dolore (opzioni comuni da Chierico):</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> (<i>Intimorire</i>) o <b>Sé</b> (<i>Tolleranza al Dolore</i>) | Durata: <b>Istantaneo</b> o <b>1 round</b> | Effetto: <i>Intimorire</i> infligge <b>1d8 danni necrotici</b> (TS Saggezza nega); <i>Tolleranza al Dolore</i> riduce di <b>1d12</b> (scala con i dadi trucchetto) i danni contundenti, perforanti e taglienti subiti da armi non magiche fino all'inizio del tuo prossimo turno.</li>
+    </ul>
+`;
+
+const zonaTrucchettiDruidoHtml = `
+    ${guidaComponentiRitualiSlotHtml(
+        "Saggezza",
+        "Per il Druido, puoi usare un Focus Druidico (o un rametto/vischio/bastone consacrato) per le componenti <b>M</b> prive di costo né consumo."
+    )}
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
+        <b>Regola dei Trucchetti:</b> si lanciano con <b>1 Azione</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
+    </p>
+    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;">
+        <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: 1 volta prima della fine della durata, il bersaglio aggiunge <b>1d4</b> a 1 prova di caratteristica a sua scelta (dopo il d20, prima dell'esito).</li>
+        <li><b>Druidismo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>Istantaneo</b> | Effetto: crei un piccolo effetto naturale innocuo (previsione meteo 24h, sbocciare fiore/germoglio, brezza/foglie/profumo naturale, accendere/spegnere piccola fiamma o focolare).</li>
+        <li><b>Produrre Fiamma:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Sé (luce) / 9 m (attacco)</b> | Durata: <b>10 minuti</b> | Effetto: fiamma nella mano (luce brillante 3 m + fioca 3 m; 0 danni finché non la lanci); con 1 Azione puoi scagliarla entro 9 m (tiro per colpire con incantesimo a distanza, <b>1d8 danni da fuoco</b>).</li>
+        <li><b>Frusta di Spine:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (lo stelo di una pianta con spine) | Gittata: <b>9 m</b> | Durata: <b>Istantaneo</b> | Effetto: frusta di viticci spinati; tiro per colpire con incantesimo in mischia: se colpisce infligge <b>1d6 danni perforanti</b> e, se il bersaglio è Grande o inferiore, lo trascina fino a <b>3 m</b> verso di te.</li>
+        <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: tiro per colpire con incantesimo a distanza; se colpisce infligge <b>1d8 danni da freddo</b> e riduce la velocità di <b>3 m</b> fino all'inizio del tuo prossimo turno.</li>
+        <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (piccolo mantello in miniatura) | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: 1 volta prima della fine della durata, il bersaglio aggiunge <b>1d4</b> a 1 tiro salvezza a sua scelta.</li>
+    </ul>
+`;
+
+const zonaTrucchettiMagoHtml = `
+    ${guidaComponentiRitualiSlotHtml(
+        "Intelligenza",
+        "Per il Mago, puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo."
+    )}
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
+        <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
+    </p>
+    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;">
+        <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da fuoco</b> (scala a 2d10/3d10/4d10) e infiamma oggetti infiammabili non indossati/trasportati.</li>
+        <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
+        <li><b>Tocco Gelido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto / 18 m</b> | Effetto: tiro per colpire con incantesimo; <b>1d8 danni necrotici</b> (scala a 2d8/3d8/4d8) e il bersaglio non può recuperare PF fino all'inizio del tuo prossimo turno.</li>
+        <li><b>Lame di Rombo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Effetto: <b>1d6 danni sonori</b> (scala con i livelli); se il bersaglio si muove volontariamente nel suo turno subisce <b>+1d8 danni sonori extra</b> (scalando con i livelli).</li>
+        <li><b>Spruzzo Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> (1 o 2 creature entro 1,5 m) | Effetto: <b>1d6 danni da acido</b> (scala a 2d6/3d6/4d6) su TS Destrezza fallito.</li>
+        <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; con 1 Azione sposta/manipola oggetti fino a 5 kg (10 kg se indicato dal tavolo), apre porte non bloccate o svuota fiale.</li>
+        <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se tenuto da creatura ostile).</li>
+        <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare 0,03 m³, accendere/spegnere fiamme, suoni/odori/piccole illusioni).</li>
+        <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
+        <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
+        <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto toccato.</li>
+        <li><b>Protezione dalle Armi:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 round (fino a fine prossimo turno)</b> | Effetto: Resistenza a contundenti, perforanti e taglienti da attacchi con armi.</li>
     </ul>
 `;
 
@@ -883,70 +1131,6 @@ const zonaIncantesimiBardoHtml = `
     </div>
 `;
 
-const zonaSottoclassiEVantaggiBardoHtml = `
-    <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
-        <b style="color: #d68fff; font-size: 13px;">Vantaggi & Meccaniche Chiave del Bardo (0 slot incantesimo)</b>
-        <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Ispirazione Bardica (Lv. 1+):</b> Azione Bonus (0 slot), 1 creatura diversa da te entro 18 m che può sentirti, durata 10 min: aggiunge 1d6 (Lv.1), 1d8 (Lv.5), 1d10 (Lv.10), 1d12 (Lv.15) a 1 prova, attacco o TS dopo il d20 (prima dell'esito). Usi = Mod. CAR (min. 1) per Riposo Lungo (anche Riposo Breve dal Lv.5; +1 all'iniziativa se a 0 al Lv.20).</li>
-            <li><b>Tuttofare (Lv. 2) & Competenza/Expertise (Lv. 3, 10):</b> +metà Bonus di Competenza (arrotondata per difetto) alle prove senza già Bonus di Competenza (inclusa Iniziativa); raddoppia il Bonus di Competenza su 2 abilità al Lv.3 e su altre 2 al Lv.10.</li>
-            <li><b>Canto di Riposo (Lv. 2, 9, 13, 17):</b> +1d6 (Lv.2), +1d8 (Lv.9), +1d10 (Lv.13), +1d12 (Lv.17) PF extra quando si spendono Dadi Vita durante un Riposo Breve (0 slot).</li>
-            <li><b>Controastuzia (Lv. 6) & Segreti Magici (Lv. 10, 14, 17):</b> Vantaggio ai TS contro Spaventato/Affascinato entro 9 m (0 slot); impari 2 incantesimi da qualsiasi lista di classe ai livelli 10, 14 e 17 (lancabili con i tuoi slot incantesimo).</li>
-        </ul>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #66ccff;">1. Collegio della Sapienza (Lore)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Bonus Competenza & Parole Taglienti:</b> +3 abilità competenti a scelta; quando una creatura visibile entro 18 m effettua un tiro per colpire, una prova di caratteristica o un tiro per i danni, puoi usare la tua Reazione e spendere 1 uso di Ispirazione Bardica (0 slot) per tirare il dado d'ispirazione e sottrarlo al risultato.</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Segreti Magici Aggiuntivi:</b> impari 2 incantesimi a tua scelta da qualsiasi lista di classe (di livello che puoi lanciare con i tuoi slot incantesimo).</p>
-            <p style="margin: 0;"><b>Lv. 14 — Abilità Impareggiabile:</b> quando effettui una prova di caratteristica, un tiro per colpire o un tiro salvezza, puoi spendere 1 uso di Ispirazione Bardica e aggiungere il dado al tiro (anche dopo il tiro, prima dell'esito).</p>
-        </div>
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ff9900;">2. Collegio del Valore (Valor)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Competenza & Ispirazione in Combattimento:</b> competenza in armature medie, scudi e armi da guerra; una creatura con il tuo dado d'ispirazione può aggiungerlo ai danni di un attacco con arma oppure usare la Reazione per aggiungerlo alla propria CA contro 1 attacco che la colpisce.</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Attacco Extra:</b> effettui 2 attacchi invece di 1 quando esegui l'azione di Attacco nel tuo turno.</p>
-            <p style="margin: 0;"><b>Lv. 14 — Magia di Guerra:</b> quando usi la tua Azione per lanciare un incantesimo da Bardo, puoi effettuare 1 attacco con un'arma come Azione Bonus.</p>
-        </div>
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">3. Collegio della Spada (Swords)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Armature, Stile & Fioriture di Lama:</b> armature medie e scimitarra; scegli Duellare (+2 danni arma a una mano) o Due Armi (+Mod. CAR ai danni dell'arma secondaria). Con l'azione di Attacco la velocità aumenta di +3 m e puoi spendere 1 Ispirazione su colpo per Fioritura Difensiva (+dado a CA e danni), Mobile (+dado danni, spinta 1,5 m + dado e Reazione per muoverti) o Fendente (+dado danni e danni pari al dado a creature adiacenti entro 1,5 m).</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Attacco Extra:</b> 2 attacchi con l'azione di Attacco.</p>
-            <p style="margin: 0;"><b>Lv. 14 — Fioritura Maestosa:</b> puoi usare le Fioriture di Lama tirando 1d6 senza consumare usi di Ispirazione Bardica.</p>
-        </div>
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ffcc00;">4. Collegio dell'Eloquenza (Eloquence)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Parole Argentate & Sminuire:</b> su prove di Persuasione e Inganno, un risultato del d20 pari o inferiore a 9 vale 10; con Azione Bonus e 1 Ispirazione entro 18 m sottrai il dado al prossimo TS del bersaglio.</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Lingua Universale & Infezione di Ispirazione:</b> ti fai capire da qualsiasi creatura con almeno una lingua (1h, Mod. CAR volte/Riposo Lungo); se un alleato usa il tuo dado d'ispirazione e fallisce comunque, recuperi l'uso del dado (fino a Mod. CAR volte per Riposo Lungo).</p>
-            <p style="margin: 0;"><b>Lv. 14 — Ispirazione Infettiva:</b> quando un alleato riesce in una prova/attacco/TS usando il tuo dado d'ispirazione, puoi dare subito 1 dado d'ispirazione (1d6) gratis a un'altra creatura entro 18 m (fino a Mod. CAR volte per Riposo Lungo).</p>
-        </div>
-        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #d68fff;">5. Collegio del Crepuscolo (Whispers / Ombra)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Lame Psichiche & Parole di Terrore:</b> quando colpisci con un'arma (1/turno) puoi spendere 1 Ispirazione per +2d6 danni psichici extra (3d6 al Lv.5, 5d6 al Lv.10, 8d6 al Lv.15); parlando 1 min da solo con una creatura, TS Saggezza o è Spaventata per 1 ora.</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Manto d'Ombra:</b> con 1 Azione (o Reazione entro 1,5 m da una creatura che muore) catturi l'ombra per assumere l'aspetto di una creatura umanoide media con Vantaggio a Furtività e Inganno (1 ora, 1 uso per Riposo Breve o Lungo).</p>
-            <p style="margin: 0;"><b>Lv. 14 — Conoscenza dell'Ombra:</b> 1 volta per Riposo Lungo (1 minuto, 1 Azione), assumi una forma d'ombra incorporea con Resistenza ai danni contundenti, perforanti e taglienti non magici e puoi passare attraverso spazi stretti.</p>
-        </div>
-    </div>
-`;
-
-const zonaTrucchettiArteficeHtml = `
-    ${guidaComponentiRitualiSlotHtml(
-        "Intelligenza",
-        "Per l'Artefice, puoi usare uno specifico set di strumenti da artigiano o da ladro in cui sei competente come focus arcano per le componenti <b>M</b> prive di costo in oro."
-    )}
-    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
-        <b>Regola dei Trucchetti:</b> si lanciano con <b>1 Azione</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
-    </p>
-    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;">
-        <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: <b>1d8 danni radianti</b> (TS Destrezza nega; ignora copertura).</li>
-        <li><b>Fiotto d'Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> (1 creatura o 2 creature adiacenti entro 1,5 m) | Durata: <b>Istantaneo</b> | Effetto: <b>1d6 danni da acido</b> per bersaglio (TS Destrezza nega).</li>
-        <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantaneo</b> | Effetto: tiro per colpire con incantesimo a distanza; se colpisce infligge <b>1d10 danni da fuoco</b> (oggetti infiammabili non indossati prendono fuoco se non trattenuti).</li>
-        <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> (malus velocità fino all'inizio del tuo prossimo turno) | Effetto: tiro per colpire con incantesimo a distanza; se colpisce infligge <b>1d8 danni da freddo</b> e riduce la velocità del bersaglio di <b>3 m</b> fino all'inizio del tuo prossimo turno.</li>
-        <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (due magneti) | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: ripara 1 singola rottura o strappo fino a 30 cm in un oggetto non magico.</li>
-        <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>Fino a 1 ora</b> | Effetto: effetti sensoriali innocui, accende/spegne piccole fiamme, pulisce/sporca piccoli oggetti o crea marchi/gingilli innocui per 1 ora.</li>
-        <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale fluttuante che manipola oggetti leggeri (fino a 5 kg), apre porte sbloccate o usa strumenti da ladro; non attacca.</li>
-        <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a 1 prova di caratteristica prima della fine della durata.</li>
-    </ul>
-`;
-
 const zonaIncantesimiArteficeHtml = `
     ${guidaComponentiRitualiSlotHtml(
         "Intelligenza",
@@ -1010,24 +1194,6 @@ const zonaIncantesimiArteficeHtml = `
             </ul>
         </div>
     </div>
-`;
-
-const zonaTrucchettiChiericoHtml = `
-    ${guidaComponentiRitualiSlotHtml(
-        "Saggezza",
-        "Per il Chierico, puoi usare un Simbolo Sacro come focus per le componenti <b>M</b> prive di costo in oro."
-    )}
-    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
-        <b>Regola dei Trucchetti:</b> si lanciano con <b>1 Azione</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17. Dal Lv.8, se il Dominio concede <i>Incantesimi Potenti</i>, aggiungi +Mod. SAG ai danni dei trucchetti da Chierico (1 volta per bersaglio per lancio/turno).
-    </p>
-    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;">
-        <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: <b>1d8 danni radianti</b>; il bersaglio effettua un TS Destrezza (nega tutto il danno) e ignora i benefici di copertura (mezza o tre quarti).</li>
-        <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: nessun danno; 1 volta prima della fine della durata, il bersaglio può tirare <b>1d4</b> e aggiungerlo a una prova di caratteristica a sua scelta (dopo il d20, prima dell'esito).</li>
-        <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, M</b> (una lucciola o muschio fosforescente) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: nessun danno; l'oggetto toccato (max 3 m in ogni dimensione, non indossato/trasportato da creatura ostile a meno che non fallisca un TS Destrezza) emana luce brillante per 6 m e luce fioca per altri 6 m.</li>
-        <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (un piccolo mantello in miniatura) | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: nessun danno; 1 volta prima della fine della durata, il bersaglio può tirare <b>1d4</b> e aggiungerlo a un tiro salvezza a sua scelta (dopo il d20, prima dell'esito).</li>
-        <li><b>Taumaturgia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V</b> | Gittata: <b>9 m</b> | Durata: <b>Fino a 1 minuto</b> | Effetto: nessun danno; manifesti un piccolo miracolo (voce fino a 3x più forte, fiamme tremolanti/cambiano colore, vibrazioni innocue sul terreno, suono istantaneo, apertura/chiusura improvvisa di porte/finestre non bloccate o alterazione dell'aspetto degli occhi; max 3 effetti attivi).</li>
-        <li><b>Intimorire / Tolleranza al Dolore (opzioni comuni da Chierico):</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> (<i>Intimorire</i>) o <b>Sé</b> (<i>Tolleranza al Dolore</i>) | Durata: <b>Istantaneo</b> o <b>1 round</b> | Effetto: <i>Intimorire</i> infligge <b>1d8 danni necrotici</b> (TS Saggezza nega); <i>Tolleranza al Dolore</i> riduce di <b>1d12</b> (scala con i dadi trucchetto) i danni contundenti, perforanti e taglienti subiti da armi non magiche fino all'inizio del tuo prossimo turno.</li>
-    </ul>
 `;
 
 const zonaIncantesimiChiericoHtml = `
@@ -1127,24 +1293,6 @@ const zonaIncantesimiChiericoHtml = `
     </div>
 `;
 
-const zonaTrucchettiDruidoHtml = `
-    ${guidaComponentiRitualiSlotHtml(
-        "Saggezza",
-        "Per il Druido, puoi usare un Focus Druidico (o un rametto/vischio/bastone consacrato) per le componenti <b>M</b> prive di costo né consumo."
-    )}
-    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
-        <b>Regola dei Trucchetti:</b> si lanciano con <b>1 Azione</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
-    </p>
-    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;">
-        <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: 1 volta prima della fine della durata, il bersaglio aggiunge <b>1d4</b> a 1 prova di caratteristica a sua scelta (dopo il d20, prima dell'esito).</li>
-        <li><b>Druidismo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>Istantaneo</b> | Effetto: crei un piccolo effetto naturale innocuo (previsione meteo 24h, sbocciare fiore/germoglio, brezza/foglie/profumo naturale, accendere/spegnere piccola fiamma o focolare).</li>
-        <li><b>Produrre Fiamma:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Sé (luce) / 9 m (attacco)</b> | Durata: <b>10 minuti</b> | Effetto: fiamma nella mano (luce brillante 3 m + fioca 3 m; 0 danni finché non la lanci); con 1 Azione puoi scagliarla entro 9 m (tiro per colpire con incantesimo a distanza, <b>1d8 danni da fuoco</b>).</li>
-        <li><b>Frusta di Spine:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (lo stelo di una pianta con spine) | Gittata: <b>9 m</b> | Durata: <b>Istantaneo</b> | Effetto: frusta di viticci spinati; tiro per colpire con incantesimo in mischia: se colpisce infligge <b>1d6 danni perforanti</b> e, se il bersaglio è Grande o inferiore, lo trascina fino a <b>3 m</b> verso di te.</li>
-        <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: tiro per colpire con incantesimo a distanza; se colpisce infligge <b>1d8 danni da freddo</b> e riduce la velocità di <b>3 m</b> fino all'inizio del tuo prossimo turno.</li>
-        <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (piccolo mantello in miniatura) | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: 1 volta prima della fine della durata, il bersaglio aggiunge <b>1d4</b> a 1 tiro salvezza a sua scelta.</li>
-    </ul>
-`;
-
 const zonaIncantesimiDruidoHtml = `
     ${guidaComponentiRitualiSlotHtml(
         "Saggezza",
@@ -1228,9 +1376,232 @@ const zonaIncantesimiDruidoHtml = `
         <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
             <b style="color: #66ccff; font-size: 13px;">9° Livello (Consuma 1 slot di 9° livello)</b>
             <ul style="margin: 6px 0 0 18px; padding: 0;">
-                <li><b>Cambiare Forma:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S, M</b> (una pietra di giada del valore di almeno 1.500 mo, non consumata) | Gittata: <b>Sé</b> | Durata: <b>Fino a 1 ora (Concentrazione)</b> | Effetto: ti trasformi in un'altra creatura con GS/livello adeguato (anche non-Bestia) e puoi cambiare forma con 1 Azione durante la durata.</li>
-                <li><b>Tempesta di Vendetta:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>A vista (raggio 108 m)</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: tempesta catastrofica con effetti progressivi round dopo round (tuono/assordato, piogge acide, fulmini, grandine, venti/terreno difficile).</li>
+                <li><b>Forma dei Draghi / Metamorfosi Vera:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S, M</b> (componente specifica) | Durata: <b>Fino a 1 ora (Concentrazione)</b> | Effetto: trasformazione suprema ad alto livello secondo la regola dell'incantesimo scelto (es. metamorfosi durevole o poteri draconici).</li>
+                <li><b>Tempesta di Vendetta:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>A vista (fino a 1,6 km)</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: tempesta catastrofica ad area amplissima con effetti progressivi round dopo round (tuono, pioggia acida, fulmini, grandine e venti violenti).</li>
             </ul>
+        </div>
+    </div>
+`;
+
+const zonaIncantesimiMagoHtml = `
+    ${guidaComponentiRitualiSlotHtml(
+        "Intelligenza",
+        "Per il Mago, puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo."
+    )}
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.45;">
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">1° Livello (Consuma 1 slot di 1° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Scudo Magico [Reazione]:</b> Tempo: <b>Reazione</b> | Slot: <b>1° liv.</b> | Effetto: quando vieni colpito da un attacco o bersagliato da Dardo Incantato, <b>+5 alla CA</b> fino all'inizio del tuo prossimo turno (incluso contro l'attacco scatenante) e immunità ai danni di Dardo Incantato.</li>
+                <li><b>Dardo Incantato:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>36 m</b> | Effetto: 3 dardi di energia magica (colpiscono automaticamente senza tiro per colpire): ciascuno infligge <b>1d4 + 1 danni da forza</b>.</li>
+                <li><b>Armatura Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>8 ore</b> | Effetto: creatura non corazzata ottiene CA base <b>13 + Mod. Destrezza</b> (termina se indossa un'armatura).</li>
+                <li><b>Onda d'Urto:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Cono di 4,5 m</b> | Effetto: TS Costituzione fallito = <b>2d8 danni sonori</b> + spinta di <b>3 m</b> (metà danni e nessuna spinta se supera il TS).</li>
+                <li><b>Mani Brucianti:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Cono di 4,5 m</b> | Effetto: TS Destrezza fallito = <b>3d6 danni da fuoco</b> (metà danni se supera il TS).</li>
+                <li><b>Unto:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Area 3 m x 3 m</b> | Durata: <b>1 minuto</b> | Effetto: terreno difficile; chi entra o termina il turno fa TS Destrezza o cade <b>A Terra</b>.</li>
+                <li><b>Foschia Nebbiosa:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Sfera raggio 6 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: area <b>pesantemente oscurata</b>.</li>
+                <li><b>Caduta Morbida [Reazione]:</b> Tempo: <b>Reazione</b> | Slot: <b>1° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (o fino all'atterraggio)</b> | Effetto: fino a 5 creature che cadono scendono a 18 m/round e <b>non subiscono danni da caduta</b>.</li>
+                <li><b>Raggio di Indebolimento:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: attacco a distanza con incantesimo; su colpo il bersaglio infligge <b>metà danni</b> con attacchi basati su Forza (ripete TS Costituzione a fine turno per terminare).</li>
+                <li><b>Risata Incontenibile:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = cade <b>A Terra</b> ed è <b>Incapacitato</b> (ripete TS a fine turno e quando subisce danni).</li>
+                <li><b>Identificare [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Gittata: <b>Contatto</b> | Effetto: rivela proprietà magiche, incantesimi attivi/sintonia e cariche residue.</li>
+                <li><b>Allarme [Rituale]:</b> Tempo: <b>1 minuto / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Gittata: <b>Perimetro 6 m</b> | Durata: <b>8 ore (fino a 24h con rituale)</b> | Effetto: allarme mentale o udibile se una creatura Piccola o più grande entra senza parola d'ordine.</li>
+                <li><b>Comprendere Linguaggi [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Durata: <b>1 ora</b> | Effetto: comprendi qualsiasi lingua parlata e leggi qualsiasi scrittura comprensibile.</li>
+                <li><b>Disco Fluttuante [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Gittata: <b>Entro 6 m</b> | Durata: <b>1 ora</b> | Effetto: disco di forza (diametro 0,9 m, spessore 2,5 cm) che ti segue e trasporta fino a <b>250 kg</b>.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">2° Livello (Consuma 1 slot di 2° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Passo Misto [Azione Bonus]:</b> Tempo: <b>Azione Bonus</b> | Slot: <b>2° liv.</b> | Effetto: teletrasporto fino a <b>9 m o 18 m</b> (a seconda della regola del tavolo; qui segnato 18 m) in uno spazio libero visibile.</li>
+                <li><b>Sfera Infuocata:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>1,5 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: chi termina il turno entro 1,5 m fa TS Destrezza (<b>2d6 danni da fuoco</b>, metà se riesce); con Azione Bonus sposti la sfera fino a 9 m e colpisci chi vi è adiacente.</li>
+                <li><b>Invisibilità:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: bersaglio <b>Invisibile</b>; termina prima se attacca o lancia un incantesimo.</li>
+                <li><b>Immagine Speculare:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Durata: <b>1 minuto (Concentrazione o senza concentrazione secondo edizione)</b> | Effetto: 3 duplicati illusori; quando vieni attaccato, tiri un dado per vedere se il colpo colpisce un duplicato (distruggendolo e annullando il danno).</li>
+                <li><b>Oscurità:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>Sfera raggio 4,5 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: area <b>pesantemente oscurata</b> (la Scurovisione normale non vede attraverso).</li>
+                <li><b>Sfocatura:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: chiunque tiri per colpire contro di te ha <b>Svantaggio</b> (non se non puoi vedere l'attaccante o sei Incapacitato).</li>
+                <li><b>Raggio Rovente:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>18 m</b> | Effetto: 3 raggi di fuoco (attacco a distanza con incantesimo ciascuno); ciascun colpo infligge <b>2d6 danni da fuoco</b>.</li>
+                <li><b>Suggestione:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>9 m</b> | Durata: <b>8 ore (Concentrazione)</b> | Effetto: su TS Saggezza fallito esegue 1-2 frasi ragionevoli e non palesemente autolesioniste.</li>
+                <li><b>Blocca Persona:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>18 m (Umanoide)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = <b>Paralizzato</b> (ripete TS a fine turno).</li>
+                <li><b>Frantumare:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>18 m (sfera raggio 3 m)</b> | Effetto: TS Costituzione fallito = <b>3d8 danni sonori</b> (metà se riesce); oggetti non magici non indossati/trasportati subiscono danno pieno.</li>
+                <li><b>Levitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: su TS Costituzione fallito (se ostile), sale/fluttua fino a <b>6 m</b> (spostamento verticale con un'azione).</li>
+                <li><b>Vedere Invisibilità:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Durata: <b>1 ora</b> | Effetto: vedi creature/oggetti <b>Invisibili</b> e guardi nel Piano Etereo.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">3° Livello (Consuma 1 slot di 3° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Palla di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>45 m (sfera raggio 6 m)</b> | Effetto: TS Destrezza fallito = <b>8d6 danni da fuoco</b> (metà se riesce).</li>
+                <li><b>Fulmine:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>30 m (linea 30 m x 1,5 m)</b> | Effetto: TS Destrezza fallito = <b>8d6 danni da fulmine</b> (metà se riesce).</li>
+                <li><b>Controincantesimo [Reazione]:</b> Tempo: <b>Reazione</b> | Slot: <b>3° liv.</b> | Gittata: <b>18 m</b> | Effetto: incantesimo bersaglio di 3° liv. o inferiore fallisce senza effetto; se di 4° liv. o superiore, prova di <b>Intelligenza (CD 10 + livello incantesimo)</b>.</li>
+                <li><b>Dissolvi Magie:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>36 m</b> | Effetto: termina incantesimi di 3° liv. o inferiore; per 4° liv. o superiore, prova di <b>Intelligenza (CD 10 + livello incantesimo)</b> per ciascuno.</li>
+                <li><b>Velocità:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>9 m (alleato consenziente)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: velocità raddoppiata, <b>+2 CA</b>, Vantaggio ai TS Destrezza e 1 azione extra per turno (Attacco 1 colpo arma, Scatto, Disimpegna, Nascondi o Usa un Oggetto); al termine il bersaglio è <b>Incapacitato</b> e non può muoversi fino a fine prossimo turno.</li>
+                <li><b>Lentezza:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>12 m (fino a 6 creature)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = velocità dimezzata, <b>-2 CA e TS Destrezza</b>, niente Reazioni, solo azione o azione bonus (non entrambi) e 1 solo attacco per turno (ripete TS a fine turno).</li>
+                <li><b>Volare:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: velocità di volo <b>18 m</b>.</li>
+                <li><b>Forma Gassosa:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: nube nebbiosa con volo 3 m, Resistenza a danni fisici non magici, Vantaggio ai TS FOR/DES/COS e passaggio in spazi stretti senza comprimersi (niente attacchi/incantesimi).</li>
+                <li><b>Muro di Vento / Muro di Pietra Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Durata: <b>10 minuti (Concentrazione per Muro di Vento)</b> | Effetto: barriera 15 m x 4,5 m x 0,3 m che blocca/devia attacchi a distanza e spinge/rallenta secondo l'effetto.</li>
+                <li><b>Immagine Maggiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>Cubo di 6 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: illusione visiva, sonora, olfattiva e termica realistica (spostabile con un'azione; TS/prova Intelligenza [Indagare] per scoprirla).</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">4° Livello (Consuma 1 slot di 4° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Metamorfosi:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: trasforma 1 creatura in una Bestia con GS ≤ suo livello (o GS bersaglio; TS Saggezza se ostile); ottiene PF della Bestia e torna ai PF normali a 0 PF o fine incantesimo.</li>
+                <li><b>Porta Dimensionale:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>Fino a 150 m</b> | Effetto: ti teletrasporti in una destinazione visibile/descritta portando 1 creatura consenziente entro 1,5 m.</li>
+                <li><b>Muro di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: barriera 18 m x 6 m x 0,3 m o anello raggio 6 m; chi entra o termina il turno fa TS Destrezza (<b>5d8 danni da fuoco</b>, metà se riesce).</li>
+                <li><b>Sfera Invisibile di Otiluke:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>Sfera raggio 3 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: su TS Destrezza fallito il bersaglio è intrappolato dentro la sfera indistruttibile.</li>
+                <li><b>Tempesta di Ghiaccio:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>90 m (cilindro raggio 6 m, alto 12 m)</b> | Effetto: TS Destrezza fallito = <b>2d8 danni contundenti + 4d6 danni da freddo</b> (metà se riesce) e area terreno difficile fino a fine prossimo turno.</li>
+                <li><b>Pelle di Pietra:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: Resistenza a danni contundenti, perforanti e taglienti non magici (richiede polvere di diamante da 100 mo consumata).</li>
+                <li><b>Invisibilità Superiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: bersaglio <b>Invisibile</b> e <b>non si interrompe</b> se attacca o lancia incantesimi.</li>
+                <li><b>Terreno Allucinatorio:</b> Tempo: <b>10 minuti</b> | Slot: <b>4° liv.</b> | Durata: <b>24 ore</b> | Effetto: altera aspetto visivo e tattile di terreno naturale fino a 45 m x 45 m (o 90 m come da testo).</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">5° Livello (Consuma 1 slot di 5° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Muro di Forza:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: barriera invisibile e indistruttibile (10 pannelli da 3 m x 3 m o cupola/parete; rimossa solo da Disintegrazione o Campo Anti-Magia).</li>
+                <li><b>Cono di Freddo:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Gittata: <b>Cono di 18 m</b> | Effetto: TS Costituzione fallito = <b>8d8 danni da freddo</b> (metà se riesce); uccisi diventano statue di ghiaccio.</li>
+                <li><b>Telecinesi:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: muovi 1 creatura/oggetto fino a 500 kg; con 1 Azione sposti fino a 9 m (creatura fa TS/prova Forza contro la tua CD).</li>
+                <li><b>Dominare Persone:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Gittata: <b>18 m (Umanoide)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = <b>Affascinato</b> e segue comandi mentali (ripete TS quando subisce danni).</li>
+                <li><b>Modellare Pietra:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Gittata: <b>9 m</b> | Effetto: modifica una sezione di pietra fino a 1,5 m cubi (aperture, scale, rampe o blocchi mantenendo l'integrità strutturale).</li>
+                <li><b>Teletrasporto di Gruppo / Passo Semipianare:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Effetto: sposta il gruppo o apre un passaggio/varco rapido per mettere in salvo gli alleati secondo la regola del tavolo.</li>
+                <li><b>Creazione:</b> Tempo: <b>1 minuto</b> | Slot: <b>5° liv.</b> | Gittata: <b>9 m</b> | Effetto: crea 1 oggetto inanimato vegetale, minerale o metallico non magico (1,5 m cubi; 1 min adamantio, 1h metallo prezioso, 24h pietra/legno/vetro).</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">6° Livello (Consuma 1 slot di 6° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Disintegrazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>18 m</b> | Effetto: TS Destrezza fallito = <b>10d6 + 40 danni da forza</b> (0 danni se supera il TS); se riduce a 0 PF, il bersaglio (e l'equipaggiamento non magico) è <b>polverizzato in cenere</b>.</li>
+                <li><b>Catena di Fulmini:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>45 m</b> | Effetto: 1 bersaglio fa TS Destrezza (<b>10d8 danni da fulmine</b>, metà se riesce) e si dirama fino ad altre 3 creature entro 9 m (TS Destrezza per <b>10d8 danni da fulmine</b> ciascuna, metà se riesce).</li>
+                <li><b>Sfera Congelante:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>90 m (raggio 18 m o 6 m)</b> | Effetto: TS Costituzione fallito = <b>10d6 danni da freddo</b> (metà se riesce) e congela l'acqua nell'area.</li>
+                <li><b>Sguardo Pietrificante:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Costituzione; fallimento = <b>Intralciato</b> (3 TS falliti = <b>Pietrificato</b>; 3 TS riusciti = termina; richiede 1 Azione a turno per mantenere).</li>
+                <li><b>Muro di Ghiaccio:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: muro 30 m x 3 m x 0,3 m, blocca visuale, 30 PF per sezione da 3 m (vulnerabile al fuoco); chi passa fa TS Destrezza (<b>10d6 danni da freddo</b>, metà se riesce).</li>
+                <li><b>Suggestione di Massa:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>18 m (fino a 12 creature)</b> | Durata: <b>24 ore (Concentrazione)</b> | Effetto: TS Saggezza fallito = segue un comando/suggestione comune non palesemente autolesionistico.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">7° Livello (Consuma 1 slot di 7° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Palla di Fuoco Ritardata:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: <b>12d6 danni da fuoco</b> (TS Destrezza dimezza) e <b>+1d6 danni</b> alla fine di ogni turno di Concentrazione (fino a +10d6 extra / 22d6 totali, o come da regola del tavolo).</li>
+                <li><b>Teletrasporto:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Gittata: <b>3 m</b> | Effetto: teletrasporta te e fino a 8 creature consenzienti verso una destinazione conosciuta.</li>
+                <li><b>Inversione di Gravità:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Gittata: <b>18 m (cilindro raggio 15 m, alto 30 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: gravità verso l'alto; creature senza appoggio cadono verso l'alto e subiscono danno da caduta in cima (poi ricadono alla fine).</li>
+                <li><b>Spada Arcana:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: con Azione Bonus attacco con incantesimo in mischia per <b>3d10 danni da forza</b> e spostamento fino a 6 m.</li>
+                <li><b>Gabbia di Forza:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Durata: <b>1 ora (senza Concentrazione)</b> | Effetto: cubo indistruttibile (3 m o 6 m di lato) che intrappola creature senza TS (sbarre o pareti solide).</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">8° Livello (Consuma 1 slot di 8° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Campo Anti-Magia:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Gittata: <b>Sfera raggio 3 m centrata su di te</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: nessun incantesimo lanciabile all'interno, effetti e oggetti magici soppressi (salvo esclusioni), creature evocate non possono entrarvi/esistervi.</li>
+                <li><b>Labirinto:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: spedisce il bersaglio in un labirinto extradimensionale <b>senza TS</b>; fuga con 1 Azione e prova <b>Intelligenza CD 20</b> (o scadenza durata).</li>
+                <li><b>Dominare Mostri:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: come Dominare Persone ma su <b>qualsiasi tipo di creatura</b> (ripete TS Saggezza quando subisce danni).</li>
+                <li><b>Esplosione Solare:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Gittata: <b>45 m (raggio 18 m)</b> | Effetto: TS Costituzione fallito = <b>12d6 danni radianti</b> + <b>Accecato per 1 minuto</b> (metà danni e niente Cecità se riesce).</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">9° Livello (Consuma 1 slot di 9° livello)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Desiderio (Wish):</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Effetto: 1) duplica qualsiasi incantesimo di 8° liv. o inferiore senza componenti; 2) effetto equivalente (cure complete, resistenza permanente a 1 danno, oggetti/ricchezze nei limiti); 3) effetto più ampio a discrezione del DM (con rischio di perdere Desiderio e contraccolpo).</li>
+                <li><b>Sciame Meteorico:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Gittata: <b>Entro 1,6 km (4 meteore, esplosione raggio 12 m ciascuna)</b> | Effetto: TS Destrezza fallito = <b>20d6 danni da fuoco + 20d6 danni contundenti</b> (40d6 totali per meteora; metà danni se riesce).</li>
+                <li><b>Arresto Temporale:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Effetto: <b>1d4 + 1 turni consecutivi</b> con tempo fermo per le altre creature (termina subito se agisci in modo che influenzi direttamente un'altra creatura o ti allontani oltre 300 m).</li>
+                <li><b>Metamorfosi Suprema / Muro di Forza Impenetrabile:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Durata: <b>Fino a 1 ora (Concentrazione) o permanente secondo regola</b> | Effetto: trasforma 1 creatura o oggetto non magico in un'altra creatura o oggetto (TS Saggezza se ostile).</li>
+                <li><b>Parola del Potere: Uccidere:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Gittata: <b>18 m</b> | Effetto: 1 creatura visibile con <b>100 PF o meno</b> muore all'istante senza TS; con <b>101 PF o più</b> non subisce alcun effetto.</li>
+            </ul>
+        </div>
+    </div>
+`;
+
+const zonaSottoclassiEVantaggiArteficeHtml = `
+    <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
+        <b style="color: #d68fff; font-size: 13px;">Vantaggi & Meccaniche Chiave dell'Artefice (0 slot incantesimo)</b>
+        <ul style="margin: 6px 0 18px; padding: 0;">
+            <li><b>Magia degli Strumenti (Lv. 1+):</b> 1 Azione + strumenti competenti (0 slot, 0 costi): incanta 1 oggetto Minuscolo (max Mod. INT, min. 1; 8h) per luce (1,5 m), suono/messaggio (6 s, fino a 3 m), odore/suono a 3 m o immagine/testo statico.</li>
+            <li><b>Infusioni Oggetti (Lv. 2+):</b> a fine Riposo Lungo infondi oggetti non magici (0 slot): 4 / 2 attivi al Lv.2 (bonus +1), 6 / 3 al Lv.6, 8 / 4 al Lv.10 (bonus +2), 10 / 5 al Lv.14, 12 / 6 al Lv.18. Un solo schema per oggetto; ciascuno schema infondibile 1 volta per Riposo Lungo.</li>
+            <li><b>Genio del Flash (Lv. 7+):</b> Reazione: +Mod. INT (min. +1) a una prova di caratteristica o TS tuo o di una creatura visibile entro 9 m (usi = Mod. INT, min. 1, per Riposo Lungo).</li>
+            <li><b>Oggetto Infonde-Incantesimi (Lv. 11+):</b> a fine Riposo Lungo immagazzini 1 incantesimo da Artefice di 1° o 2° liv. (tempo 1 Azione) in 1 arma o focus (2 x Mod. INT cariche, min. 2; 1 Azione per attivarlo, 0 slot).</li>
+            <li><b>Anima dell'Artificio (Lv. 20+):</b> +1 a tutti i TS per ogni oggetto magico sintonizzato (max +6) e Reazione per terminare 1 infusione attiva scendendo a 1 PF anziché 0.</li>
+        </ul>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #66ccff;">1. Alchimista</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Elisir Sperimentale:</b> a fine Riposo Lungo crei 1 elisir gratis (1d6 tira per l'effetto; poi 1 slot di qualsiasi liv. per elisir extra, 1/slot, 0 azioni/slot al lancio).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 5 — Alchimia Magistrale:</b> +Mod. INT ai danni (1 lancio/turno) di incantesimi da Artefice con danno acido, fuoco, necrotico o veleno, o alle cure di <i>Parola Guaritrice</i>/<i>Cura Ferite</i>/elisir curativo.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Elisir Rinvigorenti:</b> +Mod. INT PF temporanei dagli elisir + rimozione condizioni/aumento velocità/volo (10 min).</p>
+            <p style="margin: 0;"><b>Lv. 15 — Maestro Chimico:</b> Resistenza a danni acido, necrotico e veleno + immunità alla condizione Avvelenato; lancia <i>Guarigione Maggiore</i> e <i>Guarigione</i> 1 volta/Riposo Lungo senza slot.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #ff9900;">2. Artigliere</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Cannone Arcano:</b> 1 Azione (0 slot) crea 1 Cannone Arcano Piccola (1h; 1/Riposo Lungo gratis, poi 1 slot di qualsiasi liv. per crearne uno o riattivarlo; 1 Azione Bonus per sparare): <i>Lanciafiamme</i> (cono 4,5 m, 2d8 fuoco, TS DES dimezza), <i>Balista</i> (attacco a distanza, 2d8 forza) o <i>Protettore</i> (cono 3 m, 1d8 + Mod. INT PF temp.).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 5 — Focus d'Attacco Arcano:</b> +1d8 danni (1 bersaglio/lancio) con incantesimi da Artefice usando bacchetta, bastone o verga come focus.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Cannone Esplosivo:</b> danni del cannone +1d8 + 1 Azione per farlo esplodere (raggio 6 m, 3d8 forza, TS DES dimezza).</p>
+            <p style="margin: 0;"><b>Lv. 15 — Fortezza d'Artiglieria:</b> fino a 2 Cannoni Arcani attivi contemporaneamente + Mezza Copertura (+2 CA e TS DES) a te e alleati entro 3 m.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">3. Mastro di Ferri (Battle Smith)</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Difensore d'Acciaio:</b> compagno Costrutto (1h o a fine Riposo Lungo; 1 slot per ricrearlo se distrutto; Azione Bonus per comandarlo): agisce subito dopo il tuo turno, attacco con Mod. INT o DES, Reazione per imporre Svantaggio contro 1 creatura entro 1,5 m; usa Mod. INT per colpire e danni con armi magiche.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 5 — Attacco Extra:</b> 2 attacchi con l'Azione di Attacco.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Colpo Arcano:</b> su colpo con arma magica o Difensore d'Acciaio, +2d6 danni forza o +2d6 cure (usi = Mod. INT, min. 1, per Riposo Lungo).</p>
+            <p style="margin: 0;"><b>Lv. 15 — Difensore Perfezionato:</b> +2d6 extra su Colpo Arcano + Difensore d'Acciaio ottiene +2 CA e Reazione per ridurre di 1d8 + Mod. INT i danni subiti da una creatura entro 9 m.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #ffcc00;">4. Armaiolo (Armorer)</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Armatura Arcana:</b> armatura come focus arcano, ignora requisiti di Forza, non dà Svantaggio a Furtività e può essere indossata/rimossa con 1 Azione. <i>Guardiano</i>: Guanti a Tonfo (1d8 tuono + Svantaggio contro altri fino a fine prossimo turno) e Campo Protettivo (Azione Bonus, PF temp. = livello Artefice, usi = Mod. INT per Riposo Lungo). <i>Infiltratore</i>: Lanciatore Fulmineo (1d6 fulmine, +3 m velocità a fine turno) e Passi Silenziosi (+5 Furtività).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 5 — Attacco Extra:</b> 2 attacchi con l'Azione di Attacco.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Modifiche dell'Armatura:</b> +2 infusioni extra riservate solo all'Armatura Arcana (casco, busto, guanti, stivali).</p>
+            <p style="margin: 0;"><b>Lv. 15 — Armatura Perfezionata:</b> <i>Guardiano</i> attira con Reazione creature Grandi o inferiori fino a 9 m e fa 1 attacco; <i>Infiltratore</i> infligge +1d6 fulmine extra e dà Vantaggio a colpire con Lanciatore Fulmineo (creatura colpita ha Svantaggio contro di te).</p>
+        </div>
+    </div>
+`;
+
+const zonaSottoclassiEVantaggiBarbaroHtml = `
+    <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
+        <b style="color: #ff7675; font-size: 13px;">Vantaggi & Meccaniche Chiave del Barbaro (0 slot incantesimo)</b>
+        <ul style="margin: 6px 0 0 18px; padding: 0;">
+            <li><b>Ira (Lv. 1+):</b> Azione Bonus (0 slot): Vantaggio prove/TS Forza, +2 danni in mischia con Forza (+3 Lv.9, +4 Lv.16), Resistenza contundenti/perforanti/taglienti (fino a 10 round; no incantesimi/Concentrazione). Usi/Riposo Lungo: 2 (Lv.1), 3 (Lv.3), 4 (Lv.6), 5 (Lv.12), 6 (Lv.17), infiniti (Lv.20).</li>
+            <li><b>Difesa Senza Armatura (Lv. 1+):</b> senza armatura CA = 10 + Mod. DES + Mod. COS (scudo ammesso).</li>
+            <li><b>Attacco Irruento (Lv. 2+):</b> Vantaggio ai tiri per colpire in mischia con Forza in questo turno; chi ti attacca ha Vantaggio fino all'inizio del tuo prossimo turno.</li>
+            <li><b>Percezione del Pericolo (Lv. 2+):</b> Vantaggio ai TS Destrezza contro minacce visibili (non se Accecato, Assordato o Incapacitato).</li>
+            <li><b>Attacco Extra (Lv. 5+):</b> 2 attacchi con l'Azione di Attacco. <b>Movimento Veloce (Lv. 5+):</b> +3 m velocità senza armatura pesante.</li>
+            <li><b>Istinto Ferino & Balzo Istintivo (Lv. 7+):</b> Vantaggio all'Iniziativa; se Sorpreso agisci nel 1° round se la 1ª azione è entrare in Ira; entrando in Ira puoi muoverti fino a metà velocità.</li>
+            <li><b>Critico Brutale (Lv. 9+):</b> +1 dado base arma sui Colpi Critici in mischia (2 dadi Lv.13, 3 dadi Lv.17). <b>Ira Persistente (Lv. 15+):</b> dura tutti i 10 round senza attaccare o subire danni.</li>
+            <li><b>Potenza Indomabile (Lv. 18+):</b> se il totale di una prova di Forza è inferiore al tuo punteggio di Forza, usi il punteggio di Forza.</li>
+            <li><b>Campione Primordiale (Lv. 20+):</b> Forza e Costituzione +4 ciascuno (max 24, +2 mod., +2 colpire/danni mischia Forza, +2 CA senza armatura, +40 PF max) e usi d'Ira infiniti.</li>
+        </ul>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #ff7675;">1. Cammino del Berserker</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Frenesia:</b> mentre sei in Ira puoi compiere 1 attacco con arma da mischia come Azione Bonus in ciascuno dei tuoi turni successivi; al termine dell'Ira subisci 1 livello di Affaticamento.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Mente Impervia:</b> non puoi essere Affascinato o Spaventato mentre sei in Ira (se lo eri già, l'effetto è sospeso durante l'Ira).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Presenza Intimidatoria:</b> 1 Azione (0 slot) per spaventare 1 creatura visibile entro 9 m (TS Saggezza contro 8 + Comp. + Mod. CAR; 1 min o finché non si allontana oltre 18 m; con Azione nei turni successivi estendi la durata).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Ritorsione:</b> quando una creatura entro 1,5 m da te ti danneggia con un attacco, puoi usare la tua Reazione per effettuare 1 attacco con arma da mischia contro di lei.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">2. Cammino del Guerriero Totemico</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Ricerca Spirituale & Spirito Totemico:</b> <i>Parlare con gli Animali</i> e <i>Senso della Natura</i> come Rituali. Totem (1°): <i>Orso</i> (Resistenza a tutti i danni tranne psichici in Ira), <i>Aquila</i> (avversari hanno Svantaggio vs te se non Incapacitati/non vedono; Scatto con Azione Bonus in Ira), <i>Lupo</i> (alleati entro 3 m hanno Vantaggio in mischia contro nemici entro 1,5 m da te in Ira).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Aspetto della Bestia:</b> <i>Orso</i> (capacità di trasporto x2 + Vantaggio prove Forza per spingere/tirare/sollevare/rompere), <i>Aquila</i> (vista fino a 1,6 km + no Svantaggio a Percezione in luce fioca), <i>Lupo</i> (tracciare a ritmo rapido + Furtività a ritmo rapido).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Camminatore Spirituale:</b> lanci <i>Comunione con la Natura</i> come Rituale.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Sintonia Totemica:</b> in Ira: <i>Orso</i> (nemici entro 1,5 m hanno Svantaggio contro bersagli diversi da te), <i>Aquila</i> (velocità di volo pari alla velocità a piedi; cadi se termini il turno in aria), <i>Lupo</i> (Azione Bonus dopo colpo in mischia con Forza per TS Forza o cadere Prono).</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #ffcc00;">3. Cammino dello Zelota</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Furia Divina & Guerriero degli Dei:</b> 1° colpo in mischia riuscito per turno in Ira infligge +1d6 + metà livello Barbaro danni necrotici o radianti; resuscitarTi non richiede componenti materiali.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Fanatismo Concentrato:</b> 1 volta per Ira, se fallisci un TS puoi ritirarlo usando il nuovo risultato.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Presenza Zelante:</b> Azione Bonus (1/Riposo Lungo) per infondere fino a 10 alleati entro 18 m: ottengono Vantaggio a tiri per colpire e TS fino all'inizio del tuo prossimo turno.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Rabbia Oltre la Morte:</b> mentre sei in Ira non muori a 0 PF; resti in piedi e agisci finché l'Ira non termina (se termini l'Ira a 0 PF muori se non hai PF).</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #66ccff;">4. Cammino della Magia Selvaggia</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Consapevolezza Magica & Furia Selvaggia:</b> 1 Azione (Mod. COS usi/Riposo Lungo) per percepire incantesimi/oggetti magici entro 18 m. Entrando in Ira tira 1d8 per un effetto magico casuale (1–8: esplosione necrotica 1d12, teletrasporto Azione Bonus 9 m, luce/maledizione irradiante, arma magica forza/leggera, ritorsione 1d6 forza, scudo +1 CA ad alleati, piante terreno difficile, 1d12 fulmine con Reazione).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Magia Bolente:</b> Azione Bonus (Mod. COS usi/Riposo Lungo) per recuperare 1 slot speso o dare +1d3 a 1 prova/TS di 1 creatura entro 9 m.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Ritorsione Naturale:</b> Reazione quando subisci danni/fallisci un TS in Ira per tirare di nuovo su Furia Selvaggia.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Controllo delle Maree:</b> quando tiri su Furia Selvaggia puoi tirare 2d4 e scegliere uno dei due effetti.</p>
         </div>
     </div>
 `;
@@ -1239,17 +1610,17 @@ const zonaSottoclassiEVantaggiBardoHtml = `
     <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
         <b style="color: #d68fff; font-size: 13px;">Vantaggi & Meccaniche Chiave del Bardo (0 slot incantesimo)</b>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Ispirazione Bardica (Lv. 1+):</b> Azione Bonus (0 slot), 1 creatura diversa da te entro 18 m che può sentirti, durata 10 min: aggiunge 1d6 (Lv.1), 1d8 (Lv.5), 1d10 (Lv.10), 1d12 (Lv.15) a 1 prova, attacco o TS dopo il d20 (prima dell'esito). Usi = Mod. CAR (min. 1) per Riposo Lungo (anche Riposo Breve dal Lv.5; +1 all'iniziativa se a 0 al Lv.20).</li>
-            <li><b>Tuttofare (Lv. 2) & Competenza/Expertise (Lv. 3, 10):</b> +metà Bonus di Competenza (arrotondata per difetto) alle prove senza già Bonus di Competenza (inclusa Iniziativa); raddoppia il Bonus di Competenza su 2 abilità al Lv.3 e su altre 2 al Lv.10.</li>
-            <li><b>Canto di Riposo (Lv. 2, 9, 13, 17):</b> +1d6 (Lv.2), +1d8 (Lv.9), +1d10 (Lv.13), +1d12 (Lv.17) PF extra quando si spendono Dadi Vita durante un Riposo Breve (0 slot).</li>
-            <li><b>Controastuzia (Lv. 6) & Segreti Magici (Lv. 10, 14, 17):</b> Vantaggio ai TS contro Spaventato/Affascinato entro 9 m (0 slot); impari 2 incantesimi da qualsiasi lista di classe ai livelli 10, 14 e 17 (lancabili con i tuoi slot incantesimo).</li>
+            <li><b>Ispirazione Bardica (Lv. 1+):</b> Azione Bonus (0 slot), 1 creatura diversa da te entro 18 m che può sentirti; dura 10 min: aggiunge 1d6 (Lv.1), 1d8 (Lv.5), 1d10 (Lv.10), 1d12 (Lv.15) a 1 prova, tiro per colpire o TS dopo il d20 (prima dell'esito). Usi = Mod. CAR (min. 1) per Riposo Lungo (anche Riposo Breve dal Lv.5).</li>
+            <li><b>Tuttofare (Lv. 2+) & Competenza (Lv. 3, 10):</b> +metà Bonus di Competenza (arrotondata per difetto) alle prove senza già Bonus di Competenza (inclusa Iniziativa); raddoppi il Bonus di Competenza su 2 abilità/strumenti al Lv.3 e su altre 2 al Lv.10.</li>
+            <li><b>Canto di Riposo (Lv. 2+):</b> a Riposo Breve, +1d6 PF extra (Lv.2), +1d8 (Lv.9), +1d10 (Lv.13), +1d12 (Lv.17) quando spendete Dadi Vita (0 slot).</li>
+            <li><b>Controastuzia (Lv. 6+) & Segreti Magici (Lv. 10, 14, 17):</b> Vantaggio ai TS contro Spaventato/Affascinato entro 9 m (0 slot); impari 2 incantesimi da qualsiasi lista ai livelli 10, 14 e 17 (lancabili con i tuoi slot incantesimo).</li>
         </ul>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #66ccff;">1. Collegio della Sapienza (Lore)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Bonus Competenza & Parole Taglienti:</b> +3 abilità competenti a scelta; quando una creatura visibile entro 18 m effettua un tiro per colpire, una prova di caratteristica o un tiro per i danni, puoi usare la tua Reazione e spendere 1 uso di Ispirazione Bardica (0 slot) per tirare il dado d'ispirazione e sottrarlo al risultato.</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Segreti Magici Aggiuntivi:</b> impari 2 incantesimi a tua scelta da qualsiasi lista di classe (di livello che puoi lanciare con i tuoi slot incantesimo).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Bonus Competenza & Parole Taglienti:</b> +3 abilità competenti a scelta; quando una creatura visibile entro 18 m effettua un tiro per colpire, una prova di caratteristica o un tiro per i danni, puoi usare la tua Reazione e spendere 1 uso di Ispirazione Bardica (0 slot) per sottrarre il dado dal tiro (dopo aver visto il dado, prima dell'esito).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Segreti Magici Aggiuntivi:</b> impari 2 incantesimi a tua scelta da qualsiasi lista di classe (che puoi lanciare con i tuoi slot incantesimo).</p>
             <p style="margin: 0;"><b>Lv. 14 — Abilità Impareggiabile:</b> quando effettui una prova di caratteristica, un tiro per colpire o un tiro salvezza, puoi spendere 1 uso di Ispirazione Bardica e aggiungere il dado al tiro (anche dopo il tiro, prima dell'esito).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
@@ -1260,7 +1631,7 @@ const zonaSottoclassiEVantaggiBardoHtml = `
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #7bed9f;">3. Collegio della Spada (Swords)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Armature, Stile & Fioriture di Lama:</b> armature medie e scimitarra; scegli Duellare (+2 danni arma a una mano) o Due Armi (+Mod. CAR ai danni dell'arma secondaria). Con l'azione di Attacco la velocità aumenta di +3 m e puoi spendere 1 Ispirazione su colpo per Fioritura Difensiva (+dado a CA e danni), Mobile (+dado danni, spinta 1,5 m + dado e Reazione per muoverti) o Fendente (+dado danni e danni pari al dado a creature adiacenti entro 1,5 m).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Armature, Stile & Fioriture di Lama:</b> armature medie e scimitarra; scegli Duellare (+2 danni arma a una mano) o Due Armi (+Mod. CAR ai danni dell'arma secondaria). Con l'azione di Attacco la velocità aumenta di +3 m e puoi spendere 1 Ispirazione su colpo per Fioritura Difensiva (+dado a CA e danni), Fioritura Mobile (+dado danni, spinta 1,5 m + movimento con Reazione) o Fioritura Tagliente (+dado danni a creature adiacenti).</p>
             <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Attacco Extra:</b> 2 attacchi con l'azione di Attacco.</p>
             <p style="margin: 0;"><b>Lv. 14 — Fioritura Maestosa:</b> puoi usare le Fioriture di Lama tirando 1d6 senza consumare usi di Ispirazione Bardica.</p>
         </div>
@@ -1274,590 +1645,773 @@ const zonaSottoclassiEVantaggiBardoHtml = `
             <h5 style="margin: 0 0 6px 0; color: #d68fff;">5. Collegio del Crepuscolo (Whispers / Ombra)</h5>
             <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Lame Psichiche & Parole di Terrore:</b> quando colpisci con un'arma (1/turno) puoi spendere 1 Ispirazione per +2d6 danni psichici extra (3d6 al Lv.5, 5d6 al Lv.10, 8d6 al Lv.15); parlando 1 min da solo con una creatura, TS Saggezza o è Spaventata per 1 ora.</p>
             <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Manto d'Ombra:</b> con 1 Azione (o Reazione entro 1,5 m da una creatura che muore) catturi l'ombra per assumere l'aspetto di una creatura umanoide media con Vantaggio a Furtività e Inganno (1 ora, 1 uso per Riposo Breve o Lungo).</p>
-            <p style="margin: 0;"><b>Lv. 14 — Conoscenza dell'Ombra:</b> 1 volta per Riposo Lungo (1 minuto, 1 Azione), assumi una forma d'ombra incorporea con Resistenza ai danni contundenti, perforanti e taglienti non magici e puoi passare attraverso spazi stretti.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Conoscenza dell'Ombra:</b> 1 volta per Riposo Lungo (1 minuto, 1 Azione), assumi una forma d'ombra incorporea con Resistenza ai danni contundenti, perforanti e taglienti non magici e puoi passare spazi stretti.</p>
         </div>
     </div>
 `;
 
 const zonaSottoclassiEVantaggiChiericoHtml = `
     <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
-        <b style="color: #66ccff; font-size: 13px;">Regole Chiave del Chierico (Incanalare Divinità & Soglie)</b>
+        <b style="color: #66ccff; font-size: 13px;">Vantaggi & Meccaniche Chiave del Chierico (0 slot incantesimo)</b>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Incanalare Divinità (Lv. 2+, 0 slot incantesimo):</b> usi per Riposo Breve o Lungo: <b>1</b> (Lv.2), <b>2</b> (Lv.6), <b>3</b> (Lv.18). Condivide la risorsa tra <i>Scacciare Non Morti</i>, il potere del Dominio e <i>Recuperare Potere Divino</i> (opzione Tasha: Azione Bonus, 1 uso, recupera 1 slot speso di livello ≤ metà Bonus di Competenza arrotondato per eccesso, max 5° liv.).</li>
-            <li><b>Distruggere Non Morti (Lv. 5+):</b> distrugge all'istante Non Morti che falliscono il TS su Saggezza contro <i>Scacciare Non Morti</i> con GS ≤ <b>1/2</b> (Lv.5), <b>1</b> (Lv.8), <b>2</b> (Lv.11), <b>3</b> (Lv.14), <b>4</b> (Lv.17).</li>
-            <li><b>Colpo Divino / Incantesimi Potenti (Lv. 8+) & Intervento Divino (Lv. 10 / Lv. 20):</b> +1d8 danni del Dominio 1 volta/turno con arma (+2d8 al Lv.14) oppure +Mod. SAG ai trucchetti da Chierico; <i>Intervento Divino</i> (1 Azione, 0 slot) tira 1d100 ≤ livello Chierico (7 giorni se riesce, Riposo Lungo se fallisce; successo automatico al Lv.20).</li>
+            <li><b>Incantesimi di Dominio (Lv. 1, 3, 5, 7, 9):</b> sempre preparati e non contano nel limite giornaliero di preparazione.</li>
+            <li><b>Incanalare Divinità (Lv. 2+):</b> 1 uso (Lv.2), 2 usi (Lv.6), 3 usi (Lv.18) a Riposo Breve o Lungo; include <i>Scacciare Non Morti</i>, il potere del Dominio e <i>Recuperare Potere Divino</i> (Azione Bonus, 1 uso, recupera 1 slot di livello ≤ metà Bonus di Competenza arrotondato per eccesso, max 5° liv.).</li>
+            <li><b>Distruggere Non Morti (Lv. 5+):</b> distrugge istantaneamente Non Morti che falliscono il TS contro <i>Scacciare Non Morti</i> se GS ≤ 1/2 (Lv.5), 1 (Lv.8), 2 (Lv.11), 3 (Lv.14), 4 (Lv.17).</li>
+            <li><b>Colpo Divino / Incantesimi Potenti (Lv. 8+):</b> +1d8 danni extra 1 volta/turno con arma (+2d8 Lv.14) oppure +Mod. SAG ai danni dei trucchetti da Chierico (1 volta/bersaglio per lancio/turno).</li>
+            <li><b>Intervento Divino (Lv. 10+):</b> 1 Azione, 1d100 ≤ livello Chierico per intervento divino (7 giorni di attesa se riesce, Riposo Lungo se fallisce; successo automatico senza tiro al Lv.20, sempre max 1 successo ogni 7 giorni).</li>
         </ul>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #7bed9f;">1. Dominio della Vita</h5>
-            <p style="margin: 0;"><b>Lv. 1 — Discepolo della Vita & Competenze:</b> competenza armature pesanti; incantesimi di cura di 1° liv.+ curano <b>+2 + livello slot</b> PF (0 slot extra). <b>Lv. 2 — Preservare Vita (Incanalare Divinità):</b> 1 Azione, 1 uso, riserva di <b>5 x livello Chierico PF</b> divisa tra creature entro 9 m (max metà PF massimi per creatura; no non morti/costrutti). <b>Lv. 6 — Guaritore Benedetto:</b> curando un'altra creatura con incantesimo di 1° liv.+ recuperi anche tu <b>2 + livello slot</b> PF. <b>Lv. 8 — Colpo Divino:</b> +1d8 danni radianti 1 volta/turno con arma (+2d8 Lv.14). <b>Lv. 17 — Guarigione Suprema:</b> dadi di cura al valore massimo anziché tirati.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 1 — Discepolo della Vita:</b> incantesimi curativi di 1° livello o superiore curano +2 + livello dello slot incantesimo PF extra (oltre al tiro base).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Preservare Vita (Incanalare Divinità):</b> 1 Azione, riserva curativa pari a 5 x livello Chierico distribuita tra creature entro 9 m (max metà PF massimi per creatura; no non morti/costrutti).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Guaritore Benedetto:</b> quando lanci un incantesimo curativo di 1° liv. o superiore su un'altra creatura, recuperi anche tu 2 + livello dello slot PF.</p>
+            <p style="margin: 0;"><b>Lv. 8 & 17 — Colpo Divino & Guarigione Suprema:</b> +1d8 danni radianti 1 volta/turno con arma (+2d8 al Lv.14); al Lv.17 curi sempre il massimo possibile con i dadi di cura degli incantesimi.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #ffcc00;">2. Dominio della Luce</h5>
-            <p style="margin: 0;"><b>Lv. 1 — Bagliore Protettivo & Trucchetto Luce:</b> impara <i>Luce</i>; Reazione (usi = Mod. SAG, min. 1, Riposo Lungo) per imporre Svantaggio a 1 attacco contro di te entro 9 m (se non Accecato/Incapacitato). <b>Lv. 2 — Bagliore dell'Alba (Incanalare Divinità):</b> 1 Azione, 1 uso, dissolve oscurità magica e infligge <b>2d10 + livello Chierico danni radianti</b> ai nemici entro 9 m (TS Costituzione dimezza). <b>Lv. 6 — Bagliore Migliorato:</b> usi Bagliore Protettivo anche per attacchi entro 9 m verso altre creature. <b>Lv. 8 — Incantesimi Potenti:</b> +Mod. SAG ai danni dei trucchetti da Chierico. <b>Lv. 17 — Corona di Luce:</b> 1 Azione (1/Riposo Lungo, 1 min), luce solare brillante 18 m (+18 m fioca): nemici hanno Svantaggio ai TS contro incantesimi fuoco/radianti e subiscono 5 danni radianti a inizio turno se esposti.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 1 — Bagliore Protettivo:</b> Reazione (Mod. SAG usi/Riposo Lungo) quando una creatura entro 9 m che vedi ti attacca: Svantaggio al tiro per colpire (non se Accecato/Incapacitato).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Radianza dell'Alba (Incanalare Divinità):</b> 1 Azione, dissipa oscurità magica in raggio 9 m; nemici nell'area fanno TS Costituzione o subiscono 2d10 + livello Chierico danni radianti (metà se riescono).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Bagliore Migliorato:</b> puoi usare <i>Bagliore Protettivo</i> quando una creatura visibile entro 9 m attacca un'altra creatura (non solo te).</p>
+            <p style="margin: 0;"><b>Lv. 8 & 17 — Incantesimi Potenti & Corona di Luce:</b> +Mod. SAG ai danni dei trucchetti (Lv.8); al Lv.17 (1 Azione, 1/Riposo Lungo, 1 min) luce solare brillante 18 m + fioca 18 m e nemici hanno Svantaggio vs TS contro incantesimi che infliggono danni da fuoco o radianti.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ff7675;">3. Dominio della Guerra</h5>
-            <p style="margin: 0;"><b>Lv. 1 — Sacerdote della Guerra & Competenze:</b> armature pesanti e armi da guerra; dopo l'azione di Attacco puoi fare 1 attacco arma con Azione Bonus (usi = Mod. SAG, min. 1, Riposo Lungo). <b>Lv. 2 — Colpo Guidato (Incanalare Divinità):</b> 1 uso per aggiungere <b>+10</b> a un tiro per colpire (dopo aver visto il tiro, prima dell'esito). <b>Lv. 6 — Colpo Guidato del Dio della Guerra:</b> applichi il +10 a te o un alleato entro 9 m (Reazione se su un alleato). <b>Lv. 8 — Colpo Divino:</b> +1d8 danni extra del tipo dell'arma 1 volta/turno (+2d8 Lv.14). <b>Lv. 17 — Avatar della Battaglia:</b> Resistenza a contundenti, perforanti e taglienti da armi non magiche (finché cosciente e non incapacitato).</p>
+            <h5 style="margin: 0 0 6px 0; color: #ff9900;">3. Dominio della Guerra</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 1 — Sacerdote della Guerra:</b> quando usi l'Azione di Attacco puoi fare 1 attacco con arma con Azione Bonus (Mod. SAG usi/Riposo Lungo).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Colpo Guidato (Incanalare Divinità):</b> quando effettui un tiro per colpire puoi aggiungere +10 al tiro (dopo aver visto il d20, prima che l'esito sia annunciato).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Benedizione del Dio della Guerra:</b> puoi usare <i>Colpo Guidato</i> quando un'altra creatura visibile entro 9 m effettua un tiro per colpire.</p>
+            <p style="margin: 0;"><b>Lv. 8 & 17 — Colpo Divino & Avatar della Battaglia:</b> +1d8 danni extra del tipo dell'arma 1 volta/turno (+2d8 al Lv.14); al Lv.17 ottieni Resistenza ai danni contundenti, perforanti e taglienti da armi non magiche.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #66ccff;">4. Dominio della Tempesta</h5>
-            <p style="margin: 0;"><b>Lv. 1 — Ira della Tempesta & Competenze:</b> armature pesanti e armi da guerra; Reazione (usi = Mod. SAG, min. 1, Riposo Lungo) quando colpito entro 1,5 m: TS Destrezza o <b>2d8 danni fulmine o tuono</b> (metà se riuscito). <b>Lv. 2 — Colpo Distruttivo (Incanalare Divinità):</b> 1 uso per infliggere il danno massimo anziché tirare i dadi di danno fulmine o tuono. <b>Lv. 6 — Colpo Tonante:</b> danni da fulmine con incantesimo spingono fino a 3 m creature Grande o inferiore (0 slot/azioni extra). <b>Lv. 8 — Colpo Divino:</b> +1d8 danni da tuono 1 volta/turno con arma (+2d8 Lv.14). <b>Lv. 17 — Nato dalla Tempesta:</b> velocità di volo pari alla velocità di camminata all'aperto/non in spazi chiusi.</p>
+            <h5 style="margin: 0 0 6px 0; color: #d68fff;">4. Dominio dell'Inganno</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 1 — Benedizione del Trickster:</b> 1 Azione (fino a Riposo Lungo o finché non usi di nuovo su te/altri) per dare a 1 creatura toccata (incluso te) Vantaggio alle prove di Destrezza (Furtività).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Duplicazione Spettrale (Incanalare Divinità):</b> 1 Azione, crea 1 duplicato illusorio per 1 min (Concentrazione); con Azione Bonus muovi il duplicato fino a 9 m e lanci incantesimi come se fossi nella sua posizione (Vantaggio se tu e duplicato siete entro 1,5 m dal bersaglio).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Mantello dell'Inganno:</b> Azione Bonus (1/Riposo Breve o Lungo) per diventare Invisibile fino alla fine del tuo prossimo turno (termina se attacchi o lanci un incantesimo).</p>
+            <p style="margin: 0;"><b>Lv. 8 & 17 — Colpo Divino & Duplicazione Migliorata:</b> +1d8 danni da veleno 1 volta/turno con arma (+2d8 al Lv.14); al Lv.17 crei fino a 4 duplicati con <i>Duplicazione Spettrale</i> e puoi muoverli tutti con Azione Bonus.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #d68fff;">5. Dominio dell'Inganno</h5>
-            <p style="margin: 0;"><b>Lv. 1 — Benedizione del Trickster:</b> 1 Azione (0 slot), tocca 1 creatura consenziente (anche te stesso): Vantaggio a Destrezza (Furtività) per 1 ora o finché non riusi il privilegio. <b>Lv. 2 — Duplicazione Spettrale (Incanalare Divinità):</b> 1 Azione, 1 uso, duplicato illusorio entro 9 m (1 min, Concentrazione); Azione Bonus per muoverlo fino a 9 m e lanciare incantesimi dalla sua posizione. <b>Lv. 6 — Mantello del Duplice (Incanalare Divinità):</b> 1 Azione, 1 uso, Invisibile fino a fine prossimo turno (termina se attacchi o lanci incantesimi). <b>Lv. 8 — Colpo Divino:</b> +1d8 danni da veleno 1 volta/turno con arma (+2d8 Lv.14). <b>Lv. 17 — Duplicazione Migliorata:</b> fino a 4 duplicati mossi insieme con Azione Bonus.</p>
+            <h5 style="margin: 0 0 6px 0; color: #66ccff;">5. Dominio della Tempesta</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 1 — Ira della Tempesta:</b> Reazione (Mod. SAG usi/Riposo Lungo) quando una creatura entro 1,5 m che vedi ti colpisce: TS Destrezza o subisce 2d8 danni da fulmine o tuono (metà se riesce; +1d8 per livello di slot speso se usato con incantesimo di ritorsione).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Colpo Distruttivo (Incanalare Divinità):</b> quando tiri danni da fulmine o tuono, invece di tirare i dadi puoi infliggere il danno massimo.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Colpo Tonante:</b> quando infliggi danni da fulmine a una creatura Grande o inferiore con un incantesimo, puoi spingerla fino a 3 m lontano da te.</p>
+            <p style="margin: 0;"><b>Lv. 8 & 17 — Colpo Divino & Nato dalla Tempesta:</b> +1d8 danni da tuono 1 volta/turno con arma (+2d8 al Lv.14); al Lv.17 ottieni velocità di volo permanente pari alla velocità a piedi quando non sei sottoterra o al chiuso.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">6. Dominio della Conoscenza</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 1 — Benedizione della Conoscenza:</b> impari 2 lingue e ottieni competenza (con Bonus di Competenza raddoppiato) in 2 abilità a scelta tra Arcana, Storia, Natura o Religione.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Conoscenza delle Ere (Incanalare Divinità):</b> 1 Azione, per 10 min ottieni competenza in 1 abilità o strumento a tua scelta.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Lettura dei Pensieri (Incanalare Divinità):</b> 1 Azione, leggi i pensieri superficiali di 1 creatura entro 18 m (TS Saggezza; puoi lanciare <i>Suggestione</i> senza slot su di lei, 1/Riposo Breve o Lungo).</p>
+            <p style="margin: 0;"><b>Lv. 8 & 17 — Incantesimi Potenti & Visioni Sapienti:</b> +Mod. SAG ai danni dei trucchetti (Lv.8); al Lv.17 ottieni vista/percezione intuitiva su luoghi e creature come <i>Vista del Vero</i>/presagi speciali secondo il privilegio.</p>
         </div>
     </div>
 `;
 
 const zonaSottoclassiEVantaggiDruidoHtml = `
     <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
-        <b style="color: #7bed9f; font-size: 13px;">Vantaggi & Meccaniche Chiave del Druido (Forma Selvatica & Soglie)</b>
+        <b style="color: #7bed9f; font-size: 13px;">Vantaggi & Meccaniche Chiave del Druido (0 slot incantesimo per Forma Selvatica)</b>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Forma Selvatica (Lv. 2+):</b> 1 Azione (0 slot), Bestia già vista, durata = metà livello Druido ore (arrotondato per difetto, min. 1 ora); 2 usi per Riposo Breve o Lungo (infiniti al Lv.20 con <i>Arcidruido</i>). GS max e movimenti base: GS ≤ 1/4 senza volo/nuoto (Lv.2), GS ≤ 1/2 con nuoto (Lv.4), GS ≤ 1 con volo e nuoto (Lv.8).</li>
-            <li><b>Compagno Selvaggio (Opzione Tasha, Lv. 2+):</b> 1 uso di Forma Selvatica per lanciare <i>Evoca Famiglio</i> senza componenti materiali (Folletto anziché Bestia, durata = metà livello Druido ore, min. 1 ora).</li>
-            <li><b>Incantesimi della Natura (Lv. 18) & Arcidruido (Lv. 20):</b> al Lv.18 esegui componenti V e S in Forma Selvatica; al Lv.20 Forma Selvatica illimitata e ignori V/S e componenti M prive di costo e non consumate.</li>
+            <li><b>Forma Selvatica (Lv. 2+):</b> 1 Azione (0 slot), 2 usi / Riposo Breve o Lungo, durata = metà livello Druido ore (arrotondato per difetto, min. 1 ora). Base Lv.2: GS ≤ 1/4, niente volo/nuoto. Dal Lv.4: GS ≤ 1/2 + nuoto. Dal Lv.8: GS ≤ 1 + volo e nuoto.</li>
+            <li><b>Compagno Selvaggio (Lv. 2+, opzione Tasha):</b> 1 uso di Forma Selvatica per lanciare <i>Evoca Famiglio</i> (Folletto, senza M, durata = metà livello Druido ore, min. 1).</li>
+            <li><b>Senza Età & Incantesimi della Natura (Lv. 18+):</b> invecchi 1 anno fisico ogni 10 anni; lanci incantesimi da Druido in Forma Selvatica (V e S in forma bestia; no M salvo privilegi/oggetti).</li>
+            <li><b>Arcidruido (Lv. 20+):</b> Forma Selvatica ILLIMITATA (0 costi); ignori V, S e componenti M prive di costo/consumo sia in forma normale sia in Forma Selvatica.</li>
         </ul>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #7bed9f;">1. Circolo della Luna</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Forma Selvatica da Combattimento & Forme di Circolo:</b> Forma Selvatica come <b>Azione Bonus</b>; spendi 1 slot incantesimo in forma bestia per recuperare <b>1d8 PF per livello dello slot</b> (0 azioni extra). GS massimo Bestie = <b>1</b> al Lv.2 (ignorando i limiti base di GS 1/4 e senza volo/nuoto finché non sbloccati ai Lv.4/8), poi <b>Livello Druido ÷ 3</b> (arrotondato per difetto: es. Lv.6 GS 2, Lv.9 GS 3, Lv.12 GS 4, Lv.15 GS 5, Lv.18 GS 6).</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Colpo Formidabile:</b> attacchi in Forma Selvatica contano come magici contro resistenze/immunità ai danni fisici non magici (0 slot).</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Forma Selvatica Elementale:</b> 2 usi di Forma Selvatica insieme (1 Azione) per trasformarti in Elementale dell'Aria, Terra, Fuoco o Acqua (durata normale Forma Selvatica, 0 slot extra).</p>
-            <p style="margin: 0;"><b>Lv. 14 — Mille Forme:</b> lanci <i>Mutare Forma</i> a volontà (0 slot o usi di Forma Selvatica).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Forma Selvatica di Combattimento & Forme Potenti:</b> usi Forma Selvatica con <b>Azione Bonus</b> (0 slot) e con Azione Bonus puoi spendere 1 slot incantesimo per recuperare <b>1d8 PF per livello dello slot</b>; trasformazione fino a <b>GS 1</b> (poi GS = metà livello Druido dal Lv.6).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Colpi Primordiali:</b> attacchi in Forma Selvatica contano come magici per superare resistenze e immunità ai danni non magici.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Forma Elementale:</b> spendi 2 usi di Forma Selvatica insieme per trasformarti in un Elementale dell'Aria, della Terra, del Fuoco o dell'Acqua.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Mille Forme:</b> lanci <i>Mutare Forma</i> a volontà (0 slot).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #ffcc00;">2. Circolo della Terra</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Trucchetto Bonus & Recupero Naturale:</b> +1 trucchetto da Druido; 1 volta al giorno durante un Riposo Breve recuperi slot incantesimo spesi con somma dei livelli ≤ <b>metà del livello da Druido (arrotondato per eccesso)</b>, nessuno di 6° livello o superiore (0 slot extra).</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 / 5 / 7 / 9 — Incantesimi di Circolo:</b> ottieni sempre preparati incantesimi tematici legati al territorio scelto (Artico, Costa, Deserto, Foresta, Montagna, Palude, Prateria, Sottosuolo) senza contarli nel limite giornaliero.</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Cammino nella Terra:</b> ti muovi attraverso terreni difficili non magici senza costo extra di movimento; Vantaggio ai TS contro piante magiche/intralcianti che impediscono il movimento.</p>
-            <p style="margin: 0;"><b>Lv. 10 — Guardia della Natura:</b> immune a veleno e malattia, immune a <i>Affascinato</i> o <i>Spaventato</i> da Fatati o Elementali.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Trucchetto Bonus & Recupero Naturale:</b> impari 1 trucchetto extra da Druido; durante un Riposo Breve puoi recuperare slot incantesimo (1 volta/Riposo Lungo, somma livelli ≤ metà livello Druido arrotondato per eccesso, nessuno di 6° liv.+).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3, 5, 7, 9 — Incantesimi del Circolo:</b> ottieni sempre preparati gli incantesimi tematici del tuo ambiente (Artico, Costa, Deserto, Foresta, Montagna, Palude o Prateria).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Camminare nella Boscaglia:</b> ti muovi su terreno difficile non magico senza costi extra e attraversi piante non magiche senza subire danni/impedimenti (Vantaggio ai TS contro piante create magicamente).</p>
+            <p style="margin: 0;"><b>Lv. 10 & 14 — Guardiano della Natura & Santuario della Natura:</b> Lv.10: 1 Azione (0 slot) per aura di 9 m (1 min Concentrazione) con <i>Corteccia</i> (+10 PF temp. a inizio turno) o <i>Roveto</i> (terreno difficile per nemici); Lv.14: immune a malattie e veleno + non puoi essere Affascinato o Spaventato da Elementali o Folletti.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #d68fff;">3. Circolo delle Spore</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Trucchetto Bonus, Alone di Spore & Entità Simbiotica:</b> impara <i>Tocco di Morte / Funghi</i> (o trucchetto necro/spore); <i>Alone di Spore</i> (Reazione, 1 creatura visibile entro 3 m): <b>1d4 danni necrotici</b> su TS Costituzione fallito (1d6 Lv.6, 1d8 Lv.10, 1d10 Lv.14). <i>Entità Simbiotica</i> (1 Azione, 1 uso Forma Selvatica): <b>4 x livello Druido PF temporanei</b>, +Alone di Spore raddoppiato e <b>+1d6 danni necrotici</b> con armi in mischia finché hai PF temporanei o per 10 min.</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Servitore Fungino:</b> quando un Umanoide o Bestia Piccola/Media muore entro 3 m, Reazione per rianimarlo con 1 PF (1 ora, segue comandi mentali/verbali, 1 azione/attacco; usa usi Forma Selvatica).</p>
-            <p style="margin: 0;"><b>Lv. 10 — Spore Diffusive:</b> con Azione Bonus proietti spore in un cubo di 3 m entro 9 m (1 min; stesso danno di Alone di Spore, 0 slot).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Alone di Spore & Entità Simbiotica:</b> Reazione (3 m) per 1d4 danni necrotici (TS Costituzione nega; scala a 1d6 Lv.6, 1d8 Lv.10, 1d10 Lv.14). Con 1 uso di Forma Selvatica attivi <i>Entità Simbiotica</i> (10 min o fino a fine PF temp.): 4 x livello Druido PF temp., +1d6 danni necrotici con armi e <i>Alone di Spore</i> infligge doppio danno.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Servo Fungino:</b> se una creatura Piccola o Media muore entro 3 m da te, Reazione per rianimarla con 1 PF (1h; attacco/movimento con Azione Bonus, 1d4 + Mod. SAG veleno/necrotico).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Spore Infette:</b> con Azione Bonus lanci spore fino a 9 m (1 min): TS Costituzione o 2d4 danni necrotici a inizio turno (scala a 2d6 al Lv.14).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Corpo delle Spore:</b> non puoi essere Accecato, Assordato, Avvelenato o Spaventato; immunità ai colpi critici (salvo se Incapacitato).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #66ccff;">4. Circolo delle Stelle</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Carta Astrale, Guida Stellare & Forma Stellare:</b> ottieni la Carta Astrale; <i>Guida Stellare</i> (0 slot): <i>Guida</i> senza componenti materiali e <i>Dardo Guidato</i> (lanci gratuiti = Bonus di Competenza / Riposo Lungo). <i>Forma Stellare</i> (Azione Bonus, 1 uso Forma Selvatica, 10 min): scegli costellazione <b>Arciere</b> (Azione Bonus attacco radiante 1d8 + Mod. SAG a 18 m), <b>Calice</b> (quando curi con slot incantesimo, 1 creatura entro 9 m recupera 1d8 + Mod. SAG PF) o <b>Drago</b> (minimo 10 sui dadi per prove INT/SAG e TS Concentrazione).</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Presagi Cosmici:</b> a fine Riposo Lungo tiri dadi Presagio (numero = metà Bonus di Competenza, arrotondato per difetto); Reazione per aggiungere o sottrarre 1 dado a un tiro entro 9 m.</p>
-            <p style="margin: 0;"><b>Lv. 10 — Costellazioni Brillanti:</b> Forma Stellare migliorata (Arciere/Calice salgono a <b>2d8</b>; Drago concede velocità di volo 6 m con hovering).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Carta Astrale & Forma Stellare:</b> lanci <i>Guida</i> senza slot e <i>Dardo Guidato</i> gratis (Mod. SAG usi/Riposo Lungo). Spendi 1 uso di Forma Selvatica per <i>Forma Stellare</i> (10 min, Azione Bonus): <i>Arciere</i> (Azione Bonus attacco a distanza 1d8 + Mod. SAG radiante), <i>Calice</i> (+1d8 + Mod. SAG cure quando lanci incantesimo curativo) o <i>Drago</i> (min. 10 su d20 per prove INT/SAG e Concentrazione).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Presagi Cosmici:</b> a fine Riposo Lungo tiri 1 dado (es. 1d6): con numero pari <i>Sciagura</i> (Reazione, -dado a tiro creatura entro 9 m) o dispari <i>Fortuna</i> (Reazione, +dado a tiro creatura entro 9 m).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Costellazioni Lucenti:</b> dadi di <i>Arciere</i> e <i>Calice</i> salgono a 2d8 + Mod. SAG; <i>Drago</i> ti concede velocità di volo 6 m (fluttui/voli).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Piena Stellare:</b> <i>Forma Stellare</i> ti conferisce Resistenza ai danni contundenti, perforanti e taglienti non magici.</p>
         </div>
     </div>
 `;
 
 const zonaSottoclassiEVantaggiEvocatoreHtml = `
     <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
-        <b style="color: #ff9900; font-size: 13px;">Tabella Soggiogamento & Risorse Chiave dell'Evocatore</b>
+        <b style="color: #ff9900; font-size: 13px;">Vantaggi & Meccaniche Chiave dell'Evocatore (0 slot incantesimo per Evocazione)</b>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Fasce Tiro di Soggiogamento (1d20 + Mod. SAG su creatura non-umanoide entro 18 m con ≤ metà PF max e GS ammesso):</b> d20 ≤ 10 → fallisce; 11–14 → tira <b>2d6</b>; 15–19 o 20 non naturale → tira <b>2d8</b>; <b>20 naturale</b> → tira <b>2d12</b>. Dal liv. 11 (<i>Soggiogamento Inesorabile</i>), un 1–4 naturale sul d20 vale <b>11 naturale</b> (+Mod. SAG per la fascia dadi).</li>
-            <li><b>Limite Riserva & Recupero:</b> max <b>3 soggiogamenti riusciti al giorno</b> (ricarica a Riposo Lungo); capienza massima riserva: <b>9 creature</b>; liberare una creatura dalla riserva richiede <b>1 Azione Bonus</b> (durante Riposo Breve o Riposo Lungo per estrarne l'Anima).</li>
-            <li><b>Evocazione del Servo:</b> 1 Azione (o Azione Bonus 1/Riposo Breve o Lungo dal liv. 7); PF evocazione = <b>1d10 + Mod. SAG</b> (<b>2d6 + Mod. SAG</b> dal liv. 9); agisce su propria iniziativa, mantiene statistiche/azioni/abilità ed è immune a condizioni/effetti di stato e controllo/manipolazione nemica.</li>
+            <li><b>Rito di Soggiogamento (Lv. 1+):</b> 1 Azione su creatura non-umanoide entro 18 m con ≤ metà PF max e GS consentito; 1d20 + Mod. SAG (≤10 fallisce; 11–14: 2d6; 15–19/20 non nat.: 2d8; 20 nat.: 2d12). Dadi ≥ PF attuali = entra in riserva (max 3 soggiogamenti/giorno a Riposo Lungo; max 9 in riserva; rilascio con Azione Bonus, o a Riposo Breve/Lungo per estrarre l'Anima).</li>
+            <li><b>Evocazione del Servo (Lv. 1+):</b> 1 Azione (o Azione Bonus 1/Riposo Breve o Lungo dal Lv.7), PF = 1d10 + Mod. SAG (2d6 + Mod. SAG dal Lv.9), immune a condizioni/effetti di stato e controllo/manipolazione nemica; a 0 PF è distrutta fino a Riposo Lungo. Max 1 evocazione attiva salvo sottoclasse.</li>
+            <li><b>Legame Mentale (Lv. 2+) & Comunione Telepatica Legata (Lv. 18+):</b> telepatia 180 m (illimitata sullo stesso piano al Lv.18) e visione/udito tramite l'evocazione.</li>
+            <li><b>Soggiogamento Inesorabile (Lv. 11+) & Sostentamento Magico (Lv. 15+):</b> d20 1–4 naturale vale 11 naturale al Lv.11; 1/Riposo Lungo evocazione a 0 PF resta a 1 PF con 2 x Livello di Evocazione PF temp. al Lv.15.</li>
+            <li><b>Signore Supremo delle Evocazioni (Lv. 20+):</b> 1 creatura spettrale di Liv.1–2 a inizio scontro se riserva vuota + Forma Unificata (1/Riposo Lungo, 1 Azione, 1 min).</li>
         </ul>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #d68fff;">1. Via del Sacrificio Arcano</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Rito di Consacrazione & Scambio Vitale:</b> con 1 Azione puoi sacrificare 1 evocazione attiva per ottenere PF temporanei (<b>2 x GS della creatura</b>, min. 2) o recuperare slot incantesimo / risorse di classe base (1 uso per Riposo Lungo). <b>Lv. 6 — Fiamma del Sacrificio:</b> quando sacrifichi un'evocazione, le creature ostili entro 4,5 m fanno un TS Destrezza o subiscono <b>2d6 danni da fuoco o necrotici</b> per livello di evocazione.</p>
-            <p style="margin: 0;"><b>Lv. 10 — Vincolo d'Essenza:</b> quando un'evocazione subisce danni letali, puoi usare 1 Reazione per trasferire metà dei danni a te e mantenere l'evocazione a 1 PF (1/Riposo Breve o Lungo). <b>Lv. 14 — Apoteosi del Sacrificio:</b> sacrificando un'evocazione puoi attivare subito un effetto di cura o danno ad area potenziato (CD 8 + Comp. + Mod. SAG, 1/Riposo Lungo).</p>
+            <h5 style="margin: 0 0 6px 0; color: #ff9900;">1. Via del Sacrificio Arcano</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Patto di Sangue:</b> sacrifichi un servo evocato per ottenere PF temporanei (2 x livello di evocazione) e bonus +1 (o +2) ai tiri per colpire/danni per 1 minuto.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Transferimento Vitale:</b> con Reazione trasferisci danni subiti su un servo evocato entro 9 m.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Esplosione d'Anima:</b> quando un servo muore o viene sacrificato, esplode in un raggio di 3 m infliggendo danni necrotici/forza (TS Costituzione dimezza).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Mietitore d'Anime:</b> recuperi PF e riduci il costo/difficoltà di soggiogamento quando sconfiggi una creatura soggiogata o legata.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ff7675;">2. Via del Rungitore d'Anime</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Rintocco dell'Anima & Risonanza Spettrale:</b> con 1 Azione (o Azione Bonus se hai già evocato in questo turno) emetti un rintocco verso 1 creatura entro 18 m: TS Saggezza o subisce <b>1d8 danni necrotici o psichici</b> (scala al liv. di classe) e ha Svantaggio al prossimo tiro per colpire. <b>Lv. 6 — Mietitura d'Anime:</b> quando un'evocazione riduce una creatura a 0 PF, ottieni <b>Mod. SAG + GS</b> PF temporanei.</p>
-            <p style="margin: 0;"><b>Lv. 10 — Eco del Rungitore:</b> il rintocco colpisce fino a 2 bersagli entro 4,5 m l'uno dall'altro (1/Riposo Breve o Lungo). <b>Lv. 14 — Sentenza delle Anime:</b> 1/Riposo Lungo, 1 Azione su creatura con ≤ 50 PF: TS Costituzione o subisce <b>8d10 danni necrotici</b> (metà se riuscito).</p>
+            <h5 style="margin: 0 0 6px 0; color: #d68fff;">2. Via del Rungitore d'Anime</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Risonanza dell'Anima:</b> le creature evocate ottengono danni extra psichici o necrotici e possono spaventare/disorientare con un grido spettrale.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Grido Spettrale:</b> 1 Azione (o con il servo) per un'onda d'urto psichica/sonora su TS Saggezza o Costituzione.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Legame d'Ombra:</b> il servo può muoversi/agire attraverso ombre o luce fioca e ottenere Resistenza ai danni non magici.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Sinfonia delle Anime:</b> potenzia attacchi e TS delle evocazioni attive e infligge danni psichici ai nemici vicini.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #7bed9f;">3. Via del Dominatore di Branchi</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Branco Coordinato:</b> puoi avere fino a <b>2 evocazioni attive</b> contemporaneamente (purché la somma dei loro Livelli di Evocazione non superi il tuo livello di evocazione sbloccato) e impartire comandi a entrambe con 1 Azione Bonus. <b>Lv. 6 — Tattiche di Branco:</b> le tue evocazioni ottengono Vantaggio ai tiri per colpire contro un bersaglio se un'altra tua evocazione o un tuo alleato è entro 1,5 m dal bersaglio.</p>
-            <p style="margin: 0;"><b>Lv. 10 — Furia del Branco:</b> quando un'evocazione colpisce con un attacco, un'altra tua evocazione entro 9 m può usare la Reazione per fare 1 attacco base (Bonus di Competenza volte/Riposo Lungo). <b>Lv. 14 — Alfa del Branco:</b> le evocazioni attive ottengono +3 m di velocità e +Mod. SAG ai danni con armi naturali/attacchi.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Branco Coordinato:</b> puoi mantenere fino a 2 evocazioni attive contemporaneamente (con limiti di GS/livello della sottoclasse) e coordinarne gli attacchi.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Tattiche del Branco:</b> i servi ottengono Vantaggio quando un alleato o un altro servo è entro 1,5 m dal bersaglio.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Istinto del Capobranco:</b> +velocità e +iniziativa/mobilità per te e per le creature evocate.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Furia del Branco:</b> gli attacchi del branco infliggono danni extra e mantengono alta pressione sul bersaglio.</p>
         </div>
     </div>
 `;
 
 const zonaSottoclassiEVantaggiGuerrieroHtml = `
     <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
-        <b style="color: #66ccff; font-size: 13px;">Vantaggi & Meccaniche Chiave del Guerriero</b>
+        <b style="color: #66ccff; font-size: 13px;">Vantaggi & Meccaniche Chiave del Guerriero (0 slot incantesimo base)</b>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Stile di Combattimento (Lv. 1+):</b> scelta permanente (0 slot/azioni) tra opzioni su armi/scudi/difesa o opzioni Tasha (<i>Guerriero Cieco</i>, <i>Intercettazione</i>, <i>Tecnica Superiore</i>).</li>
-            <li><b>Recuperare Energie (Lv. 1+) & Azione Impetuosa (Lv. 2+):</b> cura 1d10 + livello Guerriero con Azione Bonus (1/Riposo Breve o Lungo) e 1 Azione extra nel turno (1/Riposo Breve o Lungo; 2 dal Lv.17, max 1/turno).</li>
-            <li><b>Attacco Extra (Lv. 5, 11, 20) & Indomabile (Lv. 9, 13, 17):</b> 2 → 3 → 4 attacchi per Azione di Attacco; ritiro di TS falliti (1 → 2 → 3 usi per Riposo Lungo).</li>
+            <li><b>Stile di Combattimento (Lv. 1+):</b> 1 stile permanente (Tiro con l'Arco, Difesa, Duellare, Armi Grandi, Protezione, Due Armi, Guerriero Cieco, Intercettazione o Tecnica Superiore).</li>
+            <li><b>Recuperare Energie (Lv. 1+):</b> Azione Bonus, recupera 1d10 + livello Guerriero PF (1 uso / Riposo Breve o Lungo).</li>
+            <li><b>Azione Impetuosa (Lv. 2+):</b> 1 Azione extra nel turno (1 uso / Riposo Breve o Lungo; 2 usi dal Lv.17; max 1 volta/turno).</li>
+            <li><b>Attacco Extra (Lv. 5, 11, 20):</b> 2 attacchi (Lv.5), 3 attacchi (Lv.11) e 4 attacchi (Lv.20) per Azione di Attacco.</li>
+            <li><b>Indomabile (Lv. 9+):</b> ritira un TS fallito (1 uso Lv.9, 2 Lv.13, 3 Lv.17 per Riposo Lungo).</li>
         </ul>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ffcc00;">1. Campione (Champion)</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Critico Migliorato:</b> Colpo Critico con arma su 19 o 20 sul d20 (0 costi). <b>Lv. 7 — Atleta Prodigioso:</b> +metà Bonus di Competenza (arrotondato per eccesso) alle prove FOR/DES/COS senza competenza + salto in lungo aumentato in base a Mod. Forza. <b>Lv. 10 — Stile Aggiuntivo:</b> 2° Stile di Combattimento non già scelto. <b>Lv. 15 — Critico Superiore:</b> Colpo Critico su 18, 19 o 20 sul d20. <b>Lv. 18 — Sopravvissuto:</b> a inizio turno, se hai &lt; metà PF max e ≥ 1 PF, recuperi 5 + Mod. Costituzione PF.</p>
+            <h5 style="margin: 0 0 6px 0; color: #ffcc00;">1. Campione</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Critico Migliorato:</b> i tuoi attacchi con arma mettono a segno un Colpo Critico con un 19 o 20 sul d20.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 7 — Atleta Straordinario:</b> +metà Bonus di Competenza (arrotondato per difetto) alle prove di Forza, Destrezza e Costituzione non già competenti; salto in lungo +0,3 m x Mod. FOR.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Stile di Combattimento Aggiuntivo:</b> scegli un secondo Stile di Combattimento.</p>
+            <p style="margin: 0;"><b>Lv. 15 & 18 — Critico Superiore & Guaritore:</b> Colpo Critico su 18–20 (Lv.15); all'inizio di ciascun tuo turno recuperi 5 + Mod. COS PF se hai ≤ metà PF max e non sei a 0 PF (Lv.18).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ff9900;">2. Maestro della Battaglia (Battle Master)</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Manovre & Dadi di Superiorità:</b> 4 dadi 1d8 (5d8 Lv.7, 5d10 Lv.10, 6d10 Lv.15, 6d12 Lv.18; ricarica a Riposo Breve o Lungo) e 3 Manovre (es. <i>Parata</i> con Reazione 1d8 + Mod. DES, <i>Sbilanciare</i> +1d8 e TS Forza o Prono, <i>Disarmare</i>, <i>Colpo Preciso</i>). <b>Lv. 7 — Conoscere il Nemico:</b> osservando/interagendo 1 min fuori combattimento scopri confronti/informazioni su 2 caratteristiche. <b>Lv. 15 — Implacabile:</b> se a 0 dadi tirando Iniziativa, recuperi subito 1 dado.</p>
+            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">2. Maestro della Battaglia</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Superiorità in Combattimento:</b> 4 dadi di superiorità 1d8 (5 al Lv.7, 6 al Lv.15; ricarica a Riposo Breve o Lungo) e 3 manovre (5 Lv.7, 7 Lv.10, 9 Lv.15) su CD = 8 + Comp. + Mod. FOR o DES (es. <i>Attacco Sbilanciante</i>, <i>Parata</i>, <i>Manovra di Precisione</i>, <i>Riposta</i>, <i>Attacco Disarmante</i>).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 7 — Conosci il Tuo Nemico:</b> osservando/interagendo 1 min scopri dati comparativi su FOR/DES/COS/CA/PF/livelli di classe rispetto a te.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Superiorità Migliorata:</b> i dadi di superiorità salgono a 1d10.</p>
+            <p style="margin: 0;"><b>Lv. 15 & 18 — Implacabile & Superiorità Suprema:</b> se tiri Iniziativa con 0 dadi di superiorità recuperi 1 dado (Lv.15); dadi a 1d12 (Lv.18).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #66ccff;">3. Cavaliere Mistico (Eldritch Knight)</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Incantesimi & Arma Vincolata:</b> magia con Intelligenza (CD = 8 + Comp. + Mod. INT; attacco = Comp. + Mod. INT), slot 1° liv. dal Lv.3 (2° Lv.7, 3° Lv.13, 4° Lv.19), 2 trucchetti, incantesimi soprattutto Abiurazione/Invocazione; <i>Arma Vincolata</i> (rituale 1h su fino a 2 armi): immune a disarmo (salvo Incapacitato) e richiamo con Azione Bonus. <b>Lv. 7 — Magia da Guerra:</b> 1 attacco arma con Azione Bonus dopo trucchetto. <b>Lv. 10 — Colpo Mistico:</b> Svantaggio al prossimo TS vs tuo incantesimo entro fine prossimo turno dopo colpo con arma. <b>Lv. 15 — Teletrasporto Arcano:</b> teletrasporto fino a 9 m con Azione Impetuosa. <b>Lv. 18 — Magia da Guerra Migliorata:</b> attacco arma con Azione Bonus dopo qualsiasi incantesimo da Cavaliere Mistico.</p>
+            <h5 style="margin: 0 0 6px 0; color: #66ccff;">3. Cavaliere Mistico</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Incantesimi (INT) & Arma Vincolata:</b> incantatore preparato/conosciuto basato su Intelligenza (CD = 8 + Comp. + Mod. INT; attacco = Comp. + Mod. INT; slot di 1/3 di progressione; rituali Lv.1+); rituale 1h per vincolare fino a 2 armi (non puoi essere disarmato a meno che non sei Incapacitato).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 7 — Magia di Guerra:</b> quando usi l'Azione per lanciare un trucchetto, puoi effettuare 1 attacco con arma come Azione Bonus.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Colpo Mistico:</b> quando colpisci una creatura con un attacco con arma, il bersaglio ha Svantaggio al prossimo TS contro un incantesimo che lanci prima della fine del tuo prossimo turno.</p>
+            <p style="margin: 0;"><b>Lv. 15 & 18 — Teletrasporto Arcano & Magia di Guerra Migliorata:</b> teletrasporto fino a 9 m quando usi Azione Impetuosa (Lv.15); attacco con arma come Azione Bonus quando usi l'Azione per lanciare qualsiasi incantesimo da Cavaliere Mistico (Lv.18).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">4. Cavaliere Rune (Rune Knight)</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Incidere Rune & Forma di Gigante:</b> 2 Rune (cambiabili a fine Riposo Lungo; +1 al Lv.7 e +1 al Lv.15) con bonus passivi ed effetti attivi (1/Riposo Breve o Lungo per runa; 2/riposo su 1 runa dal Lv.15). <i>Forma di Gigante</i> (Azione Bonus, usi = Comp. / Riposo Lungo, 1 min): taglia Grande (Lv.10 Grande/Enorme, Lv.18 Enorme), Vantaggio prove/TS Forza, +1d6 danni extra 1 volta/turno (+1d8 Lv.10, +1d10 Lv.18; +3 m portata al Lv.18).</p>
+            <h5 style="margin: 0 0 6px 0; color: #d68fff;">4. Cavaliere Rune</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Incidere Rune:</b> conosci 2 rune (3 Lv.7, 4 Lv.10, 5 Lv.15) su oggetti indossati/impugnati (1/Riposo Breve o Lungo per effetto attivo; es. <i>Fuoco</i>, <i>Gelo</i>, <i>Pietra</i>, <i>Tempesta</i>, <i>Nuvola</i>, <i>Collina</i>).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Crescita del Gigante:</b> Azione Bonus (Mod. COS usi/Riposo Lungo) per taglia Grande per 1 min, Vantaggio prove/TS Forza e +1d6 danni extra 1 volta/turno con arma o colpo senz'armi.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 7 — Scudo delle Rune:</b> Reazione (Mod. COS usi/Riposo Lungo) per costringere un attaccante entro 18 m a ripetere il tiro per colpire o, se colpisce un altro bersaglio entro 18 m, fargli subire quei danni.</p>
+            <p style="margin: 0;"><b>Lv. 10, 15 & 18 — Crescita Migliorata, Maestro delle Rune & Taglia Enorme:</b> dado 1d8 (Lv.10), 2 usi/Riposo Breve o Lungo per runa (Lv.15) e taglia Enorme (Lv.18).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #d68fff;">5. Guerriero Psionico (Psi Warrior)</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Energia Psionica:</b> dadi 1d6 in numero pari a 2 × Bonus di Competenza (recuperi 1 con Azione Bonus 1/Riposo Lungo, tutti a Riposo Lungo) per <i>Colpo Psionico</i> (+1d6 + Mod. INT forza, 1/turno), <i>Campo Protettivo</i> (Reazione riduce danni entro 9 m di 1d6 + Mod. INT) o <i>Balzo Psionico</i> (Azione Bonus, volo pari a 2× velocità fino a fine turno). <b>Lv. 7 — Spinta Telecinetica:</b> Azione Bonus entro 9 m su creatura/oggetto Grande o inferiore (TS Forza CD 8 + Comp. + Mod. INT per spinta 3 m / Prono o spostamento 3 m; 1/Riposo Breve o Lungo o 1 dado). <b>Lv. 10 — Guardiano della Mente:</b> Resistenza danni psichici + Azione Bonus con 1 dado per porre fine a Spaventato/Affascinato. <b>Lv. 15 — Forza Psionica Migliorata:</b> dadi a 1d10 (+ <i>Telecinesi</i> senza componenti 1/Riposo Lungo; al Lv.18 <i>Maestro Psionico</i> con 1 dado o 1d10 gratis su Colpo Psionico).</p>
+            <h5 style="margin: 0 0 6px 0; color: #ff9900;">5. Guerriero Psionico</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Energia Psionica:</b> dadi di energia psionica 1d6 (2 x Bonus di Competenza usi / Riposo Lungo; 1/Riposo Breve gratis) per <i>Colpo Psionico</i> (+1d6 forza), <i>Colpo Protettivo</i> (Reazione riduce danno di 1d6 + Mod. INT) o <i>Balzo Psionico</i> (Azione Bonus +6 m volo fino a fine turno).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 7 — Telecinesi Psionica:</b> lancia <i>Telecinesi</i> senza componenti (usa Mod. INT per prove/CD; 1/Riposo Lungo o 1 dado psionico).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Guardiano della Mente:</b> immunità a Affascinato e Spaventato + 1 Azione Bonus per recuperare 1 dado psionico (1/Riposo Lungo).</p>
+            <p style="margin: 0;"><b>Lv. 15 & 18 — Padronanza Psionica:</b> 1/Riposo Lungo lanci <i>Telecinesi</i> senza slot; al Lv.18 i dadi di energia psionica salgono a 1d12.</p>
         </div>
     </div>
 `;
 
 const zonaSottoclassiEVantaggiLadroHtml = `
     <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
-        <b style="color: #ffcc00; font-size: 13px;">Vantaggi & Meccaniche Chiave del Ladro</b>
+        <b style="color: #ffcc00; font-size: 13px;">Vantaggi & Meccaniche Chiave del Ladro (0 slot incantesimo base)</b>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Attacco Furtivo (Lv. 1+):</b> da 1d6 (Lv.1) a 10d6 (Lv.19) 1 volta per turno su colpo con arma <i>Accortezza</i> o a distanza con Vantaggio o alleato del bersaglio (non Incapacitato) entro 1,5 m e senza Svantaggio.</li>
-            <li><b>Azione Scaltrissima (Lv. 2+), Schivata Evasiva (Lv. 5+) & Eludere la Mente (Lv. 7+):</b> Scattare/Disimpegnarsi/Nascondersi con Azione Bonus; TS Destrezza = 0 / metà danni; dimezza 1 attacco visto con Reazione.</li>
-            <li><b>Abilità Affinata (Lv. 11), Cieco Sesto Senso (Lv. 14), Mente Sdruccievole (Lv. 15), Elusivo (Lv.18) & Colpo di Fortuna (Lv.20):</b> d20 ≤ 9 vale 10 su prove competenti; percezione entro 3 m; TS Saggezza competente; niente Vantaggio contro di te; 1 successo automatico / Riposo Breve o Lungo.</li>
+            <li><b>Attacco Furtivo (Lv. 1+):</b> 1 volta/turno su colpo con arma <i>Accortezza</i> o a distanza con Vantaggio o alleato del bersaglio (non Incapacitato) entro 1,5 m, e nessuno Svantaggio: 1d6 al Lv.1 fino a 10d6 al Lv.19.</li>
+            <li><b>Competenza (Lv. 1, 6) & Gergo dei Ladri (Lv. 1):</b> raddoppi il Bonus di Competenza su 2 abilità/strumenti al Lv.1 e su altre 2 al Lv.6.</li>
+            <li><b>Azione Scaltrissima (Lv. 2+):</b> Azione Bonus per <i>Scattare</i>, <i>Disimpegnarti</i> o <i>Nasconderti</i>.</li>
+            <li><b>Schivata Evasiva (Lv. 5+) & Eludere la Mente (Lv. 7+):</b> TS Destrezza per dimezzare danni = 0 su successo / metà su fallimento; Reazione per dimezzare 1 attacco visto.</li>
+            <li><b>Abilità Affinata (Lv. 11+), Cieco Sesto Senso (Lv. 14+), Mente Sdruccievole (Lv. 15+), Elusivo (Lv. 18+) & Colpo di Fortuna (Lv. 20+):</b> d20 ≤ 9 vale 10 su prove competenti; percezione entro 3 m se senti; TS Saggezza competente; niente Vantaggio contro di te (se non Incapacitato); 1 successo automatico / Riposo Breve o Lungo.</li>
         </ul>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #ffcc00;">1. Ladro (Thief)</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Mani Veloci & Secondo Piano:</b> con Azione Scaltrissima puoi fare Rapidità di Mano, usare strumenti da scasso o Utilizzare un Oggetto; scalata e salti migliorati. <b>Lv. 9 — Furtività Suprema:</b> Vantaggio a Furtività se ti muovi ≤ metà velocità nel turno. <b>Lv. 13 — Usare Oggetto Magico:</b> ignori requisiti di classe/razza/livello per uso e sintonia di oggetti magici. <b>Lv. 17 — Riflessi del Ladro:</b> 2 turni nel 1° round (Iniziativa normale e Iniziativa - 10, se non Sorpreso).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Mano Veloce & Secondo Storia:</b> usi <i>Azione Scaltrissima</i> per <i>Destrezza di Mano</i>, disinnescare trappole/aprire serrature con strumenti da ladro o <i>Usare un Oggetto</i>; scalare non costa movimento extra e salto in lungo +0,3 m x Mod. DES.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Furtività Suprema:</b> Vantaggio alle prove di Destrezza (Furtività) se ti muovi a non più di metà velocità nel turno.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 13 — Usare Oggetto Magico:</b> ignori tutti i requisiti di classe, razza e livello per usare/sintonizzarti con oggetti magici.</p>
+            <p style="margin: 0;"><b>Lv. 17 — Riflessi del Ladro:</b> nel 1° round di ogni combattimento effettui 2 turni completi (su due iniziative distinte; non agisci nello stesso turno in cui agisci come Sorpreso).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ff7675;">2. Assassino (Assassin)</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Competenze Bonus & Assassinio:</b> kit da travestimento e avvelenatore; Vantaggio contro chi non ha ancora agito in combattimento; ogni colpo contro una creatura Sorpresa è Colpo Critico automatico. <b>Lv. 9 — Esperienza nell'Infiltrazione:</b> identità false/travestimenti rapidi e Vantaggio per mantenere la copertura. <b>Lv. 13 — Impostore:</b> imiti discorso, scrittura e comportamento di chi hai osservato ≥ 3 ore. <b>Lv. 17 — Colpo Mortale:</b> su colpo contro creatura Sorpresa, TS Costituzione (CD 8 + Comp. + Mod. DES) o raddoppia il danno totale dell'attacco.</p>
+            <h5 style="margin: 0 0 6px 0; color: #ff7675;">2. Assassino</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Competenze & Assassinio:</b> kit da camuffamento e kit da avvelenatore; Vantaggio ai tiri per colpire contro creature che non hanno ancora agito nel combattimento, e qualsiasi colpo che colpisce una creatura <b>Sorpresa</b> è un <b>Colpo Critico</b> automatico.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Esperto d'Infiltrazione:</b> crei false identità convincenti in 7 giorni e 25 mo.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 13 — Impostore:</b> imiti perfettamente il discorso, la scrittura e il comportamento di una persona osservata per almeno 3 ore.</p>
+            <p style="margin: 0;"><b>Lv. 17 — Colpo Letale:</b> quando colpisci una creatura Sorpresa, deve superare un TS Costituzione (CD = 8 + Comp. + Mod. DES) o subire il <b>doppio dei danni</b> dell'attacco.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #66ccff;">3. Imbroglione Arcano (Arcane Trickster)</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Incantesimi & Mano Magica Imbrogliona:</b> magia con Intelligenza (CD = 8 + Comp. + Mod. INT; attacco = Comp. + Mod. INT), slot 1° liv. dal Lv.3 (2° Lv.7, 3° Lv.13, 4° Lv.19), 3 trucchetti (inclusa <i>Mano Magica</i>), Ammaliamento/Illusione + scelte libere ai Lv.3/8/14/20; <i>Mano Magica</i> invisibile con Azione Bonus a 9 m. <b>Lv. 9 — Imbroglio Magico:</b> non riveli automaticamente la posizione se Nascosto e lanci incantesimo S/M senza costo. <b>Lv. 13 — Versatilità Mano Magica:</b> Azione Bonus per distrarre (Vantaggio fino a fine turno). <b>Lv. 17 — Ladro di Incantesimi:</b> Reazione su incantesimo entro 9 m (TS Intelligenza contro CD incantesimo) per negarlo o rubarlo/usarlo 8h (1/Riposo Lungo).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Incantesimi (INT) & Mano Magica Astuta:</b> incantatore basato su Intelligenza (CD = 8 + Comp. + Mod. INT; attacco = Comp. + Mod. INT; 1/3 slot, principalmente Illusione/Ammaliamento); <i>Mano Magica</i> è invisibile e attivabile/spostabile con Azione Bonus.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Imboscata Magica:</b> se sei Nascosto quando lanci un incantesimo, il bersaglio ha Svantaggio al TS contro quell'incantesimo.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 13 — Inganno Versatile:</b> con Azione Bonus usi <i>Mano Magica</i> per distrarre una creatura entro 1,5 m, ottenendo Vantaggio ai tiri per colpire contro di lei in quel turno.</p>
+            <p style="margin: 0;"><b>Lv. 17 — Ladro di Incantesimi:</b> con Reazione rubi la conoscenza di 1 incantesimo di 1°–4° livello lanciato da una creatura entro 9 m (TS INT della creatura; 1/Riposo Lungo, 8h per lanciarlo con slot della tabella).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #7bed9f;">4. Scout</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Schermagliatore & Sopravvivenza:</b> Reazione per muoverti fino a metà velocità senza attacchi di opportunità quando una creatura termina il turno entro 1,5 m; competenza/raddoppio in Natura e Sopravvivenza. <b>Lv. 9 — Mobilità Superiore:</b> +3 m velocità (e nuoto/scalata se presenti). <b>Lv. 13 — Imboscata:</b> Vantaggio all'Iniziativa + 1° colpo del 1° round concede Vantaggio agli alleati vs bersaglio fino all'inizio del tuo prossimo turno. <b>Lv. 17 — Colpo Letale:</b> con Attacco Furtivo puoi infliggere metà dei dadi di Attacco Furtivo anche a un 2° bersaglio (1/turno).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Schermagliatore & Sopravvissuto:</b> Reazione per muoverti fino a metà velocità senza provocare attacchi di opportunità quando un nemico termina il turno entro 1,5 m da te; competenza (e raddoppio) in Natura e Sopravvivenza.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Mobilità Superiore:</b> velocità a piedi +3 m (+4,5 m in arrampicata e nuoto).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 13 — Imboscata del Maestro:</b> Vantaggio all'Iniziativa + tu e alleati entro 9 m che non sono Incapacitati avete Vantaggio ai tiri per colpire nel 1° round se non eravate Sorpresi.</p>
+            <p style="margin: 0;"><b>Lv. 17 — Colpo Letale Multiplo:</b> quando usi l'Azione di Attacco nel tuo turno puoi fare 1 attacco aggiuntivo contro una creatura diversa usando una diversa arma o attacco (1 volta/turno).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
             <h5 style="margin: 0 0 6px 0; color: #d68fff;">5. Inquisitore</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Intuizione in Combattimento & Dettagli:</b> Vantaggio a Intuizione per capire menzogne; percezione/indagine con Azione Scaltrissima; Azione Bonus Intuizione vs Inganno (1 min per Attacco Furtivo anche senza Vantaggio/alleato, finché senza Svantaggio). <b>Lv. 9 — Occhio Infallibile:</b> Vantaggio a Percezione/Indagare per nascosti se ti muovi ≤ metà velocità. <b>Lv. 13 — Colpo Stordente / Perspicacia:</b> +3d6 danni psichici extra su bersaglio marcato da Intuizione in Combattimento (1/turno). <b>Lv. 17 — Occhio del Cacciatore:</b> ulteriori +3d6 danni extra da Attacco Furtivo sul bersaglio marcato.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Orecchio per l'Inganno, Occhio per il Dettaglio & Intuizione Perspicace:</b> d20 ≤ 7 vale 8 su Intuizione per capire bugie; Azione Bonus per percezione/indagine rapida; Azione Bonus + Saggezza (Intuizione) vs Carisma (Inganno) per attivare Attacco Furtivo senza Vantaggio o alleato (1 min).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 9 — Occhio Infallibile:</b> con 1 Azione (e movimento ≤ metà velocità) individui illusioni, mutaforma o magia attiva su 1 creatura entro 9 m (usi = Mod. SAG, min. 1, per Riposo Lungo).</p>
+            <p style="margin: 0;"><b>Lv. 13 & 17 — Colpo Penetrante & Occhio del Maestro:</b> +3d6 danni Attacco Furtivo contro il bersaglio di <i>Intuizione Perspicace</i> (Lv.13); Vantaggio ai tiri per colpire contro quel bersaglio (Lv.17).</p>
         </div>
     </div>
 `;
 
-const zonaSottoclassiEVantaggiBarbaroHtml = `
+const zonaSottoclassiEVantaggiMagoHtml = `
     <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
-        <b style="color: #ff7675; font-size: 13px;">Vantaggi & Meccaniche Chiave del Barbaro</b>
+        <b style="color: #66ccff; font-size: 13px;">Vantaggi & Meccaniche Chiave del Mago</b>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Ira (Lv. 1+):</b> Azione Bonus (0 slot): Vantaggio prove/TS Forza, +2 danni in mischia con Forza (+3 Lv.9, +4 Lv.16), Resistenza contundenti/perforanti/taglienti; fino a 10 round (no incantesimi/Concentrazione). Usi/Riposo Lungo: 2 (Lv.1), 3 (Lv.3), 4 (Lv.6), 5 (Lv.12), 6 (Lv.17), infiniti (Lv.20).</li>
-            <li><b>Difesa Senza Armatura (Lv. 1+), Attacco Irruento (Lv. 2) & Percezione del Pericolo (Lv. 2):</b> CA = 10 + Mod. DES + Mod. COS (scudo ammesso); Vantaggio attacchi mischia Forza (nemici hanno Vantaggio su di te fino al prossimo turno); Vantaggio TS Destrezza contro minacce visibili.</li>
-            <li><b>Attacco Extra (Lv. 5), Movimento Veloce (Lv. 5), Istinto Ferino (Lv. 7), Critico Brutale (Lv. 9/13/17) & Campione Primordiale (Lv. 20):</b> 2 attacchi, +3 m velocità, Vantaggio Iniziativa (+Balzo Istintivo Tasha), +1/+2/+3 dadi danno critico in mischia, FOR e COS +4 (max 24) e Ira infinita.</li>
+            <li><b>CD TS & Bonus Attacco (Lv. 1+):</b> CD = 8 + Bonus di Competenza + Mod. Intelligenza; Bonus Attacco = Bonus di Competenza + Mod. Intelligenza.</li>
+            <li><b>Libro, Preparazione & Rituali (Lv. 1+):</b> inizi con 6 incantesimi di 1° liv. (+2 per livello Mago); prepari Mod. INT + livello Mago (min. 1) a Riposo Lungo; lanci come Rituale (+10 min, 0 slot) incantesimi del libro con tag <i>Rituale</i> anche se non preparati.</li>
+            <li><b>Recupero Arcano (Lv. 1+):</b> 1/giorno a fine Riposo Breve recuperi slot spesi con somma livelli ≤ metà livello Mago (arrotondato per eccesso; nessuno di 6° liv.+).</li>
+            <li><b>Sapienza della Scuola (Lv. 2+):</b> costo in mo e tempo per trascrivere nel libro incantesimi della scuola scelta dimezzati.</li>
+            <li><b>Maestria negli Incantesimi (Lv. 18+) & Incantesimi Firma (Lv. 20+):</b> 1 incantesimo di 1° liv. e 1 di 2° liv. al livello base senza slot finché preparati (cambiabili dopo 8h di studio a Riposo Lungo); 2 incantesimi di 3° liv. sempre preparati e lanciabili 1 volta ciascuno al 3° liv. senza slot (ricarica a Riposo Breve o Lungo).</li>
         </ul>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ff7675;">1. Cammino del Berserker</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Frenesia:</b> in Ira puoi entrare in Frenesia (1 livello di Affaticamento quando l'Ira termina) per 1 attacco arma in mischia con <b>Azione Bonus</b> in ciascuno dei turni successivi. <b>Lv. 6 — Mente Infuriata:</b> immune a <i>Affascinato</i> o <i>Spaventato</i> mentre sei in Ira. <b>Lv. 10 — Presenza Intimidatoria:</b> 1 Azione in Ira, 1 creatura entro 9 m che ti vede/sente fa TS Saggezza (CD 8 + Comp. + Mod. CAR) o è Spaventata fino a fine prossimo turno (Azione per ripetere). <b>Lv. 14 — Rappresaglia:</b> Reazione per fare 1 attacco arma in mischia contro una creatura entro 1,5 m che ti danneggia.</p>
+            <h5 style="margin: 0 0 6px 0; color: #ff7675;">1. Scuola di Invocazione</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Plasmare Incantesimi:</b> su incantesimo di Invocazione che colpisce altre creature visibili, scegli fino a <b>1 + livello dello slot</b> creature: superano automaticamente il TS (se previsto) e subiscono <b>0 danni</b>.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Potente Trucchetto:</b> su TS riuscito contro un tuo trucchetto con danni, la creatura subisce comunque <b>metà danno</b> (nessun altro effetto).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Invocazione Potenziata:</b> +Mod. Intelligenza a <b>1 tiro per i danni</b> di qualsiasi incantesimo da Mago di Invocazione (1 volta per lancio).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Sovraccarico:</b> su incantesimo da Mago di 1°–5° liv. che infligge danni, puoi infliggere il <b>danno massimo</b>. Usarlo una 2ª volta o più prima di un Riposo Lungo infligge <b>2d12 danni necrotici per livello dello slot</b> (ignora resistenze/immunità; +1d12 a ogni uso successivo nello stesso riposo lungo).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">2. Cammino del Guerriero Totemico</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Animale Totemico (Orso / Aquila / Lupo):</b> <i>Orso</i> Resistenza a tutti i danni tranne psichici in Ira; <i>Aquila</i> Scatto con Azione Bonus e attacchi opportunità contro di te hanno Svantaggio; <i>Lupo</i> alleati entro 1,5 m hanno Vantaggio ai tiri per colpire in mischia contro bersagli ostili entro 1,5 m da te. <b>Lv. 6 — Aspetto della Bestia:</b> benefici passivi fuori/dentro Ira (es. Orso raddoppia capacità di carico/spinta/trascinamento, Aquila vista fino a 1,6 km/oscurità fioca, Lupo percezione/tracciamento). <b>Lv. 10 — Camminatore dello Spirito:</b> <i>Comunione con la Natura</i> come Rituale. <b>Lv. 14 — Sintonia Totemica:</b> poteri aggiuntivi in Ira (es. Orso impone Svantaggio a nemici entro 1,5 m che attaccano altri; Aquila volo pari a velocità in Ira; Lupo Azione Bonus per atterrare/Prono creatura Grande o inferiore colpita in mischia).</p>
+            <h5 style="margin: 0 0 6px 0; color: #66ccff;">2. Scuola di Abiurazione</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Guardia Arcana:</b> guardia con <b>2 x livello Mago + Mod. INT PF</b> (fino a 0 PF o Riposo Lungo); assorbe danni per prima e recupera <b>2 x livello slot PF</b> quando lanci un incantesimo di Abiurazione di 1° liv.+.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Proiezione della Guardia:</b> Reazione quando una creatura visibile entro 9 m subisce danni per farli assorbire dalla tua Guardia Arcana.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Abiurazione Avanzata:</b> +Bonus di Competenza alle prove di caratteristica di incantesimi di Abiurazione (es. <i>Controincantesimo</i> o <i>Dissolvi Magie</i> contro livello superiore).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Resistenza Arcana:</b> Vantaggio ai TS contro incantesimi + Resistenza ai danni degli incantesimi (qualsiasi tipo).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #66ccff;">3. Cammino della Tempesta</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Aura della Tempesta:</b> in Ira emani un'aura di 3 m con effetto continuo a fine turno (Tundra: <b>2 PF temporanei</b> a te e alleati scelti; Deserto: <b>2 danni da fuoco</b> a nemici nell'aura; Mare: <b>1d3 danni da fulmine</b> a 1 creatura scelta su TS Destrezza). <b>Lv. 6 — Anima della Tempesta:</b> Tundra resistenza al freddo + congeli acqua non magica (3 m); Deserto resistenza al fuoco + riscaldi/accendi oggetti; Mare velocità di nuoto + respirazione acquatica. <b>Lv. 10 — Tempesta Protettrice:</b> Reazione per dare Resistenza al tipo di danno della tua aura a 1 creatura entro 9 m. <b>Lv. 14 — Tempesta Infuriata:</b> danni/PF temporanei dell'aura scalano e l'effetto può atterrare/spingere o infliggere danni extra.</p>
+            <h5 style="margin: 0 0 6px 0; color: #d68fff;">3. Scuola di Necromanzia</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Raccolto Tetro:</b> 1/turno, uccidendo 1+ creature con incantesimo di 1° liv.+, recuperi <b>2 x livello slot PF</b> (<b>3 x livello slot</b> se di Necromanzia; no costrutti/non morti).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Servitore Non Morto:</b> impari <i>Animare Morti</i>, animi +1 creatura extra e i non morti creati/controllati hanno <b>+Livello Mago PF massimi</b> e +Bonus di Competenza ai danni con arma.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Corruzione Necrotica:</b> Resistenza ai danni necrotici e PF massimi non riducibili.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Comandare Non Morti:</b> 1 Azione su 1 Non Morto entro 18 m; TS Carisma o sotto il tuo controllo (INT 12+ ripete ogni ora; INT 8+ Vantaggio).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #d68fff;">4. Cammino dello Zelota</h5>
-            <p style="margin: 0;"><b>Lv. 3 — Furia Divina & Guerriero degli Dei:</b> 1 volta per turno in Ira, colpendo con arma, infliggi <b>+1d6 + metà livello Barbaro danni radianti o necrotici</b> extra; essere riportato in vita tramite incantesimi (come <i>Rianimare Morti</i>) non richiede componenti materiali. <b>Lv. 6 — Fanatico Concentrato:</b> 1 volta per Ira, se fallisci un TS puoi ritirarlo usando il nuovo risultato. <b>Lv. 10 — Presenza Zelante:</b> Azione Bonus (1/Riposo Lungo) per infondere fino a 10 alleati entro 18 m con Vantaggio a tiri per colpire e TS fino a inizio prossimo turno. <b>Lv. 14 — Rabbia Oltre la Morte:</b> in Ira non muori a 0 PF finché dura l'Ira (muori solo se sei ancora a 0 PF quando l'Ira termina).</p>
+            <h5 style="margin: 0 0 6px 0; color: #ffcc00;">4. Scuola di Illusione</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Illusione Migliorata:</b> impari <i>Illusione Minore</i> (ignori componenti S e M; durata raddoppiata, 1 min o come previsto).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Illusione Malleabile:</b> 1 Azione (0 slot) per modificare aspetto o suono di un'Illusione attiva entro 36 m.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Illusione Illusoria:</b> su Illusione di 1° liv.+, rendi <b>1 oggetto non magico inanimato</b> dell'illusione <b>reale per 1 minuto</b> (0 slot extra; non infligge danni diretti né ferisce creature).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Realtà Illusoria:</b> su Illusione di 1° liv.+, rendi <b>1 elemento non magico</b> dell'illusione <b>reale per 1 minuto</b> (anche in modo più ampio/flessibile a discrezione del DM per effetti non letali).</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">5. Scuola di Trasmutazione</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Alchimia Minore:</b> 1 Azione per trasformare proprietà fisiche di 10 cm³ di materiale non magico in un altro materiale non magico (1 ora).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Pietra del Trasmutatore:</b> a Riposo Breve/Lungo crei 1 pietra (1 alla volta): +3 m velocità, TS Costituzione competente, Scurovisione 18 m o Resistenza a 1 danno (acido, freddo, fuoco, fulmine o tuono).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Mutamorfosi:</b> impari <i>Metamorfosi</i>; 1/Riposo Breve o Lungo ti trasformi in Bestia GS ≤ 1 senza slot.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Maestro Trasmutatore:</b> 1 Azione (consuma la Pietra): trasforma oggetto non magico (es. fino a 1.500 mo), rimuove maledizioni/malattie/veleni e cura tutti i PF a 1 creatura toccata, oppure lancia <i>Rianimare i Morti</i> senza materiali/slot (1/Riposo Lungo).</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #66ccff;">6. Scuola di Divinazione</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Presagi (Portent):</b> a fine Riposo Lungo tiri <b>2d20</b> (<b>3d20</b> dal Lv.14) e annoti i risultati; 1 volta/turno sostituisci un tiro per colpire, prova di caratteristica o TS tuo o di una creatura visibile (prima del tiro/esito; 1 uso per dado).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Divinazione Esperta:</b> lanciando un incantesimo di Divinazione di 2° liv.+ con slot, recuperi 1 slot speso di livello inferiore (max 5° liv.).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Terzo Occhio:</b> Azione Bonus (1/Riposo Breve o Lungo), 1 visione/senso potenziato per 1 ora (Scurovisione 18 m, Visione Eterea 18 m, Comprendere Linguaggi o Vista del Vero 3 m).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Presagi Maggiori:</b> tiri <b>3d20</b> anziché 2d20 per <i>Presagi</i> a fine Riposo Lungo.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #ff9900;">7. Scuola di Ammaliamento</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Sguardo Ipnotico:</b> 1 Azione su 1 creatura entro 1,5 m; TS Saggezza o <b>Affascinata</b> fino a fine prossimo turno (velocità 0, incapacitata, no attacchi/interazioni con altri; termina su danni, distanza > 1,5 m senza vista/udito o nuova azione; mantenibile con Azione).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Fascino Istintivo:</b> Reazione quando una creatura entro 18 m ti attacca; TS Saggezza o cambia bersaglio / manca se non ci sono bersagli validi (riutilizzabile dopo Riposo Lungo o su successo TS; 1 volta/24h per creatura).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Modificare Memorie:</b> su Ammaliamento di 1° liv.+ che Affascina, la creatura <b>non ricorda</b> di essere stata Affascinata da te (e puoi alterare brevemente il ricordo).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Incantesimi Multipli:</b> su Ammaliamento di 1° liv.+ a 1 solo bersaglio, bersagli <b>1 creatura aggiuntiva</b> entro gittata (stesso slot, niente componenti extra).</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">8. Scuola di Evocazione</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Evocazione Minore / Rapida:</b> 1 Azione per creare/manifestare un oggetto non magico semplice o effetto minore (fino a 1 m / 0,9 m, senza danni diretti, 1 ora).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Trasposizione Benigna:</b> 1 Azione (1/Riposo Lungo; si ricarica anche lanciando un incantesimo di Evocazione di 1° liv.+), teletrasporto fino a 9 m o scambio con alleato consenziente Piccola/Media entro 9 m.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Evocazione Protetta:</b> creature evocate con Evocazione ottengono +Mod. Costituzione PF temporanei (o protezione della scuola) e non perdi Concentrazione su Evocazione per i danni subiti.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Evocazione Potenziata:</b> creature evocate con Evocazione ottengono +30 PF temporanei (o bonus previsto) e attacchi magici contro resistenze/immunità.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #d68fff;">9. Lama Arcana (Bladesinging)</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 2 — Competenze & Cantar di Lama:</b> armature leggere, 1 arma mischia a 1 mano e Destrezza (Acrobazia); Azione Bonus (usi = Bonus Competenza / Riposo Lungo, 1 min; termina con armatura media/pesante, scudo o attacco a due mani/su arma a due mani): <b>+Mod. INT alla CA</b>, <b>+3 m velocità</b>, Vantaggio Acrobazia e <b>+Mod. INT ai TS Costituzione per Concentrazione</b>.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Attacco Extra (Con Trucchetto):</b> 2 attacchi con Azione di Attacco e puoi lanciare 1 trucchetto al posto di 1 attacco.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 10 — Difesa Canta-Lama:</b> durante <i>Cantar di Lama</i>, Reazione e 1 slot incantesimo riducono danni di <b>5 x livello dello slot</b>.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Canzone della Vittoria:</b> durante <i>Cantar di Lama</i>, +Mod. INT ai danni di ogni attacco con arma da mischia (1 volta/colpo).</p>
         </div>
     </div>
 `;
 
-const zonaSottoclassiEVantaggiArteficeHtml = `
+const zonaSottoclassiEVantaggiMonacoHtml = `
     <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
-        <b style="color: #ffcc00; font-size: 13px;">Tabella Infusioni & Soglie Chiave dell'Artefice</b>
+        <b style="color: #7bed9f; font-size: 13px;">Vantaggi & Meccaniche Chiave del Monaco</b>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li><b>Progressione Infusioni (0 slot, a fine Riposo Lungo):</b> <b>Lv. 2:</b> 4 conosciute / 2 attive (bonus +1) | <b>Lv. 6:</b> 6 conosciute / 3 attive | <b>Lv. 10:</b> 8 conosciute / 4 attive (bonus +2) | <b>Lv. 14:</b> 10 conosciute / 5 attive | <b>Lv. 18:</b> 12 conosciute / 6 attive.</li>
-            <li><b>Genio del Flash (Lv. 7):</b> Reazione per aggiungere <b>+Mod. INT (min. +1)</b> a una prova di caratteristica o TS tuo o di una creatura visibile entro 9 m (usi = Mod. INT, min. 1, per Riposo Lungo).</li>
-            <li><b>Oggetto Infonde-Incantesimi (Lv. 11) & Anima dell'Artificio (Lv. 20):</b> 1 incantesimo da Artefice di 1° o 2° liv. (tempo 1 Azione) in 1 arma o focus con <b>2 x Mod. INT cariche (min. 2)</b>; al Lv.20 <b>+1 a tutti i TS</b> per ogni oggetto sintonizzato (max +6) e Reazione per scendere a 1 PF chiudendo 1 infusione.</li>
+            <li><b>Difesa Senza Armatura (Lv. 1+) & Arti Marziali (Lv. 1+):</b> CA = 10 + Mod. DES + Mod. SAG (senza armatura/scudo); dado 1d4 (1d6 Lv.5, 1d8 Lv.11, 1d10 Lv.17), DES su colpire/danni e 1 colpo senz'armi con Azione Bonus dopo l'azione di Attacco.</li>
+            <li><b>Ki (Lv. 2+):</b> punti pari al livello Monaco (ricarica a Riposo Breve o Lungo; CD = 8 + Comp. + Mod. SAG) per <i>Raffica di Colpi</i> (2 colpi senz'armi con Azione Bonus, 1 Ki), <i>Difesa Paziente</i> (Schivata con Azione Bonus, 1 Ki) o <i>Passo del Vento</i> (Disimpegno o Scatto con Azione Bonus + salto x2 nel turno, 1 Ki).</li>
+            <li><b>Movimento Senza Armatura (Lv. 2+):</b> +3 m (+4,5 m Lv.6, +6 m Lv.10, +7,5 m Lv.14, +9 m Lv.18); dal Lv.9 su pareti verticali e liquidi durante il turno (cadi se termini lì senza appoggio).</li>
+            <li><b>Deviare Proiettili (Lv. 3+) & Caduta Lenta (Lv. 4+):</b> Reazione riduce danno proiettile di 1d10 + Mod. DES + livello Monaco (se ridotto a 0 e afferrato con 1 mano libera, 1 Ki per rilanciarlo nella stessa Reazione); caduta ridotta di 5 x livello Monaco.</li>
+            <li><b>Attacco Extra (Lv. 5+), Colpo Stordente (Lv. 5+), Colpi Ki (Lv. 6+), Evasione (Lv. 7+), Purezza della Mente (Lv. 7+), Purezza del Corpo (Lv. 10+), Lingua Sole e Luna (Lv. 13+), Anima Diamantina (Lv. 14+), Corpo Senza Tempo (Lv. 15+), Corpo Vuoto (Lv. 18+) & Sempiterno (Lv. 20+).</b></li>
         </ul>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">1. Alchimista</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Elisir Sperimentale & Strumenti:</b> competenza Strumenti da Alchimista; a fine Riposo Lungo crei elisir gratuiti (1 al Lv.3, +1 per slot incantesimo sacrificato; altri con 1 Azione e 1 slot). Effetti (1d6): 1 Guarigione (2d4+Mod. INT PF), 2 Rapidità (+3 m velocità 10 min), 3 Elasticità (+1 CA 10 min), 4 Audacia (+1d4 tiri per colpire/TS 1 min), 5 Volo (velocità volo 3 m 10 min), 6 Trasformazione (<i>Alterare Sé</i> 10 min).</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 5 — Alchimia Magistrale:</b> +Mod. INT a 1 tiro di danno (fuoco, acido, veleno o cura) lanciando incantesimo da Artefice con strumenti da alchimista.</p>
-            <p style="margin: 0;"><b>Lv. 9 — Elisir Rinvigorenti:</b> +2d6 PF temporanei e +1,5 m velocità base per elisir; <b>Lv. 15 — Maestro Chimico:</b> Resistenza a acido, necrotico e veleno, immunità a Avvelenato, e <i>Guarigione Superiore</i> + <i>Guarigione</i> (1/Riposo Lungo gratis).</p>
+            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">1. Via del Palmo Arcano (Open Hand)</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Tecniche del Palmo Arcano:</b> colpendo con <i>Raffica di Colpi</i> (Azione Bonus), applica 1 effetto (0 Ki extra): TS Destrezza o <b>A Terra</b>; TS Forza o spinta fino a <b>4,5 m</b> lontano; oppure niente Reazioni fino a fine turno.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Integrità Fisica:</b> 1 Azione (1/Riposo Lungo), recupera <b>3 x Livello Monaco PF</b>.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 11 — Tranquillità:</b> a fine Riposo Lungo, effetto di <i>Santuario</i> (finché non attacchi/usi effetto ostile o finisci il prossimo Riposo Lungo; CD basata su Saggezza/Ki).</p>
+            <p style="margin: 0;"><b>Lv. 17 — Palmo Vibrante:</b> su colpo senz'armi, 3 Ki per vibrazioni letali (dura giorni = Livello Monaco; 1 creatura alla volta); 1 Azione per far vibrare: TS Costituzione fallito = <b>10d10 danni necrotici</b> (2d10 extra se supera il TS; muore se ridotta a 0 PF / secondo regola del privilegio).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #ff7675;">2. Artigliere</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Cannone Arcano & Strumenti:</b> competenza Strumenti da Falegname; crei 1 Cannone Arcano (1 Azione e 1 slot, o 1/Riposo Lungo gratis; 1 ora, Piccola, CA 18, PF = 5 x livello Artefice, immunità a veleno/psichico): Lanciafiamme (cono 4,5 m, TS Destrezza 2d8 fuoco), Balestra d'Assalto (attacco distanza 36 m, 2d8 forza) o Protettore (cono 4,5 m, 1d8 + Mod. INT PF temporanei). Azione Bonus per attivarlo.</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 5 — Focus d'Attacco Arcano:</b> con verga/bastone/bacchetta incantata aggiungi <b>+1d8</b> a 1 tiro di danno di un incantesimo da Artefice.</p>
-            <p style="margin: 0;"><b>Lv. 9 — Cannone Esplosivo:</b> dadi cannone a 3d8 e detonazione (3d8 forza in raggio 6 m, TS Destrezza dimezza); <b>Lv. 15 — Fortezza di Fuoco:</b> fino a 2 cannoni attivi e +1d8 danni cannone, più Mezza Copertura (+2 CA/TS Destrezza) entro 3 m.</p>
+            <h5 style="margin: 0 0 6px 0; color: #d68fff;">2. Via dell'Ombra</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Arti dell'Ombra:</b> 2 Ki per lanciare <i>Oscurità</i>, <i>Passare Senza Traccia</i>, <i>Scurovisione</i> o <i>Silenzio</i> (senza componenti materiali) + trucchetto <i>Illusione Minore</i>.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Passo dell'Ombra:</b> in luce fioca o oscurità, Azione Bonus per teletrasporto fino a <b>18 m</b> in spazio libero visibile in luce fioca/oscurità + Vantaggio al 1° attacco in mischia entro fine turno.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 11 — Mantello delle Ombre:</b> in luce fioca o oscurità, 1 Azione per diventare <b>Invisibile</b> (finché non attacchi, lanci incantesimi o entri in luce intensa).</p>
+            <p style="margin: 0;"><b>Lv. 17 — Opportunista:</b> Reazione per 1 attacco in mischia contro una creatura entro 1,5 m colpita da un'altra creatura.</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #66ccff;">3. Mastro di Ferri (Battle Smith)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Difensore d'Acciaio & Arma Magica:</b> competenza Strumenti da Fabbro e armi da guerra; usi <b>Mod. INT</b> per attacco e danno con armi magiche. Crei un Difensore d'Acciaio (costrutto leale, agisce sul tuo turno, Azione Bonus per comandarlo, riparabile con <i>Riparare</i> o 3 incantesimi/1h; PF = 2 + Mod. INT + 5 x livello Artefice; Reazione per imporre Svantaggio a 1 attacco contro creatura entro 1,5 m).</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 5 — Attacco Extra:</b> 2 attacchi quando usi l'Azione di Attacco.</p>
-            <p style="margin: 0;"><b>Lv. 9 — Colpo Arcano:</b> su colpo con arma/Difensore puoi aggiungere +2d6 forza o curare 2d6 PF (usi = Mod. INT, min. 1, Riposo Lungo); <b>Lv. 15 — Difensore Perfezionato:</b> +2d6 extra, +2 CA al Difensore e Reazione per ridurre danni subiti da alleato entro 9 m di 1d8 + Mod. INT.</p>
+            <h5 style="margin: 0 0 6px 0; color: #ffcc00;">3. Via del Kensei</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Armi Kensei & Parata con la Spada:</b> armi Kensei (mischia/distanza senza proprietà pesante/speciale, incluse spade lunghe/non semplici secondo regola Kensei; contano come armi da monaco); attacco Kensei in mischia senza aver usato Azione Bonus = <b>+2 CA</b> fino a inizio prossimo turno (impugnando arma Kensei e non incapacitato); 1 Ki con Azione Bonus per +1d4 danni Kensei (1d6 Lv.6, 1d8 Lv.11, 1d10 Lv.17) o attacco a distanza con arma/arco Kensei.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Armi Magiche Kensei:</b> attacchi con armi Kensei superano resistenze/immunità non magiche.</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 11 — Colpo Preciso Kensei:</b> 1/turno, su attacco con arma Kensei, fino a 3 Ki per <b>+1d4 per Ki speso</b> al tiro per colpire o ai danni.</p>
+            <p style="margin: 0;"><b>Lv. 17 — Colpo Infallibile:</b> se manchi con attacco arma monaco/Kensei, 1 Ki per trasformarlo in colpo a segno (1/turno).</p>
         </div>
         <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
-            <h5 style="margin: 0 0 6px 0; color: #d68fff;">4. Armaiolo (Armorer)</h5>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Modello Arcano & Armatura:</b> competenza Strumenti da Fabbro e armature pesanti (ignori requisito Forza dell'armatura pesante; puoi usarla come focus arcano). Modelli: <b>Guardiano</b> (Guanti fulmine 1d6 fulmine + Svantaggio contro altri bersagli; Azione Bonus PF temporanei = livello Artefice) o <b>Infiltratore</b> (Lanciatore fulmine 1d6 fulmine/2d6 al Lv.11; Vantaggio a Furtività e +1,5 m velocità).</p>
-            <p style="margin: 0 0 6px 0;"><b>Lv. 5 — Attacco Extra:</b> 2 attacchi quando usi l'Azione di Attacco.</p>
-            <p style="margin: 0;"><b>Lv. 9 — Modifiche dell'Armatura:</b> l'armatura arcana conta come più parti per le infusioni; <b>Lv. 15 — Armatura Perfezionata:</b> effetti aggiuntivi sul modello (Guardiano attira/avvicina bersaglio Grande o inferiore; Infiltratore illumina/marchia con Vantaggio e +1d6 fulmine).</p>
+            <h5 style="margin: 0 0 6px 0; color: #66ccff;">4. Via della Mente Vuota / Quattro Elementi</h5>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 3 — Disciplina degli Elementi / Mente Vuota:</b> spendendo Punti Ki (es. 2 Ki) attivi tecniche/incantesimi elementali o controllo/mobilità (es. Raffica di Vento, Colpo di Pietra, Pugno di Fuoco, Onda Tonante, usando la CD del Ki).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 6 — Padronanza Elementale / Calma Interiore:</b> ulteriori tecniche/effetti elementali o difesa mentale (es. Falciata di Vento, Pugno delle Cinque Tempeste o gestione danni elementali con Ki).</p>
+            <p style="margin: 0 0 6px 0;"><b>Lv. 11 — Forma Elementale Avanzata:</b> tecniche elementali superiori (es. Volo, Muro di Vento, Muro di Pietra con costo in Ki).</p>
+            <p style="margin: 0;"><b>Lv. 17 — Apice Elementale / Colpo Perfetto:</b> tecniche elementali finali ad alto costo in Ki (es. Tempesta di Fuoco o effetti ad area equivalenti).</p>
         </div>
     </div>
 `;
 
-export const SEZIONI_CLASSE_CUSTOM = {
-    "Artefice": [
-        { key: "regole", label: "Regole Generali", html: zonaRegoleGeneraliArteficeHtml },
-        { key: "trucchetti", label: "Trucchetti (0 Slot)", html: zonaTrucchettiArteficeHtml },
-        { key: "incantesimi", label: "Incantesimi (1°–5° Liv.)", html: zonaIncantesimiArteficeHtml },
-        { key: "sottoclassi", label: "Specializzazioni & Infusioni", html: zonaSottoclassiEVantaggiArteficeHtml },
-        { key: "progressione", label: "Progressione Liv. 1–20", isProgressione: true, data: progressioneArteficeCompleta, intestazioneExtra: "Slot Incantesimi" }
-    ],
-    "Barbaro": [
-        { key: "regole", label: "Regole Generali", html: zonaRegoleGeneraliBarbaroHtml },
-        { key: "sottoclassi", label: "Cammini & Vantaggi", html: zonaSottoclassiEVantaggiBarbaroHtml },
-        { key: "progressione", label: "Progressione Liv. 1–20", isProgressione: true, data: progressioneBarbaroCompleta, intestazioneExtra: "Ira & Danni" }
-    ],
-    "Bardo": [
-        { key: "regole", label: "Regole Generali", html: zonaRegoleGeneraliBardoHtml },
-        { key: "trucchetti", label: "Trucchetti (0 Slot)", html: zonaTrucchettiBardoHtml },
-        { key: "incantesimi", label: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiBardoHtml },
-        { key: "sottoclassi", label: "Collegi & Vantaggi", html: zonaSottoclassiEVantaggiBardoHtml },
-        { key: "progressione", label: "Progressione Liv. 1–20", isProgressione: true, data: progressioneBardoCompleta, intestazioneExtra: "Slot Incantesimi" }
-    ],
-    "Chierico": [
-        { key: "regole", label: "Regole Generali", html: zonaRegoleGeneraliChiericoHtml },
-        { key: "trucchetti", label: "Trucchetti (0 Slot)", html: zonaTrucchettiChiericoHtml },
-        { key: "incantesimi", label: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiChiericoHtml },
-        { key: "sottoclassi", label: "Domini & Vantaggi", html: zonaSottoclassiEVantaggiChiericoHtml },
-        { key: "progressione", label: "Progressione Liv. 1–20", isProgressione: true, data: progressioneChiericoCompleta, intestazioneExtra: "Slot Incantesimi" }
-    ],
-    "Druido": [
-        { key: "regole", label: "Regole Generali", html: zonaRegoleGeneraliDruidoHtml },
-        { key: "trucchetti", label: "Trucchetti (0 Slot)", html: zonaTrucchettiDruidoHtml },
-        { key: "incantesimi", label: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiDruidoHtml },
-        { key: "sottoclassi", label: "Circoli & Vantaggi", html: zonaSottoclassiEVantaggiDruidoHtml },
-        { key: "progressione", label: "Progressione Liv. 1–20", isProgressione: true, data: progressioneDruidoCompleta, intestazioneExtra: "Slot Incantesimi" }
-    ],
-    "Evocatore": [
-        { key: "regole", label: "Regole Generali", html: zonaRegoleGeneraliEvocatoreHtml },
-        { key: "sottoclassi", label: "Vie & Vantaggi", html: zonaSottoclassiEVantaggiEvocatoreHtml },
-        { key: "progressione", label: "Progressione Liv. 1–20", isProgressione: true, data: progressioneEvocatoreCompleta, intestazioneExtra: "Liv. Evocazione & Comp." }
-    ],
-    "Guerriero": [
-        { key: "regole", label: "Regole Generali", html: zonaRegoleGeneraliGuerrieroHtml },
-        { key: "sottoclassi", label: "Archetipi & Vantaggi", html: zonaSottoclassiEVantaggiGuerrieroHtml },
-        { key: "progressione", label: "Progressione Liv. 1–20", isProgressione: true, data: progressioneGuerrieroCompleta, intestazioneExtra: "Capacità / Risorse" }
-    ],
-    "Ladro": [
-        { key: "regole", label: "Regole Generali", html: zonaRegoleGeneraliLadroHtml },
-        { key: "sottoclassi", label: "Archetipi & Vantaggi", html: zonaSottoclassiEVantaggiLadroHtml },
-        { key: "progressione", label: "Progressione Liv. 1–20", isProgressione: true, data: progressioneLadroCompleta, intestazioneExtra: "Attacco Furtivo" }
-    ]
-};
-
-const statoSezioneClasse = {};
-
-export function selezionaSezioneClasse(nomeClasse, keySezione) {
-    statoSezioneClasse[nomeClasse] = keySezione;
-    renderAbilita();
-}
-
-function renderTabellaProgressione(progressione, intestazioneExtra = "Slot / Risorse") {
-    return `
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #181818; color: #eee;">
-                <thead>
-                    <tr style="background: #252525; color: #ffcc00; text-align: left;">
-                        <th style="padding: 8px; border: 1px solid #383838; width: 64px;">Liv.</th>
-                        <th style="padding: 8px; border: 1px solid #383838; width: 210px;">${intestazioneExtra}</th>
-                        <th style="padding: 8px; border: 1px solid #383838;">Privilegi e Capacità</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${progressione.map(riga => {
-                        const colonnaExtra = riga.slot ?? riga.ira ?? "-";
-                        return `
-                        <tr>
-                            <td style="padding: 8px; border: 1px solid #333; font-weight: bold; color: #66ccff; vertical-align: top;">${riga.livello}°</td>
-                            <td style="padding: 8px; border: 1px solid #333; color: #ffd966; vertical-align: top;">${colonnaExtra}</td>
-                            <td style="padding: 8px; border: 1px solid #333; vertical-align: top;">
-                                ${riga.privilegi.map(p => `
-                                    <div style="margin-bottom: 6px;">
-                                        <b style="color: #fff;">${p.titolo}:</b>
-                                        <span style="color: #ccc;">${p.testo}</span>
-                                    </div>
-                                `).join("")}
-                            </td>
-                        </tr>
-                    `;
-                    }).join("")}
-                </tbody>
-            </table>
-        </div>
-    `;
-}
-
-function renderBloccoClasseConZone(nomeClasse, sezioni, abilitaClasse) {
-    const sezioneAttivaKey = statoSezioneClasse[nomeClasse] || sezioni[0].key;
-    const sezioneAttiva = sezioni.find(s => s.key === sezioneAttivaKey) || sezioni[0];
-
-    const extraAbilitaHtml = abilitaClasse.length > 0 ? `
-        <details style="margin-top: 12px; background: #181818; border: 1px solid #383838; border-radius: 6px; padding: 8px 10px;">
-            <summary style="cursor: pointer; color: #ffcc00; font-size: 12px; font-weight: bold;">
-                Voci rapide scheda abilità per ${nomeClasse} (${abilitaClasse.length})
-            </summary>
-            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
-                ${abilitaClasse.map(ab => `
-                    <div style="background: #222; padding: 7px 9px; border-radius: 4px; border-left: 3px solid #66ccff; font-size: 12px;">
-                        <b>${ab.nome}</b> <span style="color: #aaa;">(Liv. ${ab.livello})</span>
-                        <div style="color: #ddd; margin-top: 2px;">${ab.descrizione}</div>
-                    </div>
-                `).join("")}
-            </div>
-        </details>
-    ` : "";
-
-    let contenutoSezioneHtml = "";
-    if (sezioneAttiva.isProgressione) {
-        contenutoSezioneHtml = renderTabellaProgressione(sezioneAttiva.data, sezioneAttiva.intestazioneExtra);
-    } else {
-        contenutoSezioneHtml = sezioneAttiva.html;
-    }
-
-    return `
-        <div class="classe-blocco" style="margin-bottom: 18px; border: 1px solid #444; border-radius: 8px; padding: 12px; background: #1e1e1e;">
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
-                <h4 style="margin: 0; color: #ffcc00; font-size: 16px;">${nomeClasse}</h4>
-                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                    ${sezioni.map(sez => {
-                        const attiva = sez.key === sezioneAttiva.key;
-                        return `
-                            <button type="button"
-                                onclick="window.selezionaSezioneClasse('${nomeClasse.replace(/'/g, "\\'")}', '${sez.key}')"
-                                style="padding: 5px 10px; font-size: 12px; border-radius: 5px; cursor: pointer; border: 1px solid ${attiva ? '#ffcc00' : '#555'}; background: ${attiva ? '#ffcc00' : '#2a2a2a'}; color: ${attiva ? '#111' : '#eee'}; font-weight: ${attiva ? 'bold' : 'normal'};">
-                                ${sez.label}
-                            </button>
-                        `;
-                    }).join("")}
+const zonaProgressioneGenericaHtml = (classe) => `
+    <p style="margin: 0 0 10px 0; font-size: 12px; color: #ccc;">
+        Schede di avanzamento per <b>${classe}</b> dal 1° al 20° livello (clicca su un livello per espandere o comprimere i dettagli).
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px;">
+        ${Array.from({ length: 20 }, (_, i) => i + 1).map(lvl => `
+            <details style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 8px 10px;">
+                <summary style="cursor: pointer; font-weight: bold; color: #ffcc00; font-size: 13px;">
+                    Livello ${lvl}
+                </summary>
+                <div style="margin-top: 6px; font-size: 12px; color: #ddd; line-height: 1.4;">
+                    Privilegi e risorse sbloccati al livello ${lvl} per la classe <b>${classe}</b>.
                 </div>
-            </div>
+            </details>
+        `).join("")}
+    </div>
+`;
 
-            <div class="zona-contenuto-classe">
-                ${contenutoSezioneHtml}
-            </div>
-
-            ${extraAbilitaHtml}
-        </div>
-    `;
-}
-
-export function popolaFiltroAbilita() {
-    const filtroCategoria = document.getElementById("filtro-categoria-abilita");
-    const selectTipo = document.getElementById("filtro-tipo-abilita");
-    if (!selectTipo) return;
-
-    const categoriaSelezionata = filtroCategoria ? filtroCategoria.value : "tutte";
-    const valorePrecedente = selectTipo.value;
-
-    let opzioni = [];
-
-    if (categoriaSelezionata === "classe") {
-        const classiPresentiNelDb = [...new Set(
-            databaseAbilita.filter(a => a.categoria === "classe").map(a => a.tipo)
-        )];
-        const ordinate = ORDINE_CLASSI.filter(c => classiPresentiNelDb.includes(c));
-        const extra = classiPresentiNelDb.filter(c => !ORDINE_CLASSI.includes(c)).sort();
-        opzioni = [...ordinate, ...extra];
-    } else if (categoriaSelezionata === "razza") {
-        opzioni = [...new Set(
-            databaseAbilita.filter(a => a.categoria === "razza").map(a => a.tipo)
-        )].sort();
-    } else {
-        const classiDb = [...new Set(
-            databaseAbilita.filter(a => a.categoria === "classe").map(a => a.tipo)
-        )];
-        const classiOrdinate = ORDINE_CLASSI.filter(c => classiDb.includes(c));
-        const classiExtra = classiDb.filter(c => !ORDINE_CLASSI.includes(c)).sort();
-        const razze = [...new Set(
-            databaseAbilita.filter(a => a.categoria === "razza").map(a => a.tipo)
-        )].sort();
-        opzioni = [...classiOrdinate, ...classiExtra, ...razze];
-    }
-
-    selectTipo.innerHTML = `<option value="tutti">Tutte le Classi / Razze</option>` +
-        opzioni.map(op => `<option value="${op}">${op}</option>`).join("");
-
-    if ([...selectTipo.options].some(o => o.value === valorePrecedente)) {
-        selectTipo.value = valorePrecedente;
-    } else {
-        selectTipo.value = "tutti";
-    }
-}
-
-export function renderAbilita() {
-    const container = document.getElementById("lista-abilita");
-    if (!container) return;
-
-    const filtroCategoria = document.getElementById("filtro-categoria-abilita");
-    const filtroTipo = document.getElementById("filtro-tipo-abilita");
-    const inputRicerca = document.getElementById("ricerca-abilita");
-
-    const categoria = filtroCategoria ? filtroCategoria.value : "tutte";
-    const tipo = filtroTipo ? filtroTipo.value : "tutti";
-    const testo = inputRicerca ? inputRicerca.value.trim().toLowerCase() : "";
-
-    const filtrati = databaseAbilita.filter(item => {
-        const matchCat = (categoria === "tutte") || (item.categoria === categoria);
-        const matchTipo = (tipo === "tutti") || (item.tipo === tipo);
-        const matchTesto = !testo ||
-            item.nome.toLowerCase().includes(testo) ||
-            item.tipo.toLowerCase().includes(testo) ||
-            item.descrizione.toLowerCase().includes(testo);
-        return matchCat && matchTipo && matchTesto;
-    });
-
-    let html = "";
-
-    const classiConZone = Object.keys(SEZIONI_CLASSE_CUSTOM).filter(nomeClasse => {
-        if (categoria === "razza") return false;
-        if (tipo !== "tutti" && tipo !== nomeClasse) return false;
-        if (!testo) return true;
-
-        const matchNomeClasse = nomeClasse.toLowerCase().includes(testo);
-        const matchAbilita = filtrati.some(a => a.tipo === nomeClasse);
-        const matchSezioni = JSON.stringify(SEZIONI_CLASSE_CUSTOM[nomeClasse]).toLowerCase().includes(testo);
-        return matchNomeClasse || matchAbilita || matchSezioni;
-    });
-
-    classiConZone.sort((a, b) => {
-        const idxA = ORDINE_CLASSI.indexOf(a);
-        const idxB = ORDINE_CLASSI.indexOf(b);
-        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-        if (idxA !== -1) return -1;
-        if (idxB !== -1) return 1;
-        return a.localeCompare(b);
-    });
-
-    for (const nomeClasse of classiConZone) {
-        const abilitaClasse = filtrati.filter(a => a.tipo === nomeClasse);
-        html += renderBloccoClasseConZone(nomeClasse, SEZIONI_CLASSE_CUSTOM[nomeClasse], abilitaClasse);
-    }
-
-    const altriFiltrati = filtrati.filter(a => !classiConZone.includes(a.tipo));
-
-    if (altriFiltrati.length > 0) {
-        html += `
-            <div style="margin-top: 10px;">
-                <h4 style="margin: 0 0 8px 0; color: #ddd;">Altre Abilità e Tratti</h4>
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    ${altriFiltrati.map(ab => `
-                        <div style="background: #1c1c1c; border: 1px solid #3a3a3a; border-radius: 6px; padding: 10px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                                <b style="color: #ffcc00;">${ab.nome}</b>
-                                <span style="font-size: 11px; color: #bbb; background: #2b2b2b; padding: 2px 7px; border-radius: 4px;">
-                                    ${ab.tipo} • Liv. ${ab.livello}
-                                </span>
-                            </div>
-                            <p style="margin: 6px 0 0 0; font-size: 12.5px; color: #ddd; line-height: 1.45;">${ab.descrizione}</p>
+const zonaProgressioneDettagliataHtml = (classe, datiProgressione, etichettaRisorsa = "Risorsa") => `
+    <p style="margin: 0 0 10px 0; font-size: 12px; color: #ccc;">
+        Progressione completa di <b>${classe}</b> dal 1° al 20° livello: risorse/slot, privilegi e tiri salvezza/CD (clicca su un livello per espandere o comprimere).
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px;">
+        ${datiProgressione.map(item => `
+            <details style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 8px 10px;">
+                <summary style="cursor: pointer; font-weight: bold; color: #ffcc00; font-size: 13px;">
+                    Livello ${item.livello} <span style="font-weight: normal; color: #9ecfff; font-size: 11px;">(${item.slot})</span>
+                </summary>
+                <div style="margin-top: 8px; font-size: 12px; color: #ddd; line-height: 1.45; display: flex; flex-direction: column; gap: 6px;">
+                    <div style="font-size: 11px; color: #aaa;"><b>${etichettaRisorsa}:</b> ${item.slot}</div>
+                    ${item.privilegi.map(p => `
+                        <div style="background: #191919; border-left: 3px solid #66ccff; padding: 6px 8px; border-radius: 3px;">
+                            <div style="font-weight: bold; color: #fff; margin-bottom: 2px;">${p.titolo}</div>
+                            <div>${p.testo}</div>
                         </div>
                     `).join("")}
                 </div>
-            </div>
-        `;
-    }
+            </details>
+        `).join("")}
+    </div>
+`;
 
-    if (!html) {
-        html = `<p style="color: #aaa; font-style: italic;">Nessuna abilità o classe trovata con i filtri selezionati.</p>`;
-    }
+const SEZIONI_CLASSE_CUSTOM = {
+    "Artefice": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliArteficeHtml },
+        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiArteficeHtml },
+        { id: "incantesimi", titolo: "Incantesimi (1°–5° Liv.)", html: zonaIncantesimiArteficeHtml },
+        { id: "vantaggi", titolo: "Specializzazioni & Vantaggi", html: zonaSottoclassiEVantaggiArteficeHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Artefice", progressioneArteficeCompleta, "Slot Incantesimo") }
+    ],
+    "Barbaro": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliBarbaroHtml },
+        { id: "vantaggi", titolo: "Cammini & Vantaggi", html: zonaSottoclassiEVantaggiBarbaroHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Barbaro", progressioneBarbaroCompleta, "Ira") }
+    ],
+    "Bardo": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliBardoHtml },
+        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiBardoHtml },
+        { id: "incantesimi", titolo: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiBardoHtml },
+        { id: "vantaggi", titolo: "Collegi & Vantaggi", html: zonaSottoclassiEVantaggiBardoHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Bardo", progressioneBardoCompleta, "Slot Incantesimo") }
+    ],
+    "Chierico": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliChiericoHtml },
+        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiChiericoHtml },
+        { id: "incantesimi", titolo: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiChiericoHtml },
+        { id: "vantaggi", titolo: "Domini & Vantaggi", html: zonaSottoclassiEVantaggiChiericoHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Chierico", progressioneChiericoCompleta, "Slot Incantesimo") }
+    ],
+    "Druido": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliDruidoHtml },
+        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiDruidoHtml },
+        { id: "incantesimi", titolo: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiDruidoHtml },
+        { id: "vantaggi", titolo: "Circoli & Vantaggi", html: zonaSottoclassiEVantaggiDruidoHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Druido", progressioneDruidoCompleta, "Slot Incantesimo") }
+    ],
+    "Evocatore": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliEvocatoreHtml },
+        { id: "vantaggi", titolo: "Sottoclassi & Vantaggi", html: zonaSottoclassiEVantaggiEvocatoreHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Evocatore", progressioneEvocatoreCompleta, "Liv. Evoc. & Comp.") }
+    ],
+    "Guerriero": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliGuerrieroHtml },
+        { id: "vantaggi", titolo: "Archetipi & Vantaggi", html: zonaSottoclassiEVantaggiGuerrieroHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Guerriero", progressioneGuerrieroCompleta, "Risorsa / Traguardo") }
+    ],
+    "Ladro": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliLadroHtml },
+        { id: "vantaggi", titolo: "Archetipi & Vantaggi", html: zonaSottoclassiEVantaggiLadroHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Ladro", progressioneLadroCompleta, "Furtivo & Risorsa") }
+    ],
+    "Mago": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliMagoHtml },
+        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiMagoHtml },
+        { id: "incantesimi", titolo: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiMagoHtml },
+        { id: "vantaggi", titolo: "Tradizioni & Vantaggi", html: zonaSottoclassiEVantaggiMagoHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Mago", progressioneMagoCompleta, "Slot & Trucchetti") }
+    ],
+    "Monaco": [
+        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliMonacoHtml },
+        { id: "vantaggi", titolo: "Tradizioni & Vantaggi", html: zonaSottoclassiEVantaggiMonacoHtml },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Monaco", progressioneMonacoCompleta, "Ki & Traguardi") }
+    ]
+};
 
-    container.innerHTML = html;
+const zonaAttivaPerClasse = {};
+
+function ottieniSezioniClasse(classe) {
+    if (SEZIONI_CLASSE_CUSTOM[classe]) {
+        return SEZIONI_CLASSE_CUSTOM[classe];
+    }
+    return [
+        { id: "generali", titolo: "Regole Generali", html: `<p style="margin:0; font-size:12px; color:#ccc;">Panoramica e regole base della classe <b>${classe}</b>.</p>` },
+        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: `<p style="margin:0; font-size:12px; color:#ccc;">Trucchetti a volontà (0 slot incantesimo) disponibili per <b>${classe}</b>.</p>` },
+        { id: "incantesimi", titolo: "Incantesimi", html: `<p style="margin:0; font-size:12px; color:#ccc;">Lista incantesimi e slot per livello per <b>${classe}</b>.</p>` },
+        { id: "vantaggi", titolo: "Vantaggi", html: `<p style="margin:0; font-size:12px; color:#ccc;">Privilegi, sottoclassi e capacità speciali di <b>${classe}</b>.</p>` },
+        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneGenericaHtml(classe) }
+    ];
 }
 
-function garantisciModaleAbilitaNelDOM() {
-    let modale = document.getElementById("modal-abilita");
-    if (modale) return modale;
+function creaCardAbilita(abilita) {
+    const card = document.createElement("div");
+    card.className = "abilita-card";
 
-    modale = document.createElement("div");
-    modale.id = "modal-abilita";
-    modale.style.cssText = `
-        display: none;
-        position: fixed;
-        top: 5%;
-        left: 5%;
-        width: 90%;
-        height: 90%;
+    const badgeText = abilita.categoria === "razza"
+        ? `Razza: ${abilita.tipo}`
+        : `${abilita.tipo} - Liv. ${abilita.livello}`;
+
+    card.innerHTML = `
+        <div class="abilita-header">
+            <span class="abilita-nome">${abilita.nome}</span>
+            <span class="abilita-badge">${badgeText}</span>
+        </div>
+        <p class="abilita-desc">${abilita.descrizione}</p>
+    `;
+    return card;
+}
+
+function creaBloccoZonaClasse(classe, abilitaClasse, filtroLivello, ricerca) {
+    const sezioni = ottieniSezioniClasse(classe);
+    if (!zonaAttivaPerClasse[classe]) {
+        zonaAttivaPerClasse[classe] = sezioni[0].id;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "classe-zone-block";
+    wrapper.style.cssText = `
         background: #141414;
-        color: #f0f0f0;
-        border: 1px solid #555;
-        border-radius: 10px;
-        padding: 18px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
-        z-index: 2000;
-        overflow-y: auto;
-        text-align: left;
-        box-sizing: border-box;
+        border: 1px solid #383838;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 14px;
     `;
 
-    modale.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 14px;">
-            <h2 style="margin: 0; color: #ffcc00; font-size: 20px;">Abilità, Incantesimi e Progressione</h2>
-            <button type="button" id="btn-chiudi-modal-abilita" style="padding: 6px 14px; background: #c0392b; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Chiudi ✕</button>
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <select id="filtro-categoria-abilita" style="padding: 7px 10px; background: #222; color: #fff; border: 1px solid #555; border-radius: 5px;">
-                <option value="tutte">Tutte le categorie</option>
-                <option value="classe">Classe</option>
-                <option value="razza">Razza</option>
-            </select>
-
-            <select id="filtro-tipo-abilita" style="padding: 7px 10px; background: #222; color: #fff; border: 1px solid #555; border-radius: 5px;">
-                <option value="tutti">Tutte le Classi / Razze</option>
-            </select>
-
-            <input type="text" id="ricerca-abilita" placeholder="Cerca abilità, incantesimo o regola..." style="flex: 1; min-width: 200px; padding: 7px 10px; background: #222; color: #fff; border: 1px solid #555; border-radius: 5px;">
-        </div>
-
-        <div id="lista-abilita"></div>
+    const topBar = document.createElement("div");
+    topBar.style.cssText = `
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #2d2d2d;
     `;
 
-    document.body.appendChild(modale);
+    const titoloClasse = document.createElement("h4");
+    titoloClasse.textContent = classe;
+    titoloClasse.style.cssText = "margin: 0; color: #ff9900; font-size: 15px;";
 
-    document.getElementById("btn-chiudi-modal-abilita")?.addEventListener("click", () => {
-        modale.style.display = "none";
+    const tabsContainer = document.createElement("div");
+    tabsContainer.style.cssText = "display: flex; flex-wrap: wrap; gap: 6px;";
+
+    const contentBox = document.createElement("div");
+    contentBox.style.cssText = `
+        background: #1b1b1b;
+        border: 1px solid #2f2f2f;
+        border-radius: 6px;
+        padding: 10px;
+    `;
+
+    const renderZonaContenuto = (zonaId) => {
+        zonaAttivaPerClasse[classe] = zonaId;
+        contentBox.innerHTML = "";
+
+        Array.from(tabsContainer.children).forEach(btn => {
+            const isSelected = btn.dataset.zonaId === zonaId;
+            btn.style.background = isSelected ? "#ff9900" : "#262626";
+            btn.style.color = isSelected ? "#111" : "#ddd";
+            btn.style.borderColor = isSelected ? "#ff9900" : "#444";
+            btn.style.fontWeight = isSelected ? "bold" : "normal";
+        });
+
+        const sezioneSelezionata = sezioni.find(s => s.id === zonaId) || sezioni[0];
+        const infoHtml = document.createElement("div");
+        infoHtml.innerHTML = sezioneSelezionata.html;
+        contentBox.appendChild(infoHtml);
+
+        const abilitaFiltrateZona = abilitaClasse.filter(ab => {
+            const matchLiv = !filtroLivello || ab.livello === parseInt(filtroLivello, 10);
+            const matchTesto = !ricerca ||
+                ab.nome.toLowerCase().includes(ricerca) ||
+                ab.descrizione.toLowerCase().includes(ricerca);
+            if (!matchLiv || !matchTesto) return false;
+
+            const nomeLower = ab.nome.toLowerCase();
+            const descLower = ab.descrizione.toLowerCase();
+            const isIncantesimo =
+                nomeLower.includes("incantesim") ||
+                nomeLower.includes("palla di fuoco") ||
+                /\b[1-9]\s*°?\s*slot\b/.test(descLower) ||
+                descLower.includes("slot incantesimo");
+
+            if (zonaId === "trucchetti") return descLower.includes("trucchett");
+            if (zonaId === "incantesimi") return isIncantesimo;
+            if (zonaId === "vantaggi") return !isIncantesimo;
+            return true;
+        });
+
+        if (abilitaFiltrateZona.length > 0) {
+            const subTitle = document.createElement("div");
+            subTitle.textContent = "Privilegi e voci collegate in archivio:";
+            subTitle.style.cssText = "margin: 12px 0 8px 0; font-size: 12px; font-weight: bold; color: #ffcc00;";
+            contentBox.appendChild(subTitle);
+
+            const cardsGrid = document.createElement("div");
+            cardsGrid.className = "abilita-grid";
+            abilitaFiltrateZona.forEach(ab => cardsGrid.appendChild(creaCardAbilita(ab)));
+            contentBox.appendChild(cardsGrid);
+        }
+    };
+
+    sezioni.forEach(sez => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = sez.titolo;
+        btn.dataset.zonaId = sez.id;
+        btn.style.cssText = `
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        `;
+        btn.addEventListener("click", () => renderZonaContenuto(sez.id));
+        tabsContainer.appendChild(btn);
     });
 
-    document.getElementById("filtro-categoria-abilita")?.addEventListener("change", () => {
-        popolaFiltroAbilita();
-        renderAbilita();
-    });
+    topBar.appendChild(titoloClasse);
+    topBar.appendChild(tabsContainer);
+    wrapper.appendChild(topBar);
+    wrapper.appendChild(contentBox);
 
-    document.getElementById("filtro-tipo-abilita")?.addEventListener("change", () => {
-        renderAbilita();
-    });
-
-    document.getElementById("ricerca-abilita")?.addEventListener("input", () => {
-        renderAbilita();
-    });
-
-    return modale;
+    renderZonaContenuto(zonaAttivaPerClasse[classe]);
+    return wrapper;
 }
 
-export function apriSchermataAbilita() {
-    const modale = garantisciModaleAbilitaNelDOM();
-    popolaFiltroAbilita();
+export function initAbilitaScreen() {
+    const ricercaInput = document.getElementById("ricerca-abilita");
+    const filtroTipo = document.getElementById("filtro-tipo-abilita");
+    const filtroLivello = document.getElementById("filtro-livello-abilita");
+    const listaContainer = document.getElementById("lista-abilita-container");
+
+    if (!listaContainer) return;
+
+    function aggiornaOpzioniTipo() {
+        if (!filtroTipo) return;
+        const valorePrecedente = filtroTipo.value;
+
+        const classiExtra = databaseAbilita
+            .filter(a => a.categoria === "classe")
+            .map(a => a.tipo)
+            .filter(t => !ORDINE_CLASSI.includes(t));
+
+        const tutteLeClassi = [...ORDINE_CLASSI, ...new Set(classiExtra)];
+        const razze = [...new Set(databaseAbilita.filter(a => a.categoria === "razza").map(a => a.tipo))];
+
+        filtroTipo.innerHTML = "";
+
+        const optTutte = document.createElement("option");
+        optTutte.value = "tutte";
+        optTutte.textContent = "Tutte le Classi e Razze";
+        filtroTipo.appendChild(optTutte);
+
+        const grpClassi = document.createElement("optgroup");
+        grpClassi.label = "Classi (15)";
+        tutteLeClassi.forEach(classe => {
+            const opt = document.createElement("option");
+            opt.value = `classe:${classe}`;
+            opt.textContent = `Classe: ${classe}`;
+            grpClassi.appendChild(opt);
+        });
+        filtroTipo.appendChild(grpClassi);
+
+        const grpRazze = document.createElement("optgroup");
+        grpRazze.label = "Razze";
+        razze.forEach(razza => {
+            const opt = document.createElement("option");
+            opt.value = `razza:${razza}`;
+            opt.textContent = `Razza: ${razza}`;
+            grpRazze.appendChild(opt);
+        });
+        filtroTipo.appendChild(grpRazze);
+
+        if ([...filtroTipo.options].some(o => o.value === valorePrecedente)) {
+            filtroTipo.value = valorePrecedente;
+        } else {
+            filtroTipo.value = "tutte";
+        }
+    }
+
+    function renderAbilita() {
+        const ricerca = ricercaInput ? ricercaInput.value.trim().toLowerCase() : "";
+        const tipoSelezionato = filtroTipo ? filtroTipo.value : "tutte";
+        const livello = filtroLivello ? filtroLivello.value : "";
+
+        listaContainer.innerHTML = "";
+
+        const classiExtra = databaseAbilita
+            .filter(a => a.categoria === "classe")
+            .map(a => a.tipo)
+            .filter(t => !ORDINE_CLASSI.includes(t));
+        const tutteLeClassi = [...ORDINE_CLASSI, ...new Set(classiExtra)];
+
+        let classiDaMostrare = [];
+        let mostraRazze = false;
+        let razzaSpecifica = null;
+
+        if (tipoSelezionato === "tutte") {
+            classiDaMostrare = tutteLeClassi;
+            mostraRazze = true;
+        } else if (tipoSelezionato.startsWith("classe:")) {
+            classiDaMostrare = [tipoSelezionato.replace("classe:", "")];
+            mostraRazze = false;
+        } else if (tipoSelezionato.startsWith("razza:")) {
+            classiDaMostrare = [];
+            mostraRazze = true;
+            razzaSpecifica = tipoSelezionato.replace("razza:", "");
+        }
+
+        let elementiRenderizzati = 0;
+
+        if (classiDaMostrare.length > 0) {
+            const titoloSezioneClassi = document.createElement("h3");
+            titoloSezioneClassi.className = "abilita-categoria-titolo";
+            titoloSezioneClassi.textContent = "Classi (Zone: Regole Generali, Trucchetti, Incantesimi, Vantaggi, Progressione)";
+            listaContainer.appendChild(titoloSezioneClassi);
+
+            classiDaMostrare.forEach(classe => {
+                const abilitaClasse = databaseAbilita.filter(
+                    a => a.categoria === "classe" && a.tipo === classe
+                );
+                const bloccoClasse = creaBloccoZonaClasse(classe, abilitaClasse, livello, ricerca);
+                listaContainer.appendChild(bloccoClasse);
+                elementiRenderizzati++;
+            });
+        }
+
+        if (mostraRazze) {
+            const razzeFiltrate = databaseAbilita.filter(a => {
+                if (a.categoria !== "razza") return false;
+                if (razzaSpecifica && a.tipo !== razzaSpecifica) return false;
+                if (livello && a.livello !== parseInt(livello, 10)) return false;
+                if (ricerca && !a.nome.toLowerCase().includes(ricerca) && !a.descrizione.toLowerCase().includes(ricerca)) {
+                    return false;
+                }
+                return true;
+            });
+
+            if (razzeFiltrate.length > 0) {
+                const titoloSezioneRazze = document.createElement("h3");
+                titoloSezioneRazze.className = "abilita-categoria-titolo";
+                titoloSezioneRazze.textContent = "Abilità Razziali";
+                listaContainer.appendChild(titoloSezioneRazze);
+
+                const gridRazze = document.createElement("div");
+                gridRazze.className = "abilita-grid";
+                razzeFiltrate.forEach(ab => gridRazze.appendChild(creaCardAbilita(ab)));
+                listaContainer.appendChild(gridRazze);
+                elementiRenderizzati += razzeFiltrate.length;
+            }
+        }
+
+        if (elementiRenderizzati === 0) {
+            listaContainer.innerHTML = '<p class="nessun-risultato">Nessuna abilità trovata con i filtri selezionati.</p>';
+        }
+    }
+
+    aggiornaOpzioniTipo();
+
+    if (ricercaInput) ricercaInput.addEventListener("input", renderAbilita);
+    if (filtroTipo) filtroTipo.addEventListener("change", renderAbilita);
+    if (filtroLivello) filtroLivello.addEventListener("change", renderAbilita);
+
     renderAbilita();
-    modale.style.display = "block";
 }
+export function apriSchermataAbilita(isMaster = false) {
+    const modale =
+        document.getElementById("modal-abilita") ||
+        document.getElementById("abilita-screen") ||
+        document.getElementById("screen-abilita");
 
-window.selezionaSezioneClasse = selezionaSezioneClasse;
-window.renderAbilita = renderAbilita;
-window.popolaFiltroAbilita = popolaFiltroAbilita;
-window.apriSchermataAbilita = apriSchermataAbilita;
+    if (modale) {
+        modale.style.display = "block";
+        modale.dataset.isMaster = String(Boolean(isMaster));
+    }
+
+    initAbilitaScreen();
+}
