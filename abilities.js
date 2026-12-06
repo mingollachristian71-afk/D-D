@@ -2403,31 +2403,66 @@ export function initAbilitaScreen() {
     renderAbilita();
 }
 export function apriSchermataAbilita(isMaster = false) {
-    const pannelloAbilita =
-        document.getElementById("abilita-screen") ||
-        document.getElementById("screen-abilita") ||
-        document.getElementById("pannello-abilita") ||
-        document.getElementById("sezione-abilita") ||
-        document.querySelector("[data-schermata='abilita']");
-
     document.querySelectorAll(".screen").forEach((el) => {
         el.style.display = "none";
     });
 
-    if (pannelloAbilita) {
-        const screenPadre = pannelloAbilita.closest(".screen");
-        if (screenPadre) {
-            screenPadre.style.display = "block";
-        }
-        pannelloAbilita.style.display = "block";
-        pannelloAbilita.dataset.isMaster = String(Boolean(isMaster));
-    } else {
-        const giocoScreen = document.getElementById("gioco-screen");
-        if (giocoScreen) {
-            giocoScreen.style.display = "block";
-            giocoScreen.dataset.isMaster = String(Boolean(isMaster));
+    let schermataAbilita =
+        document.getElementById("abilita-screen") ||
+        document.getElementById("screen-abilita");
+
+    if (!schermataAbilita) {
+        schermataAbilita = document.createElement("div");
+        schermataAbilita.id = "abilita-screen";
+        schermataAbilita.className = "screen";
+        schermataAbilita.innerHTML = `
+            <div class="abilita-header">
+                <h2>Abilità</h2>
+                <button type="button" id="btn-chiudi-abilita">Torna al gioco</button>
+            </div>
+            <div class="abilita-filtri">
+                <input type="text" id="ricerca-abilita" placeholder="Cerca abilità o incantesimo..." />
+                <select id="filtro-tipo-abilita"></select>
+                <select id="filtro-livello-abilita">
+                    <option value="">Tutti i livelli</option>
+                    <option value="1">Livello 1</option>
+                    <option value="2">Livello 2</option>
+                    <option value="3">Livello 3</option>
+                    <option value="4">Livello 4</option>
+                    <option value="5">Livello 5</option>
+                    <option value="6">Livello 6</option>
+                    <option value="7">Livello 7</option>
+                    <option value="8">Livello 8</option>
+                    <option value="9">Livello 9</option>
+                    <option value="10">Livello 10</option>
+                    <option value="11">Livello 11</option>
+                    <option value="12">Livello 12</option>
+                    <option value="13">Livello 13</option>
+                    <option value="14">Livello 14</option>
+                    <option value="15">Livello 15</option>
+                    <option value="16">Livello 16</option>
+                    <option value="17">Livello 17</option>
+                    <option value="18">Livello 18</option>
+                    <option value="19">Livello 19</option>
+                    <option value="20">Livello 20</option>
+                </select>
+            </div>
+            <div id="lista-abilita-container"></div>
+        `;
+        document.body.appendChild(schermataAbilita);
+
+        const btnChiudi = schermataAbilita.querySelector("#btn-chiudi-abilita");
+        if (btnChiudi) {
+            btnChiudi.onclick = () => {
+                schermataAbilita.style.display = "none";
+                const giocoScreen = document.getElementById("gioco-screen");
+                if (giocoScreen) giocoScreen.style.display = "block";
+            };
         }
     }
+
+    schermataAbilita.style.display = "block";
+    schermataAbilita.dataset.isMaster = String(Boolean(isMaster));
 
     initAbilitaScreen();
 }
