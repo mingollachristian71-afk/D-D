@@ -20,7 +20,7 @@ const ORDINE_CLASSI = [
 
 const databaseAbilita = [
     // --- ARTEFICE ---
-    { nome: "Magia degli Strumenti", tipo: "Artefice", categoria: "classe", livello: 1, descrizione: "1 Azione e strumenti da artigiano o da ladro in cui sei competente (0 slot, 0 costi): incanta 1 oggetto non magico Minuscolo (max creature attive simultaneamente = Mod. INT, min. 1; durata 8 ore) per emettere luce (luce fioca nel raggio di 1,5 m), riprodurre un messaggio/suono registrato fino a 6 secondi udibile fino a 3 m, emanare un odore/suono a 3 m o mostrare un'immagine/testo/disegno statico." },
+    { nome: "Magia degli Strumenti", tipo: "Artefice", categoria: "classe", livello: 1, descrizione: "1 Azione e strumenti competenti (0 slot, 0 costi): incanta 1 oggetto non magico Minuscolo (max Mod. INT, min. 1; durata 8 ore) per luce (1,5 m), suono/messaggio (6 s, udibile fino a 3 m), odore/suono a 3 m o immagine/testo statico." },
     { nome: "Incantesimi da Artefice", tipo: "Artefice", categoria: "classe", livello: 1, descrizione: "Caratteristica da incantatore: Intelligenza (CD TS = 8 + Bonus di Competenza + Mod. INT; tiro per colpire con incantesimi = Bonus di Competenza + Mod. INT). Conosci 2 trucchetti (3 al Lv.10), prepari un numero di incantesimi giornalieri pari a Mod. INT + metà livello Artefice (arrotondato per difetto, min. 1) e puoi lanciare come Rituale (+10 min, 0 slot) gli incantesimi preparati con tag Rituale. Puoi usare uno specifico set di strumenti da artigiano o da ladro come focus arcano." },
     { nome: "Infusioni Oggetti", tipo: "Artefice", categoria: "classe", livello: 2, descrizione: "Al termine di un Riposo Lungo, con strumenti in cui sei competente, infondi energia magica in oggetti non magici (0 slot). Infusioni conosciute / oggetti infusi attivi max: 4 / 2 al Lv.2 (bonus +1), 6 / 3 al Lv.6, 8 / 4 al Lv.10 (bonus +2), 10 / 5 al Lv.14, 12 / 6 al Lv.18. Ogni oggetto può avere una sola infusione e non puoi infondere lo stesso schema più di una volta nello stesso Riposo Lungo." },
     { nome: "Specializzazione da Artefice", tipo: "Artefice", categoria: "classe", livello: 3, descrizione: "Scegli una specializzazione al Lv.3 (Alchimista, Artigliere, Mastro di Ferri o Armaiolo) ottenendo privilegi ai livelli 3, 5, 9 e 15." },
@@ -59,6 +59,13 @@ const databaseAbilita = [
     { nome: "Controastuzia", tipo: "Bardo", categoria: "classe", livello: 6, descrizione: "Con 1 Azione (0 slot) avvii una prestazione fino alla fine del tuo prossimo turno (termina se sei Incapacitato o Muto): tu e gli alleati entro 9 m che possono sentirti avete Vantaggio ai tiri salvezza contro le condizioni Spaventato e Affascinato." },
     { nome: "Segreti Magici", tipo: "Bardo", categoria: "classe", livello: 10, descrizione: "Impari 2 incantesimi da qualsiasi lista di classe al Lv.10, altri 2 al Lv.14 e altri 2 al Lv.17 (lancabili usando i tuoi slot incantesimo e Carisma come caratteristica da incantatore)." },
     { nome: "Ispirazione Inesauribile", tipo: "Bardo", categoria: "classe", livello: 20, descrizione: "Quando tiri per l'Iniziativa e non hai più usi di Ispirazione Bardica rimasti, recuperi immediatamente 1 uso." },
+
+    // --- CHIERICO ---
+    { nome: "Incantesimi da Chierico & Dominio Divino", tipo: "Chierico", categoria: "classe", livello: 1, descrizione: "Caratteristica da incantatore: Saggezza (CD TS = 8 + Bonus di Competenza + Mod. SAG; tiro per colpire con incantesimi = Bonus di Competenza + Mod. SAG). Conosci 3 trucchetti (4 al Lv.4, 5 al Lv.10; scalano a 1d Lv.1, 2d Lv.5, 3d Lv.11, 4d Lv.17), prepari incantesimi giornalieri e puoi lanciare come Rituale (+10 min, 0 slot) incantesimi preparati con tag Rituale. Scegli un Dominio Divino (sottoclasse) al Lv.1 con Incantesimi di Dominio sempre preparati e privilegi ai livelli 1, 2, 6, 8 e 17. Puoi usare un Simbolo Sacro come focus per le componenti M prive di costo." },
+    { nome: "Incanalare Divinità & Scacciare Non Morti", tipo: "Chierico", categoria: "classe", livello: 2, descrizione: "Risorsa condivisa (0 slot incantesimo; ricarica a Riposo Breve o Riposo Lungo): 1 uso al Lv.2, 2 usi al Lv.6, 3 usi al Lv.18. Include Scacciare Non Morti (1 Azione, Simbolo Sacro, non morti entro 9 m che vedono/sentono fanno TS Saggezza o restano Scacciati per 1 min, finché non subiscono danni), l'opzione del Dominio e Recuperare Potere Divino (opzione Tasha: Azione Bonus, 1 uso, recupera 1 slot speso di livello ≤ metà Bonus di Competenza arrotondato per eccesso, max 5° liv.)." },
+    { nome: "Distruggere Non Morti", tipo: "Chierico", categoria: "classe", livello: 5, descrizione: "Quando un Non Morto fallisce il TS su Saggezza contro Scacciare Non Morti ed ha Grado di Sfida (GS) pari o inferiore alla soglia del livello, viene distrutto all'istante (0 slot/azioni extra): GS ≤ 1/2 al Lv.5, GS ≤ 1 al Lv.8, GS ≤ 2 al Lv.11, GS ≤ 3 al Lv.14, GS ≤ 4 al Lv.17." },
+    { nome: "Colpo Divino / Incantesimi Potenti", tipo: "Chierico", categoria: "classe", livello: 8, descrizione: "Al Lv.8 ottieni dal Dominio: Colpo Divino (+1d8 danni extra del tipo del Dominio 1 volta/turno con attacco con arma; sale a +2d8 al Lv.14) oppure Incantesimi Potenti (+Mod. SAG ai danni dei trucchetti da Chierico, 1 volta per bersaglio per lancio/turno)." },
+    { nome: "Intervento Divino", tipo: "Chierico", categoria: "classe", livello: 10, descrizione: "Con 1 Azione (0 slot) implori la tua divinità e tiri 1d100: se il risultato è ≤ al tuo livello da Chierico, la divinità interviene con l'effetto concordato col DM (se riesce, non puoi riutilizzarlo per 7 giorni; se fallisce, riprovi dopo un Riposo Lungo). Al Lv.20 ha successo automatico senza tirare 1d100 (resta il limite di 1 successo ogni 7 giorni)." },
 
     // --- ALTRE CLASSI E RAZZE ---
     { nome: "Imposizione delle Mani", tipo: "Paladino", categoria: "classe", livello: 1, descrizione: "Riserva di potere curativo che guarisce ferite o rimuove malattie." },
@@ -219,7 +226,7 @@ const progressioneBardoCompleta = [
         { titolo: "Ispirazione Fontana", testo: "Recuperi tutti gli usi spesi di Ispirazione Bardica al termine sia di un Riposo Breve sia di un Riposo Lungo." }
     ]},
     { livello: 6, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3° liv.", privilegi: [
-        { titolo: "Controastuzia", testo: "1 Azione (0 slot) fino a fine prossimo turno (termina se Incapacitato/Muto): tu e alleati entro 9 m che possono sentirti avete Vantaggio ai TS contro Spaventato e Affascinato." },
+        { titolo: "Controastuzia", testo: "1 Azione (0 slot) fino a fine prossimo turno (termina se Incapacitato/Muto): tu e alleati entro 9 m che possono sentirti avete Vantaggio ai tiri salvezza contro Spaventato e Affascinato." },
         { titolo: "Privilegio di Collegio Bardico (6° Livello)", testo: "Ottieni il privilegio di 6° livello del Collegio scelto." }
     ]},
     { livello: 7, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 1 di 4° liv.", privilegi: [
@@ -265,13 +272,131 @@ const progressioneBardoCompleta = [
         { titolo: "Slot di 5° Livello Aumentati", testo: "Gli slot incantesimo di 5° livello salgono da 2 a 3 (nessun nuovo privilegio di classe base al Lv.18)." }
     ]},
     { livello: 19, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 3 di 5°, 2 di 6°, 1 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
-        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." },
-        { titolo: "Slot di 6° Livello Aumentati", testo: "Gli slot incantesimo di 6° livello salgono da 1 a 2." }
+        { titolo: "Incremento Caratteristica / Talento & Slot di 6° Livello Aumentati", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento; gli slot di 6° livello salgono da 1 a 2." }
     ]},
     { livello: 20, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 3 di 5°, 2 di 6°, 2 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
         { titolo: "Ispirazione Inesauribile", testo: "Quando tiri per l'Iniziativa e non hai usi di Ispirazione Bardica rimasti, recuperi 1 uso subito (0 slot/riposi). Gli slot di 7° livello salgono da 1 a 2." }
     ]}
 ];
+
+const progressioneChiericoCompleta = [
+    { livello: 1, slot: "Slot incantesimi: 2 di 1° liv.", privilegi: [
+        { titolo: "Incantesimi da Chierico (3 Trucchetti)", testo: "Caratteristica: Saggezza (CD TS = 8 + Comp. + Mod. SAG; attacco = Comp. + Mod. SAG). Conosci 3 trucchetti (scalano a 1d Lv.1, 2d Lv.5, 3d Lv.11, 4d Lv.17), prepari incantesimi giornalieri e puoi lanciare come Rituale (+10 min, 0 slot) incantesimi preparati con tag Rituale. Simbolo Sacro usabile come focus per M senza costo." },
+        { titolo: "Dominio Divino (Sottoclasse — 1° Livello)", testo: "Scegli il Dominio e ottieni gli Incantesimi di Dominio di 1° livello (sempre preparati) e i privilegi di 1° livello." }
+    ]},
+    { livello: 2, slot: "Slot incantesimi: 3 di 1° liv.", privilegi: [
+        { titolo: "Incanalare Divinità (1 uso / Riposo Breve o Lungo)", testo: "Risorsa condivisa (0 slot incantesimo) per Scacciare Non Morti (1 Azione, Simbolo Sacro, non morti entro 9 m che vedono/sentono fanno TS Saggezza o restano Scacciati per 1 min, finché non subiscono danni), opzione del Dominio e Recuperare Potere Divino (opzione Tasha: Azione Bonus, 1 uso, recupera 1 slot speso di livello ≤ metà Bonus di Competenza arrotondato per eccesso, max 5° liv.)." }
+    ]},
+    { livello: 3, slot: "Slot incantesimi: 4 di 1°, 2 di 2° liv.", privilegi: [
+        { titolo: "Incantesimi di Dominio (2° Livello)", testo: "Ottieni sempre preparati gli incantesimi di Dominio di 2° livello della tua sottoclasse." }
+    ]},
+    { livello: 4, slot: "Slot incantesimi: 4 di 1°, 3 di 2° liv.", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento & Trucchetti (4)", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento; conosci 4 trucchetti." }
+    ]},
+    { livello: 5, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 2 di 3° liv.", privilegi: [
+        { titolo: "Distruggere Non Morti (GS 1/2) & Incantesimi di Dominio (3° Livello)", testo: "Non Morti con GS ≤ 1/2 che falliscono il TS contro Scacciare Non Morti vengono distrutti all'istante (0 slot/azioni extra). Ottieni sempre preparati gli incantesimi di Dominio di 3° livello." }
+    ]},
+    { livello: 6, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3° liv.", privilegi: [
+        { titolo: "Incanalare Divinità (2 usi) & Privilegio di Dominio (6° Livello)", testo: "Recuperi fino a 2 usi di Incanalare Divinità a Riposo Breve o Lungo e sblocchi la capacità di 6° livello del tuo Dominio." }
+    ]},
+    { livello: 7, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 1 di 4° liv.", privilegi: [
+        { titolo: "Incantesimi di Dominio (4° Livello)", testo: "Ottieni sempre preparati gli incantesimi di Dominio di 4° livello della tua sottoclasse." }
+    ]},
+    { livello: 8, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 2 di 4° liv.", privilegi: [
+        { titolo: "ASI/Talento, Distruggere Non Morti (GS 1) & Colpo Divino / Incantesimi Potenti", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento; Non Morti con GS ≤ 1 distrutti al fallimento di Scacciare Non Morti; ottieni Colpo Divino (+1d8 danni extra 1 volta/turno con arma; +2d8 al Lv.14) o Incantesimi Potenti (+Mod. SAG ai danni dei trucchetti da Chierico, 1 volta per bersaglio per lancio/turno) in base al Dominio." }
+    ]},
+    { livello: 9, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 1 di 5° liv.", privilegi: [
+        { titolo: "Incantesimi di Dominio (5° Livello)", testo: "Ottieni sempre preparati gli incantesimi di Dominio di 5° livello della tua sottoclasse." }
+    ]},
+    { livello: 10, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5° liv.", privilegi: [
+        { titolo: "Intervento Divino & Trucchetti (5)", testo: "1 Azione (0 slot): tira 1d100; se ≤ al tuo livello da Chierico, la divinità interviene con effetto concordato col DM (se riesce, 7 giorni di attesa; se fallisce, riprovi dopo Riposo Lungo). Conosci 5 trucchetti." }
+    ]},
+    { livello: 11, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6° liv.", privilegi: [
+        { titolo: "Distruggere Non Morti (GS 2)", testo: "Non Morti con GS ≤ 2 che falliscono il TS contro Scacciare Non Morti vengono distrutti all'istante." }
+    ]},
+    { livello: 12, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6° liv.", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." }
+    ]},
+    { livello: 13, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7° liv.", privilegi: [
+        { titolo: "Nuovo Slot Incantesimo (7° Livello)", testo: "Ottieni 1 slot incantesimo di 7° livello (nessun nuovo privilegio di classe base oltre allo sblocco degli slot di 7° livello)." }
+    ]},
+    { livello: 14, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7° liv.", privilegi: [
+        { titolo: "Distruggere Non Morti (GS 3) & Colpo Divino Migliorato", testo: "Non Morti con GS ≤ 3 distrutti al fallimento di Scacciare Non Morti; se il Dominio dà Colpo Divino, i danni extra salgono da 1d8 a 2d8 (1 volta/turno, 0 slot extra)." }
+    ]},
+    { livello: 15, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7°, 1 di 8° liv.", privilegi: [
+        { titolo: "Nuovo Slot Incantesimo (8° Livello)", testo: "Ottieni 1 slot incantesimo di 8° livello (nessun nuovo privilegio di classe base oltre allo sblocco degli slot di 8° livello)." }
+    ]},
+    { livello: 16, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7°, 1 di 8° liv.", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento." }
+    ]},
+    { livello: 17, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 2 di 5°, 1 di 6°, 1 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
+        { titolo: "Distruggere Non Morti (GS 4) & Privilegio di Dominio (17° Livello)", testo: "Non Morti con GS ≤ 4 distrutti al fallimento di Scacciare Non Morti; sblocchi la capacità finale di 17° livello del tuo Dominio." }
+    ]},
+    { livello: 18, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 3 di 5°, 1 di 6°, 1 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
+        { titolo: "Incanalare Divinità (3 usi) & Slot di 5° Livello Aumentati", testo: "Recuperi fino a 3 usi di Incanalare Divinità a Riposo Breve o Lungo; gli slot di 5° livello salgono da 2 a 3." }
+    ]},
+    { livello: 19, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 3 di 5°, 2 di 6°, 1 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
+        { titolo: "Incremento Caratteristica / Talento & Slot di 6° Livello Aumentati", testo: "+2 a una caratteristica, +1 a due caratteristiche diverse (max 20) oppure 1 Talento; gli slot di 6° livello salgono da 1 a 2." }
+    ]},
+    { livello: 20, slot: "Slot incantesimi: 4 di 1°, 3 di 2°, 3 di 3°, 3 di 4°, 3 di 5°, 2 di 6°, 2 di 7°, 1 di 8°, 1 di 9° liv.", privilegi: [
+        { titolo: "Intervento Divino Garantito & Slot di 7° Livello Aumentati", testo: "Intervento Divino riesce automaticamente senza tirare 1d100 (resta il limite di 1 successo ogni 7 giorni); gli slot di 7° livello salgono da 1 a 2." }
+    ]}
+];
+
+const zonaRegoleGeneraliArteficeHtml = `
+    <div style="background: #181818; border: 1px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
+        <div style="margin-bottom: 6px;"><b style="color: #ffcc00; font-size: 13px;">Regole Generali di Lancio, CD, Focus e Infusioni</b></div>
+        <ul style="margin: 0; padding-left: 18px;">
+            <li><b>Caratteristica da Incantatore:</b> Intelligenza.</li>
+            <li><b>Preparazione Incantesimi:</b> Prepari un numero di incantesimi da Artefice pari a <b>Mod. Intelligenza + metà del livello da Artefice (arrotondato per difetto, minimo 1)</b>, oltre agli incantesimi sempre preparati della sottoclasse (che non contano in questo limite). Puoi cambiare la lista preparata al termine di un Riposo Lungo.</li>
+            <li><b>CD Tiro Salvezza:</b> <b>8 + Bonus di Competenza + Modificatore di Intelligenza</b> (più eventuali bonus da focus o oggetti magici).</li>
+            <li><b>Bonus di Attacco con Incantesimo:</b> <b>Bonus di Competenza + Modificatore di Intelligenza</b> (più eventuali bonus da infusioni/focus).</li>
+            <li><b>Focus Arcano:</b> Strumenti da artigiano in cui sei competente o un focus arcano dedicato. Sostituisce le componenti materiali senza costo né consumo e, con alcuni privilegi di sottoclasse (come <i>Focus d'Attacco Arcano</i> dell'Artigliere), aggiunge bonus ai danni degli incantesimi da Artefice lanciati tramite esso.</li>
+            <li><b>Concentrazione e Rituali:</b> Gli incantesimi che richiedono Concentrazione seguono la regola standard (un solo incantesimo a concentrazione attivo alla volta; TS su Costituzione se subisci danni). Gli incantesimi con tag <b>Rituale</b> possono essere lanciati in forma rituale impiegando <b>10 minuti extra</b> senza consumare uno slot incantesimo.</li>
+        </ul>
+    </div>
+`;
+
+const zonaRegoleGeneraliBarbaroHtml = `
+    <div style="background: #181818; border: 1px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
+        <div style="margin-bottom: 6px;"><b style="color: #ff7675; font-size: 13px;">Regole Generali di Combattimento, Ira, CD e Risorse</b></div>
+        <ul style="margin: 0; padding-left: 18px;">
+            <li><b>Caratteristica Principale e Magia:</b> Forza e Costituzione guidano attacchi, CA senza armatura e PF. Il Barbaro base non ha slot incantesimo; mentre è in <b>Ira</b> non può lanciare incantesimi né mantenere la Concentrazione.</li>
+            <li><b>CD e Tiri Salvezza di Classe:</b> Le capacità base e di Cammino che richiedono un TS usano in genere <b>8 + Bonus di Competenza + Mod. Costituzione</b> (o <b>Mod. Forza</b> / <b>Mod. Saggezza</b> dove espressamente indicato dal privilegio o dal Cammino).</li>
+            <li><b>Bonus di Attacco e Danni in Mischia:</b> Con armi da mischia basate su Forza aggiungi <b>Bonus di Competenza + Mod. Forza</b> al tiro per colpire e <b>Mod. Forza + bonus d'Ira</b> (+2 al Lv.1, +3 al Lv.9, +4 al Lv.16) ai danni.</li>
+            <li><b>Difesa Senza Armatura e Scudi:</b> Senza armatura la CA base è <b>10 + Mod. Destrezza + Mod. Costituzione</b>; l'uso di uno scudo (+2 CA) resta compatibile con questo calcolo e con l'Ira.</li>
+            <li><b>Recupero Risorse e Riposi:</b> Gli usi di <b>Ira</b> si recuperano al termine di un <b>Riposo Lungo</b> (infiniti al Lv.20).</li>
+        </ul>
+    </div>
+`;
+
+const zonaRegoleGeneraliBardoHtml = `
+    <div style="background: #181818; border: 1px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
+        <div style="margin-bottom: 6px;"><b style="color: #d68fff; font-size: 13px;">Regole Generali di Lancio, CD, Focus e Ispirazione</b></div>
+        <ul style="margin: 0; padding-left: 18px;">
+            <li><b>Caratteristica da Incantatore:</b> Carisma.</li>
+            <li><b>Incantesimi Conosciuti e Sostituzioni:</b> Il Bardo non prepara incantesimi giornalieri ma sceglie quelli conosciuti dalla tabella di classe (e tramite <i>Segreti Magici</i> ai livelli 10, 14 e 17); salendo di livello da Bardo può sostituire 1 incantesimo conosciuto con un altro della lista da Bardo di livello lancabile.</li>
+            <li><b>CD Tiro Salvezza:</b> <b>8 + Bonus di Competenza + Modificatore di Carisma</b> (più eventuali bonus da focus o oggetti magici).</li>
+            <li><b>Bonus di Attacco con Incantesimo:</b> <b>Bonus di Competenza + Modificatore di Carisma</b> (più eventuali bonus da focus o oggetti magici).</li>
+            <li><b>Focus Arcano:</b> Uno strumento musicale (o un focus arcano dedicato) sostituisce le componenti materiali prive di costo in oro né consumate dall'incantesimo.</li>
+            <li><b>Ispirazione Bardica, Concentrazione e Rituali:</b> Usi di Ispirazione Bardica = <b>Mod. Carisma (min. 1)</b> per Riposo Lungo (anche Riposo Breve dal Lv.5). Max 1 incantesimo a <b>Concentrazione</b> attivo alla volta (TS su Costituzione se subisci danni). Gli incantesimi conosciuti con tag <b>Rituale</b> possono essere lanciati in forma rituale impiegando <b>10 minuti extra</b> senza consumare uno slot incantesimo.</li>
+        </ul>
+    </div>
+`;
+
+const zonaRegoleGeneraliChiericoHtml = `
+    <div style="background: #181818; border: 1px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
+        <div style="margin-bottom: 6px;"><b style="color: #66ccff; font-size: 13px;">Regole Generali di Lancio, CD, Focus e Divinità</b></div>
+        <ul style="margin: 0; padding-left: 18px;">
+            <li><b>Caratteristica da Incantatore:</b> Saggezza.</li>
+            <li><b>Preparazione Incantesimi:</b> Prepari un numero di incantesimi da Chierico pari a <b>Mod. Saggezza + livello da Chierico (minimo 1)</b>, oltre agli <b>Incantesimi di Dominio</b> della sottoclasse che sono sempre preparati e non contano in questo limite. Puoi cambiare la lista preparata al termine di un Riposo Lungo.</li>
+            <li><b>CD Tiro Salvezza:</b> <b>8 + Bonus di Competenza + Modificatore di Saggezza</b> (più eventuali bonus da focus o oggetti magici).</li>
+            <li><b>Bonus di Attacco con Incantesimo:</b> <b>Bonus di Competenza + Modificatore di Saggezza</b> (più eventuali bonus da focus o oggetti magici).</li>
+            <li><b>Focus Arcano:</b> Un <b>Simbolo Sacro</b> (amuleto, reliquiario o emblema consacrato) sostituisce le componenti materiali prive di costo in oro né consumate dall'incantesimo.</li>
+            <li><b>Incanalare Divinità, Concentrazione e Rituali:</b> <i>Incanalare Divinità</i> ricarica tutti gli usi spesi a Riposo Breve o Riposo Lungo (0 slot incantesimo). Max 1 incantesimo a <b>Concentrazione</b> attivo alla volta (TS su Costituzione se subisci danni). Gli incantesimi preparati con tag <b>Rituale</b> possono essere lanciati in forma rituale impiegando <b>10 minuti extra</b> senza consumare uno slot incantesimo.</li>
+        </ul>
+    </div>
+`;
 
 const guidaComponentiRitualiSlotHtml = (caratteristicaNome, focusDescrizione) => `
     <div style="background: #181818; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; color: #ddd;">
@@ -283,7 +408,7 @@ const guidaComponentiRitualiSlotHtml = (caratteristicaNome, focusDescrizione) =>
         </ul>
         <div style="margin-bottom: 4px;"><b style="color: #7bed9f;">Come si lancia un Rituale:</b></div>
         <p style="margin: 0 0 6px 0;">
-            Solo gli incantesimi con tag <b>Rituale</b> (che conosci per il Bardo o hai preparato per l'Artefice) possono essere lanciati come Rituale: aggiungi <b>+10 minuti</b> al tempo di lancio normale, <b>non consumi alcuno slot incantesimo (0 slot)</b> e usi comunque <b>${caratteristicaNome}</b> come caratteristica da incantatore e tutte le componenti richieste.
+            Solo gli incantesimi con tag <b>Rituale</b> (che conosci o hai preparato) possono essere lanciati come Rituale: aggiungi <b>+10 minuti</b> al tempo di lancio normale, <b>non consumi alcuno slot incantesimo (0 slot)</b> e usi comunque <b>${caratteristicaNome}</b> come caratteristica da incantatore e tutte le componenti richieste.
         </p>
         <div><b style="color: #66ccff;">Come funzionano gli Slot Incantesimo & la Concentrazione:</b></div>
         <p style="margin: 0;">
@@ -537,11 +662,159 @@ const zonaIncantesimiArteficeHtml = `
         <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
             <b style="color: #66ccff; font-size: 13px;">5° Livello (Consuma 1 slot di 5° livello o superiore)</b>
             <ul style="margin: 6px 0 0 18px; padding: 0;">
-                <li><b>Animare Oggetti:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>150 m</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: anima fino a 10 oggetti non magici non indossati né trasportati entro gittata. <i>Slot superiori:</i> +2 oggetti per ogni slot sopra il 5°.</li>
+                <li><b>Animare Oggetti:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>150 m</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: anima fino a 10 oggetti non magici non indossati né trasportati entro gittata. <i>Slot superiori:</i> +2 oggetti per slot sopra il 5°.</li>
                 <li><b>Ristorazione Maggiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (polvere di diamanti da 100+ mo, consumata) | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: rimuove Affascinato/Spaventato, 1 livello di Affaticamento, maledizioni, riduzioni di caratteristica o riduzioni di PF massimi.</li>
                 <li><b>Creazione:</b> Tempo: <b>1 minuto</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (un pezzetto di materiale del tipo dell'oggetto da creare) | Gittata: <b>9 m</b> | Durata: <b>Speciale (da 1 minuto a 24 ore in base al materiale)</b> | Effetto: crea un oggetto non magico di materia vegetale, pietra, cristallo o metallo prezioso (es. ferro, argento, oro, platino, mithral, adamantio). <i>Slot superiori:</i> aumenta la taglia massima dell'oggetto creato.</li>
                 <li><b>Cerchio di Teletrasporto:</b> Tempo: <b>1 minuto</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, M</b> (gesso e inchiostro rari infusi con polvere di diamanti del valore di almeno 50 mo, consumata) | Gittata: <b>3 m</b> | Durata: <b>1 round</b> | Effetto: apre un portale di 3 m verso un cerchio di teletrasporto permanente noto su questo piano; chiunque entri nel portale viene teletrasportato all'istante.</li>
             </ul>
+        </div>
+    </div>
+`;
+
+const zonaTrucchettiChiericoHtml = `
+    ${guidaComponentiRitualiSlotHtml(
+        "Saggezza",
+        "Per il Chierico, puoi usare un Simbolo Sacro come focus per le componenti <b>M</b> prive di costo in oro."
+    )}
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
+        <b>Regola dei Trucchetti:</b> si lanciano con <b>1 Azione</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17. Dal Lv.8, se il Dominio concede <i>Incantesimi Potenti</i>, aggiungi +Mod. SAG ai danni dei trucchetti da Chierico (1 volta per bersaglio per lancio/turno).
+    </p>
+    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;">
+        <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: <b>1d8 danni radianti</b>; il bersaglio effettua un TS Destrezza (nega tutto il danno) e ignora i benefici di copertura (mezza o tre quarti).</li>
+        <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: nessun danno; 1 volta prima della fine della durata, il bersaglio può tirare <b>1d4</b> e aggiungerlo a una prova di caratteristica a sua scelta (dopo il d20, prima dell'esito).</li>
+        <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, M</b> (una lucciola o muschio fosforescente) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: nessun danno; l'oggetto toccato (max 3 m in ogni dimensione, non indossato/trasportato da creatura ostile a meno che non fallisca un TS Destrezza) emana luce brillante per 6 m e luce fioca per altri 6 m.</li>
+        <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (un piccolo mantello in miniatura) | Gittata: <b>Contatto</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: nessun danno; 1 volta prima della fine della durata, il bersaglio può tirare <b>1d4</b> e aggiungerlo a un tiro salvezza a sua scelta (dopo il d20, prima dell'esito).</li>
+        <li><b>Taumaturgia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V</b> | Gittata: <b>9 m</b> | Durata: <b>Fino a 1 minuto</b> | Effetto: nessun danno; manifesti un piccolo miracolo (voce fino a 3x più forte, fiamme tremolanti/cambiano colore, vibrazioni innocue sul terreno, suono istantaneo, apertura/chiusura improvvisa di porte/finestre non bloccate o alterazione dell'aspetto degli occhi; max 3 effetti attivi).</li>
+        <li><b>Intimorire / Tolleranza al Dolore (opzioni comuni da Chierico):</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> (<i>Intimorire</i>) o <b>Sé</b> (<i>Tolleranza al Dolore</i>) | Durata: <b>Istantaneo</b> o <b>1 round</b> | Effetto: <i>Intimorire</i> infligge <b>1d8 danni necrotici</b> (TS Saggezza nega); <i>Tolleranza al Dolore</i> riduce di <b>1d12</b> (scala con i dadi trucchetto) i danni contundenti, perforanti e taglienti subiti da armi non magiche fino all'inizio del tuo prossimo turno.</li>
+    </ul>
+`;
+
+const zonaIncantesimiChiericoHtml = `
+    ${guidaComponentiRitualiSlotHtml(
+        "Saggezza",
+        "Per il Chierico, puoi usare un Simbolo Sacro come focus per le componenti <b>M</b> prive di costo in oro."
+    )}
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.45;">
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">1° Livello (Consuma 1 slot di 1° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Cura Ferite:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: 1 creatura toccata recupera <b>1d8 + Mod. SAG PF</b> (nessun effetto su non morti o costrutti). <i>Slot superiori:</i> +1d8 PF per ogni livello di slot sopra il 1°.</li>
+                <li><b>Parola Guaritrice:</b> Tempo: <b>Azione Bonus</b> | Slot: <b>1° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: 1 creatura visibile entro 18 m recupera <b>1d4 + Mod. SAG PF</b>. <i>Slot superiori:</i> +1d4 PF per ogni livello di slot sopra il 1°.</li>
+                <li><b>Guida Divina:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantaneo</b> | Effetto: raggio di luce infligge <b>4d6 danni radianti</b> su tiro per colpire con incantesimo a distanza, e il prossimo tiro per colpire contro quel bersaglio prima della fine del tuo prossimo turno ha <b>Vantaggio</b>. <i>Slot superiori:</i> +1d6 danni radianti per ogni livello di slot sopra il 1°.</li>
+                <li><b>Scudo della Fede:</b> Tempo: <b>1 Azione Bonus</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S, M</b> (piccola pergamena con testo sacro) | Gittata: <b>18 m</b> | Durata: <b>Fino a 10 minuti (Concentrazione)</b> | Effetto: <b>+2 alla CA</b> del bersaglio per la durata.</li>
+                <li><b>Bene / Male:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S, M</b> (acqua benedetta o spruzzata di sangue/incenso) | Gittata: <b>9 m</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: <i>Bene</i> (fino a 3 creature: <b>+1d4</b> a tiri per colpire e TS); <i>Male</i> (fino a 3 creature su TS Carisma: <b>-1d4</b> a tiri per colpire e TS). <i>Slot superiori:</i> +1 creatura bersaglio per ogni livello di slot sopra il 1°.</li>
+                <li><b>Individuazione del Magico [Rituale]:</b> Tempo: <b>1 Azione</b> (o <b>11 minuti</b> come <b>Rituale</b>, 0 slot) | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Sé (raggio 9 m)</b> | Durata: <b>Fino a 10 minuti (Concentrazione)</b> | Effetto: percepisci la presenza di magia entro 9 m e con 1 Azione vedi un'aura debole attorno a creature/oggetti magici e individui la loro scuola di magia.</li>
+                <li><b>Santuario:</b> Tempo: <b>1 Azione Bonus</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S, M</b> (un piccolo specchio d'argento) | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: protegge 1 creatura entro gittata: chi tenta di attaccarla o bersagliarla con un incantesimo nocivo deve superare un TS Saggezza o scegliere un altro bersaglio / perdere l'attacco o l'incantesimo. Termina se la creatura protetta attacca o lancia un incantesimo che infligge danni/colpisce una creatura.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">2° Livello (Consuma 1 slot di 2° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Arma Spirituale:</b> Tempo: <b>1 Azione Bonus</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto</b> | Effetto: crea un'arma spettrale fluttuante; al lancio e con Azione Bonus nei turni successivi puoi muoverla fino a 6 m e fare 1 attacco con incantesimo in mischia (<b>1d8 + Mod. SAG danni da forza</b>). <i>Slot superiori:</i> +1d8 danni ogni 2 livelli di slot sopra il 2° (slot 4°, 6°, 8°).</li>
+                <li><b>Ristorare Inferiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: rimuove 1 condizione o malattia tra: <b>Accecato</b>, <b>Assordato</b>, <b>Paralizzato</b> o <b>Avvelenato</b>.</li>
+                <li><b>Preghiera di Guarigione:</b> Tempo: <b>10 minuti</b> | Slot: <b>2° liv.</b> | Componenti: <b>V</b> | Gittata: <b>9 m</b> | Durata: <b>Istantaneo</b> | Effetto: fino a 6 creature a tua scelta che puoi vedere entro gittata recuperano <b>2d8 + Mod. SAG PF</b> ciascuna. <i>Slot superiori:</i> +1d8 PF per ogni livello di slot sopra il 2°.</li>
+                <li><b>Calmare Emozioni:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (sfera di raggio 6 m)</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: TS Carisma; sopprime Affascinato/Spaventato o rende indifferenti verso bersagli scelti.</li>
+                <li><b>Protezione dal Veleno:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: neutralizza i veleni presenti nel bersaglio, concede <b>Vantaggio</b> ai TS contro il veleno e <b>Resistenza</b> ai danni da veleno.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">3° Livello (Consuma 1 slot di 3° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Spiriti Guardiani:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (un simbolo sacro) | Gittata: <b>Sé (raggio 4,5 m)</b> | Durata: <b>Fino a 10 minuti (Concentrazione)</b> | Effetto: spiriti volteggiano attorno a te: l'area è terreno difficile per i nemici; quando un nemico entra nell'area per la prima volta in un turno o vi inizia il turno, fa un TS Saggezza e subisce <b>3d8 danni radianti o necrotici</b> (a tua scelta; metà danni se supera il TS). <i>Slot superiori:</i> +1d8 danni per ogni livello di slot sopra il 3°.</li>
+                <li><b>Dissolvi Magie:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantaneo</b> | Effetto: termina incantesimi di 3° livello o inferiore (o superiori con prova di Saggezza CD = 10 + livello incantesimo). <i>Slot superiori:</i> dissolve automaticamente incantesimi di livello pari o inferiore allo slot usato.</li>
+                <li><b>Revivificare:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (diamanti del valore di almeno 300 mo, consumati dall'incantesimo) | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: riporta in vita con <b>1 PF</b> una creatura morta da non più di 1 minuto (non riporta in vita creature morte di vecchiaia o prive di parti vitali).</li>
+                <li><b>Glifo di Interdizione:</b> Tempo: <b>1 ora</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (incenso e polvere di diamante da 200+ mo, consumata) | Gittata: <b>Contatto</b> | Durata: <b>Fino a dissoluzione o attivazione</b> | Effetto: glifo esplosivo (5d8 danni elementali, TS Destrezza dimezza) o incantesimo immagazzinato. <i>Slot superiori:</i> +1d8 danni per slot sopra il 3°.</li>
+                <li><b>Luce del Giorno:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>1 ora</b> | Effetto: crea luce solare brillante in raggio di 18 m e luce fioca per altri 18 m (dissolve oscurità creata da incantesimi di 3° livello o inferiore).</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">4° Livello (Consuma 1 slot di 4° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Guardiano della Fede:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>8 ore</b> | Effetto: appare un guardiano spettrale Large in uno spazio libero entro gittata; quando una creatura ostile a te entra o inizia il turno entro 3 m da lui, fa un TS Destrezza o subisce <b>20 danni da radiante</b> (10 danni se supera il TS). Termina dopo aver inflitto 60 danni totali o allo scadere della durata.</li>
+                <li><b>Libertà di Movimento:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (striscia di cuoio) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: immunità a terreni difficili, riduzioni magiche della velocità e condizioni Paralizzato/Trattenuto.</li>
+                <li><b>Esilio:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (un oggetto sgradevole per il bersaglio) | Gittata: <b>18 m</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: 1 creatura visibile effettua un TS Carisma; se fallisce viene trasportata in un piano semietereo inoffensivo per la durata (se è nativa di un altro piano, se resta lì per tutta la durata non torna e vi rimane in modo permanente). <i>Slot superiori:</i> +1 creatura bersaglio per ogni livello di slot sopra il 4°.</li>
+                <li><b>Divinazione [Rituale]:</b> Tempo: <b>1 Azione</b> (o <b>11 minuti</b> come <b>Rituale</b>, 0 slot) | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (incenso e una bacchetta d'offerta o bastoncini consacrati del valore di almeno 25 mo, consumati) | Gittata: <b>Sé</b> | Durata: <b>Istantaneo</b> | Effetto: ricevi un responso veritiero su un evento o azione specifica che accadrà entro 7 giorni.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">5° Livello (Consuma 1 slot di 5° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Colonna di Fiamma:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (un pizzico di zolfo) | Gittata: <b>18 m (cilindro di raggio 3 m, alto 12 m)</b> | Durata: <b>Istantaneo</b> | Effetto: colonna di fuoco sacro: ogni creatura nell'area fa un TS Destrezza, subendo <b>4d6 danni da fuoco + 4d6 danni radianti</b> se fallisce o metà danni se riesce. <i>Slot superiori:</i> +1d6 fuoco e +1d6 radiante per ogni livello di slot sopra il 5°.</li>
+                <li><b>Cura Ferite di Massa:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (sfera di raggio 9 m)</b> | Durata: <b>Istantaneo</b> | Effetto: fino a 6 creature a tua scelta nell'area recuperano <b>3d8 + Mod. SAG PF</b> ciascuna. <i>Slot superiori:</i> +1d8 PF per ogni livello di slot sopra il 5°.</li>
+                <li><b>Ristorazione Maggiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (polvere di diamanti da 100+ mo, consumata) | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: rimuove Affascinato/Spaventato, 1 livello di Affaticamento, maledizioni, riduzioni di caratteristica o riduzioni di PF massimi.</li>
+                <li><b>Scrutare:</b> Tempo: <b>10 minuti</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (un focus del valore di almeno 1.000 mo, come una sfera di cristallo, specchio d'argento o fonte sacra) | Gittata: <b>Speciale</b> | Durata: <b>Fino a 10 minuti (Concentrazione)</b> | Effetto: osservi e ascolti una creatura nota su questo piano (con TS Saggezza del bersaglio modificato dalla familiarità/connessione).</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">6° Livello (Consuma 1 slot di 6° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Guarigione:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: un'ondata di energia positiva ripristina <b>70 PF</b> a 1 creatura visibile entro gittata; pone inoltre fine a Cecità, Sordità e a qualsiasi malattia. <i>Slot superiori:</i> +10 PF curati per ogni livello di slot sopra il 6°.</li>
+                <li><b>Banchetto degli Eroi:</b> Tempo: <b>10 minuti</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (una coppa ingemmata del valore di almeno 1.000 mo, consumata dall'incantesimo) | Gittata: <b>9 m</b> | Durata: <b>Istantaneo (effetti del banchetto durano 24 ore)</b> | Effetto: crea un banchetto per te e fino a 11 creature: immunità a veleno e malattia, immunità a Spaventato, Vantaggio ai TS Saggezza e +2d10 PF massimi per 24 ore.</li>
+                <li><b>Barriera di Lame:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Fino a 10 minuti (Concentrazione)</b> | Effetto: crea una parete o un cerchio di lame vorticanti (fino a 30 m di lunghezza, 6 m di altezza, 1,5 m di spessore); chi entra o termina il turno nell'area fa un TS Destrezza o subisce <b>6d10 danni taglienti</b> (metà danni se supera il TS). <i>Slot superiori:</i> +1d10 danni taglienti per ogni livello di slot sopra il 6°.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">7° Livello (Consuma 1 slot di 7° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Tempesta di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>45 m (fino a dieci cubi contigui da 3 m ciascuno)</b> | Durata: <b>Istantaneo</b> | Effetto: pioggia di fiamme; ogni creatura nei cubi scelti effettua un TS Destrezza, subendo <b>7d10 danni da fuoco</b> se fallisce o metà danni se riesce.</li>
+                <li><b>Resurrezione:</b> Tempo: <b>1 ora</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S, M</b> (un diamante del valore di almeno 1.000 mo, consumato dall'incantesimo) | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: riporta in vita con tutti i PF una creatura morta da non più di 1 mese (non riporta in vita creature morte di vecchiaia). Il bersaglio ha -4 a tiri per colpire, prove di caratteristica e TS finché non completa un Riposo Lungo (ridotto di -1 dopo ogni Riposo Lungo).</li>
+                <li><b>Spostamento Planare:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S, M</b> (una verga biforcuta in metallo prezioso del valore di almeno 250 mo, sintonizzata al piano di destinazione) | Gittata: <b>Contatto</b> | Durata: <b>Istantaneo</b> | Effetto: trasporta te e fino a 8 creature consenzienti verso un altro piano d'esistenza o verso un portale/punto noto su quel piano.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">8° Livello (Consuma 1 slot di 8° livello o superiore)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Aura Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Componenti: <b>V, S, M</b> (un piccolo reliquiario del valore di almeno 500 mo) | Gittata: <b>Sé (raggio 9 m)</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: emani luce divina: le creature amiche nell'area hanno <b>Vantaggio</b> a tutti i TS e i nemici hanno <b>Svantaggio</b> ai tiri per colpire contro di loro; inoltre, se una creatura ostile colpisce in mischia entro 1,5 m una creatura amica nell'area, fa un TS Costituzione o è <b>Accecata</b> fino alla fine del tuo prossimo turno.</li>
+                <li><b>Terremoto:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Componenti: <b>V, S, M</b> (una manciata di terra, rocce e argilla) | Gittata: <b>150 m (cerchio di raggio 30 m)</b> | Durata: <b>Fino a 1 minuto (Concentrazione)</b> | Effetto: scuote intensamente il terreno (terreno difficile, concentrazione interrotta su TS Costituzione, fessure/crepe e crolli di strutture); al termine di ogni turno delle creature sul terreno, TS Destrezza o cadono <b>Prone</b>.</li>
+            </ul>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+            <b style="color: #66ccff; font-size: 13px;">9° Livello (Consuma 1 slot di 9° livello)</b>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><b>Guarigione di Massa:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantaneo</b> | Effetto: un'ondata di energia curativa ripristina fino a <b>700 PF</b> complessivi distribuiti a tua scelta tra creature visibili entro gittata (nessuna creatura può ricevere più PF di quanti ne manchino al suo massimo); rimuove inoltre malattie e le condizioni <b>Accecato</b> e <b>Assordato</b> dai bersagli curati.</li>
+                <li><b>Proiezione Astrale:</b> Tempo: <b>1 ora</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S, M</b> (una giada del valore di almeno 1.000 mo per creatura e una barra d'argento finemente intagliata del valore di almeno 100 mo per creatura, consumate dall'incantesimo) | Gittata: <b>3 m</b> | Durata: <b>Speciale</b> | Effetto: proietta te e fino a 8 creature consenzienti nel Piano Astrale con corpi astrali collegati da un cordone d'argento ai corpi fisici lasciati dormienti.</li>
+            </ul>
+        </div>
+    </div>
+`;
+
+const zonaSottoclassiEVantaggiChiericoHtml = `
+    <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.5;">
+        <b style="color: #66ccff; font-size: 13px;">Regole Chiave del Chierico (Incanalare Divinità & Soglie)</b>
+        <ul style="margin: 6px 0 0 18px; padding: 0;">
+            <li><b>Incanalare Divinità (Lv. 2+, 0 slot incantesimo):</b> usi per Riposo Breve o Lungo: <b>1</b> (Lv.2), <b>2</b> (Lv.6), <b>3</b> (Lv.18). Condivide la risorsa tra <i>Scacciare Non Morti</i>, il potere del Dominio e <i>Recuperare Potere Divino</i> (opzione Tasha: Azione Bonus, 1 uso, recupera 1 slot speso di livello ≤ metà Bonus di Competenza arrotondato per eccesso, max 5° liv.).</li>
+            <li><b>Distruggere Non Morti (Lv. 5+):</b> distrugge all'istante Non Morti che falliscono il TS su Saggezza contro <i>Scacciare Non Morti</i> con GS ≤ <b>1/2</b> (Lv.5), <b>1</b> (Lv.8), <b>2</b> (Lv.11), <b>3</b> (Lv.14), <b>4</b> (Lv.17).</li>
+            <li><b>Colpo Divino / Incantesimi Potenti (Lv. 8+) & Intervento Divino (Lv. 10 / Lv. 20):</b> +1d8 danni del Dominio 1 volta/turno con arma (+2d8 al Lv.14) oppure +Mod. SAG ai trucchetti da Chierico; <i>Intervento Divino</i> (1 Azione, 0 slot) tira 1d100 ≤ livello Chierico (7 giorni se riesce, Riposo Lungo se fallisce; successo automatico al Lv.20).</li>
+        </ul>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.45;">
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #7bed9f;">1. Dominio della Vita</h5>
+            <p style="margin: 0;"><b>Lv. 1 — Discepolo della Vita & Competenze:</b> competenza armature pesanti; incantesimi di cura di 1° liv.+ curano <b>+2 + livello slot</b> PF (0 slot extra). <b>Lv. 2 — Preservare Vita (Incanalare Divinità):</b> 1 Azione, 1 uso, riserva di <b>5 x livello Chierico PF</b> divisa tra creature entro 9 m (max metà PF massimi per creatura; no non morti/costrutti). <b>Lv. 6 — Guaritore Benedetto:</b> curando un'altra creatura con incantesimo di 1° liv.+ recuperi anche tu <b>2 + livello slot</b> PF. <b>Lv. 8 — Colpo Divino:</b> +1d8 danni radianti 1 volta/turno con arma (+2d8 Lv.14). <b>Lv. 17 — Guarigione Suprema:</b> dadi di cura al valore massimo anziché tirati.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #ffcc00;">2. Dominio della Luce</h5>
+            <p style="margin: 0;"><b>Lv. 1 — Bagliore Protettivo & Trucchetto Luce:</b> impara <i>Luce</i>; Reazione (usi = Mod. SAG, min. 1, Riposo Lungo) per imporre Svantaggio a 1 attacco contro di te entro 9 m (se non Accecato/Incapacitato). <b>Lv. 2 — Bagliore dell'Alba (Incanalare Divinità):</b> 1 Azione, 1 uso, dissolve oscurità magica e infligge <b>2d10 + livello Chierico danni radianti</b> ai nemici entro 9 m (TS Costituzione dimezza). <b>Lv. 6 — Bagliore Migliorato:</b> usi Bagliore Protettivo anche per attacchi entro 9 m verso altre creature. <b>Lv. 8 — Incantesimi Potenti:</b> +Mod. SAG ai danni dei trucchetti da Chierico. <b>Lv. 17 — Corona di Luce:</b> 1 Azione (1/Riposo Lungo, 1 min), luce solare brillante 18 m (+18 m fioca): nemici hanno Svantaggio ai TS contro incantesimi fuoco/radianti e subiscono 5 danni radianti a inizio turno se esposti.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #ff7675;">3. Dominio della Guerra</h5>
+            <p style="margin: 0;"><b>Lv. 1 — Sacerdote della Guerra & Competenze:</b> armature pesanti e armi da guerra; dopo l'azione di Attacco puoi fare 1 attacco arma con Azione Bonus (usi = Mod. SAG, min. 1, Riposo Lungo). <b>Lv. 2 — Colpo Guidato (Incanalare Divinità):</b> 1 uso per aggiungere <b>+10</b> a un tiro per colpire (dopo aver visto il tiro, prima dell'esito). <b>Lv. 6 — Colpo Guidato del Dio della Guerra:</b> applichi il +10 a te o un alleato entro 9 m (Reazione se su un alleato). <b>Lv. 8 — Colpo Divino:</b> +1d8 danni extra del tipo dell'arma 1 volta/turno (+2d8 Lv.14). <b>Lv. 17 — Avatar della Battaglia:</b> Resistenza a contundenti, perforanti e taglienti da armi non magiche (finché cosciente e non incapacitato).</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #66ccff;">4. Dominio della Tempesta</h5>
+            <p style="margin: 0;"><b>Lv. 1 — Ira della Tempesta & Competenze:</b> armature pesanti e armi da guerra; Reazione (usi = Mod. SAG, min. 1, Riposo Lungo) quando colpito entro 1,5 m: TS Destrezza o <b>2d8 danni fulmine o tuono</b> (metà se riuscito). <b>Lv. 2 — Colpo Distruttivo (Incanalare Divinità):</b> 1 uso per infliggere il danno massimo anziché tirare i dadi di danno fulmine o tuono. <b>Lv. 6 — Colpo Tonante:</b> danni da fulmine con incantesimo spingono fino a 3 m creature Grande o inferiore (0 slot/azioni extra). <b>Lv. 8 — Colpo Divino:</b> +1d8 danni da tuono 1 volta/turno con arma (+2d8 Lv.14). <b>Lv. 17 — Nato dalla Tempesta:</b> velocità di volo pari alla velocità di camminata all'aperto/non in spazi chiusi.</p>
+        </div>
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 6px 0; color: #d68fff;">5. Dominio dell'Inganno</h5>
+            <p style="margin: 0;"><b>Lv. 1 — Benedizione del Trickster:</b> 1 Azione (0 slot), tocca 1 creatura consenziente (anche te stesso): Vantaggio a Destrezza (Furtività) per 1 ora o finché non riusi il privilegio. <b>Lv. 2 — Duplicazione Spettrale (Incanalare Divinità):</b> 1 Azione, 1 uso, duplicato illusorio entro 9 m (1 min, Concentrazione); Azione Bonus per muoverlo fino a 9 m e lanciare incantesimi dalla sua posizione. <b>Lv. 6 — Mantello del Duplice (Incanalare Divinità):</b> 1 Azione, 1 uso, Invisibile fino a fine prossimo turno (termina se attacchi o lanci incantesimi). <b>Lv. 8 — Colpo Divino:</b> +1d8 danni da veleno 1 volta/turno con arma (+2d8 Lv.14). <b>Lv. 17 — Duplicazione Migliorata:</b> fino a 4 duplicati mossi insieme con Azione Bonus.</p>
         </div>
     </div>
 `;
@@ -630,6 +903,7 @@ const sezioniClassiOrdinateHtml = ORDINE_CLASSI.map(nomeClasse => {
             <div style="display: inline-block; border: 2px solid #ffcc00; background: #292412; padding: 5px 14px; border-radius: 5px; margin-bottom: 14px;">
                 <span style="font-weight: bold; color: #ffcc00; font-size: 15px;">classe: Artefice</span>
             </div>
+            <div>${zonaRegoleGeneraliArteficeHtml}</div>
             <div style="border: 2px solid #7bed9f; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
                 <div style="display: inline-block; border: 1.5px solid #7bed9f; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #7bed9f; font-size: 13px;">trucchetti</div>
                 <div>${zonaTrucchettiArteficeHtml}</div>
@@ -657,6 +931,7 @@ const sezioniClassiOrdinateHtml = ORDINE_CLASSI.map(nomeClasse => {
             <div style="display: inline-block; border: 2px solid #ff7675; background: #2a1919; padding: 5px 14px; border-radius: 5px; margin-bottom: 14px;">
                 <span style="font-weight: bold; color: #ff7675; font-size: 15px;">classe: Barbaro</span>
             </div>
+            <div>${zonaRegoleGeneraliBarbaroHtml}</div>
             <div style="border: 1.5px solid #555; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #222;">
                 <div style="display: inline-block; border: 1px solid #777; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; color: #ccc; font-size: 12.5px;">trucchetti</div>
                 <div style="font-size: 12px; color: #aaa;">Nessun trucchetto base per la classe Barbaro (0 slot incantesimo).</div>
@@ -684,6 +959,7 @@ const sezioniClassiOrdinateHtml = ORDINE_CLASSI.map(nomeClasse => {
             <div style="display: inline-block; border: 2px solid #d68fff; background: #261a2e; padding: 5px 14px; border-radius: 5px; margin-bottom: 14px;">
                 <span style="font-weight: bold; color: #d68fff; font-size: 15px;">classe: Bardo</span>
             </div>
+            <div>${zonaRegoleGeneraliBardoHtml}</div>
             <div style="border: 2px solid #7bed9f; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
                 <div style="display: inline-block; border: 1.5px solid #7bed9f; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #7bed9f; font-size: 13px;">trucchetti</div>
                 <div>${zonaTrucchettiBardoHtml}</div>
@@ -701,6 +977,34 @@ const sezioniClassiOrdinateHtml = ORDINE_CLASSI.map(nomeClasse => {
             <div style="border: 2px solid #ff9900; border-radius: 6px; padding: 12px; background: #222;">
                 <div style="display: inline-block; border: 1.5px solid #ff9900; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ff9900; font-size: 13px;">sottoclassi e vanatggi</div>
                 <div>${zonaSottoclassiEVantaggiBardoHtml}</div>
+            </div>
+        </section>`;
+    }
+
+    if (nomeClasse === "Chierico") {
+        return `
+        <section id="sezione-chierico-principale" data-classe="chierico" style="margin-bottom: 20px; background: #1e1e1e; border: 2px solid #66ccff; border-radius: 8px; padding: 14px;">
+            <div style="display: inline-block; border: 2px solid #66ccff; background: #14242e; padding: 5px 14px; border-radius: 5px; margin-bottom: 14px;">
+                <span style="font-weight: bold; color: #66ccff; font-size: 15px;">classe: Chierico</span>
+            </div>
+            <div>${zonaRegoleGeneraliChiericoHtml}</div>
+            <div style="border: 2px solid #7bed9f; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #7bed9f; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #7bed9f; font-size: 13px;">trucchetti</div>
+                <div>${zonaTrucchettiChiericoHtml}</div>
+            </div>
+            <div style="border: 2px solid #66ccff; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #66ccff; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #66ccff; font-size: 13px;">incantesimi</div>
+                <div>${zonaIncantesimiChiericoHtml}</div>
+            </div>
+            <div style="border: 2px solid #66ccff; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #66ccff; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #66ccff; font-size: 13px;">progressione livelli</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
+                    ${renderProgressioneHtml(progressioneChiericoCompleta, '#66ccff', '#9ad8ff', 'slot')}
+                </div>
+            </div>
+            <div style="border: 2px solid #ff9900; border-radius: 6px; padding: 12px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #ff9900; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ff9900; font-size: 13px;">sottoclassi e vanatggi</div>
+                <div>${zonaSottoclassiEVantaggiChiericoHtml}</div>
             </div>
         </section>`;
     }
@@ -763,7 +1067,7 @@ export function apriSchermataAbilita(isMaster) {
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
                 <div style="flex: 1; min-width: 190px;">
                     <label style="display: block; margin-bottom: 4px; color: #4da6ff; font-weight: bold; font-size: 13px;">Barra di ricerca (Classe):</label>
-                    <input type="text" id="ricerca-classe" placeholder="Es. Artefice, Barbaro, Bardo..." style="width: 100%; padding: 8px; font-size: 13.5px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+                    <input type="text" id="ricerca-classe" placeholder="Es. Artefice, Barbaro, Bardo, Chierico..." style="width: 100%; padding: 8px; font-size: 13.5px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
                 </div>
                 <div style="text-align: center; padding: 0 8px;">
                     <span style="font-size: 16px; font-weight: bold; color: #ffcc00; letter-spacing: 0.5px;">ABILITÀ</span>
