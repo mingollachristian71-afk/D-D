@@ -1492,9 +1492,81 @@ export function popolaFiltroAbilita() {
     }
 }
 
+function garantisciModaleAbilitaNelDOM() {
+    let modale = document.getElementById("modal-abilita");
+    if (modale) return modale;
+
+    modale = document.createElement("div");
+    modale.id = "modal-abilita";
+    modale.style.cssText = `
+        display: none;
+        position: fixed;
+        top: 5%;
+        left: 5%;
+        width: 90%;
+        height: 90%;
+        background: #141414;
+        color: #f0f0f0;
+        border: 1px solid #555;
+        border-radius: 10px;
+        padding: 18px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+        z-index: 2000;
+        overflow-y: auto;
+        text-align: left;
+        box-sizing: border-box;
+    `;
+
+    modale.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 14px;">
+            <h2 style="margin: 0; color: #ffcc00; font-size: 20px;">Abilità, Incantesimi e Progressione</h2>
+            <button type="button" id="btn-chiudi-modal-abilita" style="padding: 6px 14px; background: #c0392b; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Chiudi ✕</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <select id="filtro-categoria-abilita" style="padding: 7px 10px; background: #222; color: #fff; border: 1px solid #555; border-radius: 5px;">
+                <option value="tutte">Tutte le categorie</option>
+                <option value="classe">Classe</option>
+                <option value="razza">Razza</option>
+            </select>
+
+            <select id="filtro-tipo-abilita" style="padding: 7px 10px; background: #222; color: #fff; border: 1px solid #555; border-radius: 5px;">
+                <option value="tutti">Tutte le Classi / Razze</option>
+            </select>
+
+            <input type="text" id="ricerca-abilita" placeholder="Cerca abilità, incantesimo o regola..." style="flex: 1; min-width: 200px; padding: 7px 10px; background: #222; color: #fff; border: 1px solid #555; border-radius: 5px;">
+        </div>
+
+        <div id="lista-abilita"></div>
+    `;
+
+    document.body.appendChild(modale);
+
+    document.getElementById("btn-chiudi-modal-abilita")?.addEventListener("click", () => {
+        modale.style.display = "none";
+    });
+
+    document.getElementById("filtro-categoria-abilita")?.addEventListener("change", () => {
+        popolaFiltroAbilita();
+        renderAbilita();
+    });
+
+    document.getElementById("filtro-tipo-abilita")?.addEventListener("change", () => {
+        renderAbilita();
+    });
+
+    document.getElementById("ricerca-abilita")?.addEventListener("input", () => {
+        renderAbilita();
+    });
+
+    return modale;
+}
+
 export function apriSchermataAbilita() {
+    const modale = garantisciModaleAbilitaNelDOM();
     popolaFiltroAbilita();
     renderAbilita();
+    modale.style.display = "block";
 }
 
 window.selezionaSezioneClasse = selezionaSezioneClasse;
