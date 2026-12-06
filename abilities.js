@@ -2212,7 +2212,11 @@ function creaBloccoZonaClasse(classe, abilitaClasse, filtroLivello, ricerca) {
 
             const nomeLower = ab.nome.toLowerCase();
             const descLower = ab.descrizione.toLowerCase();
-            const isIncantesimo = nomeLower.includes("incantesim") || nomeLower.includes("palla di fuoco") || descLower.includes("slot");
+            const isIncantesimo =
+                nomeLower.includes("incantesim") ||
+                nomeLower.includes("palla di fuoco") ||
+                /\b[1-9]\s*°?\s*slot\b/.test(descLower) ||
+                descLower.includes("slot incantesimo");
 
             if (zonaId === "trucchetti") return descLower.includes("trucchett");
             if (zonaId === "incantesimi") return isIncantesimo;
