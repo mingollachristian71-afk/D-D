@@ -2403,17 +2403,30 @@ export function initAbilitaScreen() {
     renderAbilita();
 }
 export function apriSchermataAbilita(isMaster = false) {
+    const pannelloAbilita =
+        document.getElementById("abilita-screen") ||
+        document.getElementById("screen-abilita") ||
+        document.getElementById("pannello-abilita") ||
+        document.getElementById("sezione-abilita") ||
+        document.querySelector("[data-schermata='abilita']");
+
     document.querySelectorAll(".screen").forEach((el) => {
         el.style.display = "none";
     });
 
-    const schermataAbilita =
-        document.getElementById("abilita-screen") ||
-        document.getElementById("screen-abilita");
-
-    if (schermataAbilita) {
-        schermataAbilita.style.display = "block";
-        schermataAbilita.dataset.isMaster = String(Boolean(isMaster));
+    if (pannelloAbilita) {
+        const screenPadre = pannelloAbilita.closest(".screen");
+        if (screenPadre) {
+            screenPadre.style.display = "block";
+        }
+        pannelloAbilita.style.display = "block";
+        pannelloAbilita.dataset.isMaster = String(Boolean(isMaster));
+    } else {
+        const giocoScreen = document.getElementById("gioco-screen");
+        if (giocoScreen) {
+            giocoScreen.style.display = "block";
+            giocoScreen.dataset.isMaster = String(Boolean(isMaster));
+        }
     }
 
     initAbilitaScreen();
