@@ -2151,51 +2151,25 @@ function creaBloccoZonaClasse(classe, abilitaClasse, filtroLivello, ricerca) {
 
     const wrapper = document.createElement("div");
     wrapper.className = "classe-zone-block";
-    wrapper.style.cssText = `
-        background: #141414;
-        border: 1px solid #383838;
-        border-radius: 8px;
-        padding: 12px;
-        margin-bottom: 14px;
-    `;
 
     const topBar = document.createElement("div");
-    topBar.style.cssText = `
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid #2d2d2d;
-    `;
+    topBar.className = "classe-zone-topbar";
 
     const titoloClasse = document.createElement("h4");
     titoloClasse.textContent = classe;
-    titoloClasse.style.cssText = "margin: 0; color: #ff9900; font-size: 15px;";
 
     const tabsContainer = document.createElement("div");
-    tabsContainer.style.cssText = "display: flex; flex-wrap: wrap; gap: 6px;";
+    tabsContainer.className = "classe-zone-tabs";
 
     const contentBox = document.createElement("div");
-    contentBox.style.cssText = `
-        background: #1b1b1b;
-        border: 1px solid #2f2f2f;
-        border-radius: 6px;
-        padding: 10px;
-    `;
+    contentBox.className = "classe-zone-content";
 
     const renderZonaContenuto = (zonaId) => {
         zonaAttivaPerClasse[classe] = zonaId;
         contentBox.innerHTML = "";
 
         Array.from(tabsContainer.children).forEach(btn => {
-            const isSelected = btn.dataset.zonaId === zonaId;
-            btn.style.background = isSelected ? "#ff9900" : "#262626";
-            btn.style.color = isSelected ? "#111" : "#ddd";
-            btn.style.borderColor = isSelected ? "#ff9900" : "#444";
-            btn.style.fontWeight = isSelected ? "bold" : "normal";
+            btn.classList.toggle("is-active", btn.dataset.zonaId === zonaId);
         });
 
         const sezioneSelezionata = sezioni.find(s => s.id === zonaId) || sezioni[0];
@@ -2226,8 +2200,8 @@ function creaBloccoZonaClasse(classe, abilitaClasse, filtroLivello, ricerca) {
 
         if (abilitaFiltrateZona.length > 0) {
             const subTitle = document.createElement("div");
+            subTitle.className = "abilita-collegate-titolo";
             subTitle.textContent = "Privilegi e voci collegate in archivio:";
-            subTitle.style.cssText = "margin: 12px 0 8px 0; font-size: 12px; font-weight: bold; color: #ffcc00;";
             contentBox.appendChild(subTitle);
 
             const cardsGrid = document.createElement("div");
@@ -2240,16 +2214,9 @@ function creaBloccoZonaClasse(classe, abilitaClasse, filtroLivello, ricerca) {
     sezioni.forEach(sez => {
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.className = "zona-tab";
         btn.textContent = sez.titolo;
         btn.dataset.zonaId = sez.id;
-        btn.style.cssText = `
-            padding: 5px 10px;
-            font-size: 12px;
-            border-radius: 5px;
-            border: 1px solid #444;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        `;
         btn.addEventListener("click", () => renderZonaContenuto(sez.id));
         tabsContainer.appendChild(btn);
     });
@@ -2396,12 +2363,22 @@ export function initAbilitaScreen() {
 
     aggiornaOpzioniTipo();
 
-    if (ricercaInput) ricercaInput.addEventListener("input", renderAbilita);
-    if (filtroTipo) filtroTipo.addEventListener("change", renderAbilita);
-    if (filtroLivello) filtroLivello.addEventListener("change", renderAbilita);
+    if (ricercaInput && !ricercaInput.dataset.bound) {
+        ricercaInput.dataset.bound = "1";
+        ricercaInput.addEventListener("input", renderAbilita);
+    }
+    if (filtroTipo && !filtroTipo.dataset.bound) {
+        filtroTipo.dataset.bound = "1";
+        filtroTipo.addEventListener("change", renderAbilita);
+    }
+    if (filtroLivello && !filtroLivello.dataset.bound) {
+        filtroLivello.dataset.bound = "1";
+        filtroLivello.addEventListener("change", renderAbilita);
+    }
 
     renderAbilita();
 }
+
 export function apriSchermataAbilita(isMaster = false) {
     const modale =
         document.getElementById("modal-abilita") ||
