@@ -1,6 +1,6 @@
 // abilities.js - Gestisce la schermata delle abilità con struttura a zone per classe e filtri Classe/Razza
 
-const ORDINE_CLASSI = [
+export const ORDINE_CLASSI = [
     "Artefice",
     "Barbaro",
     "Bardo",
@@ -18,7 +18,7 @@ const ORDINE_CLASSI = [
     "Warlock"
 ];
 
-const databaseAbilita = [
+export const databaseAbilita = [
     // --- ARTEFICE ---
     { nome: "Magia degli Strumenti", tipo: "Artefice", categoria: "classe", livello: 1, descrizione: "1 Azione e strumenti competenti (0 slot, 0 costi): incanta 1 oggetto non magico Minuscolo (max Mod. INT, min. 1; durata 8 ore) per luce (1,5 m), suono/messaggio (6 s, udibile fino a 3 m), odore/suono a 3 m o immagine/testo statico." },
     { nome: "Incantesimi da Artefice", tipo: "Artefice", categoria: "classe", livello: 1, descrizione: "Caratteristica da incantatore: Intelligenza (CD TS = 8 + Bonus di Competenza + Mod. INT; tiro per colpire con incantesimi = Bonus di Competenza + Mod. INT). Conosci 2 trucchetti (3 al Lv.10), prepari un numero di incantesimi giornalieri pari a Mod. INT + metà livello Artefice (arrotondato per difetto, min. 1) e puoi lanciare come Rituale (+10 min, 0 slot) gli incantesimi preparati con tag Rituale. Puoi usare uno specifico set di strumenti da artigiano o da ladro come focus arcano." },
@@ -1343,14 +1343,16 @@ function renderZonaClasse(nomeClasse, listaAbilitaClasse) {
     `).join("");
 
     return `
-        <div class="zona-classe-box" data-zona-classe="${nomeClasse}" style="background: #1b1b1b; border: 1px solid #383838; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
-            <h4 style="margin: 0 0 8px 0; color: #ffcc00; font-size: 15px; border-bottom: 1px solid #333; padding-bottom: 6px;">${nomeClasse}</h4>
+        <div class="zona-classe-box" data-zona-classe="${nomeClasse}" style="background: #1b1b1b; border: 1px solid #444; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
+            <div style="margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 6px;">
+                <h4 style="margin: 0; color: #ffcc00; font-size: 15px;">${nomeClasse}</h4>
+            </div>
             <div>${cardsHtml}</div>
         </div>
     `;
 }
 
-function selezionaSezioneClasse(nomeClasse, chiaveSezione, btnElement = null) {
+export function selezionaSezioneClasse(nomeClasse, chiaveSezione, btnElement = null) {
     const sezioni = SEZIONI_CLASSE_CUSTOM[nomeClasse];
     if (!sezioni) return;
 
@@ -1376,148 +1378,121 @@ function selezionaSezioneClasse(nomeClasse, chiaveSezione, btnElement = null) {
     }
 }
 
-function getClassiOrdinate(abilitaFiltrate, filtroTipoValore) {
-    if (filtroTipoValore !== "tutti" && ORDINE_CLASSI.includes(filtroTipoValore)) {
-        return [filtroTipoValore];
-    }
-
-    const presenti = new Set(
-        abilitaFiltrate
-            .filter(ab => ab.categoria === "classe")
-            .map(ab => ab.tipo)
-    );
-
-    const ordinate = ORDINE_CLASSI.filter(c => presenti.has(c) || SEZIONI_CLASSE_CUSTOM[c]);
-    const extra = Array.from(presenti).filter(c => !ORDINE_CLASSI.includes(c));
-
-    return [...ordinate, ...extra];
-}
-
-function renderAbilita() {
+export function renderAbilita() {
     const lista = document.getElementById("lista-abilita");
     if (!lista) return;
 
-    const filtroCat = document.getElementById("filtro-categoria-abilita")?.value || "tutti";
+    const filtroCat = document.getElementById("filtro-categoria-abilita")?.value || "tutte";
     const filtroTipo = document.getElementById("filtro-tipo-abilita")?.value || "tutti";
-    const ricerca = (document.getElementById("ricerca-abilita")?.value || "").trim().toLowerCase();
+    const testoRicerca = (document.getElementById("ricerca-abilita")?.value || "").trim().toLowerCase();
 
-    const filtrati = databaseAbilita.filter(ab => {
-        const matchCat = (filtroCat === "tutti") || (ab.categoria === filtroCat);
+    const filtrate = databaseAbilita.filter(ab => {
+        const matchCat = (filtroCat === "tutte") || (ab.categoria === filtroCat);
         const matchTipo = (filtroTipo === "tutti") || (ab.tipo === filtroTipo);
-        const matchRicerca = !ricerca ||
-            ab.nome.toLowerCase().includes(ricerca) ||
-            ab.tipo.toLowerCase().includes(ricerca) ||
-            ab.descrizione.toLowerCase().includes(ricerca);
-        return matchCat && matchTipo && matchRicerca;
+        const matchTesto = !testoRicerca ||
+            ab.nome.toLowerCase().includes(testoRicerca) ||
+            ab.tipo.toLowerCase().includes(testoRicerca) ||
+            ab.descrizione.toLowerCase().includes(testoRicerca);
+        return matchCat && matchTipo && matchTesto;
     });
 
-    if (filtroCat === "razza") {
-        if (filtrati.length === 0) {
-            lista.innerHTML = `<p style="color:#aaa; padding:12px;">Nessuna abilità di razza trovata con i filtri selezionati.</p>`;
-            return;
-        }
-        lista.innerHTML = filtrati.map(ab => `
-            <div class="card-abilita" style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px; margin-bottom: 8px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                    <strong style="color: #7bed9f;">${ab.nome}</strong>
-                    <span style="font-size: 12px; color: #aaa;">Liv. ${ab.livello} • Razza: ${ab.tipo}</span>
-                </div>
-                <p style="margin: 6px 0 0 0; font-size: 13px; color: #ddd;">${ab.descrizione}</p>
-            </div>
-        `).join("");
+    if (filtroCat === "classe" || (filtroCat === "tutte" && filtroTipo !== "tutti" && ORDINE_CLASSI.includes(filtroTipo))) {
+        const classiDaMostrare = (filtroTipo !== "tutti")
+            ? [filtroTipo]
+            : ORDINE_CLASSI;
+
+        let htmlClassi = "";
+        classiDaMostrare.forEach(nomeClasse => {
+            const abilitaClasse = filtrate.filter(ab => ab.categoria === "classe" && ab.tipo === nomeClasse);
+            if (abilitaClasse.length > 0 || SEZIONI_CLASSE_CUSTOM[nomeClasse]) {
+                htmlClassi += renderZonaClasse(nomeClasse, abilitaClasse);
+            }
+        });
+
+        lista.innerHTML = htmlClassi || `<p style="color:#aaa;">Nessuna abilità di classe trovata con i filtri selezionati.</p>`;
         return;
     }
 
-    const classiDaMostrare = getClassiOrdinate(filtrati, filtroTipo);
+    if (filtroCat === "tutte" && filtroTipo === "tutti" && !testoRicerca) {
+        let htmlCompleto = "";
 
-    if (filtroCat === "tutti" && filtroTipo === "tutti" && !ricerca) {
-        const zoneHtml = classiDaMostrare
-            .map(classe => renderZonaClasse(classe, filtrati.filter(a => a.tipo === classe)))
-            .join("");
+        ORDINE_CLASSI.forEach(nomeClasse => {
+            const abilitaClasse = databaseAbilita.filter(ab => ab.categoria === "classe" && ab.tipo === nomeClasse);
+            if (abilitaClasse.length > 0 || SEZIONI_CLASSE_CUSTOM[nomeClasse]) {
+                htmlCompleto += renderZonaClasse(nomeClasse, abilitaClasse);
+            }
+        });
 
-        const razzeFiltrate = databaseAbilita.filter(a => a.categoria === "razza");
-        const razzeHtml = razzeFiltrate.length > 0 ? `
-            <div class="zona-razze-box" style="background: #181f1b; border: 1px solid #355241; border-radius: 8px; padding: 12px; margin-top: 16px;">
-                <h4 style="margin: 0 0 8px 0; color: #7bed9f; font-size: 15px; border-bottom: 1px solid #2b4235; padding-bottom: 6px;">Abilità di Razza</h4>
-                ${razzeFiltrate.map(ab => `
-                    <div class="card-abilita" style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px; margin-bottom: 8px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                            <strong style="color: #7bed9f;">${ab.nome}</strong>
-                            <span style="font-size: 12px; color: #aaa;">Liv. ${ab.livello} • ${ab.tipo}</span>
-                        </div>
-                        <p style="margin: 6px 0 0 0; font-size: 13px; color: #ddd;">${ab.descrizione}</p>
+        const altreAbilita = databaseAbilita.filter(ab => !(ab.categoria === "classe" && ORDINE_CLASSI.includes(ab.tipo)));
+        if (altreAbilita.length > 0) {
+            htmlCompleto += `
+                <div class="zona-classe-box" data-zona-classe="Altre" style="background: #1b1b1b; border: 1px solid #444; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
+                    <div style="margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 6px;">
+                        <h4 style="margin: 0; color: #ffcc00; font-size: 15px;">Razze e Altre Abilità</h4>
                     </div>
-                `).join("")}
-            </div>
-        ` : "";
-
-        lista.innerHTML = zoneHtml + razzeHtml;
-        return;
-    }
-
-    if (filtrati.length === 0) {
-        if (filtroTipo !== "tutti" && SEZIONI_CLASSE_CUSTOM[filtroTipo]) {
-            lista.innerHTML = renderZonaClasse(filtroTipo, []);
-            return;
+                    <div>
+                        ${altreAbilita.map(ab => `
+                            <div class="card-abilita" style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px; margin-bottom: 8px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                                    <strong style="color: #ffcc00;">${ab.nome}</strong>
+                                    <span style="font-size: 12px; color: #aaa;">Liv. ${ab.livello} • ${ab.tipo} (${ab.categoria})</span>
+                                </div>
+                                <p style="margin: 6px 0 0 0; font-size: 13px; color: #ddd;">${ab.descrizione}</p>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
         }
-        lista.innerHTML = `<p style="color:#aaa; padding:12px;">Nessuna abilità trovata con i filtri selezionati.</p>`;
+
+        lista.innerHTML = htmlCompleto;
         return;
     }
 
-    const classiPresentiNeiRisultati = classiDaMostrare.filter(c => filtrati.some(a => a.categoria === "classe" && a.tipo === c));
-    const altreFiltrate = filtrati.filter(a => a.categoria !== "classe" || !classiPresentiNeiRisultati.includes(a.tipo));
+    if (filtrate.length === 0) {
+        lista.innerHTML = `<p style="color:#aaa;">Nessuna abilità trovata con i filtri selezionati.</p>`;
+        return;
+    }
 
-    const zoneRisultatiHtml = classiPresentiNeiRisultati
-        .map(classe => renderZonaClasse(classe, filtrati.filter(a => a.categoria === "classe" && a.tipo === classe)))
-        .join("");
-
-    const altreCardsHtml = altreFiltrate.map(ab => `
+    lista.innerHTML = filtrate.map(ab => `
         <div class="card-abilita" style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px; margin-bottom: 8px;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                 <strong style="color: #ffcc00;">${ab.nome}</strong>
-                <span style="font-size: 12px; color: #aaa;">Liv. ${ab.livello} • ${ab.tipo}</span>
+                <span style="font-size: 12px; color: #aaa;">Liv. ${ab.livello} • ${ab.tipo} (${ab.categoria})</span>
             </div>
             <p style="margin: 6px 0 0 0; font-size: 13px; color: #ddd;">${ab.descrizione}</p>
         </div>
     `).join("");
-
-    lista.innerHTML = zoneRisultatiHtml + altreCardsHtml;
 }
 
-function popolaFiltroAbilita() {
-    const selectCat = document.getElementById("filtro-categoria-abilita");
+export function popolaFiltroAbilita() {
     const selectTipo = document.getElementById("filtro-tipo-abilita");
+    const filtroCat = document.getElementById("filtro-categoria-abilita")?.value || "tutte";
     if (!selectTipo) return;
 
-    const categoriaSelezionata = selectCat ? selectCat.value : "tutti";
     const valorePrecedente = selectTipo.value;
 
     let opzioni = [];
-    if (categoriaSelezionata === "classe") {
-        const classiDb = Array.from(new Set(databaseAbilita.filter(a => a.categoria === "classe").map(a => a.tipo)));
-        const ordinate = ORDINE_CLASSI.filter(c => classiDb.includes(c) || SEZIONI_CLASSE_CUSTOM[c]);
-        const extra = classiDb.filter(c => !ORDINE_CLASSI.includes(c));
-        opzioni = [...ordinate, ...extra];
-    } else if (categoriaSelezionata === "razza") {
-        opzioni = Array.from(new Set(databaseAbilita.filter(a => a.categoria === "razza").map(a => a.tipo)));
+    if (filtroCat === "classe") {
+        opzioni = [...ORDINE_CLASSI];
+    } else if (filtroCat === "razza") {
+        opzioni = [...new Set(databaseAbilita.filter(a => a.categoria === "razza").map(a => a.tipo))];
     } else {
-        const classiDb = Array.from(new Set(databaseAbilita.filter(a => a.categoria === "classe").map(a => a.tipo)));
-        const classiOrdinate = [...ORDINE_CLASSI.filter(c => classiDb.includes(c) || SEZIONI_CLASSE_CUSTOM[c]), ...classiDb.filter(c => !ORDINE_CLASSI.includes(c))];
-        const razzeDb = Array.from(new Set(databaseAbilita.filter(a => a.categoria === "razza").map(a => a.tipo)));
-        opzioni = [...classiOrdinate, ...razzeDb];
+        const razze = [...new Set(databaseAbilita.filter(a => a.categoria === "razza").map(a => a.tipo))];
+        opzioni = [...ORDINE_CLASSI, ...razze];
     }
 
-    selectTipo.innerHTML = `<option value="tutti">Tutti</option>` +
+    selectTipo.innerHTML = `<option value="tutti">Tutte le Classi / Razze</option>` +
         opzioni.map(op => `<option value="${op}">${op}</option>`).join("");
 
-    if (opzioni.includes(valorePrecedente)) {
+    if ([...selectTipo.options].some(o => o.value === valorePrecedente)) {
         selectTipo.value = valorePrecedente;
     } else {
         selectTipo.value = "tutti";
     }
 }
 
-function apriSchermataAbilita() {
+export function apriSchermataAbilita() {
     popolaFiltroAbilita();
     renderAbilita();
 }
@@ -1526,8 +1501,3 @@ window.selezionaSezioneClasse = selezionaSezioneClasse;
 window.renderAbilita = renderAbilita;
 window.popolaFiltroAbilita = popolaFiltroAbilita;
 window.apriSchermataAbilita = apriSchermataAbilita;
-
-document.addEventListener("DOMContentLoaded", () => {
-    popolaFiltroAbilita();
-    renderAbilita();
-});
