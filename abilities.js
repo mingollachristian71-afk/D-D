@@ -1,6 +1,19 @@
 // abilities.js - Gestisce la schermata delle abilità con struttura a zone per classe, tag e filtri Classe/Razza
 
 const databaseAbilita = [
+    // --- ABILITÀ DEL BARDO (LIVELLI 1–20 + COLLEGI) ---
+    { nome: "Ispirazione Bardica", tipo: "Bardo", categoria: "classe", livello: 1, tag: ["Carisma", "Azione Bonus", "Supporto", "Lv. 1"], descrizione: "Con 1 Azione Bonus scegli 1 creatura entro 18 m che possa sentirti (non te stesso). Entro 10 minuti può aggiungere il dado d'ispirazione (1d6 al Lv. 1, 1d8 al Lv. 5, 1d10 al Lv. 10, 1d12 al Lv. 15) a 1 prova di caratteristica, tiro per colpire o TS dopo aver visto il d20 (prima dell'esito). Usi = Mod. Carisma (min. 1) per Riposo Lungo (anche Riposo Breve dal Lv. 5 con Ispirazione Fontana; 1 recupero all'iniziativa se a 0 usi al Lv. 20)." },
+    { nome: "Incantesimi da Bardo", tipo: "Bardo", categoria: "classe", livello: 1, tag: ["Incantesimi", "Carisma", "Rituale", "Lv. 1"], descrizione: "Usa il Carisma per lanciare incantesimi (CD = 8 + Comp. + Mod. CAR; attacco = Comp. + Mod. CAR). Conosce 2 trucchetti (3 al Lv. 4, 4 al Lv. 10; scaling danni 1d al Lv. 1, 2d al Lv. 5, 3d al Lv. 11, 4d al Lv. 17) e 4 incantesimi di 1° liv. (fino a 22 al Lv. 20); può lanciare come Rituale (+10 min, 0 slot) incantesimi conosciuti con tag Rituale. Richiede componenti V/S/M e strumento musicale o focus arcano." },
+    { nome: "Tuttofare", tipo: "Bardo", categoria: "classe", livello: 2, tag: ["Prove", "Competenza", "Lv. 2"], descrizione: "Aggiungi metà del Bonus di Competenza (arrotondata per difetto) a qualsiasi prova di caratteristica che non includa già il tuo Bonus di Competenza (inclusa Iniziativa e prove senza competenza)." },
+    { nome: "Canto di Riposo", tipo: "Bardo", categoria: "classe", livello: 2, tag: ["Riposo Breve", "Cura", "Lv. 2"], descrizione: "Durante un Riposo Breve, tu e gli alleati che possono sentirti recuperate +1d6 PF extra quando spendete Dadi Vita (1 volta/creatura per Riposo Breve, 0 slot). Scala a +1d8 al Lv. 9, +1d10 al Lv. 13, +1d12 al Lv. 17." },
+    { nome: "Collegio Bardico (Sottoclasse)", tipo: "Bardo", categoria: "classe", livello: 3, tag: ["Sottoclasse", "Lv. 3"], descrizione: "Scegli uno dei 5 Collegi Bardici al Lv. 3 e sblocchi privilegi di sottoclasse ai Lv. 3, 6 e 14." },
+    { nome: "Competenza (Expertise)", tipo: "Bardo", categoria: "classe", livello: 3, tag: ["Competenza", "Abilità", "Lv. 3-10"], descrizione: "Raddoppi il Bonus di Competenza su 2 abilità già competenti (o 1 abilità + strumenti da ladro se competente) al Lv. 3, e su altre 2 abilità/strumenti al Lv. 10." },
+    { nome: "Incremento dei Punteggi di Caratteristica / Talento (Bardo)", tipo: "Bardo", categoria: "classe", livello: 4, tag: ["ASI", "Talento", "Lv. 4-19"], descrizione: "Ai Lv. 4, 8, 12, 16 e 19 scegli: +2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento (limite naturale 20)." },
+    { nome: "Ispirazione Fontana", tipo: "Bardo", categoria: "classe", livello: 5, tag: ["Ispirazione", "Riposo Breve", "Lv. 5"], descrizione: "Recuperi tutti gli usi spesi di Ispirazione Bardica al termine sia di un Riposo Breve sia di un Riposo Lungo (dado d'ispirazione a 1d8)." },
+    { nome: "Controastuzia", tipo: "Bardo", categoria: "classe", livello: 6, tag: ["Azione", "Tiri Salvezza", "Lv. 6"], descrizione: "Con 1 Azione avvii una prestazione fino alla fine del tuo prossimo turno (termina se Incapacitato o Muto): tu e alleati entro 9 m che possono sentirti avete Vantaggio ai TS contro Spaventato e Affascinato." },
+    { nome: "Segreti Magici", tipo: "Bardo", categoria: "classe", livello: 10, tag: ["Incantesimi", "Segreti Magici", "Lv. 10-17"], descrizione: "Impara 2 incantesimi da qualsiasi lista di classe (lancabili con i tuoi slot e Carisma) al Lv. 10, altri 2 al Lv. 14 e altri 2 al Lv. 17 (fino al 9° livello)." },
+    { nome: "Ispirazione Inesauribile", tipo: "Bardo", categoria: "classe", livello: 20, tag: ["Ispirazione", "Iniziativa", "Lv. 20"], descrizione: "Se tiri per l'Iniziativa senza usi di Ispirazione Bardica rimasti, recuperi subito 1 uso (0 slot/riposi)." },
+
     // --- ABILITÀ DEL BARBARO (LIVELLI 1–20 + SOTTOCLASSI) ---
     { nome: "Ira (Rage)", tipo: "Barbaro", categoria: "classe", livello: 1, tag: ["Ira", "Forza", "Difesa", "Lv. 1"], descrizione: "Azione Bonus: vantaggio prove/TS su Forza, +2 danni in mischia con Forza (+3 al Lv. 9, +4 al Lv. 16), resistenza a contundenti/perforanti/taglienti. Dura 1 min (10 round); termina se non attacchi o subisci danni dal turno precedente (salvo Ira Persistente al Lv. 15). Usi: 2 al Lv. 1, 3 al Lv. 3, 4 al Lv. 6, 5 al Lv. 12, 6 al Lv. 17, infiniti al Lv. 20." },
     { nome: "Difesa Senza Armatura", tipo: "Barbaro", categoria: "classe", livello: 1, tag: ["CA", "Difesa", "Lv. 1"], descrizione: "CA = 10 + Mod. Destrezza + Mod. Costituzione (scudo consentito). Non funziona se indossi armature (leggera, media o pesante)." },
@@ -44,13 +57,88 @@ const databaseAbilita = [
     { nome: "Anima dell'Artificio", tipo: "Artefice", categoria: "classe", livello: 20, tag: ["Tiri Salvezza", "Reazione", "Lv. 20"], descrizione: "Ottiene +1 a tutti i Tiri Salvezza per ogni oggetto magico sintonizzato (fino a +6) e può usare la Reazione per porre fine a 1 infusione scendendo a 1 PF anziché a 0." },
 
     // --- ALTRE CLASSI E RAZZE ---
-    { nome: "Ispirazione Bardica", tipo: "Bardo", categoria: "classe", livello: 1, tag: ["Supporto", "Dadi", "Lv. 1"], descrizione: "Ispira un alleato permettendogli di aggiungere un d6 a un tiro a sua scelta." },
     { nome: "Imposizione delle Mani", tipo: "Paladino", categoria: "classe", livello: 1, tag: ["Cura", "Riserva", "Lv. 1"], descrizione: "Riserva di potere curativo che guarisce ferite o rimuove malattie." },
     { nome: "Attacco Furtivo", tipo: "Ladro", categoria: "classe", livello: 1, tag: ["Danni", "Furtività", "Lv. 1"], descrizione: "Infliggi danni extra quando colpisci un nemico distratto o hai vantaggio." },
     { nome: "Palla di Fuoco", tipo: "Mago", categoria: "classe", livello: 5, tag: ["Fuoco", "Area", "Lv. 5"], descrizione: "Lancia una sfera infuocata che esplode nell'area bersaglio." },
     { nome: "Scurovisione", tipo: "Elfo", categoria: "razza", livello: 1, tag: ["Vista", "Oscurità", "Razza"], descrizione: "Puoi vedere nell'oscurità fioca come se fosse luce viva." },
     { nome: "Resistenza Nanica", tipo: "Nano", categoria: "razza", livello: 1, tag: ["Veleno", "Resistenza", "Razza"], descrizione: "Vantaggio ai tiri salvezza contro il veleno e resistenza ai danni da veleno." },
     { nome: "Soffio di Ghiaccio", tipo: "Dragonide Bianco", categoria: "razza", livello: 1, tag: ["Freddo", "Cono", "Razza"], descrizione: "Emetti un soffio congelante in un cono che infligge danni da freddo." }
+];
+
+const progressioneBardoCompleta = [
+    { livello: 1, slot: "1°: 2 | Trucchetti: 2 | Inc.: 4", privilegi: [
+        { titolo: "Ispirazione Bardica (1d6)", testo: "Azione Bonus, 1 creatura entro 18 m che può sentirti (non te stesso). Dura 10 min: aggiunge 1d6 a 1 prova di caratteristica, tiro per colpire o TS dopo aver visto il d20 (prima dell'esito). Usi = Mod. Carisma (min. 1), ricarica a Riposo Lungo." },
+        { titolo: "Incantesimi da Bardo", testo: "Usa Carisma. Conosci 2 trucchetti e 4 incantesimi di 1° liv. Puoi lanciare come Rituale (+10 min, 0 slot) incantesimi conosciuti con tag Rituale." }
+    ]},
+    { livello: 2, slot: "1°: 3 | Trucchetti: 2 | Inc.: 5", privilegi: [
+        { titolo: "Tuttofare", testo: "Aggiungi metà del Bonus di Competenza (arrotondata per difetto) a prove di caratteristica senza già Bonus di Competenza (include Iniziativa e abilità/strumenti non competenti)." },
+        { titolo: "Canto di Riposo (+1d6)", testo: "Durante un Riposo Breve, tu e gli alleati che possono sentirti recuperate +1d6 PF extra spendendo Dadi Vita (1 volta/creatura per Riposo Breve, 0 slot)." }
+    ]},
+    { livello: 3, slot: "1°: 4, 2°: 2 | Trucchetti: 2 | Inc.: 6", privilegi: [
+        { titolo: "Collegio Bardico (Sottoclasse)", testo: "Scegli 1 dei 5 Collegi e ottieni i privilegi di 3° livello (poi migliora ai Lv. 6 e 14)." },
+        { titolo: "Competenza (Expertise)", testo: "Raddoppi il Bonus di Competenza su 2 abilità già competenti (o 1 abilità + strumenti da ladro se competente)." }
+    ]},
+    { livello: 4, slot: "1°: 4, 2°: 3 | Trucchetti: 3 | Inc.: 7", privilegi: [
+        { titolo: "Aumento dei Punteggi di Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento (limite naturale 20)." },
+        { titolo: "Trucchetti e Incantesimi Conosciuti", testo: "Sale a 3 trucchetti e 7 incantesimi conosciuti." }
+    ]},
+    { livello: 5, slot: "1°: 4, 2°: 3, 3°: 2 | Trucchetti: 3 | Inc.: 8", privilegi: [
+        { titolo: "Miglioramento Ispirazione Bardica (1d8)", testo: "Il dado d'ispirazione sale a 1d8." },
+        { titolo: "Ispirazione Fontana", testo: "Recuperi tutti gli usi spesi di Ispirazione Bardica al termine sia di un Riposo Breve sia di un Riposo Lungo." }
+    ]},
+    { livello: 6, slot: "1°: 4, 2°: 3, 3°: 3 | Trucchetti: 3 | Inc.: 9", privilegi: [
+        { titolo: "Controastuzia", testo: "Con 1 Azione avvii una prestazione fino alla fine del tuo prossimo turno (termina se Incapacitato o Muto): tu e alleati entro 9 m che possono sentirti avete Vantaggio ai TS contro Spaventato e Affascinato." },
+        { titolo: "Privilegio di Collegio Bardico (6° Livello)", testo: "Sblocchi la capacità di 6° livello della tua sottoclasse." }
+    ]},
+    { livello: 7, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 1 | Trucchetti: 3 | Inc.: 10", privilegi: [
+        { titolo: "Incantesimi e Slot di 4° Livello", testo: "Sale a 10 incantesimi conosciuti e sblocca 1 slot di 4° livello." }
+    ]},
+    { livello: 8, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 2 | Trucchetti: 3 | Inc.: 11", privilegi: [
+        { titolo: "Aumento dei Punteggi di Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento." },
+        { titolo: "Incantesimi e Slot di 4° Livello", testo: "Sale a 11 incantesimi conosciuti e porta a 2 gli slot di 4° livello." }
+    ]},
+    { livello: 9, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 1 | Trucchetti: 3 | Inc.: 12", privilegi: [
+        { titolo: "Canto di Riposo Migliorato (+1d8)", testo: "Il dado extra del Canto di Riposo sale a +1d8." },
+        { titolo: "Incantesimi e Slot di 5° Livello", testo: "Sale a 12 incantesimi conosciuti e sblocca 1 slot di 5° livello." }
+    ]},
+    { livello: 10, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 2 | Trucchetti: 4 | Inc.: 14", privilegi: [
+        { titolo: "Segreti Magici (Lv. 10)", testo: "Scegli 2 incantesimi da qualsiasi lista di classe (livello lancabile con i tuoi slot); contano come incantesimi da Bardo." },
+        { titolo: "Miglioramento Ispirazione Bardica (1d10) & Competenza Avanzata", testo: "Dado d'ispirazione a 1d10; raddoppi il Bonus di Competenza su altre 2 abilità o strumenti competenti. Sale a 4 trucchetti e 14 incantesimi." }
+    ]},
+    { livello: 11, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 2, 6°: 1 | Trucchetti: 4 | Inc.: 15", privilegi: [
+        { titolo: "Incantesimi e Slot di 6° Livello", testo: "Sale a 15 incantesimi conosciuti e sblocca 1 slot di 6° livello." }
+    ]},
+    { livello: 12, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 2, 6°: 1 | Trucchetti: 4 | Inc.: 15", privilegi: [
+        { titolo: "Aumento dei Punteggi di Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento." }
+    ]},
+    { livello: 13, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 2, 6°: 1, 7°: 1 | Trucchetti: 4 | Inc.: 16", privilegi: [
+        { titolo: "Canto di Riposo Migliorato (+1d10)", testo: "Il dado extra del Canto di Riposo sale a +1d10." },
+        { titolo: "Incantesimi e Slot di 7° Livello", testo: "Sale a 16 incantesimi conosciuti e sblocca 1 slot di 7° livello." }
+    ]},
+    { livello: 14, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 2, 6°: 1, 7°: 1 | Trucchetti: 4 | Inc.: 18", privilegi: [
+        { titolo: "Segreti Magici (Lv. 14)", testo: "Scegli altri 2 incantesimi da qualsiasi classe (livello lancabile con i tuoi slot); contano come incantesimi da Bardo." },
+        { titolo: "Privilegio di Collegio Bardico (14° Livello)", testo: "Ottieni la capacità suprema di 14° livello del tuo Collegio. Sale a 18 incantesimi conosciuti." }
+    ]},
+    { livello: 15, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 2, 6°: 1, 7°: 1, 8°: 1 | Trucchetti: 4 | Inc.: 19", privilegi: [
+        { titolo: "Miglioramento Ispirazione Bardica (1d12)", testo: "Il dado d'ispirazione sale a 1d12." },
+        { titolo: "Incantesimi e Slot di 8° Livello", testo: "Sale a 19 incantesimi conosciuti e sblocca 1 slot di 8° livello." }
+    ]},
+    { livello: 16, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 2, 6°: 1, 7°: 1, 8°: 1 | Trucchetti: 4 | Inc.: 19", privilegi: [
+        { titolo: "Aumento dei Punteggi di Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento." }
+    ]},
+    { livello: 17, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 2, 6°: 1, 7°: 1, 8°: 1, 9°: 1 | Trucchetti: 4 | Inc.: 22", privilegi: [
+        { titolo: "Canto di Riposo Supremo (+1d12) & Segreti Magici (Lv. 17)", testo: "Dado Canto di Riposo a +1d12; scegli altri 2 incantesimi da qualsiasi classe (inclusi incantesimi di 9° livello). Sblocca 1 slot di 9° livello e porta a 22 gli incantesimi conosciuti." }
+    ]},
+    { livello: 18, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 3, 6°: 1, 7°: 1, 8°: 1, 9°: 1 | Trucchetti: 4 | Inc.: 22", privilegi: [
+        { titolo: "Slot di 5° Livello Aumentati", testo: "Gli slot di 5° livello salgono da 2 a 3 (nessun nuovo privilegio di classe base al Lv. 18)." }
+    ]},
+    { livello: 19, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 3, 6°: 2, 7°: 1, 8°: 1, 9°: 1 | Trucchetti: 4 | Inc.: 22", privilegi: [
+        { titolo: "Aumento dei Punteggi di Caratteristica / Talento", testo: "+2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento." },
+        { titolo: "Slot di 6° Livello Aumentati", testo: "Gli slot di 6° livello salgono da 1 a 2." }
+    ]},
+    { livello: 20, slot: "1°: 4, 2°: 3, 3°: 3, 4°: 3, 5°: 3, 6°: 2, 7°: 2, 8°: 1, 9°: 1 | Trucchetti: 4 | Inc.: 22", privilegi: [
+        { titolo: "Ispirazione Inesauribile", testo: "Quando tiri per l'Iniziativa e non ti restano usi di Ispirazione Bardica, recuperi subito 1 uso (0 slot/riposi). Slot di 7° livello portati a 2." }
+    ]}
 ];
 
 const progressioneArteficeCompleta = [
@@ -195,60 +283,118 @@ const progressioneBarbaroCompleta = [
     ]}
 ];
 
-const zonaTrucchettiArteficeHtml = `
-    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc;">
-        <b>Scaling al livello totale del personaggio:</b> 1d al Lv. 1, 2d al Lv. 5, 3d al Lv. 11, 4d al Lv. 17.
+const zonaTrucchettiBardoHtml = `
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
+        <b>Come e quando si lanciano:</b> Salvo diversa indicazione richiedono <b>1 Azione</b> e si lanciano a volontà (<b>0 slot incantesimo</b>) in qualsiasi momento in cui puoi agire e non sei Incapacitato o Muto (se serve componente Verbale).<br>
+        <b>Cosa è necessario:</b> Caratteristica da incantatore <b>Carisma</b> (CD TS = 8 + Comp. + Mod. CAR; tiro per colpire con incantesimo = Comp. + Mod. CAR), componenti indicate (<b>V</b> = Verbale, <b>S</b> = Somatica, <b>M</b> = Materiale senza costo indicato copribile da uno <b>strumento musicale o focus arcano</b> se impugnato/usato per lanciare, o mano libera per Somatica salvo regole del tavolo) e <b>Concentrazione</b> solo dove segnato.<br>
+        <b>Scaling danni al livello totale del personaggio:</b> 1d al Lv. 1, 2d al Lv. 5, 3d al Lv. 11, 4d al Lv. 17.
     </p>
     <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.45;">
-        <li><b>Fiamma Sacra:</b> 1d8 danni radianti (TS su Destrezza per negare; ignora copertura).</li>
-        <li><b>Fiotto d'Acido:</b> 1d6 danni da acido su 1 creatura o su 2 creature entro 1,5 m l'una dall'altra (TS su Destrezza per negare).</li>
-        <li><b>Dardo di Fuoco:</b> 1d10 danni da fuoco con tiro per colpire a distanza con incantesimo (può incendiare oggetti non indossati).</li>
-        <li><b>Raggio di Gelo:</b> 1d8 danni da freddo con tiro per colpire a distanza con incantesimo + riduce la velocità del bersaglio di 3 m fino al tuo prossimo turno.</li>
-        <li><b>Riparare:</b> Nessun danno; ripara una rottura o uno strappo in un oggetto (o ripara un costrutto/cannone alleato senza consumare slot incantesimo).</li>
-        <li><b>Prestidigitazione:</b> Nessun danno; piccoli effetti sensoriali, accende/spegne piccole fiamme, pulisce/sporca oggetti fino a 30 cm, crea gingilli o marchi innocui.</li>
-        <li><b>Mano Magica:</b> Nessun danno; mano spettrale a distanza per manipolare oggetti o aprire porte/contenitori.</li>
-        <li><b>Guida:</b> Nessun danno (Concentrazione); aggiunge 1d4 a una prova di caratteristica di una creatura consenziente entro il turno successivo.</li>
+        <li><b>Beffa Crudele:</b> 1 Azione | Richiede: V, creatura udibile entro 18 m | Durata: istantaneo (malus fino a fine prossimo turno del bersaglio) | Danni/Effetto: <b>1d4 danni psichici</b> (TS su Saggezza per negare tutto) e il bersaglio ha <b>Svantaggio</b> al prossimo tiro per colpire che effettua prima della fine del suo prossimo turno.</li>
+        <li><b>Fiamma Sacra:</b> 1 Azione | Richiede: V, S, creatura visibile entro 18 m | Durata: istantaneo | Danni/Effetto: <b>1d8 danni radianti</b> (TS su Destrezza per negare; ignora copertura).</li>
+        <li><b>Fiotto d'Acido:</b> 1 Azione | Richiede: V, S, 1 creatura o 2 creature entro 1,5 m l'una dall'altra entro 18 m | Durata: istantaneo | Danni/Effetto: <b>1d6 danni da acido</b> (TS su Destrezza per negare).</li>
+        <li><b>Raggio di Gelo:</b> 1 Azione | Richiede: V, S, tiro per colpire a distanza con incantesimo entro 18 m | Durata: istantaneo (rallentamento fino all'inizio del tuo prossimo turno) | Danni/Effetto: <b>1d8 danni da freddo</b> e riduce la velocità del bersaglio di <b>3 m</b> fino all'inizio del tuo prossimo turno.</li>
+        <li><b>Prestidigitazione:</b> 1 Azione | Richiede: V, S, entro 3 m | Durata: fino a 1 ora (effetti istantanei o a tempo) | Danni/Effetto: nessun danno; effetti sensoriali minori, accende/spegne piccole fiamme, pulisce/sporca oggetti fino a 30 cm, crea gingilli o marchi innocui (fino a 3 effetti attivi).</li>
+        <li><b>Mano Magica:</b> 1 Azione | Richiede: V, S, entro 9 m | Durata: 1 minuto | Danni/Effetto: nessun danno; mano spettrale per manipolare oggetti o aprire porte/contenitori non chiusi a chiave (non può attaccare).</li>
+        <li><b>Guida:</b> 1 Azione | Richiede: V, S, <b>Concentrazione</b>, 1 creatura consenziente a contatto | Durata: fino a 1 minuto | Danni/Effetto: nessun danno; il bersaglio può aggiungere <b>1d4</b> a una prova di caratteristica prima che l'incantesimo termini (consuma l'effetto).</li>
+        <li><b>Luci Danzanti / Messaggio / Riparare:</b> 1 Azione | Richiede: V, S, M (o V, S) | Durata: fino a 1 min con Concentrazione (<i>Luci Danzanti</i>), 1 round (<i>Messaggio</i>) o istantaneo (<i>Riparare</i>) | Danni/Effetto: nessun danno; luci/illusione (<i>Luci Danzanti</i>), sussurro a 1 creatura entro 36 m con Reazione di risposta (<i>Messaggio</i>), oppure ripara una rottura/strappo in un oggetto entro 30 cm (<i>Riparare</i>).</li>
     </ul>
 `;
 
-const zonaIncantesimiArteficeHtml = `
+const zonaIncantesimiBardoHtml = `
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #ccc; line-height: 1.45;">
+        <b>Come e quando si lanciano:</b> Richiedono <b>1 Azione</b> (o <b>1 Azione Bonus</b> dove indicato), la spesa di uno <b>slot incantesimo</b> di livello pari o superiore all'incantesimo (oppure <b>Rituale</b>: +10 minuti e <b>0 slot</b> per incantesimi da Bardo conosciuti con tag Rituale).<br>
+        <b>Cosa è necessario:</b> Caratteristica <b>Carisma</b> (CD TS = 8 + Comp. + Mod. CAR; tiro per colpire con incantesimo = Comp. + Mod. CAR), componenti <b>V / S / M</b> (uno <b>strumento musicale o focus arcano</b> può sostituire componenti materiali prive di costo o consumi specifici) e <b>Concentrazione</b> solo dove indicato (puoi concentrarti su un solo incantesimo alla volta).
+    </p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.4;">
         <div style="background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333;">
-            <b style="color: #66ccff;">1° Livello</b>
+            <b style="color: #66ccff;">1° Livello (Slot 1°+)</b>
             <ul style="margin: 5px 0 0 16px; padding: 0;">
-                <li><b>Cura Ferite:</b> Cura 1d8 + Mod. Intelligenza PF; +1d8 PF per ogni livello di slot sopra il 1°.</li>
-                <li><b>Dardo Incantato:</b> 3 dardi automatici a vista da 1d4 + 1 danni da forza ciascuno; +1 dardo per ogni livello di slot sopra il 1°.</li>
-                <li><b>Unto:</b> Nessun danno diretto; crea area scivolosa (TS su Destrezza per non cadere proni) che, se incendiata, infligge 2d4 danni da fuoco a chi entra o termina il turno nell'area; nessun aumento di danni o area con slot superiori.</li>
-                <li><b>Identificare / Allarme / Scudo della Fede / Ritirata Strategica / Cavalcatura:</b> Nessun danno; informazione magica, allarme, +2 CA (Scudo della Fede, Concentrazione), movimento rapido (Ritirata Strategica, Concentrazione) o cavalcatura; nessun aumento con slot superiori.</li>
-                <li><b>Extra sottoclassi (1° liv.):</b> <i>Scudo</i> (Reazione se colpito: +5 CA fino all'inizio del tuo turno; non costa slot aggiuntivi oltre quello di lancio); <i>Onde d'Urto</i> (2d8 danni da forza/tuono in cono e spinta, TS Costituzione per dimezzare; +1d8 per livello di slot sopra il 1°); <i>Tuononda</i> (2d8 danni da tuono in mischia, TS Costituzione per dimezzare; +1d8 per livello sopra il 1°); <i>Eroismo</i> (Concentrazione: Mod. INT PF temporanei all'inizio di ogni turno e immunità alla paura); <i>Marchio del Cacciatore</i> (Concentrazione: +1d6 danni extra ai colpi sul bersaglio marchiato).</li>
+                <li><b>Parola Guaritrice:</b> Azione Bonus | V, creatura visibile entro 18 m | Durata: istantaneo | Cura <b>1d4 + Mod. CAR PF</b>; <b>+1d4 PF</b> per ogni livello di slot sopra il 1°.</li>
+                <li><b>Cura Ferite:</b> 1 Azione | V, S, a contatto | Durata: istantaneo | Cura <b>1d8 + Mod. CAR PF</b>; <b>+1d8 PF</b> per ogni livello di slot sopra il 1°.</li>
+                <li><b>Risata Incontenibile di Tasha:</b> 1 Azione | V, S, M, <b>Concentrazione</b>, entro 9 m | Durata: fino a 1 minuto | Nessun danno; TS su Saggezza o bersaglio cade <b>Prono</b> e <b>Incapacitato</b> da risate (ripete il TS a fine turno o quando subisce danni).</li>
+                <li><b>Dardo Sussurrante:</b> 1 Azione | V, 1 creatura entro 18 m | Durata: istantaneo | <b>3d6 danni psichici</b> (TS Costituzione per dimezzare) e se fallisce non può fare Reazioni fino al suo prossimo turno; <b>+1d6 danni</b> per slot sopra il 1°.</li>
+                <li><b>Onda Tonante:</b> 1 Azione | V, S, cubo di 4,5 m originato da te | Durata: istantaneo | <b>2d8 danni da tuono</b> e spinta di 3 m (TS Costituzione per dimezzare danni e negare spinta); <b>+1d8 danni</b> per slot sopra il 1°.</li>
+                <li><b>Identificare / Linguaggi / Camuffare Sé / Ritirata Strategica:</b> 1 Azione (o Rituale dove applicabile) | V, S, M | Durata: istantaneo (<i>Identificare</i>), 1 ora (<i>Linguaggi</i> / <i>Camuffare Sé</i>) o fino a 10 min con <b>Concentrazione</b> (<i>Ritirata Strategica</i>: Azione Bonus per Scatto) | Nessun danno; nessun aumento di danno con slot superiori.</li>
             </ul>
         </div>
         <div style="background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333;">
-            <b style="color: #66ccff;">2° Livello</b>
+            <b style="color: #66ccff;">2° Livello (Slot 2°+)</b>
             <ul style="margin: 5px 0 0 16px; padding: 0;">
-                <li><b>Riscaldare il Metallo:</b> 2d8 danni da fuoco all'inizio del turno di chi tocca/indossa l'oggetto metallico riscaldato (Concentrazione; TS su Costituzione per reggere senza lasciarlo); +1d8 danni da fuoco per ogni livello di slot sopra il 2°.</li>
-                <li><b>Frantumare:</b> 3d8 danni da tuono in area (TS su Costituzione per dimezzare); +1d8 danni da tuono per ogni livello di slot sopra il 2°.</li>
-                <li><b>Raggio Rovente:</b> Fino a 3 raggi a distanza (ognuno con tiro per colpire con incantesimo) da 2d6 danni da fuoco ciascuno; +1 raggio per ogni livello di slot sopra il 2°.</li>
-                <li><b>Ristorare Inferiore / Vedere Invisibilità / Invisibilità:</b> Nessun danno; rimuove condizioni/malattie minori o percezione/invisibilità; con Invisibilità (Concentrazione) puoi aggiungere +1 bersaglio per livello di slot sopra il 2°, nessun aumento di danni.</li>
-                <li><b>Extra sottoclassi (2° liv.):</b> <i>Specchio Oscuro</i> (crea 3 duplicati illusori che assorbono colpi; dura 1 minuto senza concentrazione); <i>Marca del Castigo</i> (Concentrazione: attacco in mischia infligge +2d6 danni radianti extra e illumina/marchia il bersaglio).</li>
+                <li><b>Frantumare:</b> 1 Azione | V, S, M, raggio di 3 m entro 18 m | Durata: istantaneo | <b>3d8 danni da tuono</b> (TS Costituzione per dimezzare); <b>+1d8 danni</b> per slot sopra il 2°.</li>
+                <li><b>Immobilizza Persona:</b> 1 Azione | V, S, M, <b>Concentrazione</b>, 1 Umanoide entro 18 m | Durata: fino a 1 minuto | Nessun danno; TS Saggezza o bersaglio resta <b>Paralizzato</b> (ripete il TS a fine turno); <b>+1 Umanoide</b> per slot sopra il 2°.</li>
+                <li><b>Invisibilità:</b> 1 Azione | V, S, M, <b>Concentrazione</b>, a contatto | Durata: fino a 1 ora | Nessun danno; bersaglio <b>Invisibile</b> finché non attacca o lancia incantesimi; <b>+1 bersaglio</b> per slot sopra il 2°.</li>
+                <li><b>Ristorare Inferiore:</b> 1 Azione | V, S, a contatto | Durata: istantaneo | Nessun danno; rimuove Accecato, Assordato, Paralizzato, Avvelenato o malattia minore.</li>
+                <li><b>Suggestione / Scassinare / Calmare Emozioni / Vedere Invisibilità:</b> 1 Azione | V, S, M | Durata: fino a 8 ore con <b>Concentrazione</b> (<i>Suggestione</i>), istantaneo (<i>Scassinare</i>), fino a 1 min con <b>Concentrazione</b> (<i>Calmare Emozioni</i>) o 1 ora (<i>Vedere Invisibilità</i>) | Nessun danno; nessun aumento di danno.</li>
             </ul>
         </div>
         <div style="background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333;">
-            <b style="color: #66ccff;">3° Livello</b>
+            <b style="color: #66ccff;">3° Livello (Slot 3°+)</b>
             <ul style="margin: 5px 0 0 16px; padding: 0;">
-                <li><b>Palla di Fuoco:</b> 8d6 danni da fuoco in raggio di 6 m (TS su Destrezza per dimezzare); +1d6 danni da fuoco per ogni livello di slot sopra il 3°.</li>
-                <li><b>Fulmine:</b> 8d6 danni da fulmine su linea 30 m x 1,5 m (TS su Destrezza per dimezzare); +1d6 danni da fulmine per ogni livello di slot sopra il 3°.</li>
-                <li><b>Dissolvi Magie / Glifo di Interdizione / Respirare sott'Acqua / Volare:</b> Nessun danno diretto (salvo effetti caricati in Glifo di Interdizione); Dissolvi Magie aumenta solo il livello massimo degli incantesimi dissolvibili automaticamente senza prova; Volare richiede Concentrazione.</li>
+                <li><b>Ipnosi:</b> 1 Azione | V, S, cubo di 9 m entro 36 m | Durata: fino a 1 minuto | Nessun danno; TS Saggezza o creature restano <b>Affascinate</b> e <b>Incapacitate</b> con velocità 0 finché non subiscono danni o vengono scosse con 1 Azione.</li>
+                <li><b>Dissolvi Magie:</b> 1 Azione | V, S, creatura/oggetto/effetto magico entro 36 m | Durata: istantaneo | Nessun danno; termina incantesimi attivi (prova di caratteristica con Carisma se livello incantesimo &gt; slot usato).</li>
+                <li><b>Parola Guaritrice di Massa:</b> Azione Bonus | V, fino a 6 creature visibili entro 18 m | Durata: istantaneo | Cura <b>1d4 + Mod. CAR PF</b> ciascuna; <b>+1d4 PF</b> per slot sopra il 3°.</li>
+                <li><b>Scena Maggiore / Volare / Glifo di Interdizione / Capacità di Comprensione:</b> 1 Azione (10 min per <i>Glifo di Interdizione</i>) | V, S, M | Durata: fino a 10 min con <b>Concentrazione</b> (<i>Volare</i>: velocità volo 18 m; <b>+1 creatura</b> per slot sopra il 3°), fino a dissoluzione (<i>Scena Maggiore</i> / <i>Glifo</i>) o 1 ora (<i>Capacità di Comprensione</i>).</li>
             </ul>
         </div>
         <div style="background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333;">
-            <b style="color: #66ccff;">4° e 5° Livello</b>
+            <b style="color: #66ccff;">4° Livello e Oltre (Slot 4°–9°)</b>
             <ul style="margin: 5px 0 0 16px; padding: 0;">
-                <li><b>4° Livello — Scudo di Fuoco:</b> Nessun danno immediato; chi colpisce in mischia entro 1,5 m subisce 2d8 danni da fuoco o freddo e ottieni resistenza al tipo opposto; +1d8 danni per ogni livello di slot sopra il 4°.</li>
-                <li><b>4° Livello — Fabbricare / Libertà di Movimento / Evoca Costrutto:</b> Nessun danno diretto; creazione oggetti non magici, libertà di movimento o evocazione costrutto (Concentrazione); con Evoca Costrutto scalano i parametri/attacchi del costrutto secondo l'incantesimo.</li>
-                <li><b>5° Livello — Animare Oggetti:</b> Nessun danno diretto (Concentrazione); anima fino a 10 oggetti con attacchi propri (danni per taglia: Minuscoli 1d4+4, Piccoli 1d8+2, Medi 2d6+1, Grandi 2d12+0); +2 oggetti animati per livello di slot sopra il 5° (se accessibile tramite pergamene/oggetti o regole estese).</li>
-                <li><b>5° Livello — Ristorazione Maggiore / Creazione / Cerchio di Teletrasporto / Conoscenza delle Leggende:</b> Nessun danno; cure/rimozioni avanzate, creazione temporanea, spostamento o informazioni; nessun aumento di danno.</li>
+                <li><b>4° Livello — Polimorfismo / Libertà di Movimento / Porta Dimensionale / Compulsion / Svanire:</b> 1 Azione | V, S, M | Durata: fino a 1 ora con <b>Concentrazione</b> (<i>Polimorfismo</i> / <i>Compulsion</i>), 1 ora (<i>Libertà di Movimento</i>), fino a 1 min con <b>Concentrazione</b> (<i>Svanire</i>) o istantaneo (<i>Porta Dimensionale</i> fino a 150 m; <b>+1 creatura</b> taglia Media o inferiore per slot sopra il 4°).</li>
+                <li><b>5° Livello — Animare Oggetti / Sinapsi Statica / Cura Ferite di Massa / Ristorazione Maggiore / Scry:</b> 1 Azione (10 min per <i>Scry</i>) | V, S, M | Durata: fino a 1 min con <b>Concentrazione</b> (<i>Animare Oggetti</i>), istantaneo (<i>Sinapsi Statica</i>: <b>8d6 danni psichici</b>, TS Intelligenza per dimezzare, e -1d6 ai tiri per 10 min; <i>Cura Ferite di Massa</i>: <b>3d8 + Mod. CAR PF</b> a fino a 6 creature entro 18 m, <b>+1d8 PF</b> per slot sopra il 5°; <i>Ristorazione Maggiore</i>).</li>
+                <li><b>6°–9° Livello — Segreti Magici & Incantesimi Alti:</b> Richiedono slot del livello corrispondente (6°–9°), componenti V/S/M e rispettano la propria durata/Concentrazione (es. <i>Danza Irresistibile di Otto</i> [6°], <i>Teletrasporto</i> [7°], <i>Dominare Mostri</i> [8°], <i>Parola del Potere Uccidere</i> / <i>Metamorfosi Vera</i> [9°]).</li>
             </ul>
+        </div>
+    </div>
+`;
+
+const zonaSottoclassiEVantaggiBardoHtml = `
+    <div style="background: #1a1a1a; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.45;">
+        <b style="color: #d68fff; font-size: 13px;">Vantaggi & Regole Chiave del Bardo</b>
+        <ul style="margin: 5px 0 0 18px; padding: 0;">
+            <li><b>Ispirazione Bardica (Lv. 1+):</b> Azione Bonus, 1 creatura entro 18 m che può sentirti (non te stesso). Dura 10 min; aggiunge il dado d'ispirazione (1d6 al Lv. 1, 1d8 al Lv. 5, 1d10 al Lv. 10, 1d12 al Lv. 15) a 1 prova di caratteristica, tiro per colpire o TS dopo il tiro del d20 (prima dell'esito). Usi = Mod. CAR (min. 1) per Riposo Lungo; dal Lv. 5 (<i>Ispirazione Fontana</i>) ricarica anche a Riposo Breve; dal Lv. 20 (<i>Ispirazione Inesauribile</i>) recupera 1 uso tirando Iniziativa se è a 0.</li>
+            <li><b>Tuttofare (Lv. 2):</b> +metà Bonus di Competenza (arrotondata per difetto) alle prove di caratteristica senza già Bonus di Competenza (inclusa Iniziativa).</li>
+            <li><b>Canto di Riposo (Lv. 2+):</b> A Riposo Breve, +1d6 PF extra (scala a +1d8 al Lv. 9, +1d10 al Lv. 13, +1d12 al Lv. 17) quando tu o alleati che sentono spendete Dadi Vita (1 volta/creatura per Riposo Breve, 0 slot).</li>
+            <li><b>Competenza / Expertise (Lv. 3 & Lv. 10):</b> Raddoppia il Bonus di Competenza su 2 abilità già competenti (o 1 abilità + strumenti da ladro se competente) al Lv. 3, e su altre 2 abilità/strumenti al Lv. 10.</li>
+            <li><b>Controastuzia (Lv. 6):</b> Con 1 Azione fino alla fine del tuo prossimo turno (termina se Incapacitato o Muto): tu e alleati entro 9 m che possono sentirti avete Vantaggio ai TS contro Spaventato e Affascinato.</li>
+            <li><b>Segreti Magici (Lv. 10, 14, 17):</b> Impara 2 incantesimi da qualsiasi lista di classe al Lv. 10, altri 2 al Lv. 14 e altri 2 al Lv. 17 (lancabili con i tuoi slot e Carisma).</li>
+        </ul>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.4;">
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #66ccff;">1. Collegio della Sapienza (Lore)</h5>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 3 — Bonus Competenze & Parole Taglienti:</b> Competenza in 3 abilità a scelta. Con Reazione (quando una creatura visibile entro 18 m fa un tiro per colpire, una prova di caratteristica o un tiro per i danni), spendi 1 uso di Ispirazione Bardica e sottrai il dado d'ispirazione dal tiro della creatura (per i danni vale solo se l'attacco ha già colpito).</p>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 6 — Segreti Magici Aggiuntivi:</b> Impara 2 incantesimi a scelta da qualsiasi lista di classe (fino al 3° livello o di livello lancabile); contano come incantesimi da Bardo.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Abilità Impareggiabile:</b> Quando fai una prova di caratteristica (attacco, prova o TS) senza ottenere il risultato desiderato, puoi spendere 1 uso di Ispirazione Bardica e aggiungere il dado al tiro (anche dopo il tiro, prima di sapere se è successo o fallimento).</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #ff9900;">2. Collegio del Valore (Valor)</h5>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 3 — Competenze Marziali & Ispirazione in Combattimento:</b> Competenza in armature medie, scudi e armi da guerra. Chi ha la tua Ispirazione Bardica può aggiungere il dado anche a un tiro per i danni con arma oppure usare la Reazione (quando subisce danni) per aggiungere il dado alla propria CA contro quell'attacco.</p>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 6 — Attacco Extra:</b> Quando usi l'azione di Attacco nel tuo turno, puoi fare 2 attacchi anziché 1.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Magia da Battaglia:</b> Quando usi l'Azione per lanciare un incantesimo da Bardo, puoi fare 1 attacco con arma come Azione Bonus nello stesso turno.</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #7bed9f;">3. Collegio della Spada (Swords)</h5>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 3 — Competenze, Stile di Combattimento & Fioriture:</b> Competenza in armature medie e scimitarra; scegli <i>Duellare</i> (+2 danni con arma a una mano e nessuna arma nell'altra) o <i>Combattimento con Due Armi</i> (+Mod. CAR ai danni dell'attacco bonus con arma leggera). Usando l'azione di Attacco, velocità +3 m fino a fine turno e, colpendo con un'arma, puoi spendere 1 uso di Ispirazione Bardica per attivare una Fioritura (senza costo extra di azione): <i>Difensiva</i> (+dado CA fino all'inizio del prossimo turno e +dado danni); <i>Mobile</i> (+dado danni, spingi creatura Grande o inferiore fino a 1,5 m + dado in metri e Reazione per muoverti verso di lei); <i>Fendente</i> (+dado danni e danni pari al dado a 1 creatura scelta entro 1,5 m dal bersaglio).</p>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 6 — Attacco Extra:</b> 2 attacchi quando usi l'azione di Attacco.</p>
+            <p style="margin: 0;"><b>Lv. 14 — Fioritura Maestosa:</b> Puoi usare le Fioriture senza consumare usi di Ispirazione Bardica tirando 1d6 al posto del dado d'ispirazione normale (oppure usare il dado normale).</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #ffcc00;">4. Collegio dell'Eloquenza (Eloquence)</h5>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 3 — Argento sulla Lingua & Parole Inquietanti:</b> <i>Argento sulla Lingua:</i> su Persuasione e Inganno, d20 &le; 9 vale 10 prima dei modificatori. <i>Parole Inquietanti:</i> Azione Bonus + 1 uso di Ispirazione Bardica su 1 creatura visibile entro 18 m; sottrae il dado al suo prossimo TS effettuato prima dell'inizio del tuo prossimo turno.</p>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 6 — Linguaggio Universale & Carisma Inarrestabile:</b> <i>Linguaggio Universale:</i> ti fai capire da qualsiasi creatura che comprenda almeno una lingua (durata 1 ora, usi pari a Mod. CAR per Riposo Lungo). <i>Carisma Inarrestabile:</i> quando una creatura usa il tuo dado d'ispirazione su un tiro/TS senza cambiare l'esito, recuperi l'uso del dado (fino a Mod. CAR volte per Riposo Lungo).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Forza Contagiosa:</b> Quando una creatura usa il tuo dado d'ispirazione su tiro per colpire, prova o TS e riesce, puoi dare 1 dado d'ispirazione (1d6) gratuitamente a un'altra creatura entro 18 m (0 usi spesi, fino a Mod. CAR volte per Riposo Lungo).</p>
+        </div>
+
+        <div style="background: #232323; border: 1px solid #444; border-radius: 6px; padding: 10px;">
+            <h5 style="margin: 0 0 5px 0; color: #d68fff;">5. Collegio del Crepuscolo (Whispers / Ombra)</h5>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 3 — Lame Psichiche & Parole di Terrore:</b> <i>Lame Psichiche:</i> colpendo con un'arma (1 volta/turno), spendi 1 uso di Ispirazione Bardica per <b>2d6 danni psichici extra</b> (scala a 3d6 al Lv. 5, 5d6 al Lv. 10, 8d6 al Lv. 15). <i>Parole di Terrore:</i> parlando da solo con una creatura per almeno 1 minuto, TS Saggezza contro la tua CD o resta <b>Spaventata</b> da te per 1 ora (termina se attaccata o se subisce danni).</p>
+            <p style="margin: 0 0 5px 0;"><b>Lv. 6 — Mantello di Ombre:</b> Con 1 Azione (o Reazione vicino a una creatura che muore entro 1,5 m) catturi l'ombra/essenza per assumere un aspetto simile/camuffarti o muoverti nell'ombra con Vantaggio a Furtività e Inganno (durata 1 ora o fino a fine riposo; 1 uso per Riposo Breve o Lungo).</p>
+            <p style="margin: 0;"><b>Lv. 14 — Proiezione di Ombra:</b> 1 volta per Riposo Lungo (dura 1 minuto, 1 Azione): forma d'ombra parzialmente incorporea con resistenza ai danni contundenti, perforanti e taglienti non magici e capacità di passare attraverso spazi stretti o creature.</p>
         </div>
     </div>
 `;
@@ -406,6 +552,20 @@ export function apriSchermataAbilita(isMaster) {
 
     const tuttiITag = Array.from(new Set(databaseAbilita.flatMap(item => item.tag || [])));
 
+    const progressioneBardoHtml = progressioneBardoCompleta.map(step => `
+        <div class="blocco-livello-bardo" style="background: #252525; border: 1px solid #444; border-left: 4px solid #d68fff; border-radius: 6px; padding: 10px 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <strong style="color: #d68fff; font-size: 14px;">Livello ${step.livello}</strong>
+                <span style="font-size: 11px; background: #383838; color: #66ccff; padding: 2px 7px; border-radius: 4px;">${step.slot}</span>
+            </div>
+            ${step.privilegi.map(p => `
+                <div style="font-size: 12px; line-height: 1.4; margin-top: 4px;">
+                    <b style="color: #e4b5ff;">${p.titolo}:</b> <span>${p.testo}</span>
+                </div>
+            `).join('')}
+        </div>
+    `).join('');
+
     const progressioneArteficeHtml = progressioneArteficeCompleta.map(step => `
         <div class="blocco-livello-artefice" style="background: #252525; border: 1px solid #444; border-left: 4px solid #ffcc00; border-radius: 6px; padding: 10px 12px;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
@@ -439,7 +599,7 @@ export function apriSchermataAbilita(isMaster) {
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px;">
                 <div style="flex: 1; min-width: 190px;">
                     <label style="display: block; margin-bottom: 4px; color: #4da6ff; font-weight: bold; font-size: 13px;">Barra di ricerca (Classe):</label>
-                    <input type="text" id="ricerca-classe" placeholder="Es. Artefice, Barbaro..." style="width: 100%; padding: 8px; font-size: 13.5px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+                    <input type="text" id="ricerca-classe" placeholder="Es. Bardo, Artefice, Barbaro..." style="width: 100%; padding: 8px; font-size: 13.5px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
                 </div>
                 <div style="text-align: center; padding: 0 8px;">
                     <span style="font-size: 16px; font-weight: bold; color: #ffcc00; letter-spacing: 0.5px;">ABILITÀ</span>
@@ -458,6 +618,49 @@ export function apriSchermataAbilita(isMaster) {
                 `).join('')}
             </div>
         </div>
+
+        <!-- RIQUADRO CLASSE: BARDO -->
+        <section id="sezione-bardo-principale" style="margin-bottom: 20px; background: #1e1e1e; border: 2px solid #d68fff; border-radius: 8px; padding: 14px;">
+            <div style="display: inline-block; border: 2px solid #d68fff; background: #261a2e; padding: 5px 14px; border-radius: 5px; margin-bottom: 14px;">
+                <span style="font-weight: bold; color: #d68fff; font-size: 15px;">classe: Bardo</span>
+            </div>
+
+            <div style="border: 2px solid #7bed9f; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #7bed9f; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #7bed9f; font-size: 13px;">
+                    trucchetti
+                </div>
+                <div id="zona-trucchetti-bardo">
+                    ${zonaTrucchettiBardoHtml}
+                </div>
+            </div>
+
+            <div style="border: 2px solid #66ccff; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #66ccff; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #66ccff; font-size: 13px;">
+                    incantesimi
+                </div>
+                <div id="zona-incantesimi-bardo">
+                    ${zonaIncantesimiBardoHtml}
+                </div>
+            </div>
+
+            <div style="border: 2px solid #d68fff; border-radius: 6px; padding: 12px; margin-bottom: 14px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #d68fff; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #d68fff; font-size: 13px;">
+                    progressione livelli
+                </div>
+                <div id="zona-livelli-bardo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
+                    ${progressioneBardoHtml}
+                </div>
+            </div>
+
+            <div style="border: 2px solid #ff9900; border-radius: 6px; padding: 12px; background: #222;">
+                <div style="display: inline-block; border: 1.5px solid #ff9900; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; color: #ff9900; font-size: 13px;">
+                    sottoclassi e vanatggi
+                </div>
+                <div id="zona-sottoclassi-bardo">
+                    ${zonaSottoclassiEVantaggiBardoHtml}
+                </div>
+            </div>
+        </section>
 
         <!-- RIQUADRO CLASSE: ARTEFICE -->
         <section id="sezione-artefice-principale" style="margin-bottom: 20px; background: #1e1e1e; border: 2px solid #ffcc00; border-radius: 8px; padding: 14px;">
@@ -583,6 +786,7 @@ export function apriSchermataAbilita(isMaster) {
 
     const inputClasse = document.getElementById('ricerca-classe');
     const inputRazza = document.getElementById('ricerca-razza');
+    const sezioneBardo = document.getElementById('sezione-bardo-principale');
     const sezioneArtefice = document.getElementById('sezione-artefice-principale');
     const sezioneBarbaro = document.getElementById('sezione-barbaro-esempio');
     const bottoniTag = modalAbilita.querySelectorAll('.btn-tag-filtro');
@@ -601,6 +805,11 @@ export function apriSchermataAbilita(isMaster) {
         const testoClasse = inputClasse.value.toLowerCase().trim();
         const testoRazza = inputRazza.value.toLowerCase().trim();
         const elementi = document.querySelectorAll('.abilita-filtro-item');
+
+        if (sezioneBardo) {
+            const mostraBardo = (testoClasse === "" && testoRazza === "") || testoClasse.includes("bardo");
+            sezioneBardo.style.display = mostraBardo ? "block" : "none";
+        }
 
         if (sezioneArtefice) {
             const mostraArtefice = (testoClasse === "" && testoRazza === "") || testoClasse.includes("artefice");
