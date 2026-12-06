@@ -2403,62 +2403,15 @@ export function initAbilitaScreen() {
     renderAbilita();
 }
 export function apriSchermataAbilita(isMaster = false) {
-    let modaleAbilita =
+    const modale =
         document.getElementById("modal-abilita") ||
         document.getElementById("abilita-screen") ||
         document.getElementById("screen-abilita");
 
-    if (!modaleAbilita) {
-        modaleAbilita = document.createElement("div");
-        modaleAbilita.id = "modal-abilita";
-        modaleAbilita.style.cssText =
-            "position: fixed; top: 10%; left: 10%; width: 80%; height: 80%; background: rgb(34, 34, 34); color: rgb(255, 255, 255); padding: 20px; border-radius: 10px; box-shadow: rgba(0, 0, 0, 0.8) 0px 0px 20px; z-index: 1000; overflow-y: auto; font-family: sans-serif; display: none; text-align: left;";
-        modaleAbilita.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h2 style="margin: 0;">Abilità</h2>
-                <button type="button" id="btn-chiudi-modal-abilita">Chiudi</button>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-                <input type="text" id="ricerca-abilita" placeholder="Cerca abilità o incantesimo..." />
-                <select id="filtro-tipo-abilita"></select>
-                <select id="filtro-livello-abilita">
-                    <option value="">Tutti i livelli</option>
-                    <option value="1">Livello 1</option>
-                    <option value="2">Livello 2</option>
-                    <option value="3">Livello 3</option>
-                    <option value="4">Livello 4</option>
-                    <option value="5">Livello 5</option>
-                    <option value="6">Livello 6</option>
-                    <option value="7">Livello 7</option>
-                    <option value="8">Livello 8</option>
-                    <option value="9">Livello 9</option>
-                    <option value="10">Livello 10</option>
-                    <option value="11">Livello 11</option>
-                    <option value="12">Livello 12</option>
-                    <option value="13">Livello 13</option>
-                    <option value="14">Livello 14</option>
-                    <option value="15">Livello 15</option>
-                    <option value="16">Livello 16</option>
-                    <option value="17">Livello 17</option>
-                    <option value="18">Livello 18</option>
-                    <option value="19">Livello 19</option>
-                    <option value="20">Livello 20</option>
-                </select>
-            </div>
-            <div id="lista-abilita-container"></div>
-        `;
-        document.body.appendChild(modaleAbilita);
-
-        const btnChiudi = modaleAbilita.querySelector("#btn-chiudi-modal-abilita");
-        if (btnChiudi) {
-            btnChiudi.onclick = () => {
-                modaleAbilita.style.display = "none";
-            };
-        }
+    if (modale) {
+        modale.style.display = "block";
+        modale.dataset.isMaster = String(Boolean(isMaster));
     }
-
-    modaleAbilita.style.display = "block";
-    modaleAbilita.dataset.isMaster = String(Boolean(isMaster));
 
     initAbilitaScreen();
 }
