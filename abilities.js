@@ -2403,24 +2403,22 @@ export function initAbilitaScreen() {
     renderAbilita();
 }
 export function apriSchermataAbilita(isMaster = false) {
-    document.querySelectorAll(".screen").forEach((el) => {
-        el.style.display = "none";
-    });
-
-    let schermataAbilita =
+    let modaleAbilita =
+        document.getElementById("modal-abilita") ||
         document.getElementById("abilita-screen") ||
         document.getElementById("screen-abilita");
 
-    if (!schermataAbilita) {
-        schermataAbilita = document.createElement("div");
-        schermataAbilita.id = "abilita-screen";
-        schermataAbilita.className = "screen";
-        schermataAbilita.innerHTML = `
-            <div class="abilita-header">
-                <h2>Abilità</h2>
-                <button type="button" id="btn-chiudi-abilita">Torna al gioco</button>
+    if (!modaleAbilita) {
+        modaleAbilita = document.createElement("div");
+        modaleAbilita.id = "modal-abilita";
+        modaleAbilita.style.cssText =
+            "position: fixed; top: 10%; left: 10%; width: 80%; height: 80%; background: rgb(34, 34, 34); color: rgb(255, 255, 255); padding: 20px; border-radius: 10px; box-shadow: rgba(0, 0, 0, 0.8) 0px 0px 20px; z-index: 1000; overflow-y: auto; font-family: sans-serif; display: none; text-align: left;";
+        modaleAbilita.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h2 style="margin: 0;">Abilità</h2>
+                <button type="button" id="btn-chiudi-modal-abilita">Chiudi</button>
             </div>
-            <div class="abilita-filtri">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
                 <input type="text" id="ricerca-abilita" placeholder="Cerca abilità o incantesimo..." />
                 <select id="filtro-tipo-abilita"></select>
                 <select id="filtro-livello-abilita">
@@ -2449,20 +2447,18 @@ export function apriSchermataAbilita(isMaster = false) {
             </div>
             <div id="lista-abilita-container"></div>
         `;
-        document.body.appendChild(schermataAbilita);
+        document.body.appendChild(modaleAbilita);
 
-        const btnChiudi = schermataAbilita.querySelector("#btn-chiudi-abilita");
+        const btnChiudi = modaleAbilita.querySelector("#btn-chiudi-modal-abilita");
         if (btnChiudi) {
             btnChiudi.onclick = () => {
-                schermataAbilita.style.display = "none";
-                const giocoScreen = document.getElementById("gioco-screen");
-                if (giocoScreen) giocoScreen.style.display = "block";
+                modaleAbilita.style.display = "none";
             };
         }
     }
 
-    schermataAbilita.style.display = "block";
-    schermataAbilita.dataset.isMaster = String(Boolean(isMaster));
+    modaleAbilita.style.display = "block";
+    modaleAbilita.dataset.isMaster = String(Boolean(isMaster));
 
     initAbilitaScreen();
 }
