@@ -2398,3 +2398,19 @@ export function initAbilitaScreen() {
 
     renderAbilita();
 }
+export function apriSchermataAbilita(isMaster = false) {
+    document.querySelectorAll(".screen").forEach((el) => {
+        el.style.display = "none";
+    });
+
+    const schermataAbilita =
+        document.getElementById("abilita-screen") ||
+        document.getElementById("screen-abilita");
+
+    if (schermataAbilita) {
+        schermataAbilita.style.display = "block";
+        schermataAbilita.dataset.isMaster = String(Boolean(isMaster));
+    }
+
+    initAbilitaScreen();
+}
