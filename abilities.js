@@ -2154,7 +2154,7 @@ const SEZIONI_CLASSE_CUSTOM = {
         { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliMonacoHtml },
         { id: "vantaggi", titolo: "Tradizioni & Vantaggi", html: zonaSottoclassiEVantaggiMonacoHtml },
         { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Monaco", progressioneMonacoCompleta, "Ki & Traguardi") }
-    ]
+    ],
     "Oracolo": [
         {
             id: "generali",
