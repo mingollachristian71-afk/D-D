@@ -2385,7 +2385,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                 </tbody>
             </table>`
         }
-    ]
+    ],
     "Ranger": [
         {
             id: "generali",
