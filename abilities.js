@@ -2341,6 +2341,256 @@ const SEZIONI_CLASSE_CUSTOM = {
             </table>`
         }
     ]
+    "Ranger": [
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d10 per livello | <b style="color:#ff9900;">Caratteristica Incantatore:</b> Saggezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Tiro Salvezza:</b> 8 + Bonus di Competenza + Mod. Saggezza | <b style="color:#ff9900;">Bonus Attacco Incantesimo:</b> Bonus di Competenza + Mod. Saggezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Incantesimi Conosciuti:</b> A differenza di chierici e druidi, conosci un numero fisso di incantesimi (2 al 2° liv., +1 a ogni livello pari fino al 18° e al 19°; puoi sostituirne 1 per livello). Puoi lanciare un incantesimo conosciuto usando slot di livello pari o superiore.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccaniche Chiave:</b> <i>Nemico Prescelto / Marchio del Cacciatore</i> (danni extra e tracciamento), <i>Esploratore Nato</i> (mobilità, terreno e sopravvivenza), <i>Attacco Extra</i> (liv. 5) e <i>Nascondersi in Piena Vista / Svanire</i> (fino a sparire con Azione Bonus al liv. 14).</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<p style="margin:0; font-size:12px; color:#ccc;">Il Ranger non possiede trucchetti di base, a meno che al <b>2° livello</b> non scelga lo Stile di Combattimento <b>Combattente Druidico (Opzione Tasha)</b>, che concede <b>2 Trucchetti dalla lista da Druido</b> basati su Saggezza (es. <i>Frusta di Spine</i> o <i>Guida</i>).</p>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi (1°–5° Liv.)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div><b style="color:#7bed9f;">1° Livello (slot dal liv. 2):</b> <i>Marchio del Cacciatore</i> (+1d6 extra sul bersaglio marchiato, Azione Bonus), <i>Assorbire Elementi</i> (Reazione, Resistenza a 1 danno elementale + danno extra al prossimo colpo), <i>Colpo Zephiro</i> (Azione Bonus, niente Attacchi di Opportunità + Vantaggio e +1d8 forza al prossimo attacco), <i>Buone Bacche</i>, <i>Intralciare</i>, <i>Passare Senza Tracce</i> (2° liv.).</div>
+                <div><b style="color:#7bed9f;">2° Livello (slot dal liv. 5):</b> <i>Passare Senza Tracce</i> (+10 Furtività e nessuna traccia per 1 ora), <i>Ristorare Minore</i>, <i>Scoprire Pensieri</i>, <i>Silenzio</i>, <i>Crescita Spinosa</i>.</div>
+                <div><b style="color:#7bed9f;">3° Livello (slot dal liv. 9):</b> <i>Evocare Animali</i>, <i>Saetta Folgorante</i> (linea 1,5×30 m, 8d8 fulmine su TS Destrezza), <i>Protezione dall'Energia</i>, <i>Camminare sull'Acqua</i>, <i>Chiaroveggenza</i>.</div>
+                <div><b style="color:#7bed9f;">4° Livello (slot dal liv. 13):</b> <i>Libertà di Movimento</i>, <i>Pelle di Pietra</i> (Resistenza danni fisici non magici), <i>Evocare Creature del Bosco</i>, <i>Localizza Creatura</i>.</div>
+                <div><b style="color:#7bed9f;">5° Livello (slot dal liv. 17):</b> <i>Volley / Grandine di Frecce</i> (<i>Colpo d'Acciaio</i> / <i>Rifiorire</i>), <i>Risveglio</i>, <i>Scrutare</i>, <i>Swift Quiver</i> (2 attacchi con arma a distanza come Azione Bonus).</div>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Archetipi & Stili (Sottoclassi)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#7bed9f;">1. Cacciatore (Danno Mirato / Controllo Folle):</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Tecnica del Cacciatore):</b> <i>Colosso</i> (+1d8 danni se il bersaglio è sotto il massimo PF), <i>Sterminatore di Orde</i> (1 attacco extra contro creatura entro 1,5 m) o <i>Fenditura del Gigante</i> (Reazione per attaccare un nemico che ti manca in mischia). <b>Liv. 7 (Tattiche Difensive):</b> <i>Fuga dalla Mischia</i> (niente Attacchi di Opportunità dai nemici colpiti), <i>Difesa Multiattacco</i> (+4 CA contro attacchi successivi dello stesso turno) o <i>Volontà d'Acciaio</i> (Vantaggio TS vs Spaventato). <b>Liv. 11 (Multiattacco):</b> <i>Volley</i> (attacco a distanza su tutti i bersagli in cono/area 3 m) o <i>Turbine</i> (attacco in mischia su tutti i nemici entro 1,5 m). <b>Liv. 15 (Difesa Superiore):</b> <i>Schivata Prodigiosa</i>, <i>Elusione</i> o <i>Schivata Eccellente</i> (Reazione, +3 CA vs 1 attacco).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Custode delle Bestie / Compagno Animale:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3:</b> Ottieni un compagno animale (GS 1/4 o inferiore, oppure Bestia Primordiale) che agisce nel tuo turno, usa il tuo Bonus di Competenza e riceve i tuoi attacchi/comandi. <b>Liv. 7:</b> Gli attacchi del compagno diventano magici e può usare <i>Disimpegnarsi</i> o <i>Aiutare</i> con Azione Bonus. <b>Liv. 11:</b> Il compagno esegue due attacchi quando riceve l'ordine di Attaccare. <b>Liv. 15:</b> Puoi lanciare su di te incantesimi che hanno bersaglio "Te" estendendoli anche al compagno se è entro 9 m.</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">3. Cacciatore di Mostri / Predatore Fatato:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3:</b> <i>Sensore del Cacciatore</i> (Azione Bonus, scopri immunità/resistenze/vulnerabilità di 1 creatura entro 18 m, usi pari a Mod. Saggezza/RL) e +1d6 danni extra 1 volta/turno contro il bersaglio osservato. <b>Liv. 7:</b> +1d6 ai TS contro gli effetti del bersaglio o per liberarti da sue prese/restrizioni. <b>Liv. 11:</b> Reazione per contrastare un teletrasporto o un incantesimo del bersaglio con un attacco/prova. <b>Liv. 15:</b> Vantaggio ai TS contro incantesimi ed effetti che ti costringono a muoverti o cambiare forma.</p>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Inc. / Slot (1°–5°)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Nemico Prescelto, Esploratore Nato</td><td style="padding:5px; border:1px solid #333;">— / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Stile di Combattimento, Incantesimi</td><td style="padding:5px; border:1px solid #333;">2 inc. / 2 / — / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Archetipo da Ranger, Consapevolezza Primeva</td><td style="padding:5px; border:1px solid #333;">3 inc. / 3 / — / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">3 inc. / 3 / — / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Attacco Extra</td><td style="padding:5px; border:1px solid #333;">4 inc. / 4 / 2 / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Nemico Prescelto & Esploratore Nato migliorati</td><td style="padding:5px; border:1px solid #333;">4 inc. / 4 / 2 / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo da Ranger</td><td style="padding:5px; border:1px solid #333;">5 inc. / 4 / 3 / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento, Falcata nella Macchia</td><td style="padding:5px; border:1px solid #333;">5 inc. / 4 / 3 / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">6 inc. / 4 / 3 / 2 / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Esploratore Nato & Nascondersi nella Natura</td><td style="padding:5px; border:1px solid #333;">6 inc. / 4 / 3 / 2 / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo da Ranger</td><td style="padding:5px; border:1px solid #333;">7 inc. / 4 / 3 / 3 / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">7 inc. / 4 / 3 / 3 / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">8 inc. / 4 / 3 / 3 / 1 / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Nemico Prescelto migliorato, Svanire</td><td style="padding:5px; border:1px solid #333;">8 inc. / 4 / 3 / 3 / 2 / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo da Ranger</td><td style="padding:5px; border:1px solid #333;">9 inc. / 4 / 3 / 3 / 2 / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">9 inc. / 4 / 3 / 3 / 2 / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">10 inc. / 4 / 3 / 3 / 3 / 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Sensi Selvaggi</td><td style="padding:5px; border:1px solid #333;">10 inc. / 4 / 3 / 3 / 3 / 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">11 inc. / 4 / 3 / 3 / 3 / 2</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Sterminatore di Nemici</td><td style="padding:5px; border:1px solid #333;">11 inc. / 4 / 3 / 3 / 3 / 2</td></tr>
+                </tbody>
+            </table>`
+        }
+    ],
+
+    "Stregone": [
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d6 per livello | <b style="color:#ff9900;">Caratteristica Incantatore:</b> Carisma.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Tiro Salvezza:</b> 8 + Bonus di Competenza + Mod. Carisma | <b style="color:#ff9900;">Bonus Attacco Incantesimo:</b> Bonus di Competenza + Mod. Carisma.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Incantesimi Conosciuti:</b> Conosci un repertorio limitato ma flessibile (2 al 1° liv., +1 a livello fino al 10°, poi ogni 2 livelli fino a 15 incantesimi; puoi sostituire 1 incantesimo a livello).</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccaniche Chiave:</b> <b>Punti Stregoneria</b> (pari al livello da Stregone; convertibili in slot incantesimo e viceversa con <i>Creare Slot Incantesimo</i>) e <b>Metamagia</b> (2 opzioni al 3° liv., +1 al 10° e +1 al 17°).</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#a29bfe;">Trucchetti Conosciuti:</b> 4 al 1° livello, 5 al 4° livello, 6 al 10° livello (salvo bonus da Origine Stregonesca).</p>
+                <p style="margin:0;"><b>Esempi iconici:</b> <i>Dardo di Fuoco</i>, <i>Raggio di Gelo</i>, <i>Folata di Vento / Stretta Folgorante</i>, <i>Prestidigitazione</i>, <i>Mani Magiche</i>, <i>Globo di Luce / Luci Danzanti</i>, <i>Fiotto d'Acido</i>, <i>Riparare</i>.</p>
+            </div>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi & Metamagia (Liv. 1–9)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div><b style="color:#a29bfe;">Incantesimi Chiave (1°–9° Liv.):</b> <i>Dardo Incantato</i>, <i>Scudo</i>, <i>Immagine Speculare</i>, <i>Passo Velato</i>, <i>Palla di Fuoco</i> (3°), <i>Fulmine</i> (3°), <i>Volare</i> (3°), <i>Polimorfismo</i> (4°), <i>Tempesta di Ghiaccio</i> (4°), <i>Cono di Freddo</i> (5°), <i>Telecinesi</i> (5°), <i>Catena di Fulmini</i> (6°), <i>Teletrasporto</i> (7°), <i>Scoppio Solare</i> (8°), <i>Desiderio / Meteore</i> (9°).</div>
+                <div><b style="color:#ffcc00;">Opzioni di Metamagia (Punti Stregoneria):</b> <i>Incantesimo Rapido</i> (2 PS: tempo di lancio 1 Azione → 1 Azione Bonus), <i>Incantesimo Gemello</i> (pari al livello inc., 1 PS per trucchetto: bersaglia una seconda creatura con incantesimo a bersaglio singolo), <i>Incantesimo Raddoppiato</i> (1 PS: ritira un numero di dadi danno pari a Mod. Carisma), <i>Incantesimo Silenzioso</i> (1 PS: niente componenti verbali/somatiche), <i>Incantesimo Esteso</i> (1 PS: raddoppia durata fino a 24 ore), <i>Incantesimo Distanti</i> (1 PS: raddoppia gittata, o contatto → 9 m).</div>
+                <div><b style="color:#ff7675;">Conversione Slot:</b> 1° liv. = 2 PS | 2° liv. = 3 PS | 3° liv. = 5 PS | 4° liv. = 6 PS | 5° liv. = 7 PS (max 5° liv. con <i>Creare Slot Incantesimo</i>).</div>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Origini Stregonesche (Sottoclassi)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Stirpe Draconica:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> +1 PF per livello da Stregone; <i>Armatura Draconica</i> (CA base 13 + Mod. Destrezza senz'armatura); impari il Draconico. <b>Liv. 6:</b> +Mod. Carisma ai danni di un lancio con il tipo elementale del tuo drago (spendendo 1 PS ottieni Resistenza a quel tipo per 1 ora). <b>Liv. 14:</b> Ali di drago (velocità di volo pari alla velocità base, 1 PS per evocarle/ritrarle). <b>Liv. 18:</b> <i>Presenza Draconica</i> (spendendo 5 PS, aura 18 m: Affascinato o Spaventato su TS Saggezza).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#c56cf0;">2. Magia Selvaggia:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> <i>Onde di Magia Selvaggia</i> (Vantaggio a un tiro d'attacco, prova o TS; il DM può farti tirare sulla Tabella Magia Selvaggia dopo un incantesimo di 1° liv.+, ricaricando l'onda). <b>Liv. 6:</b> <i>Bendare la Fortuna</i> (Reazione, 2 PS: aggiungi/sottrai 1d4 a un tiro di un'altra creatura entro 18 m). <b>Liv. 14:</b> <i>Caos Controllato</i> (tiri 2 volte sulla Tabella Magia Selvaggia e scegli il risultato). <b>Liv. 18:</b> <i>Bombardamento Magico</i> (se tiri il massimo su un dado danno di un incantesimo, tira di nuovo quel dado e sommalo, 1 volta/turno).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">3. Anima Divina / Mente Aberrante:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> <i>Anima Divina</i> accede alla lista Chierico + <i>Favore degli Dei</i> (2d4 a un attacco o TS mancato 1/RB) oppure <i>Mente Aberrante</i> ottiene incantesimi psichici extra + <i>Telepatia</i> (9 m). <b>Liv. 6:</b> <i>Guarigione Potenziata</i> (ri-tira 1/2 sui dadi cura, 1 PS) oppure lancio psichico senza componenti con PS. <b>Liv. 14:</b> Ali angeliche (volo) oppure <i>Rivelazione in Forma</i> (1 PS: volo/nuoto/vista cieca/rimpicciolimento 10 min). <b>Liv. 18:</b> Rigenerazione (10 PF/turno se sotto metà PF) oppure teletrasporto/forma aberrante avanzata.</p>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">PS / Slot (1°–9°)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Incantesimi, Origine Stregonesca</td><td style="padding:5px; border:1px solid #333;">— / 2</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Fonte di Magia (Punti Stregoneria)</td><td style="padding:5px; border:1px solid #333;">2 PS / 3</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Metamagia (2 opzioni)</td><td style="padding:5px; border:1px solid #333;">3 PS / 4 · 2</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 PS / 4 · 3</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">5 PS / 4 · 3 · 2</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Origine Stregonesca</td><td style="padding:5px; border:1px solid #333;">6 PS / 4 · 3 · 3</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">7 PS / 4 · 3 · 3 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">8 PS / 4 · 3 · 3 · 2</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">9 PS / 4 · 3 · 3 · 3 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Metamagia (3ª opzione)</td><td style="padding:5px; border:1px solid #333;">10 PS / 4 · 3 · 3 · 3 · 2</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">11 PS / 4 · 3 · 3 · 3 · 2 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">12 PS / 4 · 3 · 3 · 3 · 2 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">13 PS / 4 · 3 · 3 · 3 · 2 · 1 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Origine Stregonesca</td><td style="padding:5px; border:1px solid #333;">14 PS / 4 · 3 · 3 · 3 · 2 · 1 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">15 PS / 4 · 3 · 3 · 3 · 2 · 1 · 1 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">16 PS / 4 · 3 · 3 · 3 · 2 · 1 · 1 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Metamagia (4ª opzione)</td><td style="padding:5px; border:1px solid #333;">17 PS / 4 · 3 · 3 · 3 · 2 · 1 · 1 · 1 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Privilegio Origine Stregonesca</td><td style="padding:5px; border:1px solid #333;">18 PS / 4 · 3 · 3 · 3 · 3 · 1 · 1 · 1 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">19 PS / 4 · 3 · 3 · 3 · 3 · 2 · 1 · 1 · 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Recupero Stregonesco (4 PS con Azione)</td><td style="padding:5px; border:1px solid #333;">20 PS / 4 · 3 · 3 · 3 · 3 · 2 · 2 · 1 · 1</td></tr>
+                </tbody>
+            </table>`
+        }
+    ],
+
+    "Warlock": [
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello | <b style="color:#ff9900;">Caratteristica Incantatore:</b> Carisma.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Tiro Salvezza:</b> 8 + Bonus di Competenza + Mod. Carisma | <b style="color:#ff9900;">Bonus Attacco Incantesimo:</b> Bonus di Competenza + Mod. Carisma.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Magia del Patto:</b> Tutti gli slot del Warlock sono dello <b>stesso livello</b> (dal 1° al 5°), scalano automaticamente al massimo livello disponibile e si <b>recuperano con un Riposo Breve</b>. Dal 11° liv. ottieni anche <i>Arcanum Mistico</i> (1 incantesimo/giorno per ciascun livello 6°–9°, senza slot).</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccaniche Chiave:</b> <b>Suppliche Occulte</b> (2 al 2° liv., fino a 8 al 17° liv.: potenziano trucchetti, concedono visione/incantesimi a volontà o rituali) e <b>Dono del Patto</b> (3° liv.: <i>Tomo</i>, <i>Catena</i> o <i>Lama</i>).</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#c56cf0;">Trucchetti Conosciuti:</b> 2 al 1° livello, 3 al 4° livello, 4 al 10° livello (più eventuali trucchetti da <i>Patto del Tomo</i> o suppliche).</p>
+                <p style="margin:0;"><b>Trucchetto firma:</b> <i>Deflagrazione Occulta</i> (1d10 danni da forza, più raggi ai liv. 5/11/17; potenziabile con <i>Deflagrazione Agonizzante</i> = +Mod. Carisma danni e <i>Deflagrazione Respingente</i> = spinta 3 m). Altri comuni: <i>Prestigio</i>, <i>Tocco Gelido</i>, <i>Mani Magiche</i>, <i>Amicizia</i>, <i>Spada Magica</i>.</p>
+            </div>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi del Patto & Arcanum (1°–9° Liv.)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div><b style="color:#c56cf0;">1°–2° Livello (Slot 1°–2°):</b> <i>Sortilegio</i> (+1d6 necrotici extra sul bersaglio + Svantaggio a 1 caratteristica per le prove), <i>Armatura di Agathys</i> (5 PF Temp./liv. slot + danni da freddo a chi colpisce in mischia), <i>Passo Velato</i>, <i>Oscurità</i>, <i>Raggio Rovente</i>, <i>Suggerimento</i>.</div>
+                <div><b style="color:#c56cf0;">3°–5° Livello (Slot 3°–5°):</b> <i>Controincantesimo</i>, <i>Dissolvi Magie</i>, <i>Paura</i>, <i>Volare</i>, <i>Porta Dimensionale</i>, <i>Sguardo Penetrante</i>, <i>Costrizione</i>, <i>Sinapsi Statiche</i>.</div>
+                <div><b style="color:#ffcc00;">Arcanum Mistico (1/Riposo Lungo ciascuno):</b> <b>6° liv. (11°):</b> <i>Cerchio di Morte / Evocare Demonio Maggiore / Visione del Vero</i> | <b>7° liv. (13°):</b> <i>Dito della Morte / Camminare nel Vento</i> | <b>8° liv. (15°):</b> <i>Sembiante / Dominare Mostri</i> | <b>9° liv. (17°):</b> <i>Imprigionamento / Previsione / Proiezione Astrale</i>.</div>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Patroni & Doni del Patto (Sottoclassi)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">1. L'Immondo (Fiend):</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> <i>Benedizione del Male Oscuro</i> (riducendo a 0 PF una creatura ostile ottieni Mod. Carisma + livello Warlock PF Temporanei). <b>Liv. 6:</b> <i>Fortuna degli Inferi</i> (1/RB, aggiungi 1d10 a una prova di caratteristica o TS). <b>Liv. 10:</b> Scegli 1 tipo di danno a cui ottieni Resistenza (cambiabile a ogni riposo). <b>Liv. 14:</b> <i>Scagliare all'Inferno</i> (1/RL, al colpo bandisci temporaneamente il bersaglio: 10d10 psichici se non è un Immondo).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#7bed9f;">2. L'Arcifata (Archfey):</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> <i>Presenza Fatata</i> (1/RB, cono 3 m: Affascinato o Spaventato su TS Saggezza). <b>Liv. 6:</b> <i>Fuga Nebbiosa</i> (1/RB, Reazione quando subisci danno per diventare invisibile e teletrasportarti fino a 18 m). <b>Liv. 10:</b> <i>Difesa Mentale</i> (immune ad Affascinato; se qualcuno tenta di affascinarti subisce danni psichici). <b>Liv. 14:</b> <i>Delirio</i> (1/RL, 1 bersaglio entro 18 m può essere Affascinato o Spaventato per 1 min, TS Saggezza).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#a29bfe;">3. Grande Antico / Genio / Predatore Fatale:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3 — Doni del Patto:</b> <i>Patto della Lama</i> (arma del patto magica, evocabile/bandibile, usi Carisma se legato a supplica/esagono), <i>Patto della Catena</i> (famiglio speciale potenziato, es. imp/quasit/pseudodrago) o <i>Patto del Tomo</i> (3 trucchetti di qualsiasi classe + rituali con <i>Libro dei Segreti Antichi</i>).</p>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Slot / Liv. / Suppliche</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Patronato Ultraterreno, Magia del Patto</td><td style="padding:5px; border:1px solid #333;">1 slot · 1° liv. · —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Suppliche Occulte (2)</td><td style="padding:5px; border:1px solid #333;">2 slot · 1° liv. · 2 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Dono del Patto (Lama / Catena / Tomo)</td><td style="padding:5px; border:1px solid #333;">2 slot · 2° liv. · 2 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">2 slot · 2° liv. · 2 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Supplica aggiuntiva (3)</td><td style="padding:5px; border:1px solid #333;">2 slot · 3° liv. · 3 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Patronato Ultraterreno</td><td style="padding:5px; border:1px solid #333;">2 slot · 3° liv. · 3 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Supplica aggiuntiva (4)</td><td style="padding:5px; border:1px solid #333;">2 slot · 4° liv. · 4 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">2 slot · 4° liv. · 4 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Supplica aggiuntiva (5)</td><td style="padding:5px; border:1px solid #333;">2 slot · 5° liv. · 5 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Patronato Ultraterreno</td><td style="padding:5px; border:1px solid #333;">2 slot · 5° liv. · 5 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Arcanum Mistico (6° liv.)</td><td style="padding:5px; border:1px solid #333;">3 slot · 5° liv. · 5 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento, Supplica (6)</td><td style="padding:5px; border:1px solid #333;">3 slot · 5° liv. · 6 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Arcanum Mistico (7° liv.)</td><td style="padding:5px; border:1px solid #333;">3 slot · 5° liv. · 6 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Patronato Ultraterreno</td><td style="padding:5px; border:1px solid #333;">3 slot · 5° liv. · 6 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Arcanum Mistico (8° liv.), Supplica (7)</td><td style="padding:5px; border:1px solid #333;">3 slot · 5° liv. · 7 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">3 slot · 5° liv. · 7 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Arcanum Mistico (9° liv.)</td><td style="padding:5px; border:1px solid #333;">4 slot · 5° liv. · 7 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Supplica aggiuntiva (8)</td><td style="padding:5px; border:1px solid #333;">4 slot · 5° liv. · 8 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 slot · 5° liv. · 8 suppliche</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Padronanza Magica (recupera slot in 1 min, 1/RL)</td><td style="padding:5px; border:1px solid #333;">4 slot · 5° liv. · 8 suppliche</td></tr>
+                </tbody>
+            </table>`
+        }
+    ]
 };
 
 const zonaAttivaPerClasse = {};
