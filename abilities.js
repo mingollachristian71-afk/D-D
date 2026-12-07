@@ -218,9 +218,122 @@ export const databaseAbilita = [
     { nome: "Palla di Fuoco", tipo: "Mago", categoria: "classe", livello: 5, descrizione: "Lancia una sfera infuocata che esplode nell'area bersaglio." },
     { nome: "Scurovisione", tipo: "Elfo", categoria: "razza", livello: 1, descrizione: "Puoi vedere nell'oscurità fioca come se fosse luce viva." },
     { nome: "Resistenza Nanica", tipo: "Nano", categoria: "razza", livello: 1, descrizione: "Vantaggio ai tiri salvezza contro il veleno e resistenza ai danni da veleno." },
-    { nome: "Soffio di Ghiaccio", tipo: "Dragonide Bianco", categoria: "razza", livello: 1, descrizione: "Emetti un soffio congelante in un cono che infligge danni da freddo." }
-];
+    { nome: "Soffio di Ghiaccio", tipo: "Dragonide Bianco", categoria: "razza", livello: 1, descrizione: "Emetti un soffio congelante in un cono che infligge danni da freddo." },
+    // ==========================================
+    // UMANO & VARIANTE
+    // ==========================================
+    { nome: "Aumenti di Caratteristica (+1 Tutte — Umano)", categoria: "razza", tipo: "Umano", livello: 1, descrizione: "Tutti i tuoi punteggi di caratteristica aumentano di 1." },
+    { nome: "Taglia, Velocità e Linguaggi (Umano)", categoria: "razza", tipo: "Umano", livello: 1, descrizione: "Taglia Media, velocità base 9 m; parli Comune e 1 linguaggio extra a scelta." },
+    { nome: "Umano Variante — Aumenti di Caratteristica (+1 ×2)", categoria: "razza", tipo: "Umano", livello: 1, descrizione: "Due punteggi di caratteristica a tua scelta aumentano di 1." },
+    { nome: "Umano Variante — Talento Bonus", categoria: "razza", tipo: "Umano", livello: 1, descrizione: "Ottieni 1 Talento a tua scelta al 1° livello." },
+    { nome: "Umano Variante — Abilità Bonus", categoria: "razza", tipo: "Umano", livello: 1, descrizione: "Ottieni competenza in 1 abilità a tua scelta." },
+    { nome: "Umano Variante — Linguaggio Extra", categoria: "razza", tipo: "Umano", livello: 1, descrizione: "Parli Comune e 1 linguaggio aggiuntivo a tua scelta." },
 
+    // ==========================================
+    // ELFO (BASE, ALTO, DEI BOSCHI, SCURO)
+    // ==========================================
+    { nome: "Scurovisione (18 m — Elfo)", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Vedi nell'oscurità fioca entro 18 m come se fosse luce viva e nell'oscurità come se fosse luce fioca." },
+    { nome: "Sensi Acuti (Elfo)", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Ottieni competenza nell'abilità Percezione." },
+    { nome: "Ascendenza Fatata (Elfo)", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Hai Vantaggio ai tiri salvezza contro l'essere Affascinato e la magia non può addormentarti." },
+    { nome: "Trance (Elfo)", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Non hai bisogno di dormire: mediti profondamente per 4 ore al giorno ottenendo gli stessi benefici di 8 ore di sonno di un Riposo Lungo." },
+    { nome: "Taglia, Velocità e Linguaggi (Elfo)", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Taglia Media, velocità base 9 m; parli Comune ed Elfico." },
+    { nome: "Elfo Alto — Trucchetto da Mago", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Conosci 1 trucchetto a tua scelta dalla lista del Mago (Intelligenza come caratteristica da incantatore)." },
+    { nome: "Elfo Alto — Competenza in Armi & Linguaggio Extra", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Competenza con spada lunga, spada corta, arco lungo e arco corto, più 1 linguaggio aggiuntivo a scelta." },
+    { nome: "Elfo dei Boschi — Piede Veloce (10,5 m)", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "La tua velocità base sul terreno aumenta a 10,5 m." },
+    { nome: "Elfo dei Boschi — Maschera della Natura", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Puoi tentare di Nasconderti anche quando sei solo leggermente oscurato da fogliame, pioggia battente, neve, nebbia o altri fenomeni naturali." },
+    { nome: "Elfo dei Boschi — Competenza in Armi", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Competenza con spada lunga, spada corta, arco lungo e arco corto." },
+    { nome: "Elfo Scuro — Scurovisione Superiore (36 m)", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "La tua Scurovisione ha una gittata di 36 m." },
+    { nome: "Elfo Scuro — Sensibilità alla Luce Solare", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Svantaggio ai tiri per colpire e alle prove di Percezione basate sulla vista quando tu, il bersaglio o ciò che osservi è alla luce solare diretta." },
+    { nome: "Elfo Scuro — Magia dei Drow", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Conosci Luci Danzanti a volontà; al 3° livello lanci Luminescenza 1 volta/Riposo Lungo; al 5° livello lanci Oscurità 1 volta/Riposo Lungo (Carisma)." },
+    { nome: "Elfo Scuro — Competenza in Armi", categoria: "razza", tipo: "Elfo", livello: 1, descrizione: "Competenza con stocco, spada corta e balestra a mano." },
+
+    // ==========================================
+    // NANO (BASE, DELLE COLLINE, DELLE MONTAGNE)
+    // ==========================================
+    { nome: "Scurovisione (18 m — Nano)", categoria: "razza", tipo: "Nano", livello: 1, descrizione: "Vedi nell'oscurità fioca entro 18 m come se fosse luce viva e nell'oscurità come in luce fioca." },
+    { nome: "Resilienza Nanica", categoria: "razza", tipo: "Nano", livello: 1, descrizione: "Vantaggio ai tiri salvezza contro il veleno e Resistenza ai danni da veleno." },
+    { nome: "Competenza in Armi Naniche", categoria: "razza", tipo: "Nano", livello: 1, descrizione: "Competenza con ascia da battaglia, accetta, martello leggero e martello da guerra." },
+    { nome: "Competenza in Strumenti da Artigiano (Nano)", categoria: "razza", tipo: "Nano", livello: 1, descrizione: "Competenza con 1 strumento da artigiano a scelta tra strumenti da fabbro, da birraio o da muratore." },
+    { nome: "Conoscenza della Pietra", categoria: "razza", tipo: "Nano", livello: 1, descrizione: "Quando effettui una prova di Intelligenza (Storia) legata all'origine di un lavoro in pietra, aggiungi il doppio del Bonus di Competenza." },
+    { nome: "Velocità e Resistenza alle Armature Pesanti (Nano)", categoria: "razza", tipo: "Nano", livello: 1, descrizione: "Velocità base 7,5 m, non ridotta dall'indossare armature pesanti; parli Comune e Nanico." },
+    { nome: "Nano delle Colline — Tenacia Nanica", categoria: "razza", tipo: "Nano", livello: 1, descrizione: "I tuoi punti ferita massimi aumentano di 1 e aumentano di 1 ogni volta che acquisisci un livello." },
+    { nome: "Nano delle Montagne — Addestramento nelle Armature", categoria: "razza", tipo: "Nano", livello: 1, descrizione: "Ottieni competenza nelle armature leggere e medie." },
+
+    // ==========================================
+    // HALFLING (BASE, PIEDELESTO, CUORFORTE)
+    // ==========================================
+    { nome: "Fortunato (Halfling)", categoria: "razza", tipo: "Halfling", livello: 1, descrizione: "Quando ottieni 1 su un d20 per un tiro per colpire, prova di caratteristica o tiro salvezza, puoi ritirare il dado e devi usare il nuovo risultato." },
+    { nome: "Coraggioso (Halfling)", categoria: "razza", tipo: "Halfling", livello: 1, descrizione: "Vantaggio ai tiri salvezza contro l'essere Spaventato." },
+    { nome: "Agilità Halfling", categoria: "razza", tipo: "Halfling", livello: 1, descrizione: "Puoi attraversare lo spazio di qualsiasi creatura di taglia superiore alla tua." },
+    { nome: "Taglia, Velocità e Linguaggi (Halfling)", categoria: "razza", tipo: "Halfling", livello: 1, descrizione: "Taglia Piccola, velocità base 7,5 m; parli Comune e Halfling." },
+    { nome: "Halfling Piedelesto — Naturalmente Furtivo", categoria: "razza", tipo: "Halfling", livello: 1, descrizione: "Puoi tentare di Nasconderti anche quando sei oscurato soltanto da una creatura almeno di una taglia superiore alla tua." },
+    { nome: "Halfling Cuorforte — Resilienza dei Cuorforte", categoria: "razza", tipo: "Halfling", livello: 1, descrizione: "Vantaggio ai tiri salvezza contro il veleno e Resistenza ai danni da veleno." },
+
+    // ==========================================
+    // GNOMO (BASE, DELLE FORESTE, DELLE ROCCE)
+    // ==========================================
+    { nome: "Scurovisione (18 m — Gnomo)", categoria: "razza", tipo: "Gnomo", livello: 1, descrizione: "Vedi nell'oscurità fioca entro 18 m come se fosse luce viva e nell'oscurità come in luce fioca." },
+    { nome: "Astuzia Gnomica", categoria: "razza", tipo: "Gnomo", livello: 1, descrizione: "Vantaggio a tutti i tiri salvezza su Intelligenza, Saggezza e Carisma contro la magia." },
+    { nome: "Taglia, Velocità e Linguaggi (Gnomo)", categoria: "razza", tipo: "Gnomo", livello: 1, descrizione: "Taglia Piccola, velocità base 7,5 m; parli Comune e Gnomesco." },
+    { nome: "Gnomo delle Foreste — Illusione Minore", categoria: "razza", tipo: "Gnomo", livello: 1, descrizione: "Conosci il trucchetto Illusione Minore (Intelligenza come caratteristica da incantatore)." },
+    { nome: "Gnomo delle Foreste — Parlare con le Piccole Bestie", categoria: "razza", tipo: "Gnomo", livello: 1, descrizione: "Tramite suoni e gesti puoi comunicare idee semplici con Bestie di taglia Piccola o inferiore." },
+    { nome: "Gnomo delle Rocce — Sapienza dell'Artigiano", categoria: "razza", tipo: "Gnomo", livello: 1, descrizione: "Nelle prove di Intelligenza (Storia) relative a oggetti magici, congegni tecnologici o meccanismi aggiungi il doppio del Bonus di Competenza." },
+    { nome: "Gnomo delle Rocce — Strumenti da Inventore", categoria: "razza", tipo: "Gnomo", livello: 1, descrizione: "Competenza con gli strumenti da artigiano (inventore); puoi costruire piccoli marchingegni meccanici con 1 ora e 10 mo di materiali." },
+
+    // ==========================================
+    // MEZZELFO
+    // ==========================================
+    { nome: "Scurovisione (18 m — Mezzelfo)", categoria: "razza", tipo: "Mezzelfo", livello: 1, descrizione: "Vedi nell'oscurità fioca entro 18 m come se fosse luce viva e nell'oscurità come in luce fioca." },
+    { nome: "Ascendenza Fatata (Mezzelfo)", categoria: "razza", tipo: "Mezzelfo", livello: 1, descrizione: "Vantaggio ai TS contro Affascinato e la magia non può addormentarti." },
+    { nome: "Versatilità delle Abilità (Mezzelfo)", categoria: "razza", tipo: "Mezzelfo", livello: 1, descrizione: "Ottieni competenza in 2 abilità a tua scelta." },
+    { nome: "Taglia, Velocità e Linguaggi (Mezzelfo)", categoria: "razza", tipo: "Mezzelfo", livello: 1, descrizione: "Taglia Media, velocità base 9 m; parli Comune, Elfico e 1 linguaggio extra a scelta." },
+
+    // ==========================================
+    // MEZZORCO
+    // ==========================================
+    { nome: "Scurovisione (18 m — Mezzorco)", categoria: "razza", tipo: "Mezzorco", livello: 1, descrizione: "Vedi nell'oscurità fioca entro 18 m come se fosse luce viva e nell'oscurità come in luce fioca." },
+    { nome: "Minaccioso (Mezzorco)", categoria: "razza", tipo: "Mezzorco", livello: 1, descrizione: "Ottieni competenza nell'abilità Intimidire." },
+    { nome: "Tenacia Implacabile (Mezzorco)", categoria: "razza", tipo: "Mezzorco", livello: 1, descrizione: "1 volta per Riposo Lungo, quando scendi a 0 PF ma non vieni ucciso sul colpo, scendi invece a 1 PF." },
+    { nome: "Attacchi Selvaggi (Mezzorco)", categoria: "razza", tipo: "Mezzorco", livello: 1, descrizione: "Quando metti a segno un colpo critico con un attacco con arma da mischia, puoi tirare uno dei dadi di danno dell'arma una volta in più e aggiungerlo al danno extra del critico." },
+    { nome: "Taglia, Velocità e Linguaggi (Mezzorco)", categoria: "razza", tipo: "Mezzorco", livello: 1, descrizione: "Taglia Media, velocità base 9 m; parli Comune e Orchesco." },
+
+    // ==========================================
+    // TIEFLING (TUTTE LE VARIANTI DELLA FOTO)
+    // ==========================================
+    { nome: "Scurovisione (18 m — Tiefling)", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Vedi nell'oscurità fioca entro 18 m come se fosse luce viva e nell'oscurità come in luce fioca." },
+    { nome: "Resistenza Infernale (Fuoco — Tiefling)", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Ottieni Resistenza ai danni da fuoco." },
+    { nome: "Taglia, Velocità e Linguaggi (Tiefling)", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Taglia Media, velocità base 9 m; parli Comune e Infernale." },
+    { nome: "Tiefling Standard (Asmodeus)", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Trucchetto: Taumaturgia a volontà. 3° liv.: Raggio Rovente (2° liv., 1/Riposo Lungo). 5° liv.: Oscurità (1/Riposo Lungo). Caratteristica da incantatore: Carisma." },
+    { nome: "Tiefling Variante — Baalzebul", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Trucchetto: Taumaturgia a volontà. 3° liv.: Inganno (1/Riposo Lungo). 5° liv.: Costrizione (1/Riposo Lungo). Caratteristica da incantatore: Carisma." },
+    { nome: "Tiefling Variante — Dispater", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Trucchetto: Taumaturgia a volontà. 3° liv.: Camuffare Se Stessi (1/Riposo Lungo). 5° liv.: Individuazione dei Pensieri (1/Riposo Lungo). Caratteristica da incantatore: Carisma." },
+    { nome: "Tiefling Variante — Fierna", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Trucchetto: Amicizia a volontà. 3° liv.: Charme su Persone (1/Riposo Lungo). 5° liv.: Suggestione (1/Riposo Lungo). Caratteristica da incantatore: Carisma." },
+    { nome: "Tiefling Variante — Glasya", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Trucchetto: Illusione Minore a volontà. 3° liv.: Camuffare Se Stessi (1/Riposo Lungo). 5° liv.: Passare Senza Tracce (1/Riposo Lungo). Caratteristica da incantatore: Carisma." },
+    { nome: "Tiefling Variante — Levistus", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Trucchetto: Raggio di Gelo a volontà. 3° liv.: Armatura di Agathys (2° liv., 1/Riposo Lungo). 5° liv.: Oscurità (1/Riposo Lungo). Caratteristica da incantatore: Carisma." },
+    { nome: "Tiefling Variante — Mammon", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Trucchetto: Mani Magiche a volontà. 3° liv.: Servo Inosservato (1/Riposo Lungo). 5° liv.: Scudo (1/Riposo Lungo). Caratteristica da incantatore: Carisma." },
+    { nome: "Tiefling Variante — Mephistopheles", categoria: "razza", tipo: "Tiefling", livello: 1, descrizione: "Trucchetto: Fiamma Sacra a volontà. 3° liv.: Mani Brucianti (2° liv., 1/Riposo Lungo). 5° liv.: Sfera Infuocata (1/Riposo Lungo). Caratteristica da incantatore: Carisma." },
+
+    // ==========================================
+    // DRAGONIDE (TUTTE LE VARIANTI DELLA FOTO)
+    // ==========================================
+    { nome: "Arma a Soffio & Resistenza Draconica (Dragonide)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Con 1 Azione emetti un soffio (cono o linea; TS su Costituzione o Destrezza; 1/Riposo Breve o Lungo) e ottieni Resistenza al tipo di danno della tua variante draconica. Taglia Media, velocità base 9 m; parli Comune e Draconico." },
+    { nome: "Dragonide Nero (Acido)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: linea 1,5×9 m (TS Destrezza, danni da acido). Resistenza al danno: Acido." },
+    { nome: "Dragonide Blu (Fulmine)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: linea 1,5×9 m (TS Destrezza, danni da fulmine). Resistenza al danno: Fulmine." },
+    { nome: "Dragonide Ottone (Fuoco)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: linea 1,5×9 m (TS Destrezza, danni da fuoco). Resistenza al danno: Fuoco." },
+    { nome: "Dragonide Bronzo (Fulmine)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: linea 1,5×9 m (TS Destrezza, danni da fulmine). Resistenza al danno: Fulmine." },
+    { nome: "Dragonide Rame (Acido)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: linea 1,5×9 m (TS Destrezza, danni da acido). Resistenza al danno: Acido." },
+    { nome: "Dragonide Oro (Fuoco)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: cono 4,5 m (TS Costituzione, danni da fuoco). Resistenza al danno: Fuoco." },
+    { nome: "Dragonide Verde (Veleno)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: cono 4,5 m (TS Costituzione, danni da veleno). Resistenza al danno: Veleno." },
+    { nome: "Dragonide Rosso (Fuoco)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: cono 4,5 m (TS Costituzione, danni da fuoco). Resistenza al danno: Fuoco." },
+    { nome: "Dragonide Argento (Freddo)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: cono 4,5 m (TS Costituzione, danni da freddo). Resistenza al danno: Freddo." },
+    { nome: "Dragonide Bianco (Freddo)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: cono 4,5 m (TS Costituzione, danni da freddo). Resistenza al danno: Freddo." },
+
+    // ==========================================
+    // ORCO
+    // ==========================================
+    { nome: "Scurovisione (18 m — Orco)", categoria: "razza", tipo: "Orco", livello: 1, descrizione: "Vedi nell'oscurità fioca entro 18 m come se fosse luce viva e nell'oscurità come in luce fioca." },
+    { nome: "Aggressivo (Orco)", categoria: "razza", tipo: "Orco", livello: 1, descrizione: "Come Azione Bonus puoi muoverti fino alla tua velocità verso una creatura nemica che puoi vedere." },
+    { nome: "Possente (Orco)", categoria: "razza", tipo: "Orco", livello: 1, descrizione: "Consideri la tua taglia superiore di una categoria quando determini la capacità di carico e il peso che puoi spingere, trascinare o sollevare." },
+    { nome: "Taglia, Velocità e Linguaggi (Orco)", categoria: "razza", tipo: "Orco", livello: 1, descrizione: "Taglia Media, velocità base 9 m; parli Comune e Orchesco." },
 const progressioneArteficeCompleta = [
     { livello: 1, slot: "Slot incantesimi: 2 di 1° liv.", privilegi: [
         { titolo: "Magia degli Strumenti", testo: "1 Azione e strumenti competenti (0 slot, 0 costi): incanta 1 oggetto non magico Minuscolo (max Mod. INT, min. 1; durata 8 ore) per luce (1,5 m), suono/messaggio (6 s, udibile fino a 3 m), odore/suono a 3 m o immagine/testo statico." },
