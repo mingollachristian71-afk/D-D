@@ -334,7 +334,7 @@ export const databaseAbilita = [
     { nome: "Aggressivo (Orco)", categoria: "razza", tipo: "Orco", livello: 1, descrizione: "Come Azione Bonus puoi muoverti fino alla tua velocità verso una creatura nemica che puoi vedere." },
     { nome: "Possente (Orco)", categoria: "razza", tipo: "Orco", livello: 1, descrizione: "Consideri la tua taglia superiore di una categoria quando determini la capacità di carico e il peso che puoi spingere, trascinare o sollevare." },
     { nome: "Taglia, Velocità e Linguaggi (Orco)", categoria: "razza", tipo: "Orco", livello: 1, descrizione: "Taglia Media, velocità base 9 m; parli Comune e Orchesco." },
-],
+];
 const progressioneArteficeCompleta = [
     { livello: 1, slot: "Slot incantesimi: 2 di 1° liv.", privilegi: [
         { titolo: "Magia degli Strumenti", testo: "1 Azione e strumenti competenti (0 slot, 0 costi): incanta 1 oggetto non magico Minuscolo (max Mod. INT, min. 1; durata 8 ore) per luce (1,5 m), suono/messaggio (6 s, udibile fino a 3 m), odore/suono a 3 m o immagine/testo statico." },
