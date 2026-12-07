@@ -2874,6 +2874,8 @@ function creaBloccoZonaClasse(classe, abilitaClasse, filtroLivello, ricerca) {
 
 export function initAbilitaScreen() {
     const ricercaInput = document.getElementById("ricerca-abilita");
+    const ricercaClasseInput = document.getElementById("ricerca-classe-abilita");
+    const ricercaRazzaInput = document.getElementById("ricerca-razza-abilita");
     const filtroTipo = document.getElementById("filtro-tipo-abilita");
     const filtroLivello = document.getElementById("filtro-livello-abilita");
     const listaContainer = document.getElementById("lista-abilita-container");
@@ -2900,7 +2902,7 @@ export function initAbilitaScreen() {
         filtroTipo.appendChild(optTutte);
 
         const grpClassi = document.createElement("optgroup");
-        grpClassi.label = "Classi (15)";
+        grpClassi.label = `Classi (${tutteLeClassi.length})`;
         tutteLeClassi.forEach(classe => {
             const opt = document.createElement("option");
             opt.value = `classe:${classe}`;
@@ -2910,7 +2912,7 @@ export function initAbilitaScreen() {
         filtroTipo.appendChild(grpClassi);
 
         const grpRazze = document.createElement("optgroup");
-        grpRazze.label = "Razze";
+        grpRazze.label = `Razze (${razze.length})`;
         razze.forEach(razza => {
             const opt = document.createElement("option");
             opt.value = `razza:${razza}`;
@@ -2928,6 +2930,8 @@ export function initAbilitaScreen() {
 
     function renderAbilita() {
         const ricerca = ricercaInput ? ricercaInput.value.trim().toLowerCase() : "";
+        const filtroClasseTesto = ricercaClasseInput ? ricercaClasseInput.value.trim().toLowerCase() : "";
+        const filtroRazzaTesto = ricercaRazzaInput ? ricercaRazzaInput.value.trim().toLowerCase() : "";
         const tipoSelezionato = filtroTipo ? filtroTipo.value : "tutte";
         const livello = filtroLivello ? filtroLivello.value : "";
 
@@ -2938,6 +2942,7 @@ export function initAbilitaScreen() {
             .map(a => a.tipo)
             .filter(t => !ORDINE_CLASSI.includes(t));
         const tutteLeClassi = [...ORDINE_CLASSI, ...new Set(classiExtra)];
+        const tutteLeRazze = [...new Set(databaseAbilita.filter(a => a.categoria === "razza").map(a => a.tipo))];
 
         let classiDaMostrare = [];
         let mostraRazze = false;
@@ -2953,6 +2958,18 @@ export function initAbilitaScreen() {
             classiDaMostrare = [];
             mostraRazze = true;
             razzaSpecifica = tipoSelezionato.replace("razza:", "");
+        }
+
+        // Se scrivi nella barra Classe, nasconde le razze (a meno che tu non stia filtrando anche una razza)
+        if (filtroClasseTesto && !filtroRazzaTesto && !razzaSpecifica) {
+            mostraRazze = false;
+        }
+        classiDaMostrare = classiDaMostrare.filter(c => !filtroClasseTesto || c.toLowerCase().includes(filtroClasseTesto));
+
+        // Se scrivi nella barra Razza, nasconde le classi (a meno che tu non stia filtrando anche una classe)
+        if (filtroRazzaTesto && !filtroClasseTesto && tipoSelezionato === "tutte") {
+            classiDaMostrare = [];
+            mostraRazze = true;
         }
 
         let elementiRenderizzati = 0;
@@ -2974,9 +2991,15 @@ export function initAbilitaScreen() {
         }
 
         if (mostraRazze) {
+            const razzeMatch = tutteLeRazze.filter(r => {
+                if (razzaSpecifica && r !== razzaSpecifica) return false;
+                if (filtroRazzaTesto && !r.toLowerCase().includes(filtroRazzaTesto)) return false;
+                return true;
+            });
+
             const razzeFiltrate = databaseAbilita.filter(a => {
                 if (a.categoria !== "razza") return false;
-                if (razzaSpecifica && a.tipo !== razzaSpecifica) return false;
+                if (!razzeMatch.includes(a.tipo)) return false;
                 if (livello && a.livello !== parseInt(livello, 10)) return false;
                 if (ricerca && !a.nome.toLowerCase().includes(ricerca) && !a.descrizione.toLowerCase().includes(ricerca)) {
                     return false;
@@ -3005,18 +3028,18 @@ export function initAbilitaScreen() {
 
     aggiornaOpzioniTipo();
 
-    if (ricercaInput && !ricercaInput.dataset.bound) {
-        ricercaInput.dataset.bound = "1";
-        ricercaInput.addEventListener("input", renderAbilita);
-    }
-    if (filtroTipo && !filtroTipo.dataset.bound) {
-        filtroTipo.dataset.bound = "1";
-        filtroTipo.addEventListener("change", renderAbilita);
-    }
-    if (filtroLivello && !filtroLivello.dataset.bound) {
-        filtroLivello.dataset.bound = "1";
-        filtroLivello.addEventListener("change", renderAbilita);
-    }
+    [
+        [ricercaInput, "input"],
+        [ricercaClasseInput, "input"],
+        [ricercaRazzaInput, "input"],
+        [filtroTipo, "change"],
+        [filtroLivello, "change"]
+    ].forEach(([el, evt]) => {
+        if (el && !el.dataset.bound) {
+            el.dataset.bound = "1";
+            el.addEventListener(evt, renderAbilita);
+        }
+    });
 
     renderAbilita();
 }
