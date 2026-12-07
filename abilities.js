@@ -120,7 +120,54 @@ export const databaseAbilita = [
     { nome: "Movimento Verticale/Liquidi, Purezza del Corpo & Lingua del Sole e della Luna", tipo: "Monaco", categoria: "classe", livello: 9, descrizione: "Lv.9: cammini su pareti/liquidi durante il turno senza armatura/scudo (cadi se termini lì senza appoggio). Lv.10: immune a veleno/malattie e non Avvelenato. Lv.13: comprendi tutte le lingue parlate e chi capisce almeno una lingua capisce ciò che dici." },
     { nome: "Anima Diamantina & Corpo Senza Tempo", tipo: "Monaco", categoria: "classe", livello: 14, descrizione: "Lv.14: competenza in TUTTI i TS + spendi 1 Ki per ritirare un TS fallito (usi nuovo risultato). Lv.15: niente invecchiamento magico/naturale e nessun bisogno di cibo o acqua." },
     { nome: "Corpo Vuoto & Sempiterno", tipo: "Monaco", categoria: "classe", livello: 18, descrizione: "Lv.18: Corpo Vuoto (1 Azione, 4 Ki: Invisibile + Resistenza a tutti i danni tranne forza per 1 min; 1 Azione, 8 Ki: Proiezione Astrale senza componenti M, solo te). Lv.20: a 0 Ki tirando Iniziativa recuperi subito 4 Ki." },
+    // --- ORACOLO ---
+    { nome: "Singolarità (Accesso al Mondo tra i Mondi)", categoria: "classe", tipo: "Oracolo", livello: 1, descrizione: "Accedi alla dimensione tascabile tra il mondo mortale e il pantheon divino. Rituale di Contatto (1 ora con frammento di santuario o Oggetto Sacro) + Prova del Patto per ottenere lo Stemma della divinità (segnato negli appunti, senza occupare slot inventario)." },
+    { nome: "Eredità Divina", categoria: "classe", tipo: "Oracolo", livello: 1, descrizione: "Con 1 Azione invochi una divinità di cui possiedi lo Stemma: tiri 1d12 PF Temporanei (2d6 + Mod. Sag/Car dal liv. 9; +Bonus Comp. dal liv. 5; +Mod. Cos con Via del Vaso Sacro) e sblocchi la sua Tecnica Base (1 Azione). Nel turno di attivazione puoi fare 1 attacco con arma come Azione Bonus. Resta attiva finché hai almeno 1 PF Temporaneo (2 usi/Riposo Lungo al liv. 1, 3 al liv. 3, 5 al liv. 15, 6 al liv. 18, illimitati al liv. 20)." },
+    { nome: "Oltre Limite", categoria: "classe", tipo: "Oracolo", livello: 1, descrizione: "Richiede Eredità Divina attiva. Con 1 Azione Bonus sblocchi l'effetto Potenziato della Tecnica Divina (1 Azione). All'inizio di ogni tuo turno subisci 1d6 danni non riducibili ai PF attuali (ignora i PF Temporanei). Non ti porta mai a 0 PF: se scenderesti a 0 o meno, resti a 1 PF e Oltre Limite si disattiva. Puoi terminarla con 1 Azione Bonus." },
+    { nome: "Passo della Singolarità", categoria: "classe", tipo: "Oracolo", livello: 2, descrizione: "Con 1 Azione Bonus ti teletrasporti entro 6 m (12 m al liv. 12, 18 m al liv. 17 attraverso ostacoli non magici < 3 m). Se Eredità Divina è attiva, i nemici entro 1,5 m dal punto di partenza fanno un TS su Destrezza o subiscono danni da forza pari al Mod. Saggezza o Carisma (min. 1). Usi: Bonus di Competenza per Riposo Lungo (raddoppiati al liv. 15)." },
+    { nome: "Via Divina (Sottoclasse) & Espansione dell'Eredità", categoria: "classe", tipo: "Oracolo", livello: 3, descrizione: "Scegli una sottoclasse (Via del Vaso Sacro, Via del Tessitore di Echi o Via del Vincolo Blasfemo) con privilegi ai liv. 3, 6, 10 e 14. Gli utilizzi di Eredità Divina salgono a 3 per Riposo Lungo." },
+    { nome: "Aumento dei Punteggi di Caratteristica / Talento", categoria: "classe", tipo: "Oracolo", livello: 4, descrizione: "+2 a un punteggio di caratteristica, +1 a due punteggi differenti, oppure 1 Talento a scelta (anche ai livelli 8, 12, 16 e 19)." },
+    { nome: "Attacco Extra & Barriera della Singolarità", categoria: "classe", tipo: "Oracolo", livello: 5, descrizione: "Effettui 2 attacchi quando usi l'azione di Attacco. Quando attivi Eredità Divina aggiungi il tuo Bonus di Competenza (+3) al tiro dei PF Temporanei iniziali." },
+    { nome: "Potenziamento della Via Divina (6° Livello)", categoria: "classe", tipo: "Oracolo", livello: 6, descrizione: "Vaso Sacro: +1 CA e Resistenza ai danni fisici non magici mentre Oltre Limite è attiva. Tessitore di Echi: 2 usi/Riposo Lungo per gli Echi e Fendente Lunare sale a 3d8 necrotici. Vincolo Blasfemo: +3 m di portata in mischia/tecniche divine nel turno in cui subisci danni da Oltre Limite." },
+    { nome: "Anima Incorruttibile & Ricarica della Singolarità", categoria: "classe", tipo: "Oracolo", livello: 7, descrizione: "Immunità a Spaventato e Vantaggio ai TS contro Affascinato; puoi consumare 1 uso di Passo della Singolarità a inizio turno (senza azioni) per terminare un effetto magico di paura/charme. Inoltre, 1 volta per Riposo Lungo, recuperi 1 uso di Eredità Divina al termine di un Riposo Breve." },
+    { nome: "Permanenza del Patto", categoria: "classe", tipo: "Oracolo", livello: 8, descrizione: "Mentre Eredità Divina è attiva, i nemici che falliscono il TS contro l'onda d'urto di Passo della Singolarità non possono compiere Attacchi di Opportunità contro di te fino all'inizio del tuo prossimo turno." },
+    { nome: "Potere Incontenibile & Padrone del Dolore", categoria: "classe", tipo: "Oracolo", livello: 9, descrizione: "Il dado base per i PF Temporanei di Eredità Divina passa da 1d12 a 2d6 + Mod. Saggezza o Carisma. Mentre Oltre Limite è attiva, quando subisci il danno a inizio turno ottieni Resistenza ai danni degli Attacchi di Opportunità fino al tuo prossimo turno." },
+    { nome: "Potenziamento della Via Divina (10° Livello)", categoria: "classe", tipo: "Oracolo", livello: 10, descrizione: "Vaso Sacro: 1 volta per Riposo Breve, con 1 Azione Bonus dimezzi un danno che azzererebbe i PF Temporanei di Eredità Divina. Tessitore di Echi: competenza (o Maestria) in Furtività e Percezione, e immunità ad Affascinato/Spaventato per te e gli alleati entro 3 m durante Eredità Divina. Vincolo Blasfemo: il danno a inizio turno di Oltre Limite infligge lo stesso ammontare in danni da forza o necrotici ai nemici entro 3 m." },
+    { nome: "Canale Superiore", categoria: "classe", tipo: "Oracolo", livello: 11, descrizione: "Ricarica della Singolarità a Riposo Breve recupera 2 usi di Eredità Divina. Quando attivi Eredità Divina con 1 Azione, puoi attivare subito anche Oltre Limite nello stesso istante senza spendere un'Azione Bonus separata." },
+    { nome: "Portata Fendente", categoria: "classe", tipo: "Oracolo", livello: 12, descrizione: "Il raggio di teletrasporto di Passo della Singolarità aumenta a 12 metri." },
+    { nome: "Resilienza Infrangibile & Sintonizzazione Assoluta", categoria: "classe", tipo: "Oracolo", livello: 13, descrizione: "Subendo il danno di Oltre Limite a inizio turno ottieni Vantaggio a Tiri per Colpire e TS fino al tuo prossimo turno (e 1 volta/Riposo Lungo puoi mantenere attiva Oltre Limite anche se ti riduce a 1 PF). Con 0 usi rimasti di Eredità Divina, puoi usare 1 Azione Bonus e subire 2d8 danni non riducibili (minimo 1 PF) per recuperarne 1 uso." },
+    { nome: "Culmine della Via Divina (14° Livello)", categoria: "classe", tipo: "Oracolo", livello: 14, descrizione: "Vaso Sacro: invochi Byron, Solenis o Vespera ottenendo i benefici passivi minori di tutte e tre + Resistenza a fuoco, freddo, fulmine, acido e tuono. Tessitore di Echi: Fendente Lunare 4d8, Rifugio della Selva +1d6 (poi raddoppiato), e 1 volta/Riposo Lungo recuperi un Eco che manda a 0 PF un nemico o salva un alleato. Vincolo Blasfemo: attivando Oltre Limite puoi pagare 2d6 PF per un'onda d'urto di 9 m da 6d6 danni da forza/necrotici + Prono su TS Costituzione fallito." },
+    { nome: "Maestro della Singolarità & Riserva Inesauribile", categoria: "classe", tipo: "Oracolo", livello: 15, descrizione: "Puoi teletrasportare con te 1 creatura consenziente Media o inferiore entro 1,5 m con Passo della Singolarità e gli usi raddoppiano (2 × Bonus di Competenza). Gli utilizzi di Eredità Divina salgono a 5 per Riposo Lungo." },
+    { nome: "Orizzonte Illimitato & Apoteosi del Dolore", categoria: "classe", tipo: "Oracolo", livello: 17, descrizione: "Passo della Singolarità sale a 18 m e attraversa pareti/ostacoli non magici spessi meno di 3 m. Il dado danno di Oltre Limite passa a 2d6, aggiungi il risultato come danno extra ai tuoi attacchi/tecniche nel turno e ottieni Immunità a quel tipo di danno." },
+    { nome: "Risonanza Eterna & Cuore del Pantheon", categoria: "classe", tipo: "Oracolo", livello: 18, descrizione: "Gli utilizzi di Eredità Divina salgono a 6 per Riposo Lungo. Sei permanentemente immune ad Affascinato e Spaventato e hai Vantaggio ai TS contro incantesimi/effetti di celestiali, immondi o aberranti." },
+    { nome: "Incarnazione della Singolarità", categoria: "classe", tipo: "Oracolo", livello: 20, descrizione: "Saggezza/Carisma e Costituzione aumentano di +4 (massimo 24), gli usi di Eredità Divina diventano illimitati, e 1 volta per Riposo Lungo se scendi a 0 PF senza morte istantanea ti teletrasporti fino a 18 m, torni a metà dei PF massimi e attivi subito Eredità Divina al massimo dei PF Temporanei." },
 
+    // --- PALADINO ---
+    { nome: "Percezione del Male e del Bene & Imposizione delle Mani", categoria: "classe", tipo: "Paladino", livello: 1, descrizione: "Percezione (1 Azione): rilevi Celestiali, Infernali, Non Morti e luoghi consacrati/sconsacrati entro 18 m (1 + Mod. Carisma usi/Riposo Lungo). Imposizione delle Mani: riserva di 5 × Livello da Paladino PF per curare con 1 Azione o spendere 5 PF per curare 1 malattia o 1 veleno." },
+    { nome: "Stile di Combattimento, Incantesimi & Punizione Divina", categoria: "classe", tipo: "Paladino", livello: 2, descrizione: "Scegli 1 Stile di Combattimento (Difesa, Duellare, Lotta con Armi Grandi, Protezione, Intercettazione o Guerriero Benedetto). Sblocchi gli incantesimi da Paladino (CD = 8 + Comp. + Car; preparati = Mod. Car + metà livello) e Punizione Divina: spendi 1 slot su colpo in mischia per +2d8 danni radiosi (+1d8 per slot sopra il 1°, cap 5d8; +1d8 extra contro Infernali/Non Morti)." },
+    { nome: "Punizione Tonante [1° Livello]", categoria: "classe", tipo: "Paladino", livello: 2, descrizione: "Incantesimo (Azione Bonus, Concentrazione): il prossimo attacco con arma a segno infligge +1d6 danni sonori extra; se il bersaglio fallisce un TS su Forza viene spinto di 3 m e cade A Terra." },
+    { nome: "Punizione Infuocata [1° Livello]", categoria: "classe", tipo: "Paladino", livello: 2, descrizione: "Incantesimo (Azione Bonus, Concentrazione): il prossimo attacco con arma a segno infligge +1d6 danni da fuoco extra e incendia il bersaglio (1d6 fuoco a inizio turno per 1 minuto finché non spegne le fiamme con 1 Azione)." },
+    { nome: "Punizione Maledetta [1° Livello]", categoria: "classe", tipo: "Paladino", livello: 2, descrizione: "Incantesimo (Azione Bonus, Concentrazione): il prossimo attacco con arma a segno infligge +1d6 danni necrotici extra e impone Svantaggio al prossimo tiro per colpire del bersaglio." },
+    { nome: "Favore Divino [1° Livello]", categoria: "classe", tipo: "Paladino", livello: 2, descrizione: "Incantesimo (Azione Bonus, Concentrazione, 1 minuto): i tuoi attacchi con arma infliggono +1d4 danni radiosi extra a ogni colpo a segno." },
+    { nome: "Protezione dal Male e dal Bene [1° Livello]", categoria: "classe", tipo: "Paladino", livello: 2, descrizione: "Incantesimo (1 Azione, Contatto, Concentrazione, 10 minuti): Aberrazioni, Celestiali, Elementali, Fate, Infernali e Non Morti hanno Svantaggio a colpire il bersaglio e non possono affascinarlo, spaventarlo o possederlo." },
+    { nome: "Duello Sfidante [1° Livello]", categoria: "classe", tipo: "Paladino", livello: 2, descrizione: "Incantesimo (Azione Bonus, 9 m, Concentrazione, 1 minuto): su TS Saggezza fallito, il bersaglio ha Svantaggio agli attacchi contro creature diverse da te e deve superare un TS su Saggezza per allontanarsi oltre 9 m." },
+    { nome: "Salute Divina, Incanalare Divinità & Giuramento Sacro", categoria: "classe", tipo: "Paladino", livello: 3, descrizione: "Immunità alle malattie. Ottieni 1 uso di Incanalare Divinità per Riposo Breve o Lungo (include Recupero Focalizzato: con 1 Azione Bonus recuperi 1 slot di livello ≤ metà Bonus Comp. arrotondato per eccesso) e scegli il tuo Giuramento Sacro (Devozione, Antichi, Vendetta, Conquista o Redenzione)." },
+    { nome: "Aumento dei Punteggi di Caratteristica / Talento", categoria: "classe", tipo: "Paladino", livello: 4, descrizione: "+2 a una caratteristica, +1 a due caratteristiche differenti, oppure 1 Talento a scelta (anche ai livelli 8, 12, 16 e 19)." },
+    { nome: "Attacco Extra & Incantesimi di Giuramento (2° Livello)", categoria: "classe", tipo: "Paladino", livello: 5, descrizione: "Effettui 2 attacchi quando usi l'azione di Attacco. Sblocchi gli slot incantesimo di 2° livello e gli incantesimi di Giuramento di 2° livello sempre preparati." },
+    { nome: "Punizione Marchiante [2° Livello]", categoria: "classe", tipo: "Paladino", livello: 5, descrizione: "Incantesimo (Azione Bonus, Concentrazione, 1 minuto): il prossimo attacco con arma a segno infligge +2d6 danni radiosi extra, illumina il bersaglio entro 1,5 m e gli impedisce di diventare Invisibile." },
+    { nome: "Arma Magica [2° Livello]", categoria: "classe", tipo: "Paladino", livello: 5, descrizione: "Incantesimo (Azione Bonus, Contatto, Concentrazione, 1 ora): un'arma non magica diventa magica con +1 ai tiri per colpire e ai danni (+2 con slot di 4°–5°)." },
+    { nome: "Ristorare Minore & Scudo della Fede [2° Livello]", categoria: "classe", tipo: "Paladino", livello: 5, descrizione: "Incantesimi di 2° livello: Ristorare Minore (1 Azione, contatto: rimuove Accecato, Assordato, Paralizzato o Avvelenato) e Scudo della Fede (Azione Bonus, 18 m, Concentrazione, 10 min: +2 CA)." },
+    { nome: "Aura di Protezione", categoria: "classe", tipo: "Paladino", livello: 6, descrizione: "Finché sei cosciente, tu e gli alleati entro 3 m (9 m al liv. 18) aggiungete il tuo Modificatore di Carisma (minimo +1) a tutti i Tiri Salvezza." },
+    { nome: "Aura del Giuramento Sacro (7° Livello)", categoria: "classe", tipo: "Paladino", livello: 7, descrizione: "Raggio 3 m (9 m al liv. 18). Devozione: immunità ad Affascinato. Antichi: Resistenza ai danni da incantesimi. Vendetta: ti muovi fino a metà velocità dopo un attacco di opportunità senza provocarne. Conquista: i nemici Spaventati nell'aura hanno velocità 0 e subiscono danni psichici pari a metà livello da Paladino a inizio turno. Redenzione: con 1 Reazione subisci al posto di un alleato i danni a lui inflitti." },
+    { nome: "Incantesimi di 3° Livello (Punizione Elettrica, Aura di Vitalità, Dissolvi Magie)", categoria: "classe", tipo: "Paladino", livello: 9, descrizione: "Sblocchi gli slot di 3° livello: Punizione Elettrica (Azione Bonus: +3d8 fulmine e blocca le Reazioni), Aura di Vitalità (Azione Bonus, 9 m, Conc. 1 min: curi 2d6 PF con Azione Bonus a turno) e Dissolvi Magie (1 Azione, 36 m: termina incantesimi di 3° liv. o inferiore, prova CD 10 + liv. per superiori)." },
+    { nome: "Aura di Coraggio", categoria: "classe", tipo: "Paladino", livello: 10, descrizione: "Finché sei cosciente, tu e tutti gli alleati entro 3 m (9 m al liv. 18) siete immuni alla condizione Spaventato." },
+    { nome: "Punizione Divina Migliorata", categoria: "classe", tipo: "Paladino", livello: 11, descrizione: "Tutti i tuoi attacchi con arma da mischia infliggono automaticamente +1d8 danni radiosi extra a ogni colpo a segno, senza spendere slot incantesimo." },
+    { nome: "Incantesimi di 4° Livello (Punizione Stordente, Aura di Purificazione)", categoria: "classe", tipo: "Paladino", livello: 13, descrizione: "Sblocchi gli slot di 4° livello: Punizione Stordente (Azione Bonus: +4d6 radiosi e Stordito fino a fine turno successivo su TS Costituzione fallito) e Aura di Purificazione (1 Azione, 9 m, Conc. 10 min: Resistenza al veleno e Vantaggio ai TS contro condizioni debilitanti)." },
+    { nome: "Tocco Purificante", categoria: "classe", tipo: "Paladino", livello: 14, descrizione: "Con 1 Azione tocchi te stesso o una creatura consenziente per terminare 1 incantesimo in corso su di essa. Usi: Modificatore di Carisma (minimo 1) per Riposo Lungo." },
+    { nome: "Privilegio del Giuramento Sacro (15° Livello)", categoria: "classe", tipo: "Paladino", livello: 15, descrizione: "Devozione: Protezione dal Male e dal Bene permanente. Antichi: 1 volta/Riposo Lungo resti a 1 PF invece di 0 e non invecchi. Vendetta: Reazione per attaccare il bersaglio del Voto di Inimicizia quando attacca. Conquista: infliggi Mod. Carisma danni psichici a chi ti colpisce in mischia. Redenzione: rigeneri 1d6 + metà livello PF a inizio turno se sotto metà PF." },
+    { nome: "Incantesimi di 5° Livello (Punizione Distruttiva, Onda Sacra)", categoria: "classe", tipo: "Paladino", livello: 17, descrizione: "Sblocchi gli slot di 5° livello: Punizione Distruttiva (Azione Bonus: +5d10 radiosi/forza + onda entro 9 m che infligge 5d10 danni da forza e butta A Terra su TS Forza fallito) e Onda Sacra (1 Azione, raggio 9 m: 5d10 radiosi ai nemici su TS Costituzione e cura 3d10 PF agli alleati scelti)." },
+    { nome: "Espansione delle Aure", categoria: "classe", tipo: "Paladino", livello: 18, descrizione: "Il raggio di Aura di Protezione, Aura di Coraggio e dell'Aura del tuo Giuramento Sacro aumenta da 3 m a 9 m." },
+    { nome: "Trasformazione Finale del Giuramento (20° Livello)", categoria: "classe", tipo: "Paladino", livello: 20, descrizione: "Attivabile 1 volta per Riposo Lungo per 1 minuto: Nimbo Sacro (Devozione: luce solare 9 m, 10 danni radiosi/turno ai nemici, Vantaggio TS vs Infernali/Non Morti), Campione Antico (Antichi: +10 PF/turno e incantesimi da 1 Azione lanciabili come Azione Bonus), Angelo Vendicatore (Vendetta: volo 18 m e aura di terrore 9 m), Conquistatore Invincibile (Conquista: Resistenza a tutti i danni, +1 attacco extra, critico 19–20) o Emissario di Redenzione (Redenzione: Resistenza ai danni delle creature e rifletti metà danno radioso)." }
     // --- ALTRE CLASSI E RAZZE ---
     { nome: "Imposizione delle Mani", tipo: "Paladino", categoria: "classe", livello: 1, descrizione: "Riserva di potere curativo che guarisce ferite o rimuove malattie." },
     { nome: "Palla di Fuoco", tipo: "Mago", categoria: "classe", livello: 5, descrizione: "Lancia una sfera infuocata che esplode nell'area bersaglio." },
@@ -2107,6 +2154,192 @@ const SEZIONI_CLASSE_CUSTOM = {
         { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliMonacoHtml },
         { id: "vantaggi", titolo: "Tradizioni & Vantaggi", html: zonaSottoclassiEVantaggiMonacoHtml },
         { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Monaco", progressioneMonacoCompleta, "Ki & Traguardi") }
+    ]
+    "Oracolo": [
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Saggezza o Carisma (scelta alla creazione).</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Tecniche Divine:</b> 8 + Bonus di Competenza + Mod. Saggezza o Carisma (salvo diversa indicazione).</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere e medie; tutte le armi semplici e da guerra; TS in Costituzione + 1 caratteristica a scelta; 3 abilità tra Arcano, Intuizione, Intimidire, Indagare, Percezione, Persuasione, Religione e Sopravvivenza; Lingue: Comune e Dragonico.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Nessun incantesimo tradizionale. Stipuli patti nella <b>Singolarità</b> ottenendo gli Stemmi delle divinità (negli appunti), attivi <b>Eredità Divina</b> (1 Azione, PF Temporanei + Tecnica Base + 1 attacco arma con Azione Bonus) e spingi il corpo con <b>Oltre Limite</b> (Azione Bonus, 1d6 danni non riducibili ai PF attuali a inizio turno, salvaguardia a 1 PF).</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<p style="margin:0; font-size:12px; color:#ccc;">L'Oracolo non utilizza trucchetti né slot incantesimo tradizionali: le capacità a volontà/frequenti derivano da <b>Passo della Singolarità</b> (Azione Bonus, teletrasporto 6–18 m + onda d'urto da forza) e dalle Tecniche Base delle divinità invocate.</p>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Tecniche Divine & Singolarità",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Singolarità & Stemmi (Liv. 1):</b> Rituale di Contatto (1 ora con frammento di santuario o Oggetto Sacro) + Prova del Patto. Gli stemmi non occupano slot inventario.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Eredità Divina:</b> 1 Azione → 1d12 PF Temporanei (2d6 + Mod. Sag/Car dal liv. 9; +Bonus Comp. dal liv. 5). Resta attiva finché hai almeno 1 PF Temporaneo (inclusi PF Temp. da alleati). Usi: 2 (liv.1), 3 (liv.3), 5 (liv.15), 6 (liv.18), Illimitati (liv.20).</p>
+                <p style="margin:0;"><b style="color:#ff7675;">Oltre Limite:</b> 1 Azione Bonus mentre Eredità Divina è attiva (dal liv. 11 attivabile insieme ad Eredità Divina). Sblocca la versione potenziata della Tecnica Divina al costo di 1d6 PF attuali a inizio turno (2d6 al liv. 17). Salvaguardia a 1 PF.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Vie Divine (Sottoclassi)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Via del Vaso Sacro (Tank / Resistenza):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Competenza Armature Pesanti e Armi da Guerra; sommi il Mod. Costituzione ai PF Temporanei di Eredità Divina.</li>
+                        <li><b>Liv. 6:</b> Finché Oltre Limite è attiva, +1 CA e Resistenza ai danni fisici non magici.</li>
+                        <li><b>Liv. 10:</b> 1 volta/Riposo Breve, con 1 Azione Bonus dimezzi un danno che porterebbe i PF Temporanei di Eredità Divina a 0.</li>
+                        <li><b>Liv. 14:</b> Invochi Byron, Solenis o Vespera ottenendo i benefici passivi minori di tutte e tre + Resistenza a fuoco, freddo, fulmine, acido e tuono.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Via del Tessitore di Echi (Supporto / Controllo):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3 (Echi del Firmamento — 1 uso/Riposo Lungo ciascuno, 1 Azione):</b> <i>Fendente Lunare di Selia</i> (arco 3×4 m, 3d6 necrotici), <i>Sinfonia di Fion</i> (cura 1d4 PF e Avvelenato agli alleati entro 5 m), <i>Sentiero Protetto di Itoria</i> (alleati entro 5 m immuni agli Attacchi di Opportunità fino all'inizio del prossimo turno dell'Oracolo), <i>Rifugio della Selva di Linden</i> (entro 3 m, TS Saggezza o non attacca fino a fine turno succ. e subisce danni raddoppiati al primo colpo).</li>
+                        <li><b>Liv. 6:</b> 2 usi/Riposo Lungo per ciascun Eco; Fendente Lunare sale a 3d8 danni necrotici.</li>
+                        <li><b>Liv. 10:</b> Competenza (o Maestria) in Furtività e Percezione; tu e alleati entro 3 m immuni ad Affascinato e Spaventato durante Eredità Divina.</li>
+                        <li><b>Liv. 14:</b> Fendente Lunare 4d8 necrotici; Rifugio della Selva +1d6 danni (poi raddoppiati); 1 volta/Riposo Lungo recuperi un Eco che azzera un nemico o salva un alleato.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Via del Vincolo Blasfemo (Danno / Rischio):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Il danno subito a inizio turno per Oltre Limite si somma come danno extra (del tipo della divinità) al tuo successivo attacco o tecnica divina nel turno.</li>
+                        <li><b>Liv. 6:</b> Subendo il danno di Oltre Limite puoi aumentare di +3 m la portata in mischia o delle tecniche divine per quel turno.</li>
+                        <li><b>Liv. 10:</b> Subendo il danno di Oltre Limite infliggi lo stesso ammontare in danni da forza o necrotici a tutti i nemici entro 3 m (si cumula con il liv. 3).</li>
+                        <li><b>Liv. 14:</b> Attivando Oltre Limite puoi pagare 2d6 PF attuali per un'onda d'urto in raggio 9 m: 6d6 danni da forza/necrotici + Prono su TS Costituzione fallito (se scendi a 1 PF colpisce max 2 bersagli e Oltre Limite termina).</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Eredità Divina</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Singolarità, Eredità Divina, Oltre Limite</td><td style="padding:5px; border:1px solid #333;">2 usi (1d12)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Passo della Singolarità (6 m)</td><td style="padding:5px; border:1px solid #333;">2 usi (1d12)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Via Divina (Sottoclasse), Espansione dell'Eredità</td><td style="padding:5px; border:1px solid #333;">3 usi (1d12)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">3 usi (1d12)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Attacco Extra, Barriera della Singolarità (+Comp.)</td><td style="padding:5px; border:1px solid #333;">3 usi (1d12+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Via Divina</td><td style="padding:5px; border:1px solid #333;">3 usi (1d12+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Anima Incorruttibile, Ricarica della Singolarità (1 uso/RB)</td><td style="padding:5px; border:1px solid #333;">3 usi (1d12+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento, Permanenza del Patto</td><td style="padding:5px; border:1px solid #333;">3 usi (1d12+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Potere Incontenibile, Padrone del Dolore</td><td style="padding:5px; border:1px solid #333;">3 usi (2d6+Mod+4)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Via Divina</td><td style="padding:5px; border:1px solid #333;">3 usi (2d6+Mod+4)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Canale Superiore (2 usi/RB, Oltre Limite istantaneo)</td><td style="padding:5px; border:1px solid #333;">3 usi (2d6+Mod+4)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento, Portata Fendente (12 m)</td><td style="padding:5px; border:1px solid #333;">3 usi (2d6+Mod+4)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Resilienza Infrangibile, Sintonizzazione Assoluta</td><td style="padding:5px; border:1px solid #333;">3 usi (2d6+Mod+5)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Culmine Via Divina</td><td style="padding:5px; border:1px solid #333;">3 usi (2d6+Mod+5)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Maestro della Singolarità, Riserva Inesauribile</td><td style="padding:5px; border:1px solid #333;">5 usi (2d6+Mod+5)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">5 usi (2d6+Mod+5)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Orizzonte Illimitato (18 m), Apoteosi del Dolore (2d6)</td><td style="padding:5px; border:1px solid #333;">5 usi (2d6+Mod+6)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Risonanza Eterna, Cuore del Pantheon</td><td style="padding:5px; border:1px solid #333;">6 usi (2d6+Mod+6)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">6 usi (2d6+Mod+6)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Incarnazione della Singolarità (+4 Sag/Car & Cos, max 24)</td><td style="padding:5px; border:1px solid #333;">Illimitati</td></tr>
+                </tbody>
+            </table>`
+        }
+    ],
+
+    "Paladino": [
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d10 per livello | <b style="color:#ff9900;">Caratteristica Incantatore:</b> Carisma.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Tiro Salvezza:</b> 8 + Bonus di Competenza + Mod. Carisma | <b style="color:#ff9900;">Bonus Attacco Incantesimo:</b> Bonus di Competenza + Mod. Carisma.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Preparazione Incantesimi:</b> Dopo un Riposo Lungo prepari <b>Mod. Carisma + metà Livello da Paladino</b> (arrotondato per difetto, min. 1) incantesimi, oltre agli <b>Incantesimi di Giuramento</b> sempre preparati.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccaniche Chiave:</b> <i>Percezione del Male e del Bene</i> (1 + Mod. Car usi/RL), <i>Imposizione delle Mani</i> (riserva 5 × Livello PF), <i>Punizione Divina</i> (2d8 radiosi con slot 1°, +1d8/slot fino a 5d8, +1d8 vs Infernali/Non Morti) e <i>Aure</i> da 3 m (9 m al liv. 18).</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<p style="margin:0; font-size:12px; color:#ccc;">Il Paladino non possiede trucchetti di base, a meno che al <b>2° livello</b> non scelga lo Stile di Combattimento <b>Guerriero Benedetto (Opzione Tasha)</b>, che concede <b>2 Trucchetti dalla lista da Chierico</b> basati su Carisma.</p>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi & Punizioni (Liv. 1–5)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div><b style="color:#ffcc00;">1° Livello (sbloccati al liv. 2):</b> <i>Punizione Tonante</i> (+1d6 sonori + spinta 3 m e Prono su TS Forza), <i>Punizione Infuocata</i> (+1d6 fuoco + 1d6 fuoco/turno), <i>Punizione Maledetta</i> (+1d6 necrotici + Svantaggio prossimo attacco), <i>Favore Divino</i> (+1d4 radiosi ai colpi), <i>Protezione dal Male e dal Bene</i>, <i>Duello Sfidante</i>.</div>
+                <div><b style="color:#ffcc00;">2° Livello (sbloccati al liv. 5):</b> <i>Punizione Marchiante</i> (+2d6 radiosi + luce fioca e nega Invisibilità), <i>Arma Magica</i> (+1 colpire/danni), <i>Ristorare Minore</i>, <i>Scudo della Fede</i> (+2 CA).</div>
+                <div><b style="color:#ffcc00;">3° Livello (sbloccati al liv. 9):</b> <i>Punizione Elettrica</i> (+3d8 fulmine + nega Reazioni), <i>Aura di Vitalità</i> (cura 2d6 PF con Azione Bonus entro 9 m), <i>Dissolvi Magie</i>.</div>
+                <div><b style="color:#ffcc00;">4° Livello (sbloccati al liv. 13):</b> <i>Punizione Stordente</i> (+4d6 radiosi + Stordito su TS Costituzione), <i>Aura di Purificazione</i> (9 m, Resistenza veleno e Vantaggio TS vs condizioni).</div>
+                <div><b style="color:#ffcc00;">5° Livello (sbloccati al liv. 17):</b> <i>Punizione Distruttiva</i> (+5d10 radiosi/forza + onda 9 m da 5d10 forza e Prono), <i>Onda Sacra</i> (raggio 9 m: 5d10 radiosi ai nemici su TS Cos e cura 3d10 PF agli alleati scelti).</div>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Giuramenti Sacri (Sottoclassi)",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ffcc00;">A. Giuramento di Devozione:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Arma Sacra</i> (+Mod. Carisma ai tiri per colpire e arma magica luminosa per 1 min); <i>Scacciare gli Infedeli</i> (Infernali/Non Morti entro 9 m, TS Saggezza). <b>Liv. 7:</b> <i>Aura di Devozione</i> (immunità ad Affascinato). <b>Liv. 15:</b> <i>Purezza di Spirito</i> (Protezione dal Male e dal Bene permanente). <b>Liv. 20:</b> <i>Nimbo Sacro</i> (luce solare 9 m, 10 danni radiosi/turno ai nemici, Vantaggio TS vs Infernali/Non Morti).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#7bed9f;">B. Giuramento degli Antichi:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Ira della Natura</i> (Trattenuto entro 3 m su TS Forza/Destrezza); <i>Scacciare gli Infedeli</i> (Fate/Infernali entro 9 m). <b>Liv. 7:</b> <i>Aura di Incantesimi</i> (Resistenza ai danni da incantesimi). <b>Liv. 15:</b> <i>Sentinella Immortale</i> (1 volta/RL scendi a 1 PF invece di 0 + immunità invecchiamento). <b>Liv. 20:</b> <i>Campione Antico</i> (+10 PF/turno e incantesimi da 1 Azione lanciabili come Azione Bonus).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">C. Giuramento di Vendetta:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Scongiurare il Nemico</i> (Spaventato + velocità 0 entro 18 m su TS Saggezza); <i>Voto di Inimicizia</i> (Azione Bonus, Vantaggio agli attacchi vs 1 bersaglio entro 3 m per 1 min). <b>Liv. 7:</b> <i>Vendicatore Implacabile</i> (muovi metà velocità dopo Attacco di Opportunità). <b>Liv. 15:</b> <i>Anima di Vendetta</i> (Reazione per attaccare il bersaglio del Voto quando attacca). <b>Liv. 20:</b> <i>Angelo Vendicatore</i> (volo 18 m + aura di terrore 9 m).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#a29bfe;">D. Giuramento della Conquista:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Presenza Conquistatrice</i> (Spaventato entro 9 m su TS Saggezza); <i>Colpo Guidato</i> (+10 a un tiro per colpire). <b>Liv. 7:</b> <i>Aura di Soggezione</i> (nemici Spaventati nell'aura hanno velocità 0 e subiscono metà livello danni psichici/turno). <b>Liv. 15:</b> <i>Replica Sprezzante</i> (Mod. Carisma danni psichici a chi ti colpisce in mischia). <b>Liv. 20:</b> <i>Conquistatore Invincibile</i> (Resistenza a tutti i danni, +1 attacco extra, critico 19–20).</p>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">E. Giuramento della Redenzione:</b>
+                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Emissario di Pace</i> (Azione Bonus, +10 Persuasione per 10 min); <i>Riprendere il Violento</i> (Reazione, TS Saggezza o il nemico subisce danni radiosi pari al danno inflitto a un alleato). <b>Liv. 7:</b> <i>Aura del Guardiano</i> (Reazione per subire i danni al posto di un alleato entro 3/9 m). <b>Liv. 15:</b> <i>Spirito Protettivo</i> (rigeneri 1d6 + metà livello PF/turno se sotto metà PF). <b>Liv. 20:</b> <i>Emissario di Redenzione</i> (Resistenza ai danni delle creature e rifletti metà danno radioso se non le attacchi).</p>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Slot (1°/2°/3°/4°/5°)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Percezione del Male e del Bene, Imposizione delle Mani (5 PF)</td><td style="padding:5px; border:1px solid #333;">—</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Stile di Combattimento, Incantesimi, Punizione Divina</td><td style="padding:5px; border:1px solid #333;">2 / — / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Salute Divina, Incanalare Divinità, Giuramento Sacro</td><td style="padding:5px; border:1px solid #333;">3 / — / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">3 / — / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Attacco Extra, Incantesimi di Giuramento (2° liv.)</td><td style="padding:5px; border:1px solid #333;">4 / 2 / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aura di Protezione (3 m)</td><td style="padding:5px; border:1px solid #333;">4 / 2 / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aura del Giuramento Sacro (3 m)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 / 3 / — / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Incantesimi di Giuramento (3° liv.)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 2 / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aura di Coraggio (3 m)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 2 / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Punizione Divina Migliorata (+1d8 radiosi)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / — / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Incantesimi di Giuramento (4° liv.)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / 1 / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Tocco Purificante</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / 2 / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Giuramento Sacro (15° liv.)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / 2 / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / 2 / —</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Incantesimi di Giuramento (5° liv.)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / 3 / 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Espansione delle Aure (9 m)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / 3 / 1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / 3 / 2</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Trasformazione Finale del Giuramento (100 PF Imposizione)</td><td style="padding:5px; border:1px solid #333;">4 / 3 / 3 / 3 / 2</td></tr>
+                </tbody>
+            </table>`
+        }
     ]
 };
 
