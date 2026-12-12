@@ -65,34 +65,41 @@ const TALENTI_GENERALI = [
 ];
 
 const TALENTI_PER_CLASSE = {
-    "Artefice": ["Artigiano Geniale", "Infusione Rapida", "Maestro dei Costrutti", "Mente Analitica"],
-    "Barbaro": ["Furia Implacabile", "Istinto Predatorio", "Colpo Brutale", "Pelle d'Acciaio"],
-    "Guerriero": ["Maestro d'Armi", "Parata Maestosa", "Tattico da Guerra", "Seconda Wind Tattico"],
-    "Paladino": ["Aura di Devozione", "Punizione Divina Potenziata", "Scudo della Fede", "Giuramento Saldo"],
-    "Ranger": ["Cacciatore Implacabile", "Passo Silenzioso", "Tiro Preciso", "Segugio Esperto"],
-    "Bardo": ["Ispirazione Risonante", "Parola Tagliente", "Versatilità Artistica", "Maestro dell'Inganno"],
-    "Chierico": ["Canalizzazione Radiosa", "Fede Incrollabile", "Guaritore Supremo", "Guardiano del Tempio"],
-    "Druido": ["Forma Selvatica Superiore", "Armonia della Natura", "Furia Elementale", "Custode dei Boschi"],
-    "Evocatore": ["Legame Eidolon Potenziato", "Evocazione Rapida", "Sinergia Arcana", "Maestro dei Famigli"],
-    "Ladro": ["Attacco Furtivo Letale", "Fuga Rapida", "Mani Veloci", "Schivata Prodigiosa"],
-    "Monaco": ["Colpo di Ki Potenziato", "Passo del Vento", "Riflessi del Drago", "Disciplina Interiore"],
-    "Oracolo": ["Rivelazione Mistica", "Maledizione del Fato", "Voce del Destino", "Grazia Divina"],
-    "Warlock": ["Patto Oscuro Potenziato", "Deflagrazione Occulta", "Dono del Patrono", "Sussurro dell'Abisso"],
-    "Mago": ["Incantatore di Guerra", "Studioso Arcano", "Rituale Rapido", "Padronanza della Scuola"],
-    "Stregone": ["Metamagia Flessibile", "Sangue Magico", "Flusso Arcano", "Scintilla Innata"]
+    "Artefice": ["Prodigio", "Incantatore da Guerra", "Sentinella", "Osservatore"],
+    "Barbaro": ["Robustezza", "Allerta", "Attacco Poderoso", "Adepto Elementale"],
+    "Guerriero": ["Adepto Marziale", "Duellante Difensivo", "Allerta", "Robustezza"],
+    "Paladino": ["Resiliente", "Attacco Poderoso", "Maestro dello Scudo", "Incantatore da Guerra"],
+    "Ranger": ["Cecchino", "Mobile", "Osservatore", "Adepto Marziale"],
+    "Bardo": ["Fonte d'Ispirazione", "Attore", "Prodigio", "Fortunato"],
+    "Chierico": ["Incantatore da Guerra", "Resiliente", "Guaritore", "Maestro dello Scudo"],
+    "Druido": ["Incantatore da Guerra", "Adepto Elementale", "Resiliente", "Osservatore"],
+    "Evocatore": ["Incantatore da Guerra", "Iniziato alla Magia", "Adepto Elementale", "Fortunato"],
+    "Ladro": ["Mobile", "Prodigio", "Fortunato", "Resiliente"],
+    "Monaco": ["Adepto Marziale", "Mobile", "Allerta", "Resiliente"],
+    "Oracolo": ["Osservatore", "Fortunato", "Fonte d'Ispirazione", "Resiliente"],
+    "Warlock": ["Iniziato alla Magia", "Incantatore da Guerra", "Cecchino con gli Incantesimi", "Attore"],
+    "Mago": ["Incantatore da Guerra", "Prodigio", "Adepto Elementale", "Cecchino con gli Incantesimi"],
+    "Stregone": ["Incantatore da Guerra", "Adepto Elementale", "Robustezza", "Iniziato alla Magia"]
 };
 
 const TALENTI_PER_RAZZA = {
-    "Umano": ["Versatilità Umana", "Ambizione Senza Limiti", "Spirito Adattabile"],
-    "Nano": ["Resilienza Nanica", "Maestria della Pietra", "Sangue di Montagna"],
-    "Elfo": ["Precisione Elfica", "Trance Vigile", "Grazia delle Foreste"],
-    "Halfling": ["Fortuna degli Halfling", "Passo Leggero", "Coraggio del Piccolo Popolo"],
-    "Gnomo": ["Astuzia Gnomica", "Ingegneria Curiosa", "Amico delle Bestie"],
-    "Mezzelfo": ["Diplomatico Nato", "Eredità Mista", "Occhio Versatilità"],
-    "Mezzorco": ["Tenacia Orca", "Impatto Brutale", "Urlo Intimidatorio"],
-    "Dragonide": ["Soffio Draconico", "Scaglie Protettive", "Orgoglio del Drago"],
-    "Tiefling": ["Retaggio Infernale", "Resistenza delle Fiamme", "Fascino Oscuro"]
+    "Umano": ["Prodigio", "Fortunato", "Resiliente"],
+    "Nano": ["Resiliente", "Maestro dello Scudo", "Robustezza"],
+    "Elfo": ["Precisione Elfica", "Osservatore", "Mobile"],
+    "Halfling": ["Fortuna Generosa", "Mobile", "Fortunato"],
+    "Gnomo": ["Resiliente", "Prodigio", "Iniziato alla Magia"],
+    "Mezzelfo": ["Attore", "Prodigio", "Osservatore"],
+    "Mezzorco": ["Robustezza", "Attacco Poderoso", "Fonte d'Ispirazione"],
+    "Dragonide": ["Adepto Elementale", "Robustezza", "Resiliente"],
+    "Tiefling": ["Iniziato alla Magia", "Adepto Elementale", "Attore"]
 };
+
+function trovaVoceMappaCaseInsensitive(mappa, chiave) {
+    if (!chiave) return [];
+    const pulita = String(chiave).trim().toLowerCase();
+    const chiaveTrovata = Object.keys(mappa).find(k => k.toLowerCase() === pulita);
+    return chiaveTrovata ? mappa[chiaveTrovata] : [];
+}
 
 function normalizzaNomeAbilita(nome) {
     const pulito = String(nome || "").trim().replace(/\s+/g, " ");
@@ -183,8 +190,8 @@ function getStoricoScelteASI(dati) {
 }
 
 function getTalentiDisponibili(classe, razza) {
-    const diClasse = TALENTI_PER_CLASSE[classe] || [];
-    const diRazza = TALENTI_PER_RAZZA[razza] || [];
+    const diClasse = trovaVoceMappaCaseInsensitive(TALENTI_PER_CLASSE, classe);
+    const diRazza = trovaVoceMappaCaseInsensitive(TALENTI_PER_RAZZA, razza);
     return Array.from(new Set([...diClasse, ...diRazza, ...TALENTI_GENERALI]));
 }
 
@@ -245,9 +252,11 @@ export function calcolaPFMassimi(dati, livello) {
 
     const liv = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livello, 10) || 1));
     const bonusCollinaPerLivello = (dati && dati.varianteRazza === "Nano delle Colline") ? 1 : 0;
+    const talentiAttivi = getTalentiPosseduti(dati).map(t => t.toLowerCase());
+    const bonusRobustezzaPerLivello = talentiAttivi.includes("robustezza") ? 2 : 0;
 
-    const pfLivello1 = Math.max(1, regola.base1 + modCos + bonusCollinaPerLivello);
-    const pfSingoloLivelloSuperiore = Math.max(1, regola.perLivello + modCos + bonusCollinaPerLivello);
+    const pfLivello1 = Math.max(1, regola.base1 + modCos + bonusCollinaPerLivello + bonusRobustezzaPerLivello);
+    const pfSingoloLivelloSuperiore = Math.max(1, regola.perLivello + modCos + bonusCollinaPerLivello + bonusRobustezzaPerLivello);
     const livelliAggiuntivi = Math.max(0, liv - 1);
     const pfExtra = livelliAggiuntivi * pfSingoloLivelloSuperiore;
 
