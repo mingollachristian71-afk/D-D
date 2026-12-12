@@ -264,125 +264,125 @@ Oracolo: Costituzione, Forza`
         tag: "talenti",
         testo: `Talenti disponibili per Barbaro, Guerriero, Paladino, Ranger, Ladro e Monaco:
 - Barbaro:
-  - Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per reggere più colpi in prima linea; non fa danni.
-  - Allerta: migliora l'Iniziativa ed evita di essere colti alla sprovvista; serve a inizio scontro e contro imboscate; non fa danni.
-  - Attacco Poderoso: potenzia gli attacchi pesanti in mischia; serve in combattimento corpo a corpo e aumenta il danno dell'arma colpendo.
-  - Adepto Elementale: consente di superare le resistenze a un tipo di danno elementale scelto e migliora i dadi di danno bassi di quel tipo; serve contro nemici resistenti a quell'elemento e aumenta/stabilizza il danno elementale.
+- Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per reggere più colpi in prima linea; non fa danni.
+- Allerta: migliora l'Iniziativa ed evita di essere colti alla sprovvista; serve a inizio scontro e contro imboscate; non fa danni.
+- Attacco Poderoso: potenzia gli attacchi pesanti in mischia; serve in combattimento corpo a corpo e aumenta il danno dell'arma colpendo.
+- Adepto Elementale: consente di superare le resistenze a un tipo di danno elementale scelto e migliora i dadi di danno bassi di quel tipo; serve contro nemici resistenti a quell'elemento e aumenta/stabilizza il danno elementale.
 - Guerriero:
-  - Adepto Marziale: insegna una manovra da combattimento e concede un dado di superiorità da spendere per potenziare attacchi o manovre; serve in combattimento tattico e aggiunge il danno del dado di superiorità quando la manovra infligge danni.
-  - Duellante Difensivo: permette di usare la Reazione con un'arma fine per aggiungere il Bonus di Competenza alla CA contro un attacco in mischia; serve per difendersi in corpo a corpo; non fa danni.
-  - Allerta: migliora l'Iniziativa e la reattività all'inizio del combattimento; serve per agire presto; non fa danni.
-  - Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per sostenere la resistenza in battaglia; non fa danni.
+- Adepto Marziale: insegna una manovra da combattimento e concede un dado di superiorità da spendere per potenziare attacchi o manovre; serve in combattimento tattico e aggiunge il danno del dado di superiorità quando la manovra infligge danni.
+- Duellante Difensivo: permette di usare la Reazione con un'arma fine per aggiungere il Bonus di Competenza alla CA contro un attacco in mischia; serve per difendersi in corpo a corpo; non fa danni.
+- Allerta: migliora l'Iniziativa e la reattività all'inizio del combattimento; serve per agire presto; non fa danni.
+- Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per sostenere la resistenza in battaglia; non fa danni.
 - Paladino:
-  - Resiliente: aggiunge Competenza ai Tiri Salvezza di una caratteristica scelta; serve per resistere a effetti mentali o fisici; non fa danni.
-  - Attacco Poderoso: aumenta l'efficacia offensiva con armi pesanti o in mischia; serve in corpo a corpo e incrementa il danno dell'arma colpendo.
-  - Maestro dello Scudo: migliora la difesa e il controllo con lo scudo (bonus ai TS su Destrezza, reazioni difensive o spinte); serve in prima linea con scudo; non fa danni diretti.
-  - Incantatore da Guerra: aiuta a mantenere la Concentrazione e a gestire i lanci in mischia o di reazione; serve quando hai incantesimi attivi in combattimento; non fa danni diretti.
+- Resiliente: aggiunge Competenza ai Tiri Salvezza di una caratteristica scelta; serve per resistere a effetti mentali o fisici; non fa danni.
+- Attacco Poderoso: aumenta l'efficacia offensiva con armi pesanti o in mischia; serve in corpo a corpo e incrementa il danno dell'arma colpendo.
+- Maestro dello Scudo: migliora la difesa e il controllo con lo scudo (bonus ai TS su Destrezza, reazioni difensive o spinte); serve in prima linea con scudo; non fa danni diretti.
+- Incantatore da Guerra: aiuta a mantenere la Concentrazione e a gestire i lanci in mischia o di reazione; serve quando hai incantesimi attivi in combattimento; non fa danni diretti.
 - Ranger:
-  - Cecchino: potenzia i tiri a distanza riducendo copertura o penalità di gittata e aumentando l'efficacia offensiva; serve negli attacchi a distanza e aumenta il danno dell'arma quando colpisce.
-  - Mobile: aumenta la velocità e facilita lo sganciamento in mischia senza Attacchi d'Opportunità; serve per riposizionarsi rapidamente; non fa danni.
-  - Osservatore: potenzia Percezione Passiva e Investigazione Passiva; serve per seguire tracce, scovare insidie e osservare; non fa danni.
-  - Adepto Marziale: aggiunge una manovra e un dado di superiorità per azioni tattiche; serve in combattimento e aggiunge il danno della manovra se previsto.
+- Cecchino: potenzia i tiri a distanza riducendo copertura o penalità di gittata e aumentando l'efficacia offensiva; serve negli attacchi a distanza e aumenta il danno dell'arma quando colpisce.
+- Mobile: aumenta la velocità e facilita lo sganciamento in mischia senza Attacchi d'Opportunità; serve per riposizionarsi rapidamente; non fa danni.
+- Osservatore: potenzia Percezione Passiva e Investigazione Passiva; serve per seguire tracce, scovare insidie e osservare; non fa danni.
+- Adepto Marziale: aggiunge una manovra e un dado di superiorità per azioni tattiche; serve in combattimento e aggiunge il danno della manovra se previsto.
 - Ladro:
-  - Mobile: aumenta la velocità e permette di muoversi senza provocare Attacchi d'Opportunità dalle creature attaccate in mischia; serve per colpire e arretrare in sicurezza; non fa danni.
-  - Prodigio: aggiunge competenza o maestria su abilità o strumenti; serve per potenziare abilità chiave come Furtività, Rapidità di Mano o Indagare; non fa danni.
-  - Fortunato: fornisce punti fortuna per ritirare tiri falliti; serve per salvare attacchi, prove o Tiri Salvezza; non fa danni.
-  - Resiliente: aggiunge Competenza ai Tiri Salvezza di una caratteristica scelta; serve per migliorare la tenuta ai TS; non fa danni.
+- Mobile: aumenta la velocità e permette di muoversi senza provocare Attacchi d'Opportunità dalle creature attaccate in mischia; serve per colpire e arretrare in sicurezza; non fa danni.
+- Prodigio: aggiunge competenza o maestria su abilità o strumenti; serve per potenziare abilità chiave come Furtività, Rapidità di Mano o Indagare; non fa danni.
+- Fortunato: fornisce punti fortuna per ritirare tiri falliti; serve per salvare attacchi, prove o Tiri Salvezza; non fa danni.
+- Resiliente: aggiunge Competenza ai Tiri Salvezza di una caratteristica scelta; serve per migliorare la tenuta ai TS; non fa danni.
 - Monaco:
-  - Adepto Marziale: concede una manovra e un dado di superiorità per colpi e tattiche in combattimento; serve in mischia e aggiunge il danno del dado di superiorità quando la manovra infligge danni.
-  - Mobile: aumenta la velocità e consente di muoversi più liberamente evitando Attacchi d'Opportunità dopo un attacco in mischia; serve per entrare e uscire dal combattimento; non fa danni.
-  - Allerta: aumenta l'Iniziativa e riduce il rischio di essere colti alla sprovvista; serve a inizio scontro; non fa danni.
-  - Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per rafforzare la difesa ai TS; non fa danni.`
+- Adepto Marziale: concede una manovra e un dado di superiorità per colpi e tattiche in combattimento; serve in mischia e aggiunge il danno del dado di superiorità quando la manovra infligge danni.
+- Mobile: aumenta la velocità e consente di muoversi più liberamente evitando Attacchi d'Opportunità dopo un attacco in mischia; serve per entrare e uscire dal combattimento; non fa danni.
+- Allerta: aumenta l'Iniziativa e riduce il rischio di essere colti alla sprovvista; serve a inizio scontro; non fa danni.
+- Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per rafforzare la difesa ai TS; non fa danni.`
     },
     {
         titolo: "Talenti di Classe — Incantatori e Supporto",
         tag: "talenti",
         testo: `Talenti disponibili per Artefice, Bardo, Chierico, Druido, Evocatore, Oracolo, Warlock, Mago e Stregone:
 - Artefice:
-  - Prodigio: concede competenza o maestria (raddoppio del Bonus di Competenza) in abilità o strumenti; serve per migliorare l'uso degli strumenti da artigiano o abilità chiave; non fa danni.
-  - Incantatore da Guerra: dà vantaggio ai Tiri Salvezza su Costituzione per mantenere la Concentrazione e permette di lanciare incantesimi con le mani occupate o come reazione; serve in mischia e quando mantieni effetti attivi; non fa danni diretti.
-  - Sentinella: ostacola o blocca i nemici che provano a muoversi o ad attaccare bersagli vicini; serve per difendere posizioni e alleati e consente un attacco in mischia di reazione con il normale danno dell'arma.
-  - Osservatore: aumenta Percezione Passiva e Investigazione Passiva e migliora la lettura del labiale; serve per analizzare indizi, meccanismi o ambienti; non fa danni.
+- Prodigio: concede competenza o maestria (raddoppio del Bonus di Competenza) in abilità o strumenti; serve per migliorare l'uso degli strumenti da artigiano o abilità chiave; non fa danni.
+- Incantatore da Guerra: dà vantaggio ai Tiri Salvezza su Costituzione per mantenere la Concentrazione e permette di lanciare incantesimi con le mani occupate o come reazione; serve in mischia e quando mantieni effetti attivi; non fa danni diretti.
+- Sentinella: ostacola o blocca i nemici che provano a muoversi o ad attaccare bersagli vicini; serve per difendere posizioni e alleati e consente un attacco in mischia di reazione con il normale danno dell'arma.
+- Osservatore: aumenta Percezione Passiva e Investigazione Passiva e migliora la lettura del labiale; serve per analizzare indizi, meccanismi o ambienti; non fa danni.
 - Bardo:
-  - Fonte d'Ispirazione: durante un riposo breve o lungo permette di ispirare gli alleati concedendo Punti Ferita Temporanei; serve per rinforzare il gruppo prima o dopo gli scontri; non fa danni.
-  - Attore: migliora inganno, recitazione e imitazione di voci o comportamenti; serve nelle interazioni sociali e nelle infiltrazioni; non fa danni.
-  - Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per ampliare le capacità pratiche del personaggio; non fa danni.
-  - Fortunato: fornisce punti fortuna per ritirare tiri decisivi; serve quando un tiro cruciale va male; non fa danni.
+- Fonte d'Ispirazione: durante un riposo breve o lungo permette di ispirare gli alleati concedendo Punti Ferita Temporanei; serve per rinforzare il gruppo prima o dopo gli scontri; non fa danni.
+- Attore: migliora inganno, recitazione e imitazione di voci o comportamenti; serve nelle interazioni sociali e nelle infiltrazioni; non fa danni.
+- Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per ampliare le capacità pratiche del personaggio; non fa danni.
+- Fortunato: fornisce punti fortuna per ritirare tiri decisivi; serve quando un tiro cruciale va male; non fa danni.
 - Chierico:
-  - Incantatore da Guerra: facilita il mantenimento della Concentrazione e l'uso di incantesimi in mischia o di reazione; serve per proteggere incantesimi attivi e lanciare in corpo a corpo; non fa danni diretti.
-  - Resiliente: concede Competenza nei Tiri Salvezza di una caratteristica scelta; serve per difendersi da effetti pericolosi; non fa danni.
-  - Guaritore: potenzia le cure e la stabilizzazione tramite kit da guaritore, permettendo di recuperare PF a un alleato una volta per riposo; serve per curare e rialzare i compagni; non fa danni.
-  - Maestro dello Scudo: migliora la protezione e il controllo usando uno scudo; serve in difesa ravvicinata; non fa danni diretti.
+- Incantatore da Guerra: facilita il mantenimento della Concentrazione e l'uso di incantesimi in mischia o di reazione; serve per proteggere incantesimi attivi e lanciare in corpo a corpo; non fa danni diretti.
+- Resiliente: concede Competenza nei Tiri Salvezza di una caratteristica scelta; serve per difendersi da effetti pericolosi; non fa danni.
+- Guaritore: potenzia le cure e la stabilizzazione tramite kit da guaritore, permettendo di recuperare PF a un alleato una volta per riposo; serve per curare e rialzare i compagni; non fa danni.
+- Maestro dello Scudo: migliora la protezione e il controllo usando uno scudo; serve in difesa ravvicinata; non fa danni diretti.
 - Druido:
-  - Incantatore da Guerra: aiuta a mantenere la Concentrazione e a lanciare incantesimi in situazioni impegnative; serve per tenere attivi incantesimi di controllo o supporto; non fa danni diretti.
-  - Adepto Elementale: supera le resistenze a un tipo di danno elementale e migliora i dadi di danno bassi di quel tipo; serve con incantesimi elementali e aumenta/stabilizza il danno elementale.
-  - Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per resistere a effetti fisici o mentali; non fa danni.
-  - Osservatore: aumenta Percezione Passiva e Investigazione Passiva; serve nell'esplorazione e nel controllo dell'ambiente; non fa danni.
+- Incantatore da Guerra: aiuta a mantenere la Concentrazione e a lanciare incantesimi in situazioni impegnative; serve per tenere attivi incantesimi di controllo o supporto; non fa danni diretti.
+- Adepto Elementale: supera le resistenze a un tipo di danno elementale e migliora i dadi di danno bassi di quel tipo; serve con incantesimi elementali e aumenta/stabilizza il danno elementale.
+- Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per resistere a effetti fisici o mentali; non fa danni.
+- Osservatore: aumenta Percezione Passiva e Investigazione Passiva; serve nell'esplorazione e nel controllo dell'ambiente; non fa danni.
 - Evocatore:
-  - Incantatore da Guerra: facilita il mantenimento della Concentrazione e il lancio in combattimento; serve per non perdere gli effetti attivi mentre sei sotto pressione; non fa danni diretti.
-  - Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello da una lista scelta; serve per ampliare le opzioni magiche o di supporto e può infliggere danni solo se scegli un trucchetto o incantesimo offensivo.
-  - Adepto Elementale: potenzia un tipo di danno elementale ignorando resistenze e migliorando i dadi bassi; serve quando usi poteri o evocazioni legate a quell'elemento.
-  - Fortunato: concede punti fortuna per ritirare tiri importanti; serve nei momenti critici; non fa danni.
+- Incantatore da Guerra: facilita il mantenimento della Concentrazione e il lancio in combattimento; serve per non perdere gli effetti attivi mentre sei sotto pressione; non fa danni diretti.
+- Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello da una lista scelta; serve per ampliare le opzioni magiche o di supporto e può infliggere danni solo se scegli un trucchetto o incantesimo offensivo.
+- Adepto Elementale: potenzia un tipo di danno elementale ignorando resistenze e migliorando i dadi bassi; serve quando usi poteri o evocazioni legate a quell'elemento.
+- Fortunato: concede punti fortuna per ritirare tiri importanti; serve nei momenti critici; non fa danni.
 - Oracolo:
-  - Osservatore: potenzia Percezione Passiva e Investigazione Passiva; serve per cogliere presagi, indizi e dettagli nascosti; non fa danni.
-  - Fortunato: dà punti fortuna per ritirare tiri; serve per influenzare esiti decisivi; non fa danni.
-  - Fonte d'Ispirazione: concede Punti Ferita Temporanei agli alleati durante un riposo; serve per proteggere il gruppo; non fa danni.
-  - Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per resistere a effetti avversari; non fa danni.
+- Osservatore: potenzia Percezione Passiva e Investigazione Passiva; serve per cogliere presagi, indizi e dettagli nascosti; non fa danni.
+- Fortunato: dà punti fortuna per ritirare tiri; serve per influenzare esiti decisivi; non fa danni.
+- Fonte d'Ispirazione: concede Punti Ferita Temporanei agli alleati durante un riposo; serve per proteggere il gruppo; non fa danni.
+- Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per resistere a effetti avversari; non fa danni.
 - Warlock:
-  - Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello; serve per avere più risorse magiche e infligge danni solo se scegli un trucchetto o incantesimo d'attacco.
-  - Incantatore da Guerra: migliora i Tiri Salvezza su Costituzione per la Concentrazione e l'uso della magia in mischia o di reazione; serve per mantenere incantesimi attivi; non fa danni diretti.
-  - Cecchino con gli Incantesimi: aumenta la gittata degli incantesimi d'attacco, ignora parte della copertura e permette di usare attacchi magici a distanza; serve per colpire a distanza e potenzia i danni solo tramite il tiro/incantesimo usato.
-  - Attore: migliora inganno, recitazione e imitazione; serve nelle trattative, nei travestimenti e nell'inganno; non fa danni.
+- Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello; serve per avere più risorse magiche e infligge danni solo se scegli un trucchetto o incantesimo d'attacco.
+- Incantatore da Guerra: migliora i Tiri Salvezza su Costituzione per la Concentrazione e l'uso della magia in mischia o di reazione; serve per mantenere incantesimi attivi; non fa danni diretti.
+- Cecchino con gli Incantesimi: aumenta la gittata degli incantesimi d'attacco, ignora parte della copertura e permette di usare attacchi magici a distanza; serve per colpire a distanza e potenzia i danni solo tramite il tiro/incantesimo usato.
+- Attore: migliora inganno, recitazione e imitazione; serve nelle trattative, nei travestimenti e nell'inganno; non fa danni.
 - Mago:
-  - Incantatore da Guerra: dà vantaggio ai TS su Costituzione per mantenere la Concentrazione e facilita i lanci in mischia o di reazione; serve per proteggere gli incantesimi a concentrazione; non fa danni diretti.
-  - Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per potenziare abilità come Arcano, Indagare o Storia; non fa danni.
-  - Adepto Elementale: ignora le resistenze a un tipo di danno elementale e migliora i dadi bassi di quel tipo; serve per massimizzare il danno elementale.
-  - Cecchino con gli Incantesimi: estende la gittata degli incantesimi d'attacco e riduce la copertura del bersaglio; serve per colpire bersagli coperti o lontani.
+- Incantatore da Guerra: dà vantaggio ai TS su Costituzione per mantenere la Concentrazione e facilita i lanci in mischia o di reazione; serve per proteggere gli incantesimi a concentrazione; non fa danni diretti.
+- Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per potenziare abilità come Arcano, Indagare o Storia; non fa danni.
+- Adepto Elementale: ignora le resistenze a un tipo di danno elementale e migliora i dadi bassi di quel tipo; serve per massimizzare il danno elementale.
+- Cecchino con gli Incantesimi: estende la gittata degli incantesimi d'attacco e riduce la copertura del bersaglio; serve per colpire bersagli coperti o lontani.
 - Stregone:
-  - Incantatore da Guerra: aiuta a mantenere la Concentrazione e a lanciare in mischia o di reazione; serve per non perdere incantesimi attivi; non fa danni diretti.
-  - Adepto Elementale: potenzia un tipo di danno elementale ignorando resistenze e migliorando i dadi bassi; serve con incantesimi elementali.
-  - Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per compensare dadi vita più bassi; non fa danni.
-  - Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello; serve per ampliare la magia disponibile.`
+- Incantatore da Guerra: aiuta a mantenere la Concentrazione e a lanciare in mischia o di reazione; serve per non perdere incantesimi attivi; non fa danni diretti.
+- Adepto Elementale: potenzia un tipo di danno elementale ignorando resistenze e migliorando i dadi bassi; serve con incantesimi elementali.
+- Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per compensare dadi vita più bassi; non fa danni.
+- Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello; serve per ampliare la magia disponibile.`
     },
     {
         titolo: "Talenti di Razza",
         tag: "talenti",
         testo: `- Umano:
-  - Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per coprire più ruoli; non fa danni.
-  - Fortunato: fornisce punti fortuna per ritirare tiri; serve nei momenti chiave; non fa danni.
-  - Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per rafforzare i TS; non fa danni.
+- Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per coprire più ruoli; non fa danni.
+- Fortunato: fornisce punti fortuna per ritirare tiri; serve nei momenti chiave; non fa danni.
+- Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per rafforzare i TS; non fa danni.
 - Nano:
-  - Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per resistere meglio; non fa danni.
-  - Maestro dello Scudo: migliora difesa, spinte e protezione con lo scudo; serve in mischia; non fa danni diretti.
-  - Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per aumentare la resistenza fisica; non fa danni.
+- Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per resistere meglio; non fa danni.
+- Maestro dello Scudo: migliora difesa, spinte e protezione con lo scudo; serve in mischia; non fa danni diretti.
+- Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per aumentare la resistenza fisica; non fa danni.
 - Elfo:
-  - Precisione Elfica: permette di lanciare un terzo dado quando hai Vantaggio su tiri per colpire basati su Destrezza, Intelligenza, Saggezza o Carisma; serve per aumentare precisione e probabilità di critico con Vantaggio; non fa danni propri.
-  - Osservatore: potenzia Percezione Passiva e Investigazione Passiva; serve per vigilare e individuare dettagli; non fa danni.
-  - Mobile: aumenta la velocità e riduce gli impacci nel movimento in mischia; serve per muoversi con agilità; non fa danni.
+- Precisione Elfica: permette di lanciare un terzo dado quando hai Vantaggio su tiri per colpire basati su Destrezza, Intelligenza, Saggezza o Carisma; serve per aumentare precisione e probabilità di critico con Vantaggio; non fa danni propri.
+- Osservatore: potenzia Percezione Passiva e Investigazione Passiva; serve per vigilare e individuare dettagli; non fa danni.
+- Mobile: aumenta la velocità e riduce gli impacci nel movimento in mischia; serve per muoversi con agilità; non fa danni.
 - Halfling:
-  - Fortuna Generosa: permette di far ritirare agli alleati vicini un 1 naturale su tiro per colpire, prova di caratteristica o Tiro Salvezza; serve per aiutare il gruppo nei tiri sfortunati; non fa danni.
-  - Mobile: aumenta la velocità e agevola il movimento in combattimento; serve per spostarsi agilmente; non fa danni.
-  - Fortunato: fornisce punti fortuna per ritirare tiri; serve per cambiare l'esito di tiri importanti; non fa danni.
+- Fortuna Generosa: permette di far ritirare agli alleati vicini un 1 naturale su tiro per colpire, prova di caratteristica o Tiro Salvezza; serve per aiutare il gruppo nei tiri sfortunati; non fa danni.
+- Mobile: aumenta la velocità e agevola il movimento in combattimento; serve per spostarsi agilmente; non fa danni.
+- Fortunato: fornisce punti fortuna per ritirare tiri; serve per cambiare l'esito di tiri importanti; non fa danni.
 - Gnomo:
-  - Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per difendersi da effetti pericolosi; non fa danni.
-  - Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per migliorare abilità o strumenti; non fa danni.
-  - Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello; serve per aggiungere piccoli trucchi o magie.
+- Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per difendersi da effetti pericolosi; non fa danni.
+- Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per migliorare abilità o strumenti; non fa danni.
+- Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello; serve per aggiungere piccoli trucchi o magie.
 - Mezzelfo:
-  - Attore: migliora inganno, recitazione e imitazione; serve nelle interazioni sociali; non fa danni.
-  - Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per ampliare le competenze; non fa danni.
-  - Osservatore: potenzia Percezione Passiva e Investigazione Passiva; serve per cogliere dettagli e intenzioni; non fa danni.
+- Attore: migliora inganno, recitazione e imitazione; serve nelle interazioni sociali; non fa danni.
+- Prodigio: aggiunge competenza o maestria in abilità o strumenti; serve per ampliare le competenze; non fa danni.
+- Osservatore: potenzia Percezione Passiva e Investigazione Passiva; serve per cogliere dettagli e intenzioni; non fa danni.
 - Mezzorco:
-  - Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per resistere in mischia; non fa danni.
-  - Attacco Poderoso: potenzia gli attacchi pesanti in mischia; serve in combattimento e aumenta il danno dell'arma colpendo.
-  - Fonte d'Ispirazione: concede Punti Ferita Temporanei agli alleati durante un riposo; serve per dare supporto al gruppo; non fa danni.
+- Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per resistere in mischia; non fa danni.
+- Attacco Poderoso: potenzia gli attacchi pesanti in mischia; serve in combattimento e aumenta il danno dell'arma colpendo.
+- Fonte d'Ispirazione: concede Punti Ferita Temporanei agli alleati durante un riposo; serve per dare supporto al gruppo; non fa danni.
 - Dragonide:
-  - Adepto Elementale: supera le resistenze a un tipo di danno elementale e migliora i dadi bassi di quel tipo; serve con danni elementali.
-  - Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per aumentare la tenuta fisica; non fa danni.
-  - Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per difendersi nei TS; non fa danni.
+- Adepto Elementale: supera le resistenze a un tipo di danno elementale e migliora i dadi bassi di quel tipo; serve con danni elementali.
+- Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per aumentare la tenuta fisica; non fa danni.
+- Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per difendersi nei TS; non fa danni.
 - Tiefling:
-  - Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello; serve per aggiungere magia.
-  - Adepto Elementale: supera le resistenze a un tipo di danno elementale e migliora i dadi bassi di quel tipo; serve per potenziare il danno elementale.
-  - Attore: migliora inganno, recitazione e imitazione; serve nelle interazioni sociali; non fa danni.`
+- Iniziato alla Magia: aggiunge trucchetti e un incantesimo di 1° livello; serve per aggiungere magia.
+- Adepto Elementale: supera le resistenze a un tipo di danno elementale e migliora i dadi bassi di quel tipo; serve per potenziare il danno elementale.
+- Attore: migliora inganno, recitazione e imitazione; serve nelle interazioni sociali; non fa danni.`
     },
     {
         titolo: "Abilità basate su Forza e Destrezza",
@@ -430,14 +430,21 @@ function escapaHTML(testo) {
         .replace(/"/g, "&quot;");
 }
 
+function formattaTestoAllineatoSinistra(testo) {
+    return String(testo || "")
+        .split(/\r?\n/)
+        .map(riga => riga.replace(/^[ \t]+/, ""))
+        .join("\n");
+}
+
 function renderizzaRegoleHtml(sezioni) {
     return sezioni.map(sez => `
-        <div class="regola-item" data-tag="${escapaHTML(sez.tag.toLowerCase())}" style="margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #333;">
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <h3 style="margin: 0;">${escapaHTML(sez.titolo)}</h3>
+        <div class="regola-item" data-tag="${escapaHTML(sez.tag.toLowerCase())}" style="margin-bottom: 18px; padding-bottom: 12px; margin-left: 0; padding-left: 0; text-align: left; border-bottom: 1px solid #333;">
+            <div style="display: flex; align-items: center; justify-content: flex-start; gap: 10px; flex-wrap: wrap;">
+                <h3 style="margin: 0; text-align: left;">${escapaHTML(sez.titolo)}</h3>
                 <span style="background: #333; color: #ffcc00; border: 1px solid #555; border-radius: 4px; padding: 2px 8px; font-size: 12px;">#${escapaHTML(sez.tag)}</span>
             </div>
-            <p style="white-space: pre-line; margin-top: 8px; line-height: 1.45;">${escapaHTML(sez.testo)}</p>
+            <p style="white-space: pre-line; margin: 8px 0 0 0; padding: 0; text-align: left; line-height: 1.45;">${escapaHTML(formattaTestoAllineatoSinistra(sez.testo))}</p>
         </div>
     `).join("");
 }
@@ -452,23 +459,23 @@ export function apriSchermataRegole() {
             position: fixed; top: 10%; left: 10%; width: 80%; height: 80%;
             background: #222; color: #fff; padding: 20px; border-radius: 10px;
             box-shadow: 0 0 20px rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto;
-            font-family: sans-serif;
+            font-family: sans-serif; text-align: left;
         `;
 
         modalRegole.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px;">
-                <h2 style="margin: 0;">Manuale delle Regole</h2>
+                <h2 style="margin: 0; text-align: left;">Manuale delle Regole</h2>
                 <button id="chiudi-regole" style="background: #d9534f; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">Chiudi</button>
             </div>
 
             <!-- Barre di ricerca: testo e tag -->
             <div style="margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px;">
-                <input type="text" id="input-ricerca-regole" placeholder="Cerca regola (es. iniziativa, copertura, furtività...)" style="flex: 2; min-width: 220px; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white;">
-                <input type="text" id="input-ricerca-tag" placeholder="Filtra per tag (es. combattimento, esplorazione, incantesimi, generali, trucchetti, talenti, abilita)" style="flex: 1; min-width: 180px; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white;">
+                <input type="text" id="input-ricerca-regole" placeholder="Cerca regola (es. iniziativa, copertura, furtività...)" style="flex: 2; min-width: 220px; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; text-align: left;">
+                <input type="text" id="input-ricerca-tag" placeholder="Filtra per tag (es. combattimento, esplorazione, incantesimi, generali, trucchetti, talenti, abilita)" style="flex: 1; min-width: 180px; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; text-align: left;">
             </div>
 
             <!-- Contenuto delle regole -->
-            <div id="contenitore-testo-regole">
+            <div id="contenitore-testo-regole" style="margin: 0; padding: 0; text-align: left;">
                 ${renderizzaRegoleHtml(REGOLA_SEZIONI)}
             </div>
         `;
