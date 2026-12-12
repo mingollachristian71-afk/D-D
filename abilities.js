@@ -2427,7 +2427,7 @@ const SEZIONI_CLASSE_CUSTOM = {
             html: `<p style="margin:0; font-size:12px; color:#ccc;">Il Paladino non possiede trucchetti di base, a meno che al <b>2° livello</b> non scelga lo Stile di Combattimento <b>Guerriero Benedetto (Opzione Tasha)</b>, che concede <b>2 Trucchetti dalla lista da Chierico</b> basati su Carisma.</p>`
         },
         {
-            id: "incantesimi", `
+            id: "incantesimi",
               <div class="info-card">
                 <h4>Magia Divina del Paladino (5e — Semi-incantatore)</h4>
                 <p>Il Paladino canalizza la magia sacra del proprio giuramento usando <strong>Carisma</strong> come caratteristica da incantatore (CD tiro salvezza = <code>8 + bonus competenza + mod. Carisma</code>; bonus attacco = <code>bonus competenza + mod. Carisma</code>). Prepara i propri incantesimi giornalieri al termine di un riposo lungo e può consumare gli slot incantesimo anche per <em>Punizione Divina</em> (<em>Divine Smite</em>).</p>
