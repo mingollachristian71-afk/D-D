@@ -2466,7 +2466,6 @@ const SEZIONI_CLASSE_CUSTOM = {
                   <li><strong>Dissolvi il Male e il Bene (5° liv. — Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S, M (acqua santa o polvere d'argento e ferro) · <em>Gittata:</em> Incantatore · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Celestiali, elementali, fatati, immondi e non morti hanno svantaggio ad attaccarti; puoi terminare l'incantesimo per bandire una creatura di quei tipi (TS Carisma) o spezzare un effetto di possessione/fascino/paura.</li>
                 </ul>
               </div>
-            `,
           },
         {
             id: "vantaggi",
