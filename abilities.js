@@ -2427,16 +2427,47 @@ const SEZIONI_CLASSE_CUSTOM = {
             html: `<p style="margin:0; font-size:12px; color:#ccc;">Il Paladino non possiede trucchetti di base, a meno che al <b>2° livello</b> non scelga lo Stile di Combattimento <b>Guerriero Benedetto (Opzione Tasha)</b>, che concede <b>2 Trucchetti dalla lista da Chierico</b> basati su Carisma.</p>`
         },
         {
-            id: "incantesimi",
-            titolo: "Incantesimi & Punizioni (Liv. 1–5)",
-            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
-                <div><b style="color:#ffcc00;">1° Livello (sbloccati al liv. 2):</b> <i>Punizione Tonante</i> (+1d6 sonori + spinta 3 m e Prono su TS Forza), <i>Punizione Infuocata</i> (+1d6 fuoco + 1d6 fuoco/turno), <i>Punizione Maledetta</i> (+1d6 necrotici + Svantaggio prossimo attacco), <i>Favore Divino</i> (+1d4 radiosi ai colpi), <i>Protezione dal Male e dal Bene</i>, <i>Duello Sfidante</i>.</div>
-                <div><b style="color:#ffcc00;">2° Livello (sbloccati al liv. 5):</b> <i>Punizione Marchiante</i> (+2d6 radiosi + luce fioca e nega Invisibilità), <i>Arma Magica</i> (+1 colpire/danni), <i>Ristorare Minore</i>, <i>Scudo della Fede</i> (+2 CA).</div>
-                <div><b style="color:#ffcc00;">3° Livello (sbloccati al liv. 9):</b> <i>Punizione Elettrica</i> (+3d8 fulmine + nega Reazioni), <i>Aura di Vitalità</i> (cura 2d6 PF con Azione Bonus entro 9 m), <i>Dissolvi Magie</i>.</div>
-                <div><b style="color:#ffcc00;">4° Livello (sbloccati al liv. 13):</b> <i>Punizione Stordente</i> (+4d6 radiosi + Stordito su TS Costituzione), <i>Aura di Purificazione</i> (9 m, Resistenza veleno e Vantaggio TS vs condizioni).</div>
-                <div><b style="color:#ffcc00;">5° Livello (sbloccati al liv. 17):</b> <i>Punizione Distruttiva</i> (+5d10 radiosi/forza + onda 9 m da 5d10 forza e Prono), <i>Onda Sacra</i> (raggio 9 m: 5d10 radiosi ai nemici su TS Cos e cura 3d10 PF agli alleati scelti).</div>
-            </div>`
-        },
+            id: "incantesimi"' `
+              <div class="info-card">
+                <h4>Magia Divina del Paladino (5e — Semi-incantatore)</h4>
+                <p>Il Paladino canalizza la magia sacra del proprio giuramento usando <strong>Carisma</strong> come caratteristica da incantatore (CD tiro salvezza = <code>8 + bonus competenza + mod. Carisma</code>; bonus attacco = <code>bonus competenza + mod. Carisma</code>). Prepara i propri incantesimi giornalieri al termine di un riposo lungo e può consumare gli slot incantesimo anche per <em>Punizione Divina</em> (<em>Divine Smite</em>).</p>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 1° Livello</h4>
+                <ul>
+                  <li><strong>Benedizione (Ammaliamento):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S, M (una spruzzata di acqua benedetta) · <em>Gittata:</em> 9 m · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Fino a 3 creature a tua scelta aggiungono <code>1d4</code> a ogni tiro per colpire e tiro salvezza. <em>Slot superiore:</em> +1 creatura per livello di slot oltre il 1°.</li>
+                  <li><strong>Cura Ferite (Evocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> Contatto · <em>Durata:</em> Istantanea. <em>Effetto:</em> Una creatura toccata recupera <code>1d8 + mod. Carisma</code> PF (nessun effetto su non morti o costrutti). <em>Slot superiore:</em> +<code>1d8</code> PF curati per livello di slot oltre il 1°.</li>
+                  <li><strong>Scudo della Fede (Abiurazione):</strong> <em>Tempo:</em> 1 azione bonus · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S, M (un piccolo pezzo di pergamena con scritta una preghiera) · <em>Gittata:</em> 18 m · <em>Durata:</em> Concentrazione, fino a 10 minuti. <em>Effetto:</em> Un campo scintillante conferisce a una creatura a tua scelta un bonus di <code>+2</code> alla CA per la durata.</li>
+                  <li><strong>Punizione Collerica / Punizione Tonante (Invocazione):</strong> <em>Tempo:</em> 1 azione bonus · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V · <em>Gittata:</em> Incantatore · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Il tuo prossimo colpo d'arma andato a segno infligge <code>2d6</code> danni da tuono extra e il bersaglio deve superare un TS su Forza o essere spinto di 3 m e reso prono. <em>Slot superiore:</em> +<code>1d6</code> danni per livello di slot oltre il 1°.</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 2° Livello</h4>
+                <ul>
+                  <li><strong>Aiuto (Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S, M (una minuscola striscia di stoffa bianca) · <em>Gittata:</em> 9 m · <em>Durata:</em> 8 ore. <em>Effetto:</em> Fino a 3 creature a tua scelta aumentano i propri PF massimi e i PF attuali di <code>5</code> per la durata. <em>Slot superiore:</em> +5 PF per livello di slot oltre il 2°.</li>
+                  <li><strong>Trova Destriero (Evocazione):</strong> <em>Tempo:</em> 10 minuti · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 9 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Evoca uno spirito in forma di destriero (o altra cavalcatura approvata dal DM) intelligente e legato telepaticamente a te finché non scende a 0 PF; condividi con esso gli incantesimi che hanno come bersaglio solo te.</li>
+                  <li><strong>Zona di Verità (Ammaliamento):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> 10 minuti. <em>Effetto:</em> Sfera di 4,5 m di raggio; le creature che entrano o iniziano il turno lì effettuano un TS su Carisma: se falliscono non possono pronunciare bugie deliberate (sai chi supera o fallisce il TS).</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 3° Livello</h4>
+                <ul>
+                  <li><strong>Aura di Vitalità (Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> Raggio di 9 m (origine incantatore) · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Aura curativa di 9 m; puoi usare un'azione bonus in ogni tuo turno (incluso il lancio) per far recuperare <code>2d6</code> PF a una creatura nell'aura (incluso te).</li>
+                  <li><strong>Revivificare (Necromanzia):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S, M (diamanti del valore di almeno 300 mo, consumati dall'incantesimo) · <em>Gittata:</em> Contatto · <em>Durata:</em> Istantanea. <em>Effetto:</em> Riporta in vita una creatura morta da non più di 1 minuto con <code>1</code> PF (non può riportare in vita chi è morto di vecchiaia o privo di parti vitali).</li>
+                  <li><strong>Crociata / Cerchio Magico (Abiurazione):</strong> <em>Tempo:</em> 1 minuto · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S, M (acqua santa o polvere d'argento e di ferro del valore di almeno 100 mo, consumati) · <em>Gittata:</em> 3 m · <em>Durata:</em> 1 ora. <em>Effetto:</em> Cilindro di 3 m di raggio e 6 m d'altezza che protegge contro un tipo di creatura (celestiali, elementali, fatati, immondi o non morti): non possono entrare volontariamente o attaccare con svantaggio/senza vantaggio. <em>Slot superiore:</em> +1 ora per livello di slot oltre il 3°.</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 4°–5° Livello</h4>
+                <ul>
+                  <li><strong>Aura di Purificazione (4° liv. — Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V · <em>Gittata:</em> Raggio di 9 m (origine incantatore) · <em>Durata:</em> Concentrazione, fino a 10 minuti. <em>Effetto:</em> Le creature non ostili nell'aura (incluso te) ottengono resistenza ai danni da veleno e vantaggio ai TS contro le malattie e le condizioni <em>accecato</em>, <em>affascinato</em>, <em>assordato</em>, <em>avvelenato</em>, <em>paralizzato</em> e <em>stordito</em>.</li>
+                  <li><strong>Destriero Superiore (4° liv. — Evocazione):</strong> <em>Tempo:</em> 10 minuti · <em>Componenti:</em> V, S · <em>Gittata:</em> 9 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Evoca una cavalcatura celeste, fatata o infernale più potente e versatile (es. destriero da guerra, pegaso, grifone o lupo crudele a discrezione del DM) con legame telepatico.</li>
+                  <li><strong>Cura Ferite di Massa (5° liv. — Evocazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Un'onda curativa ripristina <code>3d8 + mod. Carisma</code> PF fino a 6 creature a tua scelta entro una sfera di 9 m di raggio. <em>Slot superiore:</em> +<code>1d8</code> PF per livello di slot oltre il 5°.</li>
+                  <li><strong>Dissolvi il Male e il Bene (5° liv. — Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S, M (acqua santa o polvere d'argento e ferro) · <em>Gittata:</em> Incantatore · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Celestiali, elementali, fatati, immondi e non morti hanno svantaggio ad attaccarti; puoi terminare l'incantesimo per bandire una creatura di quei tipi (TS Carisma) o spezzare un effetto di possessione/fascino/paura.</li>
+                </ul>
+              </div>
+            `,
+          },
         {
             id: "vantaggi",
             titolo: "Giuramenti Sacri (Sottoclassi)",
@@ -2603,7 +2634,7 @@ const SEZIONI_CLASSE_CUSTOM = {
             </div>`
         },
         {
-           incantesimi: `
+           id "incantesimi", `
               <div class="info-card">
                 <h4>Magia dello Stregone (5e)</h4>
                 <p>Lo Stregone lancia incantesimi attingendo alla magia innata del proprio sangue, utilizzando <strong>Carisma</strong> come caratteristica da incantatore (CD tiro salvezza = <code>8 + bonus competenza + mod. Carisma</code>; bonus attacco = <code>bonus competenza + mod. Carisma</code>). Può lanciare incantesimi come <strong>Rituale</strong> solo se lo consente la propria sottoclasse/talento, e usa i <strong>Punti Stregoneria</strong> e la <strong>Metamagia</strong> per manipolarne forma, durata o bersagli.</p>
