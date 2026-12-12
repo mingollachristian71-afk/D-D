@@ -2428,6 +2428,7 @@ const SEZIONI_CLASSE_CUSTOM = {
         },
         {
           id: "incantesimi",
+          titolo: "Incantesimi (1°–5° Liv.)",
           html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
               <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo (Carisma — CD TS = <code>8 + bonus comp. + mod. CAR</code> | Attacco = <code>bonus comp. + mod. CAR</code>):</div>
@@ -2555,6 +2556,7 @@ const SEZIONI_CLASSE_CUSTOM = {
         },
         {
           id: "incantesimi",
+          titolo: "Incantesimi (1°–5° Liv.)",
           html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
               <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo (Saggezza — CD TS = <code>8 + bonus comp. + mod. SAG</code> | Attacco = <code>bonus comp. + mod. SAG</code>):</div>
@@ -2677,6 +2679,7 @@ const SEZIONI_CLASSE_CUSTOM = {
         },
         {
           id: "incantesimi",
+          titolo: "Incantesimi (1°–9° Liv.)",
           html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
               <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo (Carisma — CD TS = <code>8 + bonus comp. + mod. CAR</code> | Attacco = <code>bonus comp. + mod. CAR</code>):</div>
@@ -2826,6 +2829,7 @@ const SEZIONI_CLASSE_CUSTOM = {
         },
         {
           id: "incantesimi",
+          titolo: "Incantesimi (1°–5° Liv. + Arcanum)",
           html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
               <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo (Carisma — CD TS = <code>8 + bonus comp. + mod. CAR</code> | Attacco = <code>bonus comp. + mod. CAR</code>):</div>
