@@ -2428,45 +2428,47 @@ const SEZIONI_CLASSE_CUSTOM = {
         },
         {
             id: "incantesimi",
-              <div class="info-card">
-                <h4>Magia Divina del Paladino (5e — Semi-incantatore)</h4>
-                <p>Il Paladino canalizza la magia sacra del proprio giuramento usando <strong>Carisma</strong> come caratteristica da incantatore (CD tiro salvezza = <code>8 + bonus competenza + mod. Carisma</code>; bonus attacco = <code>bonus competenza + mod. Carisma</code>). Prepara i propri incantesimi giornalieri al termine di un riposo lungo e può consumare gli slot incantesimo anche per <em>Punizione Divina</em> (<em>Divine Smite</em>).</p>
-              </div>
-              <div class="info-card">
-                <h4>Incantesimi di 1° Livello</h4>
-                <ul>
-                  <li><strong>Benedizione (Ammaliamento):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S, M (una spruzzata di acqua benedetta) · <em>Gittata:</em> 9 m · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Fino a 3 creature a tua scelta aggiungono <code>1d4</code> a ogni tiro per colpire e tiro salvezza. <em>Slot superiore:</em> +1 creatura per livello di slot oltre il 1°.</li>
-                  <li><strong>Cura Ferite (Evocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> Contatto · <em>Durata:</em> Istantanea. <em>Effetto:</em> Una creatura toccata recupera <code>1d8 + mod. Carisma</code> PF (nessun effetto su non morti o costrutti). <em>Slot superiore:</em> +<code>1d8</code> PF curati per livello di slot oltre il 1°.</li>
-                  <li><strong>Scudo della Fede (Abiurazione):</strong> <em>Tempo:</em> 1 azione bonus · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S, M (un piccolo pezzo di pergamena con scritta una preghiera) · <em>Gittata:</em> 18 m · <em>Durata:</em> Concentrazione, fino a 10 minuti. <em>Effetto:</em> Un campo scintillante conferisce a una creatura a tua scelta un bonus di <code>+2</code> alla CA per la durata.</li>
-                  <li><strong>Punizione Collerica / Punizione Tonante (Invocazione):</strong> <em>Tempo:</em> 1 azione bonus · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V · <em>Gittata:</em> Incantatore · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Il tuo prossimo colpo d'arma andato a segno infligge <code>2d6</code> danni da tuono extra e il bersaglio deve superare un TS su Forza o essere spinto di 3 m e reso prono. <em>Slot superiore:</em> +<code>1d6</code> danni per livello di slot oltre il 1°.</li>
-                </ul>
-              </div>
-              <div class="info-card">
-                <h4>Incantesimi di 2° Livello</h4>
-                <ul>
-                  <li><strong>Aiuto (Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S, M (una minuscola striscia di stoffa bianca) · <em>Gittata:</em> 9 m · <em>Durata:</em> 8 ore. <em>Effetto:</em> Fino a 3 creature a tua scelta aumentano i propri PF massimi e i PF attuali di <code>5</code> per la durata. <em>Slot superiore:</em> +5 PF per livello di slot oltre il 2°.</li>
-                  <li><strong>Trova Destriero (Evocazione):</strong> <em>Tempo:</em> 10 minuti · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 9 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Evoca uno spirito in forma di destriero (o altra cavalcatura approvata dal DM) intelligente e legato telepaticamente a te finché non scende a 0 PF; condividi con esso gli incantesimi che hanno come bersaglio solo te.</li>
-                  <li><strong>Zona di Verità (Ammaliamento):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> 10 minuti. <em>Effetto:</em> Sfera di 4,5 m di raggio; le creature che entrano o iniziano il turno lì effettuano un TS su Carisma: se falliscono non possono pronunciare bugie deliberate (sai chi supera o fallisce il TS).</li>
-                </ul>
-              </div>
-              <div class="info-card">
-                <h4>Incantesimi di 3° Livello</h4>
-                <ul>
-                  <li><strong>Aura di Vitalità (Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> Raggio di 9 m (origine incantatore) · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Aura curativa di 9 m; puoi usare un'azione bonus in ogni tuo turno (incluso il lancio) per far recuperare <code>2d6</code> PF a una creatura nell'aura (incluso te).</li>
-                  <li><strong>Revivificare (Necromanzia):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S, M (diamanti del valore di almeno 300 mo, consumati dall'incantesimo) · <em>Gittata:</em> Contatto · <em>Durata:</em> Istantanea. <em>Effetto:</em> Riporta in vita una creatura morta da non più di 1 minuto con <code>1</code> PF (non può riportare in vita chi è morto di vecchiaia o privo di parti vitali).</li>
-                  <li><strong>Crociata / Cerchio Magico (Abiurazione):</strong> <em>Tempo:</em> 1 minuto · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S, M (acqua santa o polvere d'argento e di ferro del valore di almeno 100 mo, consumati) · <em>Gittata:</em> 3 m · <em>Durata:</em> 1 ora. <em>Effetto:</em> Cilindro di 3 m di raggio e 6 m d'altezza che protegge contro un tipo di creatura (celestiali, elementali, fatati, immondi o non morti): non possono entrare volontariamente o attaccare con svantaggio/senza vantaggio. <em>Slot superiore:</em> +1 ora per livello di slot oltre il 3°.</li>
-                </ul>
-              </div>
-              <div class="info-card">
-                <h4>Incantesimi di 4°–5° Livello</h4>
-                <ul>
-                  <li><strong>Aura di Purificazione (4° liv. — Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V · <em>Gittata:</em> Raggio di 9 m (origine incantatore) · <em>Durata:</em> Concentrazione, fino a 10 minuti. <em>Effetto:</em> Le creature non ostili nell'aura (incluso te) ottengono resistenza ai danni da veleno e vantaggio ai TS contro le malattie e le condizioni <em>accecato</em>, <em>affascinato</em>, <em>assordato</em>, <em>avvelenato</em>, <em>paralizzato</em> e <em>stordito</em>.</li>
-                  <li><strong>Destriero Superiore (4° liv. — Evocazione):</strong> <em>Tempo:</em> 10 minuti · <em>Componenti:</em> V, S · <em>Gittata:</em> 9 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Evoca una cavalcatura celeste, fatata o infernale più potente e versatile (es. destriero da guerra, pegaso, grifone o lupo crudele a discrezione del DM) con legame telepatico.</li>
-                  <li><strong>Cura Ferite di Massa (5° liv. — Evocazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Un'onda curativa ripristina <code>3d8 + mod. Carisma</code> PF fino a 6 creature a tua scelta entro una sfera di 9 m di raggio. <em>Slot superiore:</em> +<code>1d8</code> PF per livello di slot oltre il 5°.</li>
-                  <li><strong>Dissolvi il Male e il Bene (5° liv. — Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S, M (acqua santa o polvere d'argento e ferro) · <em>Gittata:</em> Incantatore · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Celestiali, elementali, fatati, immondi e non morti hanno svantaggio ad attaccarti; puoi terminare l'incantesimo per bandire una creatura di quei tipi (TS Carisma) o spezzare un effetto di possessione/fascino/paura.</li>
-                </ul>
-              </div>
-          },
+            html: `
+                <div class="info-card">
+                  <h4>Magia Divina del Paladino (5e — Semi-incantatore)</h4>
+                  <p>Il Paladino canalizza la magia sacra del proprio giuramento usando <strong>Carisma</strong> come caratteristica da incantatore (CD tiro salvezza = <code>8 + bonus competenza + mod. Carisma</code>; bonus attacco = <code>bonus competenza + mod. Carisma</code>). Prepara i propri incantesimi giornalieri al termine di un riposo lungo e può consumare gli slot incantesimo anche per <em>Punizione Divina</em> (<em>Divine Smite</em>).</p>
+                </div>
+                <div class="info-card">
+                  <h4>Incantesimi di 1° Livello</h4>
+                  <ul>
+                    <li><strong>Benedizione (Ammaliamento):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S, M (una spruzzata di acqua benedetta) · <em>Gittata:</em> 9 m · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Fino a 3 creature a tua scelta aggiungono <code>1d4</code> a ogni tiro per colpire e tiro salvezza. <em>Slot superiore:</em> +1 creatura per livello di slot oltre il 1°.</li>
+                    <li><strong>Cura Ferite (Evocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> Contatto · <em>Durata:</em> Istantanea. <em>Effetto:</em> Una creatura toccata recupera <code>1d8 + mod. Carisma</code> PF (nessun effetto su non morti o costrutti). <em>Slot superiore:</em> +<code>1d8</code> PF curati per livello di slot oltre il 1°.</li>
+                    <li><strong>Scudo della Fede (Abiurazione):</strong> <em>Tempo:</em> 1 azione bonus · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S, M (un piccolo pezzo di pergamena con scritta una preghiera) · <em>Gittata:</em> 18 m · <em>Durata:</em> Concentrazione, fino a 10 minuti. <em>Effetto:</em> Un campo scintillante conferisce a una creatura a tua scelta un bonus di <code>+2</code> alla CA per la durata.</li>
+                    <li><strong>Punizione Collerica / Punizione Tonante (Invocazione):</strong> <em>Tempo:</em> 1 azione bonus · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V · <em>Gittata:</em> Incantatore · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Il tuo prossimo colpo d'arma andato a segno infligge <code>2d6</code> danni da tuono extra e il bersaglio deve superare un TS su Forza o essere spinto di 3 m e reso prono. <em>Slot superiore:</em> +<code>1d6</code> danni per livello di slot oltre il 1°.</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <h4>Incantesimi di 2° Livello</h4>
+                  <ul>
+                    <li><strong>Aiuto (Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S, M (una minuscola striscia di stoffa bianca) · <em>Gittata:</em> 9 m · <em>Durata:</em> 8 ore. <em>Effetto:</em> Fino a 3 creature a tua scelta aumentano i propri PF massimi e i PF attuali di <code>5</code> per la durata. <em>Slot superiore:</em> +5 PF per livello di slot oltre il 2°.</li>
+                    <li><strong>Trova Destriero (Evocazione):</strong> <em>Tempo:</em> 10 minuti · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 9 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Evoca uno spirito in forma di destriero (o altra cavalcatura approvata dal DM) intelligente e legato telepaticamente a te finché non scende a 0 PF; condividi con esso gli incantesimi che hanno come bersaglio solo te.</li>
+                    <li><strong>Zona di Verità (Ammaliamento):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> 10 minuti. <em>Effetto:</em> Sfera di 4,5 m di raggio; le creature che entrano o iniziano il turno lì effettuano un TS su Carisma: se falliscono non possono pronunciare bugie deliberate (sai chi supera o fallisce il TS).</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <h4>Incantesimi di 3° Livello</h4>
+                  <ul>
+                    <li><strong>Aura di Vitalità (Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> Raggio di 9 m (origine incantatore) · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Aura curativa di 9 m; puoi usare un'azione bonus in ogni tuo turno (incluso il lancio) per far recuperare <code>2d6</code> PF a una creatura nell'aura (incluso te).</li>
+                    <li><strong>Revivificare (Necromanzia):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S, M (diamanti del valore di almeno 300 mo, consumati dall'incantesimo) · <em>Gittata:</em> Contatto · <em>Durata:</em> Istantanea. <em>Effetto:</em> Riporta in vita una creatura morta da non più di 1 minuto con <code>1</code> PF (non può riportare in vita chi è morto di vecchiaia o privo di parti vitali).</li>
+                    <li><strong>Crociata / Cerchio Magico (Abiurazione):</strong> <em>Tempo:</em> 1 minuto · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S, M (acqua santa o polvere d'argento e di ferro del valore di almeno 100 mo, consumati) · <em>Gittata:</em> 3 m · <em>Durata:</em> 1 ora. <em>Effetto:</em> Cilindro di 3 m di raggio e 6 m d'altezza che protegge contro un tipo di creatura (celestiali, elementali, fatati, immondi o non morti): non possono entrare volontariamente o attaccare con svantaggio/senza vantaggio. <em>Slot superiore:</em> +1 ora per livello di slot oltre il 3°.</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <h4>Incantesimi di 4°–5° Livello</h4>
+                  <ul>
+                    <li><strong>Aura di Purificazione (4° liv. — Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V · <em>Gittata:</em> Raggio di 9 m (origine incantatore) · <em>Durata:</em> Concentrazione, fino a 10 minuti. <em>Effetto:</em> Le creature non ostili nell'aura (incluso te) ottengono resistenza ai danni da veleno e vantaggio ai TS contro le malattie e le condizioni <em>accecato</em>, <em>affascinato</em>, <em>assordato</em>, <em>avvelenato</em>, <em>paralizzato</em> e <em>stordito</em>.</li>
+                    <li><strong>Destriero Superiore (4° liv. — Evocazione):</strong> <em>Tempo:</em> 10 minuti · <em>Componenti:</em> V, S · <em>Gittata:</em> 9 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Evoca una cavalcatura celeste, fatata o infernale più potente e versatile (es. destriero da guerra, pegaso, grifone o lupo crudele a discrezione del DM) con legame telepatico.</li>
+                    <li><strong>Cura Ferite di Massa (5° liv. — Evocazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Un'onda curativa ripristina <code>3d8 + mod. Carisma</code> PF fino a 6 creature a tua scelta entro una sfera di 9 m di raggio. <em>Slot superiore:</em> +<code>1d8</code> PF per livello di slot oltre il 5°.</li>
+                    <li><strong>Dissolvi il Male e il Bene (5° liv. — Abiurazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S, M (acqua santa o polvere d'argento e ferro) · <em>Gittata:</em> Incantatore · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Celestiali, elementali, fatati, immondi e non morti hanno svantaggio ad attaccarti; puoi terminare l'incantesimo per bandire una creatura di quei tipi (TS Carisma) o spezzare un effetto di possessione/fascino/paura.</li>
+                  </ul>
+                </div>
+              `
+        },
         {
             id: "vantaggi",
             titolo: "Giuramenti Sacri (Sottoclassi)",
