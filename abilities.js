@@ -2603,14 +2603,69 @@ const SEZIONI_CLASSE_CUSTOM = {
             </div>`
         },
         {
-            id: "incantesimi",
-            titolo: "Incantesimi & Metamagia (Liv. 1–9)",
-            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
-                <div><b style="color:#a29bfe;">Incantesimi Chiave (1°–9° Liv.):</b> <i>Dardo Incantato</i>, <i>Scudo</i>, <i>Immagine Speculare</i>, <i>Passo Velato</i>, <i>Palla di Fuoco</i> (3°), <i>Fulmine</i> (3°), <i>Volare</i> (3°), <i>Polimorfismo</i> (4°), <i>Tempesta di Ghiaccio</i> (4°), <i>Cono di Freddo</i> (5°), <i>Telecinesi</i> (5°), <i>Catena di Fulmini</i> (6°), <i>Teletrasporto</i> (7°), <i>Scoppio Solare</i> (8°), <i>Desiderio / Meteore</i> (9°).</div>
-                <div><b style="color:#ffcc00;">Opzioni di Metamagia (Punti Stregoneria):</b> <i>Incantesimo Rapido</i> (2 PS: tempo di lancio 1 Azione → 1 Azione Bonus), <i>Incantesimo Gemello</i> (pari al livello inc., 1 PS per trucchetto: bersaglia una seconda creatura con incantesimo a bersaglio singolo), <i>Incantesimo Raddoppiato</i> (1 PS: ritira un numero di dadi danno pari a Mod. Carisma), <i>Incantesimo Silenzioso</i> (1 PS: niente componenti verbali/somatiche), <i>Incantesimo Esteso</i> (1 PS: raddoppia durata fino a 24 ore), <i>Incantesimo Distanti</i> (1 PS: raddoppia gittata, o contatto → 9 m).</div>
-                <div><b style="color:#ff7675;">Conversione Slot:</b> 1° liv. = 2 PS | 2° liv. = 3 PS | 3° liv. = 5 PS | 4° liv. = 6 PS | 5° liv. = 7 PS (max 5° liv. con <i>Creare Slot Incantesimo</i>).</div>
-            </div>`
-        },
+           incantesimi: `
+              <div class="info-card">
+                <h4>Magia dello Stregone (5e)</h4>
+                <p>Lo Stregone lancia incantesimi attingendo alla magia innata del proprio sangue, utilizzando <strong>Carisma</strong> come caratteristica da incantatore (CD tiro salvezza = <code>8 + bonus competenza + mod. Carisma</code>; bonus attacco = <code>bonus competenza + mod. Carisma</code>). Può lanciare incantesimi come <strong>Rituale</strong> solo se lo consente la propria sottoclasse/talento, e usa i <strong>Punti Stregoneria</strong> e la <strong>Metamagia</strong> per manipolarne forma, durata o bersagli.</p>
+              </div>
+              <div class="info-card">
+                <h4>Trucchetti (Livello 0 — A volontà)</h4>
+                <ul>
+                  <li><strong>Dardo di Fuoco (Ammaliamento/Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> Trucchetto · <em>Componenti:</em> V, S · <em>Gittata:</em> 36 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Tiro per colpire a distanza con incantesimo contro una creatura o oggetto; infligge <code>1d10</code> danni da fuoco (scala a <code>2d10</code> al 5°, <code>3d10</code> all'11°, <code>4d10</code> al 17°).</li>
+                  <li><strong>Raggio di Gelo (Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> Trucchetto · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Tiro per colpire a distanza con incantesimo; infligge <code>1d8</code> danni da freddo e riduce la velocità del bersaglio di 3 m fino all'inizio del tuo turno successivo (scala a <code>2d8</code> al 5°, <code>3d8</code> all'11°, <code>4d8</code> al 17°).</li>
+                  <li><strong>Prestidigitazione (Trasmutazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> Trucchetto · <em>Componenti:</em> V, S · <em>Gittata:</em> 3 m · <em>Durata:</em> Fino a 1 ora. <em>Effetto:</em> Effetto magico minore e sicuro (scintilla, pulizia/sporco su 30 cm³, raffreddare/scaldare/insaporire cibo non vivente, piccolo simbolo o suono).</li>
+                  <li><strong>Fiamma Sacra (Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> Trucchetto · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Luce radiosa scende sul bersaglio; deve superare un TS su Destrezza o subire <code>1d8</code> danni radiosi (ignora copertura; scala a <code>2d8</code> al 5°, <code>3d8</code> all'11°, <code>4d8</code> al 17°).</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 1° Livello</h4>
+                <ul>
+                  <li><strong>Dardo Incantato (Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 36 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Crea 3 dardi di energia radiosa che colpiscono automaticamente bersagli visibili a scelta; ciascun dardo infligge <code>1d4 + 1</code> danni da forza. <em>Slot superiore:</em> +1 dardo per ogni livello di slot oltre il 1°.</li>
+                  <li><strong>Scudo (Abiurazione):</strong> <em>Tempo:</em> 1 reazione (quando vieni colpito o bersaglio di <em>dardo incantato</em>) · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> Incantatore · <em>Durata:</em> 1 round. <em>Effetto:</em> Bonus di +5 alla CA fino all'inizio del tuo prossimo turno (incluso contro l'attacco scatenante) e immunità a <em>dardo incantato</em>.</li>
+                  <li><strong>Onda Tonante (Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 1° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> Cubo di 4,5 m (origine incantatore) · <em>Durata:</em> Istantanea. <em>Effetto:</em> Le creature nell'area effettuano un TS su Costituzione: fallito = <code>2d8</code> danni da tuono e spinta di 3 m lontano da te; riuscito = metà danni e nessuna spinta. <em>Slot superiore:</em> +<code>1d8</code> danni per livello di slot oltre il 1°.</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 2° Livello</h4>
+                <ul>
+                  <li><strong>Passo Velato (Evocazione):</strong> <em>Tempo:</em> 1 azione bonus · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V · <em>Gittata:</em> Incantatore · <em>Durata:</em> Istantanea. <em>Effetto:</em> Ti teletrasporti fino a 9 m in uno spazio libero che puoi vedere.</li>
+                  <li><strong>Invisibilità (Illusione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S, M (un ciglio in gomma arabica) · <em>Gittata:</em> Contatto · <em>Durata:</em> Concentrazione, fino a 1 ora. <em>Effetto:</em> Una creatura toccata diventa invisibile; l'incantesimo termina se attacca o lancia un incantesimo. <em>Slot superiore:</em> +1 creatura per livello di slot oltre il 2°.</li>
+                  <li><strong>Raggio Rovente (Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 2° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 36 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Crea 3 raggi di fuoco; per ciascuno effettui un tiro per colpire a distanza con incantesimo che infligge <code>2d6</code> danni da fuoco a colpo. <em>Slot superiore:</em> +1 raggio per livello di slot oltre il 2°.</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 3° Livello</h4>
+                <ul>
+                  <li><strong>Palla di Fuoco (Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S, M (una piccola pallina di guano di pipistrello e zolfo) · <em>Gittata:</em> 45 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Esplosione in una sfera di 6 m di raggio che aggira gli angoli; le creature nell'area effettuano un TS su Destrezza: fallito = <code>8d6</code> danni da fuoco; riuscito = metà danni. <em>Slot superiore:</em> +<code>1d6</code> danni per livello di slot oltre il 3°.</li>
+                  <li><strong>Controincantesimo (Abiurazione):</strong> <em>Tempo:</em> 1 reazione (quando vedi una creatura entro 18 m lanciare un incantesimo) · <em>Slot:</em> 3° liv. · <em>Componenti:</em> S · <em>Gittata:</em> 18 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Se l'incantesimo è di 3° livello o inferiore, fallisce senza effetto; se di livello superiore, prova di incantatore con CD <code>10 + livello incantesimo</code>. <em>Slot superiore:</em> annulla automaticamente incantesimi fino al livello dello slot usato.</li>
+                  <li><strong>Volare (Trasmutazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 3° liv. · <em>Componenti:</em> V, S, M (una piuma d'ala di qualsiasi volatile) · <em>Gittata:</em> Contatto · <em>Durata:</em> Concentrazione, fino a 10 minuti. <em>Effetto:</em> Il bersaglio ottiene velocità di volo di 18 m. <em>Slot superiore:</em> +1 creatura per livello di slot oltre il 3°.</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 4° Livello</h4>
+                <ul>
+                  <li><strong>Porta Dimensionale (Evocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 4° liv. · <em>Componenti:</em> V · <em>Gittata:</em> 150 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Ti teletrasporti in un punto visibile, percepito o descritto entro 150 m; puoi portare con te una creatura consenziente di taglia non superiore alla tua entro 1,5 m.</li>
+                  <li><strong>Polimorfo (Trasmutazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 4° liv. · <em>Componenti:</em> V, S, M (un bozzolo di bruco) · <em>Gittata:</em> 18 m · <em>Durata:</em> Concentrazione, fino a 1 ora. <em>Effetto:</em> Trasforma una creatura in una bestia con GS pari o inferiore al suo (o al livello se non ha GS); se scende a 0 PF nella forma animale, assume i PF residui della forma originale.</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 5° Livello</h4>
+                <ul>
+                  <li><strong>Cono di Freddo (Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 5° liv. · <em>Componenti:</em> V, S, M (un piccolo cono di vetro o cristallo) · <em>Gittata:</em> Cono di 18 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Le creature nel cono effettuano un TS su Costituzione: fallito = <code>8d8</code> danni da freddo; riuscito = metà danni; le creature uccise diventano statue di ghiaccio. <em>Slot superiore:</em> +<code>1d8</code> danni per livello di slot oltre il 5°.</li>
+                  <li><strong>Telecinesi (Trasmutazione):</strong> <em>Tempo:</em> 1 azione · <em>Slot:</em> 5° liv. · <em>Componenti:</em> V, S · <em>Gittata:</em> 18 m · <em>Durata:</em> Concentrazione, fino a 10 minuti. <em>Effetto:</em> Sposti o manipoli una creatura o oggetto fino a 450 kg fino a 9 m per round (su una creatura si oppone una prova di caratteristica contrapposta).</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4>Incantesimi di 6°–9° Livello (Apice)</h4>
+                <ul>
+                  <li><strong>Catena di Fulmini (6° liv. — Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S, M · <em>Gittata:</em> 45 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Colpisce un bersaglio con <code>10d8</code> danni da fulmine (TS Destrezza per dimezzare) e l'arco salta fino ad altri 3 bersagli entro 9 m. <em>Slot superiore:</em> +1 bersaglio per slot oltre il 6°.</li>
+                  <li><strong>Teletrasporto (7° liv. — Evocazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V · <em>Gittata:</em> 3 m · <em>Durata:</em> Istantanea. <em>Effetto:</em> Teletrasporta te e fino a 8 creature consenzienti verso una destinazione conosciuta su stesso piano (rischio di imprecisione in base alla familiarità).</li>
+                  <li><strong>Nube Incendiaria (8° liv. — Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V, S · <em>Gittata:</em> 45 m · <em>Durata:</em> Concentrazione, fino a 1 minuto. <em>Effetto:</em> Sfera di 6 m di raggio che infligge <code>10d6</code> danni da fuoco all'inizio di ogni turno nell'area (TS Destrezza per dimezzare).</li>
+                  <li><strong>Desiderio (9° liv. — Invocazione):</strong> <em>Tempo:</em> 1 azione · <em>Componenti:</em> V · <em>Gittata:</em> Incantatore · <em>Durata:</em> Istantanea. <em>Effetto:</em> La magia più potente: replica qualsiasi incantesimo di 8° livello o inferiore senza componenti o produce effetti speciali (con possibile stress da lancio).</li>
+                </ul>
+              </div>
+            `,
+          },
         {
             id: "vantaggi",
             titolo: "Origini Stregonesche (Sottoclassi)",
