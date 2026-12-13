@@ -94,23 +94,18 @@ Oracolo: Costituzione, Forza`
 - Stordito: sei Incapacitato, puoi muoverti solo barcollando/a fatica e puoi parlare solo a fatica. Fallisci automaticamente i Tiri Salvezza su Forza e Destrezza, mentre i tiri per colpire contro di te hanno Vantaggio.
 - Trattenuto: la tua velocità diventa 0 e non puoi beneficiare di alcun bonus alla velocità. I tiri per colpire contro di te hanno Vantaggio, i tuoi tiri per colpire hanno Svantaggio e hai Svantaggio ai Tiri Salvezza su Destrezza.`
     },
-    { 
-      titolo: "Regole Boss Finale (Leggendarie & Tana)",
-      tag: "boss-finale",
-      testo: `Come funzionano: il boss dispone di un numero fisso di Azioni Leggendarie (di solito 3) che può spendere alla fine del turno di un'altra creatura che gli permettono di fare molteplici azioni a discrizione del master.
-Recupero:recupera tutte le Azioni Leggendarie spese all'inizio del <strong>proprio turno.
-Regole chiave: può compiere una sola Azione Leggendaria alla volta, solo quando non è Incapacitato, e non può usarle all'inizio del proprio turno. Esempi tipici: Rilevare/Percepire (1 azione), Attacco (1–2 azioni), Movimento senza attacchi d'opportunità (1 azione) o un effetto/incantesimo potente (2–3 azioni).
-
-Resistenze Leggendarie (Legendary Resistance):
-          
-Effetto: se il boss fallisce un tiro salvezza, può scegliere di superarlo comunque.
-Cariche: ha un limite giornaliero/a combattimento (es. 3/giorno) e si ricarica al termine di un riposo lungo (o secondo la regola della tua campagna).
-
-Regole della Tana
-
-Iniziativa 20: quando il boss combatte nella propria tana, a iniziativa 20 (perdendo eventuali parità) può attivare un effetto di tana (non può ripetere lo stesso effetto due round di fila).
-Esempi: tremore/caduta detriti con TS Destrezza, zone di oscurità o nebbia, evocazione di minion/elementali, alterazione del terreno o campi antimagia/pericolo.
-Effetti Regionali: modificano l'ambiente attorno alla tana (es. clima alterato, corruzione, allucinazioni lievi o pericoli ambientali) e svaniscono entro ore o giorni se il boss muore.`
+    {
+        titolo: "Regole Boss Finale (Leggendarie & Tana)",
+        tag: "boss-finale",
+        testo: `Le meccaniche del boss finale aumentano la minaccia e il ritmo dello scontro tramite azioni extra, resistenze ai tiri salvezza e pericoli legati alla tana.
+- Azioni Leggendarie — Come funzionano: il boss dispone di un numero fisso di Azioni Leggendarie (di solito 3) che può spendere alla fine del turno di un'altra creatura, permettendogli di compiere azioni extra a discrezione del master.
+- Azioni Leggendarie — Recupero: recupera tutte le Azioni Leggendarie spese all'inizio del proprio turno.
+- Azioni Leggendarie — Regole chiave: può compiere una sola Azione Leggendaria alla volta, solo quando non è Incapacitato, e non può usarle all'inizio del proprio turno. Esempi tipici: Rilevare/Percepire (1 azione), Attacco (1–2 azioni), Movimento senza attacchi d'opportunità (1 azione) o un effetto/incantesimo potente (2–3 azioni).
+- Resistenze Leggendarie — Effetto: se il boss fallisce un tiro salvezza, può scegliere di superarlo comunque.
+- Resistenze Leggendarie — Cariche: ha un limite giornaliero o a combattimento (es. 3/giorno) e si ricarica al termine di un riposo lungo (o secondo la regola della campagna).
+- Regole della Tana — Iniziativa 20: quando il boss combatte nella propria tana, a iniziativa 20 (perdendo eventuali parità) può attivare un effetto di tana, senza poter ripetere lo stesso effetto due round di fila.
+- Regole della Tana — Esempi: tremore o caduta detriti con TS Destrezza, zone di oscurità o nebbia, evocazione di minion o elementali, alterazione del terreno oppure campi antimagia o pericoli ambientali.
+- Regole della Tana — Effetti Regionali: modificano l'ambiente attorno alla tana (es. clima alterato, corruzione, allucinazioni lievi o pericoli ambientali) e svaniscono entro ore o giorni se il boss muore.`
     },
     {
         titolo: "Movimento e Viaggio",
