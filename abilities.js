@@ -2431,7 +2431,7 @@ const SEZIONI_CLASSE_CUSTOM = {
           titolo: "Incantesimi (1°–5° Liv.)",
           html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo (Carisma — CD TS = <code>8 + bonus comp. + mod. CAR</code> | Attacco = <code>bonus comp. + mod. CAR</code>):</div>
+              <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo</div>
               <ul style="margin:0 0 10px 18px;line-height:1.55;">
                 <li><strong>V (Verbale):</strong> pronuncia preghiere o parole sacre udibili; non puoi lanciarli se sei <em>Muto</em> o in un'area di <em>Silenzio</em>.</li>
                 <li><strong>S (Somatica):</strong> movimenti precisi delle mani/dita; ti serve almeno una mano libera (o la mano con cui impugni il simbolo sacro).</li>
@@ -2559,7 +2559,7 @@ const SEZIONI_CLASSE_CUSTOM = {
           titolo: "Incantesimi (1°–5° Liv.)",
           html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo (Saggezza — CD TS = <code>8 + bonus comp. + mod. SAG</code> | Attacco = <code>bonus comp. + mod. SAG</code>):</div>
+              <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo </div>
               <ul style="margin:0 0 10px 18px;line-height:1.55;">
                 <li><strong>V (Verbale):</strong> pronuncia parole o richiami naturali udibili; non puoi lanciarli se sei <em>Muto</em> o in un'area di <em>Silenzio</em>.</li>
                 <li><strong>S (Somatica):</strong> movimenti precisi delle mani/dita; ti serve almeno una mano libera (o la mano con cui impugni il focus druidico).</li>
@@ -2682,7 +2682,7 @@ const SEZIONI_CLASSE_CUSTOM = {
           titolo: "Incantesimi (1°–9° Liv.)",
           html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo (Carisma — CD TS = <code>8 + bonus comp. + mod. CAR</code> | Attacco = <code>bonus comp. + mod. CAR</code>):</div>
+              <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo</div>
               <ul style="margin:0 0 10px 18px;line-height:1.55;">
                 <li><strong>V (Verbale):</strong> pronuncia parole mistiche udibili; non puoi lanciarli se sei <em>Muto</em> o in un'area di <em>Silenzio</em>.</li>
                 <li><strong>S (Somatica):</strong> movimenti precisi delle mani/dita; ti serve almeno una mano libera (o la mano con cui impugni il focus arcano).</li>
@@ -2832,7 +2832,7 @@ const SEZIONI_CLASSE_CUSTOM = {
           titolo: "Incantesimi (1°–5° Liv. + Arcanum)",
           html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo (Carisma — CD TS = <code>8 + bonus comp. + mod. CAR</code> | Attacco = <code>bonus comp. + mod. CAR</code>):</div>
+              <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo</div>
               <ul style="margin:0 0 10px 18px;line-height:1.55;">
                 <li><strong>V (Verbale):</strong> pronuncia parole mistiche udibili; non puoi lanciarli se sei <em>Muto</em> o in un'area di <em>Silenzio</em>.</li>
                 <li><strong>S (Somatica):</strong> movimenti precisi delle mani/dita; ti serve almeno una mano libera (o la mano con cui impugni il focus arcano).</li>
