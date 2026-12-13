@@ -21,7 +21,7 @@ export function apriSchermataEnciclopedia() {
 
             <!-- Barra di ricerca stile Ctrl+F -->
             <div style="margin: 15px 0;">
-                <input type="text" id="input-ricerca-enciclopedia" placeholder="Cerca nell'enciclopedia (es. storia, divinità, Sheridan, Byron, Aisu, regni...)" style="width: 100%; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+                <input type="text" id="input-ricerca-enciclopedia" placeholder="Cerca nell'enciclopedia (es. storia, divinità, Sheridan, Byron, Aisu, Dorado, regni...)" style="width: 100%; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
             </div>
 
             <!-- Contenitore delle voci dell'enciclopedia -->
@@ -170,12 +170,103 @@ export function apriSchermataEnciclopedia() {
                     <p style="margin: 0; line-height: 1.5;"><strong>Oltre Limite (Sacrificio di Protezione):</strong> Danno Autoinflitto: <code>1d6</code> PF. Infliggi <code>1d8</code> danni radiosi extra in mischia. Finché Oltre Limite è attiva, puoi reindirizzare su di te gli attacchi diretti agli alleati entro 3 m senza consumare la tua Reazione.</p>
                 </div>
 
-                <!-- ALTRE SEZIONI -->
+                <!-- GEOGRAFIA E REGNI -->
                 <div class="enciclopedia-item" style="margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 10px; text-align: left;">
                     <h3 style="margin: 0 0 6px 0; text-align: left;">Geografia e Regni</h3>
-                    <p style="color: #aaa; font-style: italic; margin: 0; text-align: left;">[Inserisci qui le descrizioni delle nazioni, delle città principali o delle terre sconosciute]</p>
+                    <p style="margin: 0; line-height: 1.55; color: #ccc;">Le terre, le capitali, le fazioni attive, i personaggi di spicco e gli eventi dei regni del <strong>Mondo conosciuto</strong>.</p>
                 </div>
 
+                <!-- DORADO -->
+                <div class="enciclopedia-item" style="margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 10px; text-align: left;">
+                    <h4 style="color: #ffaa00; margin: 0 0 6px 0;">Dorado (Regno)</h4>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Fazioni:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Fratellanza del Ghiaccio Eterno</strong> <em>(Esercito / Custodi)</em> – Guardiani delle tundre e dei passi montani legati ad Aisu: mantengono l'equilibrio nei territori gelidi e non intervengono nelle guerre del sud.</li>
+                        <li><strong>Figli della Frattura</strong> <em>(Religiosi fanatici / Cultisti)</em> – Cultisti che venerano la spaccatura nel cielo e le creature aberranti, cercando di allargare la Frattura per "rifare" il mondo.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Personaggi:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Comandante Vaelen della Fratellanza</strong> <em>(di stanza a Deridon)</em> – Veterano che guida le pattuglie ai confini della tundra e vigila sui movimenti sospetti vicino ai varchi montani.</li>
+                        <li><strong>Reggente Kaelen di Luz</strong> – Governante pragmatico della capitale, costretto a bilanciare l'indipendenza del regno con l'aiuto militare della Fratellanza.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Città:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Luz</strong> <em>(Capitale)</em> – Centro politico ed economico del regno, costruito attorno a sorgenti geotermiche e grandi bracieri perenni che permettono la vita anche nelle notti più rigide.</li>
+                        <li><strong>Deridon, Faricon, Sorm, Valeria, Crowlei</strong> <em>(Città principali)</em> – Insediamenti fortificati distribuiti lungo i passi montani, le coste ghiacciate e i confini della tundra, spesso presidiati dalla Fratellanza del Ghiaccio Eterno.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Eventi:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>La Veglia del Solstizio Gelido:</strong> Celebrazione annuale a Luz in cui si rinnova il patto di non ingerenza e difesa reciproca tra la corona e la Fratellanza del Ghiaccio Eterno.</li>
+                        <li><strong>Le Sparizioni di Crowlei:</strong> Negli ultimi mesi diversi esploratori e carovane diretti verso il cuore della tundra non hanno fatto ritorno, alimentando voci su nuovi covi dei Figli della Frattura.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Curiosità:</strong></p>
+                    <ul style="margin: 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>La Grande Tundra e la Guerra Silenziosa:</strong> La distesa ghiacciata che occupa gran parte di Dorado non è affatto disabitata; al suo interno si combatte una guerra silenziosa tra le pattuglie della Fratellanza del Ghiaccio Eterno e le cellule nascoste dei Figli della Frattura, che sfruttano le bufere per spostarsi senza lasciare tracce.</li>
+                        <li><strong>I Cristalli di Brina:</strong> Sotto il permafrost vicino a Sorm e Faricon si estraggono cristalli naturali che trattengono il freddo di Aisu; la Fratellanza li usa per forgiare armi e barriere, mentre i Figli della Frattura cercano di corromperli con l'energia delle aberrazioni.</li>
+                    </ul>
+                </div>
+
+                <!-- DRAKORA -->
+                <div class="enciclopedia-item" style="margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 10px; text-align: left;">
+                    <h4 style="color: #ffaa00; margin: 0 0 6px 0;">Drakora (Regno)</h4>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Fazioni:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Fratellanza del Ghiaccio Eterno</strong> <em>(Esercito / Custodi)</em> – Guardiani delle tundre e dei passi montani legati ad Aisu: mantengono l'equilibrio nei territori gelidi e non intervengono nelle guerre del sud.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Personaggi:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Re/Reggente Alaric di Veld</strong> – Sovrano fiero e tradizionalista che governa Drakora puntando sull'alleanza strategica con la Fratellanza del Ghiaccio Eterno per mantenere inviolati i passi montani.</li>
+                        <li><strong>Generale Soren "Scaglia di Brina"</strong> – Ex alto ufficiale della Fratellanza di Drakora, noto per aver guidato la difesa della città contro una creatura aberrante scesa dalle vette, ora ricordato con una grande statua nella capitale.</li>
+                        <li><strong>Maestra Lyra di Ziloria</strong> – Custode degli archivi antichi e delle leggende sui draghi primordiali, convinta che sotto i ghiacci di Drakora dormano ancora antichi segreti legati alla creazione di Nan e Aisu.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Città:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Veld</strong> <em>(Capitale)</em> – Antica roccaforte incastonata tra picchi innevati e altopiani battuti dal vento, sede della corona di Drakora e del consiglio militare che coordina le difese montane insieme alla Fratellanza.</li>
+                        <li><strong>Ziloria, Draconor, Fostil, Elden, Palven</strong> <em>(Città principali)</em> – Insediamenti fortificati distribuiti lungo le gole montane, le valli glaciali e i punti di vedetta più esposti del regno.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Eventi:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Il Giuramento delle Vette (a Veld):</strong> Cerimonia decennale in cui i signori delle cinque città e i capi della Fratellanza del Ghiaccio Eterno si riuniscono nella capitale per rinnovare la difesa congiunta dei valichi montani.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Curiosità:</strong></p>
+                    <ul style="margin: 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Il Nome dei Draghi e le Ossature di Draconor:</strong> Secondo le leggende locali, le montagne di Drakora furono plasmate da Nan e raffreddate dal soffio di Aisu; nei pressi di Draconor affiorano dal ghiaccio colossali ossature pietrificate che gli abitanti credono appartenere agli antichi draghi guardiani del mondo.</li>
+                        <li><strong>Le Fucine d'Altura di Palven:</strong> Nonostante il clima rigido, a Palven e Ziloria si lavora un metallo speciale estratto dalle vene profonde delle montagne, temprato nel ghiaccio perenne della Fratellanza per creare armature leggere ma resistentissime al gelo e agli artigli delle aberrazioni.</li>
+                        <li><strong>Neutralità Armata:</strong> Seguendo il principio di non ingerenza della Fratellanza del Ghiaccio Eterno, Drakora non partecipa alle guerre politiche dei regni del sud, ma chiunque tenti di attraversare i suoi passi con eserciti viene respinto senza eccezioni.</li>
+                    </ul>
+                </div>
+
+                <!-- PRAKORA -->
+                <div class="enciclopedia-item" style="margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 10px; text-align: left;">
+                    <h4 style="color: #ffaa00; margin: 0 0 6px 0;">Prakora (Regno)</h4>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Fazioni:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Fratellanza del Ghiaccio Eterno</strong> <em>(Esercito / Custodi)</em> – Guardiani delle tundre e dei passi montani legati ad Aisu: mantengono l'equilibrio nei territori gelidi e non intervengono nelle guerre del sud.</li>
+                        <li><strong>Rondini del Crepuscolo</strong> <em>(Ladri / Infiltrati)</em> – Abili scassinatori e recuperatori che operano di notte per salvare prigionieri e sottrarre artefatti pericolosi.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Personaggi:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Alto Custode Bram di Skar</strong> – Ufficiale della Fratellanza del Ghiaccio Eterno che coordina i posti di blocco verso la tundra e vigila affinché il contrabbando non porti artefatti instabili nell'entroterra.</li>
+                        <li><strong>Governatore Orlov di Nol</strong> – Dignitario astuto della capitale, consapevole che le Rondini del Crepuscolo spesso sbrigano il lavoro sporco che la guardia ufficiale non può compiere apertamente.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Città:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>Nol</strong> <em>(Capitale)</em> – Centro amministrativo e crocevia del regno, dove palazzi fortificati, mercati coperti e vicoli stretti creano un continuo gioco di potere alla luce del giorno e di operazioni clandestine al calar della sera.</li>
+                        <li><strong>Dacha, Gorasto, Tiosta, Negamo, Portagor, Skar</strong> <em>(Città principali)</em> – Avamposti, centri d'estrazione e snodi commerciali distribuiti tra le terre fredde e la costa: Portagor spicca come approdo marittimo esposto ai venti gelidi, mentre Skar e Dacha presidiano le zone più aspre verso la grande tundra.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Eventi:</strong></p>
+                    <ul style="margin: 0 0 8px 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>La Notte delle Lanterne Spente a Nol:</strong> Antica tradizione cittadina durante la quale le luci di molti distretti vengono abbassate per onorare i caduti del passato; le Rondini del Crepuscolo approfittano del buio per completare recuperi ad alto rischio, mentre la Fratellanza pattuglia i perimetri esterni.</li>
+                    </ul>
+                    <p style="margin: 0 0 6px 0; line-height: 1.5;"><strong>Curiosità:</strong></p>
+                    <ul style="margin: 0; padding-left: 20px; line-height: 1.5;">
+                        <li><strong>L'Equilibrio nella Grande Tundra:</strong> Nella porzione di grande tundra che tocca Prakora, la Fratellanza del Ghiaccio Eterno sorveglia le rotte visibili e i ghiacci aperti, mentre le Rondini del Crepuscolo sfruttano crepacci, grotte di ghiaccio e notti polari per infiltrarsi in vecchi rifugi abbandonati e recuperare oggetti pericolosi.</li>
+                        <li><strong>Il Patto Tacito dei Vicoli:</strong> Nonostante i loro metodi opposti—la disciplina marziale della Fratellanza e la furtività delle Rondini—tra le due fazioni esiste un rispetto non detto quando si tratta di contenere le minacce nate dalla Frattura: la Fratellanza blocca le invasioni dal gelo, le Rondini sottraggono gli artefatti corrotti prima che finiscano in mano a cultisti.</li>
+                        <li><strong>I Segnali di Ghiaccio:</strong> Lungo i sentieri tra Dacha, Gorasto, Tiosta e Negamo, i viaggiatori esperti sanno leggere i piccoli segni incisi sul ghiaccio o sui tronchi: alcuni indicano rifugi sicuri o avvisi di pericolo lasciati da guide locali e dalle Rondini del Crepuscolo.</li>
+                    </ul>
+                </div>
+
+                <!-- FAZIONI E GILDE -->
                 <div class="enciclopedia-item" style="margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 10px; text-align: left;">
                     <h3 style="margin: 0 0 6px 0; text-align: left;">Fazioni e Gilde</h3>
                     <p style="color: #aaa; font-style: italic; margin: 0; text-align: left;">[Inserisci qui ordini cavallereschi, organizzazioni segrete o gilde di assassini]</p>
