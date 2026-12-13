@@ -97,33 +97,20 @@ Oracolo: Costituzione, Forza`
     { 
       titolo: "Regole Boss Finale (Leggendarie & Tana)",
       tag: "boss-finale",
-      html: `
-        <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-          <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Azioni Leggendarie (Legendary Actions):</div>
-          <ul style="margin:0 0 0 18px;line-height:1.55;">
-            <li><strong>Come funzionano:</strong> il boss dispone di un numero fisso di <strong>Azioni Leggendarie</strong> (di solito <strong>3</strong>) che può spendere alla <strong>fine del turno di un'altra creatura</strong>.</li>
-            <li><strong>Recupero:</strong> recupera tutte le Azioni Leggendarie spese all'inizio del <strong>proprio turno</strong>.</li>
-            <li><strong>Regole chiave:</strong> può compiere una sola Azione Leggendaria alla volta, solo quando non è <em>Incapacitato</em>, e non può usarle all'inizio del proprio turno. Esempi tipici: <em>Rilevare/Percepire</em> (1 azione), <em>Attacco</em> (1–2 azioni), <em>Movimento senza attacchi d'opportunità</em> (1 azione) o un effetto/incantesimo potente (2–3 azioni).</li>
-          </ul>
-        </div>
-    
-        <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-          <div style="font-weight:700;color:#4ade80;margin-bottom:6px;">Resistenze Leggendarie (Legendary Resistance):</div>
-          <ul style="margin:0 0 0 18px;line-height:1.55;">
-            <li><strong>Effetto:</strong> se il boss fallisce un <strong>tiro salvezza</strong>, può scegliere di <strong>superarlo comunque</strong>.</li>
-            <li><strong>Cariche:</strong> ha un limite giornaliero/a combattimento (es. <strong>3/giorno</strong>) e si ricarica al termine di un riposo lungo (o secondo la regola della tua campagna).</li>
-          </ul>
-        </div>
-    
-        <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;">
-          <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">Azioni di Tana (Lair Actions) &amp; Effetti Regionali:</div>
-          <ul style="margin:0 0 0 18px;line-height:1.55;">
-            <li><strong>Iniziativa 20:</strong> quando il boss combatte nella propria tana, a <strong>iniziativa 20</strong> (perdendo eventuali parità) può attivare un effetto di tana (non può ripetere lo stesso effetto due round di fila).</li>
-            <li><strong>Esempi:</strong> tremore/caduta detriti con TS Destrezza, zone di oscurità o nebbia, evocazione di minion/elementali, alterazione del terreno o campi antimagia/pericolo.</li>
-            <li><strong>Effetti Regionali:</strong> modificano l'ambiente attorno alla tana (es. clima alterato, corruzione, allucinazioni lievi o pericoli ambientali) e svaniscono entro ore o giorni se il boss muore.</li>
-          </ul>
-        </div>
-      `
+      testo: `Come funzionano: il boss dispone di un numero fisso di Azioni Leggendarie (di solito 3) che può spendere alla fine del turno di un'altra creatura che gli permettono di fare molteplici azioni a discrizione del master.
+Recupero:recupera tutte le Azioni Leggendarie spese all'inizio del <strong>proprio turno.
+Regole chiave: può compiere una sola Azione Leggendaria alla volta, solo quando non è Incapacitato, e non può usarle all'inizio del proprio turno. Esempi tipici: Rilevare/Percepire (1 azione), Attacco (1–2 azioni), Movimento senza attacchi d'opportunità (1 azione) o un effetto/incantesimo potente (2–3 azioni).
+
+Resistenze Leggendarie (Legendary Resistance):
+          
+Effetto: se il boss fallisce un tiro salvezza, può scegliere di superarlo comunque.
+Cariche: ha un limite giornaliero/a combattimento (es. 3/giorno) e si ricarica al termine di un riposo lungo (o secondo la regola della tua campagna).
+
+Regole della Tana
+
+Iniziativa 20: quando il boss combatte nella propria tana, a iniziativa 20 (perdendo eventuali parità) può attivare un effetto di tana (non può ripetere lo stesso effetto due round di fila).
+Esempi: tremore/caduta detriti con TS Destrezza, zone di oscurità o nebbia, evocazione di minion/elementali, alterazione del terreno o campi antimagia/pericolo.
+Effetti Regionali: modificano l'ambiente attorno alla tana (es. clima alterato, corruzione, allucinazioni lievi o pericoli ambientali) e svaniscono entro ore o giorni se il boss muore.`
     },
     {
         titolo: "Movimento e Viaggio",
