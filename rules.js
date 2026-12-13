@@ -105,7 +105,7 @@ Oracolo: Costituzione, Forza`
     {
         titolo: "Percezione e Investigazione",
         tag: "esplorazione",
-        testo: `Per individuare oggetti nascosti, passaggi segreti, trappole o indizi durante l'esplorazione, effettui una prova di caratteristica (1d20 + Modificatore e Bonus di Competenza, se competente) confrontando il risultato con la Classe di Difficoltà (CD) stabilita dal Master.
+        testo: `Per individuare oggetti nascosti, passaggi segreti, trappole, indizi durante l'esplorazione o prove abilità come arrampicarsi, rubare un oggetto, ecc... (a discrezione del master), effettui una prova di caratteristica (1d20 + Modificatore e Bonus di Competenza, se competente) con CD scelto dal master in base alla difficolta della prova e a quanto è competente il personaggio che la esegue.
 - Percezione (Saggezza): indica quanto sei attento con i sensi (vista, udito, olfatto) a ciò che accade intorno a te, come un nemico nascosto, un rumore sospetto o un segnale d'allarme.
 - Indagare / Investigazione (Intelligenza): indica la capacità di esaminare a fondo un luogo, un oggetto o un indizio, dedurre meccanismi o trappole e collegare informazioni.
 - Valori Passivi: se non stai compiendo una ricerca attiva, il Master può usare il punteggio passivo (in genere 10 + Modificatore e Bonus di Competenza, se competente, più eventuali bonus o malus applicabili, come il -5 del Passo Veloce) per verificare se cogli un dettaglio spontaneamente.`
