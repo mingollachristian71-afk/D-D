@@ -2336,7 +2336,7 @@ const SEZIONI_CLASSE_CUSTOM = {
             html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
                 <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Singolarità & Stemmi (Liv. 1):</b> Rituale di Contatto (1 ora con frammento di santuario o Oggetto Sacro) + Prova del Patto. Gli stemmi non occupano slot inventario.</p>
                 <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Eredità Divina:</b> 1 Azione → 1d12 PF Temporanei (2d6 + Mod. Sag/Car dal liv. 9; +Bonus Comp. dal liv. 5). Resta attiva finché hai almeno 1 PF Temporaneo (inclusi PF Temp. da alleati). Usi: 2 (liv.1), 3 (liv.3), 5 (liv.15), 6 (liv.18), Illimitati (liv.20).</p>
-                <p style="margin:0;"><b style="color:#ff7675;">Oltre Limite:</b> 1 Azione Bonus mentre Eredità Divina è attiva (dal liv. 11 attivabile insieme ad Eredità Divina). Sblocca la versione potenziata della Tecnica Divina al costo di 1d6 PF attuali a inizio turno (2d6 al liv. 17). Salvaguardia a 1 PF.</p>
+                <p style="margin:0;"><b style="color:#ff7675;">Oltre Limite:</b> 1 Azione Bonus mentre Eredità Divina è attiva (dal liv. 11 attivabile insieme ad Eredità Divina). Sblocca la versione potenziata della Tecnica Divina al costo di 1d6 PF attuali a inizio turno (2d6 al liv. 17). Salvaguardia a 1 PF, l' abilità concessa da oltre limite può essere usata una volta per utilizzo di oltre limite ma immunita, vantaggi o dadi sommativi rimangono per tutta la durata di oltre limite.</p>
             </div>`
         },
         {
