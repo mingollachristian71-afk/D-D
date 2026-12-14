@@ -315,7 +315,7 @@ export const databaseAbilita = [
     // ==========================================
     // DRAGONIDE (TUTTE LE VARIANTI DELLA FOTO)
     // ==========================================
-    { nome: "Arma a Soffio & Resistenza Draconica (Dragonide)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Con 1 Azione emetti un soffio (cono o linea; TS su Costituzione o Destrezza; 1/Riposo Breve o Lungo) e ottieni Resistenza al tipo di danno della tua variante draconica. Taglia Media, velocità base 9 m; parli Comune e Draconico." },
+    { nome: "Arma a Soffio & Resistenza Draconica (Dragonide)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Con 1 Azione emetti un soffio (cono o linea; TS su Costituzione o Destrezza; 1/Riposo Breve o Lungo) e ottieni Resistenza al tipo di danno della tua variante draconica (Livelli 1–5: 2d6, Livelli 6–10: 3d6, Livelli 11–15: 4d6, Livelli 16+: 5d6). Taglia Media, velocità base 9 m; parli Comune e Draconico." },
     { nome: "Dragonide Nero (Acido)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: linea 1,5×9 m (TS Destrezza, danni da acido). Resistenza al danno: Acido." },
     { nome: "Dragonide Blu (Fulmine)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: linea 1,5×9 m (TS Destrezza, danni da fulmine). Resistenza al danno: Fulmine." },
     { nome: "Dragonide Ottone (Fuoco)", categoria: "razza", tipo: "Dragonide", livello: 1, descrizione: "Arma a Soffio: linea 1,5×9 m (TS Destrezza, danni da fuoco). Resistenza al danno: Fuoco." },
