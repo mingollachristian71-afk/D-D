@@ -18,6 +18,9 @@ let databaseAttivo = null;
 let stanzaIdAttiva = "";
 let ultimiPersonaggiCache = {};
 
+// Oggetto in memoria locale del browser per mantenere gli appunti di ogni PG finché il gioco resta aperto
+const appuntiPGLocali = {};
+
 function escapeHTML(testo) {
     return String(testo ?? "")
         .replace(/&/g, "&amp;")
@@ -87,7 +90,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
     const infoPF = calcolaPFMassimi(dati, livelloAttuale);
     const pfMaxCalcolati = infoPF.pfMax;
     const pfAttuali = getPFAttualiNormalizzati(dati, pfMaxCalcolati);
-    const appuntiPG = typeof dati.appuntiMaster === "string" ? dati.appuntiMaster : "";
+    const appuntiPG = appuntiPGLocali[chiaveGiocatore] || "";
 
     const infoCA = calcolaClasseArmatura(dati);
 
@@ -203,12 +206,8 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
             </div>
 
             <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-top: auto;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <label style="font-size: 12px; color: #ff9900; font-weight: bold;">Appunti Master su ${escapeHTML(nomePG)}:</label>
-                    <button type="button" class="btn-salva-appunti-pg" style="background: #3a5a8c; color: #fff; border: none; border-radius: 4px; padding: 3px 9px; font-size: 11px; font-weight: bold; cursor: pointer;">Salva appunti</button>
-                </div>
-                <textarea class="textarea-appunti-pg" rows="3" placeholder="Scrivi appunti, stati, condizioni o note su questo PG..." style="width: 100%; box-sizing: border-box; resize: vertical; background: #151515; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px 8px; font-size: 12px; font-family: inherit;">${escapeHTML(appuntiPG)}</textarea>
-                <div class="esito-appunti-pg" style="font-size: 11px; color: #aaa; margin-top: 4px; min-height: 14px;"></div>
+                <label style="display: block; font-size: 12px; color: #ff9900; font-weight: bold; margin-bottom: 6px;">Appunti su ${escapeHTML(nomePG)}:</label>
+                <textarea class="textarea-appunti-pg" rows="3" placeholder="Scrivi qui..." style="width: 100%; box-sizing: border-box; resize: none; background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 8px; font-size: 12px; font-family: inherit;">${escapeHTML(appuntiPG)}</textarea>
             </div>
         </div>
     `;
@@ -278,41 +277,6 @@ async function modificaPFPersonaggio(chiaveGiocatore, delta, direzione, cardEl) 
         if (esitoEl) {
             esitoEl.style.color = "#ff7675";
             esitoEl.textContent = "Errore salvataggio PF.";
-        }
-    }
-}
-
-async function salvaAppuntiPersonaggio(chiaveGiocatore, testoAppunti, cardEl) {
-    const esitoEl = cardEl ? cardEl.querySelector(".esito-appunti-pg") : null;
-
-    if (!databaseAttivo || !stanzaIdAttiva) {
-        if (esitoEl) {
-            esitoEl.style.color = "#ff7675";
-            esitoEl.textContent = "Database o stanza non disponibili.";
-        }
-        return;
-    }
-
-    const valorePulito = String(testoAppunti ?? "");
-    const datiAttuali = ultimiPersonaggiCache[chiaveGiocatore] || {};
-    ultimiPersonaggiCache[chiaveGiocatore] = {
-        ...datiAttuali,
-        appuntiMaster: valorePulito
-    };
-
-    try {
-        await update(ref(databaseAttivo, `stanze/${stanzaIdAttiva}/personaggi/${chiaveGiocatore}`), {
-            appuntiMaster: valorePulito
-        });
-        if (esitoEl) {
-            esitoEl.style.color = "#7bed9f";
-            esitoEl.textContent = "Appunti salvati.";
-        }
-    } catch (error) {
-        console.error("Errore salvataggio appunti PG:", error);
-        if (esitoEl) {
-            esitoEl.style.color = "#ff7675";
-            esitoEl.textContent = "Errore durante il salvataggio degli appunti.";
         }
     }
 }
@@ -448,20 +412,18 @@ function collegaEventiCard(contenutoEl) {
             });
         });
 
-        // Appunti Master per PG
+        // Appunti locali in memoria del browser (nessuna chiamata a Firebase)
         const textareaAppunti = cardEl.querySelector(".textarea-appunti-pg");
-        const btnSalvaAppunti = cardEl.querySelector(".btn-salva-appunti-pg");
-
-        if (btnSalvaAppunti && textareaAppunti) {
-            btnSalvaAppunti.addEventListener("click", () => {
-                salvaAppuntiPersonaggio(chiaveGiocatore, textareaAppunti.value, cardEl);
+        if (textareaAppunti) {
+            textareaAppunti.value = appuntiPGLocali[chiaveGiocatore] || "";
+            textareaAppunti.addEventListener("input", (e) => {
+                appuntiPGLocali[chiaveGiocatore] = e.target.value;
             });
         }
     });
 }
 
 function aggiornaCardEsistenti(contenuto, vociPG) {
-    const chiaveSet = new Set(vociPG.map(([k]) => k));
     const cardEsistenti = Array.from(contenuto.querySelectorAll(".card-diagnostica-pg"));
     const chiaviEsistenti = cardEsistenti.map(el => decodeURIComponent(el.getAttribute("data-pg-key") || ""));
 
@@ -482,18 +444,21 @@ function aggiornaCardEsistenti(contenuto, vociPG) {
         if (!cardEl) return;
 
         const attivaTextarea = document.activeElement && cardEl.contains(document.activeElement) && document.activeElement.classList.contains("textarea-appunti-pg");
-        const valoreAppuntiAttuale = attivaTextarea ? document.activeElement.value : null;
+        const valoreAppuntiAttuale = attivaTextarea
+            ? document.activeElement.value
+            : (appuntiPGLocali[chiaveGiocatore] || "");
+
+        appuntiPGLocali[chiaveGiocatore] = valoreAppuntiAttuale;
 
         const tmp = document.createElement("div");
         tmp.innerHTML = renderizzaCardPersonaggio(chiaveGiocatore, datiPG);
         const nuovaCard = tmp.firstElementChild;
 
-        if (attivaTextarea && nuovaCard) {
+        if (nuovaCard) {
             const nuovaTextarea = nuovaCard.querySelector(".textarea-appunti-pg");
             if (nuovaTextarea) nuovaTextarea.value = valoreAppuntiAttuale;
+            cardEl.replaceWith(nuovaCard);
         }
-
-        cardEl.replaceWith(nuovaCard);
     });
 
     collegaEventiCard(contenuto);
