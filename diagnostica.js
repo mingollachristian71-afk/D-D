@@ -18,6 +18,24 @@ let databaseAttivo = null;
 let stanzaIdAttiva = "";
 let ultimiPersonaggiCache = {};
 
+function escapeHTML(testo) {
+    return String(testo ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function getPFAttualiNormalizzati(dati, pfMaxCalcolati) {
+    if (dati && dati.pfAttuali !== undefined && dati.pfAttuali !== null && dati.pfAttuali !== "") {
+        const parsed = parseInt(dati.pfAttuali, 10);
+        if (!isNaN(parsed)) {
+            return Math.min(pfMaxCalcolati, Math.max(0, parsed));
+        }
+    }
+    return pfMaxCalcolati;
+}
+
 function calcolaAvanzamentoXP(livelloAttuale, xpAttuali, xpAggiunti) {
     const livIniziale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livelloAttuale, 10) || 1));
     const xpIniziali = livIniziale >= LIVELLO_MASSIMO ? 0 : Math.max(0, parseInt(xpAttuali, 10) || 0);
@@ -68,9 +86,8 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
 
     const infoPF = calcolaPFMassimi(dati, livelloAttuale);
     const pfMaxCalcolati = infoPF.pfMax;
-    const pfAttuali = (dati.pfAttuali !== undefined && dati.pfAttuali !== null && dati.pfAttuali !== "")
-        ? Math.min(pfMaxCalcolati, Math.max(0, parseInt(dati.pfAttuali, 10) || 0))
-        : pfMaxCalcolati;
+    const pfAttuali = getPFAttualiNormalizzati(dati, pfMaxCalcolati);
+    const appuntiPG = typeof dati.appuntiMaster === "string" ? dati.appuntiMaster : "";
 
     const infoCA = calcolaClasseArmatura(dati);
 
@@ -112,24 +129,32 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
 
     const chiaveCodificata = encodeURIComponent(chiaveGiocatore);
     const modCosLabel = infoPF.modCos >= 0 ? `+${infoPF.modCos}` : `${infoPF.modCos}`;
+    const colorePF = pfAttuali === 0 ? "#ff7675" : (pfAttuali <= pfMaxCalcolati / 2 ? "#ffcc00" : "#7bed9f");
 
     return `
-        <div class="card-diagnostica-pg" data-pg-key="${chiaveCodificata}" style="flex: 1 1 300px; max-width: 420px; background: #2b2b2b; border: 1px solid #555; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">
+        <div class="card-diagnostica-pg" data-pg-key="${chiaveCodificata}" style="flex: 1 1 320px; max-width: 440px; background: #2b2b2b; border: 1px solid #555; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">
             <div style="border-bottom: 1px solid #444; padding-bottom: 8px;">
-                <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #aaa;">Nome PG (${chiaveGiocatore})</div>
-                <div style="font-size: 20px; font-weight: bold; color: #ffcc00; margin-top: 2px;">${nomePG}</div>
-                <div style="font-size: 12px; color: #bbb; margin-top: 2px;">${razza}${varianteRazza} &bull; ${classe}</div>
+                <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #aaa;">Nome PG (${escapeHTML(chiaveGiocatore)})</div>
+                <div style="font-size: 20px; font-weight: bold; color: #ffcc00; margin-top: 2px;">${escapeHTML(nomePG)}</div>
+                <div style="font-size: 12px; color: #bbb; margin-top: 2px;">${escapeHTML(razza)}${escapeHTML(varianteRazza)} &bull; ${escapeHTML(classe)}</div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px;">
+            <div style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px;">
                 <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px;">
                     <div style="font-size: 12px; color: #ff9900; font-weight: bold; margin-bottom: 4px;">Punti Vita:</div>
-                    <div style="font-size: 19px; font-weight: bold; color: #7bed9f;">
+                    <div class="valore-pf-pg" style="font-size: 19px; font-weight: bold; color: ${colorePF};">
                         ${pfAttuali} / ${pfMaxCalcolati} PF
                     </div>
                     <div style="font-size: 11px; color: #bbb; margin-top: 4px;">
                         1° liv: ${infoPF.base1} (${modCosLabel} Cos) &bull; Liv. 2+: ${infoPF.perLivello} (${modCosLabel} Cos)/liv
                     </div>
+
+                    <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px;">
+                        <input type="number" class="input-hp-delta" min="1" step="1" placeholder="Val." aria-label="Modifica PF per ${escapeHTML(nomePG)}" style="width: 68px; background: #151515; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 12px;">
+                        <button type="button" class="btn-hp-sub" title="Sottrai PF (danni)" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 5px 10px; font-size: 13px; font-weight: bold; cursor: pointer;">&minus;</button>
+                        <button type="button" class="btn-hp-add" title="Aumenta PF (cura)" style="background: #2ecc71; color: #111; border: none; border-radius: 4px; padding: 5px 10px; font-size: 13px; font-weight: bold; cursor: pointer;">+</button>
+                    </div>
+                    <div class="esito-hp-pg" style="font-size: 11px; color: #ccc; margin-top: 5px; min-height: 14px;"></div>
                 </div>
 
                 <div style="background: #222; border: 1px solid #ffcc00; border-radius: 6px; padding: 10px 12px;">
@@ -138,7 +163,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                         CA ${infoCA.ca}
                     </div>
                     <div style="font-size: 11px; color: #bbb; margin-top: 4px;">
-                        ${infoCA.dettaglioTesto}
+                        ${escapeHTML(infoCA.dettaglioTesto)}
                     </div>
                 </div>
             </div>
@@ -150,7 +175,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                 </div>
             </div>
 
-            <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-top: auto;">
+            <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px;">
                     <span><b>Livello:</b> <span style="color: #ffcc00; font-weight: bold;">${livelloAttuale}</span>/${LIVELLO_MASSIMO}</span>
                     <span style="color: #66ccff; font-weight: bold;">
@@ -167,7 +192,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                     </div>
                 ` : `
                     <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
-                        <input type="number" class="input-xp-pg" min="1" step="1" placeholder="XP" aria-label="XP da assegnare a ${nomePG}" style="width: 76px; background: #151515; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 12px;">
+                        <input type="number" class="input-xp-pg" min="1" step="1" placeholder="XP" aria-label="XP da assegnare a ${escapeHTML(nomePG)}" style="width: 76px; background: #151515; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 12px;">
                         <button type="button" class="btn-assegna-xp-pg" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 5px 10px; font-size: 12px; font-weight: bold; cursor: pointer;">Assegna XP</button>
                         <button type="button" class="btn-quick-xp-pg" data-xp="25" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 11px; cursor: pointer;">+25</button>
                         <button type="button" class="btn-quick-xp-pg" data-xp="50" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 11px; cursor: pointer;">+50</button>
@@ -176,8 +201,120 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                 `}
                 <div class="esito-xp-pg" style="font-size: 11px; color: #ccc; margin-top: 6px; min-height: 14px;"></div>
             </div>
+
+            <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-top: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label style="font-size: 12px; color: #ff9900; font-weight: bold;">Appunti Master su ${escapeHTML(nomePG)}:</label>
+                    <button type="button" class="btn-salva-appunti-pg" style="background: #3a5a8c; color: #fff; border: none; border-radius: 4px; padding: 3px 9px; font-size: 11px; font-weight: bold; cursor: pointer;">Salva appunti</button>
+                </div>
+                <textarea class="textarea-appunti-pg" rows="3" placeholder="Scrivi appunti, stati, condizioni o note su questo PG..." style="width: 100%; box-sizing: border-box; resize: vertical; background: #151515; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px 8px; font-size: 12px; font-family: inherit;">${escapeHTML(appuntiPG)}</textarea>
+                <div class="esito-appunti-pg" style="font-size: 11px; color: #aaa; margin-top: 4px; min-height: 14px;"></div>
+            </div>
         </div>
     `;
+}
+
+async function modificaPFPersonaggio(chiaveGiocatore, delta, direzione, cardEl) {
+    const esitoEl = cardEl ? cardEl.querySelector(".esito-hp-pg") : null;
+    const quantita = parseInt(delta, 10);
+
+    if (isNaN(quantita) || quantita <= 0) {
+        if (esitoEl) {
+            esitoEl.style.color = "#ff7675";
+            esitoEl.textContent = "Inserisci un numero > 0.";
+        }
+        return;
+    }
+
+    if (!databaseAttivo || !stanzaIdAttiva) {
+        if (esitoEl) {
+            esitoEl.style.color = "#ff7675";
+            esitoEl.textContent = "Database o stanza non disponibili.";
+        }
+        return;
+    }
+
+    const datiAttuali = ultimiPersonaggiCache[chiaveGiocatore] || {};
+    const livelloAttuale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(datiAttuali.livello, 10) || 1));
+    const infoPF = calcolaPFMassimi(datiAttuali, livelloAttuale);
+    const pfMax = infoPF.pfMax;
+    const pfAttualiBase = getPFAttualiNormalizzati(datiAttuali, pfMax);
+
+    let nuoviPF = pfAttualiBase;
+    if (direzione === "add") {
+        nuoviPF = Math.min(pfMax, pfAttualiBase + quantita);
+    } else if (direzione === "sub") {
+        nuoviPF = Math.max(0, pfAttualiBase - quantita);
+    }
+
+    const aggiornamenti = {
+        pfAttuali: nuoviPF,
+        pfMax: pfMax
+    };
+
+    ultimiPersonaggiCache[chiaveGiocatore] = {
+        ...datiAttuali,
+        ...aggiornamenti
+    };
+
+    if (esitoEl) {
+        if (direzione === "add") {
+            esitoEl.style.color = "#7bed9f";
+            esitoEl.textContent = pfAttualiBase + quantita > pfMax
+                ? `+${quantita} PF (bloccato al max ${pfMax} PF)`
+                : `+${quantita} PF -> ${nuoviPF}/${pfMax} PF`;
+        } else {
+            esitoEl.style.color = nuoviPF === 0 ? "#ff7675" : "#ffcc00";
+            esitoEl.textContent = pfAttualiBase - quantita < 0
+                ? `-${quantita} PF (bloccato a 0 PF)`
+                : `-${quantita} PF -> ${nuoviPF}/${pfMax} PF`;
+        }
+    }
+
+    try {
+        await update(ref(databaseAttivo, `stanze/${stanzaIdAttiva}/personaggi/${chiaveGiocatore}`), aggiornamenti);
+    } catch (error) {
+        console.error("Errore aggiornamento PF:", error);
+        if (esitoEl) {
+            esitoEl.style.color = "#ff7675";
+            esitoEl.textContent = "Errore salvataggio PF.";
+        }
+    }
+}
+
+async function salvaAppuntiPersonaggio(chiaveGiocatore, testoAppunti, cardEl) {
+    const esitoEl = cardEl ? cardEl.querySelector(".esito-appunti-pg") : null;
+
+    if (!databaseAttivo || !stanzaIdAttiva) {
+        if (esitoEl) {
+            esitoEl.style.color = "#ff7675";
+            esitoEl.textContent = "Database o stanza non disponibili.";
+        }
+        return;
+    }
+
+    const valorePulito = String(testoAppunti ?? "");
+    const datiAttuali = ultimiPersonaggiCache[chiaveGiocatore] || {};
+    ultimiPersonaggiCache[chiaveGiocatore] = {
+        ...datiAttuali,
+        appuntiMaster: valorePulito
+    };
+
+    try {
+        await update(ref(databaseAttivo, `stanze/${stanzaIdAttiva}/personaggi/${chiaveGiocatore}`), {
+            appuntiMaster: valorePulito
+        });
+        if (esitoEl) {
+            esitoEl.style.color = "#7bed9f";
+            esitoEl.textContent = "Appunti salvati.";
+        }
+    } catch (error) {
+        console.error("Errore salvataggio appunti PG:", error);
+        if (esitoEl) {
+            esitoEl.style.color = "#ff7675";
+            esitoEl.textContent = "Errore durante il salvataggio degli appunti.";
+        }
+    }
 }
 
 async function assegnaXPAPersonaggio(chiaveGiocatore, quantitaXP, cardEl) {
@@ -216,9 +353,7 @@ async function assegnaXPAPersonaggio(chiaveGiocatore, quantitaXP, cardEl) {
 
     const vecchiPF = calcolaPFMassimi(datiAttuali, livelloAttuale);
     const nuoviPF = calcolaPFMassimi(datiAttuali, avanzamento.nuovoLivello);
-    const pfAttualiBase = (datiAttuali.pfAttuali !== undefined && datiAttuali.pfAttuali !== null && datiAttuali.pfAttuali !== "")
-        ? Math.min(vecchiPF.pfMax, Math.max(0, parseInt(datiAttuali.pfAttuali, 10) || 0))
-        : vecchiPF.pfMax;
+    const pfAttualiBase = getPFAttualiNormalizzati(datiAttuali, vecchiPF.pfMax);
 
     const guadagnoPF = Math.max(0, nuoviPF.pfMax - vecchiPF.pfMax);
     const nuoviPFAttuali = Math.min(nuoviPF.pfMax, pfAttualiBase + guadagnoPF);
@@ -253,10 +388,41 @@ async function assegnaXPAPersonaggio(chiaveGiocatore, quantitaXP, cardEl) {
     }
 }
 
-function collegaEventiXP(contenutoEl) {
+function collegaEventiCard(contenutoEl) {
     contenutoEl.querySelectorAll(".card-diagnostica-pg").forEach(cardEl => {
         const chiaveCodificata = cardEl.getAttribute("data-pg-key") || "";
         const chiaveGiocatore = decodeURIComponent(chiaveCodificata);
+
+        // Controllo PF (+ / -)
+        const inputHP = cardEl.querySelector(".input-hp-delta");
+        const btnHPAdd = cardEl.querySelector(".btn-hp-add");
+        const btnHPSub = cardEl.querySelector(".btn-hp-sub");
+
+        if (btnHPAdd && inputHP) {
+            btnHPAdd.addEventListener("click", () => {
+                modificaPFPersonaggio(chiaveGiocatore, inputHP.value, "add", cardEl);
+                inputHP.value = "";
+            });
+        }
+
+        if (btnHPSub && inputHP) {
+            btnHPSub.addEventListener("click", () => {
+                modificaPFPersonaggio(chiaveGiocatore, inputHP.value, "sub", cardEl);
+                inputHP.value = "";
+            });
+        }
+
+        if (inputHP) {
+            inputHP.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    modificaPFPersonaggio(chiaveGiocatore, inputHP.value, "add", cardEl);
+                    inputHP.value = "";
+                }
+            });
+        }
+
+        // Controllo XP
         const inputEl = cardEl.querySelector(".input-xp-pg");
         const btnAssegna = cardEl.querySelector(".btn-assegna-xp-pg");
 
@@ -281,7 +447,56 @@ function collegaEventiXP(contenutoEl) {
                 assegnaXPAPersonaggio(chiaveGiocatore, quickXP, cardEl);
             });
         });
+
+        // Appunti Master per PG
+        const textareaAppunti = cardEl.querySelector(".textarea-appunti-pg");
+        const btnSalvaAppunti = cardEl.querySelector(".btn-salva-appunti-pg");
+
+        if (btnSalvaAppunti && textareaAppunti) {
+            btnSalvaAppunti.addEventListener("click", () => {
+                salvaAppuntiPersonaggio(chiaveGiocatore, textareaAppunti.value, cardEl);
+            });
+        }
     });
+}
+
+function aggiornaCardEsistenti(contenuto, vociPG) {
+    const chiaveSet = new Set(vociPG.map(([k]) => k));
+    const cardEsistenti = Array.from(contenuto.querySelectorAll(".card-diagnostica-pg"));
+    const chiaviEsistenti = cardEsistenti.map(el => decodeURIComponent(el.getAttribute("data-pg-key") || ""));
+
+    const stessaListaOrdinata =
+        chiaviEsistenti.length === vociPG.length &&
+        vociPG.every(([k], idx) => chiaviEsistenti[idx] === k);
+
+    if (!stessaListaOrdinata) {
+        contenuto.innerHTML = vociPG
+            .map(([chiaveGiocatore, datiPG]) => renderizzaCardPersonaggio(chiaveGiocatore, datiPG))
+            .join("");
+        collegaEventiCard(contenuto);
+        return;
+    }
+
+    vociPG.forEach(([chiaveGiocatore, datiPG]) => {
+        const cardEl = contenuto.querySelector(`.card-diagnostica-pg[data-pg-key="${encodeURIComponent(chiaveGiocatore)}"]`);
+        if (!cardEl) return;
+
+        const attivaTextarea = document.activeElement && cardEl.contains(document.activeElement) && document.activeElement.classList.contains("textarea-appunti-pg");
+        const valoreAppuntiAttuale = attivaTextarea ? document.activeElement.value : null;
+
+        const tmp = document.createElement("div");
+        tmp.innerHTML = renderizzaCardPersonaggio(chiaveGiocatore, datiPG);
+        const nuovaCard = tmp.firstElementChild;
+
+        if (attivaTextarea && nuovaCard) {
+            const nuovaTextarea = nuovaCard.querySelector(".textarea-appunti-pg");
+            if (nuovaTextarea) nuovaTextarea.value = valoreAppuntiAttuale;
+        }
+
+        cardEl.replaceWith(nuovaCard);
+    });
+
+    collegaEventiCard(contenuto);
 }
 
 export function apriSchermataDiagnostica(database, stanzaId) {
@@ -362,11 +577,7 @@ export function apriSchermataDiagnostica(database, stanzaId) {
         }
 
         ultimiPersonaggiCache = Object.fromEntries(vociPG);
-        contenuto.innerHTML = vociPG
-            .map(([chiaveGiocatore, datiPG]) => renderizzaCardPersonaggio(chiaveGiocatore, datiPG))
-            .join("");
-
-        collegaEventiXP(contenuto);
+        aggiornaCardEsistenti(contenuto, vociPG);
     }, (error) => {
         console.error("Errore ascolto diagnostica personaggi:", error);
         contenuto.innerHTML = `<p style="color: #ff7675;">Errore durante il recupero dei dati dei personaggi.</p>`;
