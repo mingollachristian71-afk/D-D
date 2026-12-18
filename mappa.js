@@ -2,7 +2,8 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-const PERCORSO_IMMAGINE_MAPPA = "./mappa.png";
+const URL_MAPPA_LOCALE = new URL("./mappa.png", import.meta.url).href;
+const URL_MAPPA_RAW_FALLBACK = "https://raw.githubusercontent.com/mingollachristian71-afk/D-D/main/mappa.png";
 
 const LUOGHI_PREDEFINITI = [
     {
@@ -258,7 +259,7 @@ function renderizzaMappaInterattiva(stanzaId) {
     }).join("");
 
     stage.innerHTML = `
-        <img id="img-mappa-mondo" src="${PERCORSO_IMMAGINE_MAPPA}" alt="Mappa del Mondo"
+        <img id="img-mappa-mondo" src="${URL_MAPPA_LOCALE}" alt="Mappa del Mondo"
              style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
                     background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
         ${costruisciLayerTrattiSVG()}
@@ -268,10 +269,26 @@ function renderizzaMappaInterattiva(stanzaId) {
     `;
 
     const imgEl = document.getElementById("img-mappa-mondo");
-    imgEl?.addEventListener("error", () => {
+    imgEl?.addEventListener("load", () => {
         const avviso = document.getElementById("avviso-immagine-mappa");
         if (avviso) {
-            avviso.textContent = `Immagine "${PERCORSO_IMMAGINE_MAPPA}" non trovata nella cartella del progetto.`;
+            avviso.textContent = "Sfondo: mappa.png caricato • Salvataggio locale + sync Firebase su richiesta";
+            avviso.style.color = "#7bed9f";
+        }
+    });
+    imgEl?.addEventListener("error", () => {
+        const avviso = document.getElementById("avviso-immagine-mappa");
+        if (!imgEl.dataset.fallbackProvato) {
+            imgEl.dataset.fallbackProvato = "1";
+            imgEl.src = URL_MAPPA_RAW_FALLBACK;
+            if (avviso) {
+                avviso.textContent = "Percorso relativo non trovato, provo fallback da GitHub raw...";
+                avviso.style.color = "#ffcc00";
+            }
+            return;
+        }
+        if (avviso) {
+            avviso.textContent = 'Immagine "mappa.png" non caricata né in locale né da GitHub raw.';
             avviso.style.color = "#ff9999";
         }
     });
