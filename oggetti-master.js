@@ -1,4 +1,4 @@
-// oggetti-master.js - Catalogo oggetti, creazione con costo, peso e CA, cancellazione e assegnazione ai PG su Firebase
+// oggetti-master.js - Catalogo oggetti, creazione con costo, peso, CA ed effetto (Curativo / Altro), cancellazione e assegnazione ai PG su Firebase
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
@@ -7,6 +7,8 @@ const OGGETTI_INIZIALI = [
         id: "spada_lunga_acciaio",
         nome: "Spada Lunga d'Acciaio",
         tipo: "Arma",
+        effettoTipo: "altro",
+        curaPF: 0,
         peso: 1.5,
         costo: "15 Oro",
         ca: 0,
@@ -18,6 +20,8 @@ const OGGETTI_INIZIALI = [
         id: "pozione_guarigione_maggiore",
         nome: "Pozione di Guarigione Maggiore",
         tipo: "Consumabile",
+        effettoTipo: "curativo",
+        curaPF: 14,
         peso: 0.5,
         costo: "50 Oro",
         ca: 0,
@@ -140,6 +144,8 @@ async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase
     const qta = Math.max(1, parseInt(quantita, 10) || 1);
     const pesoUnit = Math.max(0, parseFloat(String(oggettoBase.peso ?? 0).replace(",", ".")) || 0);
     const caVal = parseInt(oggettoBase.ca ?? oggettoBase.bonusCA ?? 0, 10) || 0;
+    const effettoTipo = oggettoBase.effettoTipo === "curativo" ? "curativo" : "altro";
+    const curaPF = effettoTipo === "curativo" ? Math.max(0, parseInt(oggettoBase.curaPF, 10) || 0) : 0;
 
     for (const chiavePG of elencoChiaviPG) {
         const pgPath = `stanze/${stanzaId}/personaggi/${chiavePG}`;
@@ -148,7 +154,12 @@ async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase
 
         const zainoAttuale = normalizzaArrayZaino(datiPG.inventarioZaino || datiPG.inventario);
         const indiceEsistente = zainoAttuale.findIndex(
-            item => item.nome === oggettoBase.nome && (parseFloat(item.peso) || 0) === pesoUnit && (parseInt(item.ca, 10) || 0) === caVal
+            item =>
+                item.nome === oggettoBase.nome &&
+                (parseFloat(item.peso) || 0) === pesoUnit &&
+                (parseInt(item.ca, 10) || 0) === caVal &&
+                (item.effettoTipo || "altro") === effettoTipo &&
+                (parseInt(item.curaPF, 10) || 0) === curaPF
         );
 
         if (indiceEsistente >= 0) {
@@ -157,13 +168,17 @@ async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase
                 ...zainoAttuale[indiceEsistente],
                 quantita: vecchiaQta + qta,
                 costo: oggettoBase.costo || zainoAttuale[indiceEsistente].costo || "",
-                ca: caVal
+                ca: caVal,
+                effettoTipo,
+                curaPF
             };
         } else {
             zainoAttuale.push({
                 id: oggettoBase.id ? `${oggettoBase.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}` : `item_${Date.now()}`,
                 nome: oggettoBase.nome,
                 tipo: oggettoBase.tipo || "Oggetto",
+                effettoTipo,
+                curaPF,
                 peso: pesoUnit,
                 quantita: qta,
                 costo: oggettoBase.costo || "",
@@ -228,11 +243,15 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         contenitore.innerHTML = filtrati.map((obj, idx) => {
             const pesoUnit = Math.round((parseFloat(obj.peso) || 0) * 100) / 100;
             const caVal = parseInt(obj.ca ?? obj.bonusCA ?? 0, 10) || 0;
+            const isCurativo = obj.effettoTipo === "curativo";
+            const curaPF = Math.max(0, parseInt(obj.curaPF, 10) || 0);
+
             return `
                 <div class="oggetto-item" data-obj-id="${obj.id}" style="background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 14px; margin-bottom: 14px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                        <h3 style="color: #ff9900; margin: 0;">${getIconaTipo(obj.tipo)} ${obj.nome}</h3>
+                        <h3 style="color: #ff9900; margin: 0;">${getIconaTipo(obj.tipo)}${obj.nome}</h3>
                         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            ${isCurativo ? `<span style="background: #173624; border: 1px solid #7bed9f; color: #7bed9f; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">💚 Curativo: +${curaPF} PF</span>` : `<span style="background: #2d2d2d; border: 1px solid #777; color: #ccc; padding: 3px 9px; border-radius: 4px; font-size: 12px;">Effetto: Altro</span>`}
                             ${caVal !== 0 ? `<span style="background: #2b2414; border: 1px solid #ffcc00; color: #ffcc00; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">CA: ${caVal >= 0 ? `+${caVal}` : caVal}</span>` : ""}
                             <span style="background: #1b2a38; border: 1px solid #66ccff; color: #66ccff; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">
                                 Peso: ${pesoUnit} kg
@@ -308,7 +327,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                     const statoBox = document.getElementById('stato-assegnazione-master');
                     if (statoBox) {
                         statoBox.style.color = "#7bed9f";
-                        statoBox.textContent = `Assegnato "${oggettoScelto.nome}" (x${qta}, ${Math.round((parseFloat(oggettoScelto.peso) || 0) * qta * 100) / 100} kg totali) a: ${selezionati.join(", ")}.`;
+                        statoBox.textContent = `Assegnato "${oggettoScelto.nome}" (x${qta}, ${Math.round((parseFloat(oggettoScelto.peso) \vert{}\vert{} 0) * qta * 100) / 100} kg totali) a:${selezionati.join(", ")}.`;
                     }
                 } catch (err) {
                     console.error("Errore assegnazione oggetto:", err);
@@ -386,9 +405,9 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             </div>
 
             <div style="background: #282828; border: 1px solid #444; border-radius: 8px; padding: 12px 14px; margin-top: 14px;">
-                <b style="color: #ff9900; font-size: 14px; display: block; margin-bottom: 8px;">2. Crea un nuovo oggetto con costo, peso e CA:</b>
+                <b style="color: #ff9900; font-size: 14px; display: block; margin-bottom: 8px;">2. Crea un nuovo oggetto con costo, peso, CA ed effetto:</b>
                 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-                    <input type="text" id="nuovo-obj-nome" placeholder="Nome oggetto (es. Amuleto Protezione)" style="flex: 1.2; min-width: 150px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
+                    <input type="text" id="nuovo-obj-nome" placeholder="Nome oggetto (es. Pozione Cura)" style="flex: 1.2; min-width: 150px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                     <select id="nuovo-obj-tipo" style="padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                         <option value="Oggetto">Oggetto</option>
                         <option value="Arma">Arma</option>
@@ -397,6 +416,11 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                         <option value="Amuleto">Amuleto</option>
                         <option value="Consumabile">Consumabile</option>
                     </select>
+                    <select id="nuovo-obj-effetto-tipo" style="padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #7bed9f;">
+                        <option value="altro">Effetto: Altro</option>
+                        <option value="curativo">Effetto: Curativo</option>
+                    </select>
+                    <input type="number" id="nuovo-obj-cura" min="0" step="1" placeholder="PF curati" style="display: none; width: 105px; padding: 7px; border-radius: 4px; border: 1px solid #7bed9f; background: #14261c; color: #7bed9f;">
                     <input type="text" id="nuovo-obj-costo" placeholder="Costo (es. 25 Oro)" style="width: 120px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #ffcc00;">
                     <input type="number" id="nuovo-obj-peso" step="0.1" min="0" placeholder="Peso (kg)" style="width: 95px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff;">
                     <input type="number" id="nuovo-obj-ca" step="1" placeholder="CA (+1 / 0)" style="width: 95px; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #ffcc00;">
@@ -413,6 +437,15 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         `;
 
         document.body.appendChild(modalOggetti);
+
+        const selectEffetto = document.getElementById('nuovo-obj-effetto-tipo');
+        const inputCura = document.getElementById('nuovo-obj-cura');
+        selectEffetto?.addEventListener('change', () => {
+            if (!inputCura) return;
+            const isCurativo = selectEffetto.value === 'curativo';
+            inputCura.style.display = isCurativo ? 'inline-block' : 'none';
+            if (!isCurativo) inputCura.value = '';
+        });
 
         document.getElementById('chiudi-oggetti-master').addEventListener('click', () => {
             modalOggetti.style.display = 'none';
@@ -440,6 +473,8 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         document.getElementById('btn-aggiungi-obj-catalogo').addEventListener('click', () => {
             const nomeInput = document.getElementById('nuovo-obj-nome');
             const tipoInput = document.getElementById('nuovo-obj-tipo');
+            const effettoInput = document.getElementById('nuovo-obj-effetto-tipo');
+            const curaInput = document.getElementById('nuovo-obj-cura');
             const costoInput = document.getElementById('nuovo-obj-costo');
             const pesoInput = document.getElementById('nuovo-obj-peso');
             const caInput = document.getElementById('nuovo-obj-ca');
@@ -450,6 +485,8 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 alert("Inserisci il nome dell'oggetto.");
                 return;
             }
+            const effettoTipo = effettoInput?.value === "curativo" ? "curativo" : "altro";
+            const curaPF = effettoTipo === "curativo" ? Math.max(0, parseInt(curaInput?.value, 10) || 0) : 0;
             const costo = (costoInput?.value || "").trim() || "-";
             const peso = Math.max(0, parseFloat(String(pesoInput?.value ?? 0).replace(",", ".")) || 0);
             const ca = parseInt(String(caInput?.value ?? 0), 10) || 0;
@@ -460,6 +497,8 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 id: `custom_${Date.now()}`,
                 nome,
                 tipo,
+                effettoTipo,
+                curaPF,
                 costo,
                 peso,
                 ca,
@@ -467,6 +506,11 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             });
 
             if (nomeInput) nomeInput.value = "";
+            if (effettoInput) effettoInput.value = "altro";
+            if (curaInput) {
+                curaInput.value = "";
+                curaInput.style.display = "none";
+            }
             if (costoInput) costoInput.value = "";
             if (pesoInput) pesoInput.value = "";
             if (caInput) caInput.value = "";
