@@ -1,9 +1,10 @@
-// inventario-eroe.js - Inventario dell'eroe con Oro, Peso, Equipaggiamento, 30 slot zaino, Drag & Drop (mouse + touch), controlli slot e Firebase
+// inventario-eroe.js - Inventario dell'eroe con Oro, Peso, Equipaggiamento, 30 slot zaino, Drag & Drop, uso consumabili con cura PF e Firebase
 
-import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+import { getDatabase, ref, get, child, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+import { calcolaPFMassimi, LIVELLO_MASSIMO } from "./scheda-eroe.js";
 
 const NUMERO_SLOT_ZAINO = 30;
-const KG_PER_PUNTO_FORZA = 7.5; // Regola standard D&D 5e (Forza * 7.5 kg = 15 lb)
+const KG_PER_PUNTO_FORZA = 7.5;
 
 const NOMI_SLOT_EQUIP = {
     armaPrimaria: "Arma primaria",
@@ -109,35 +110,28 @@ function calcolaForzaTotale(datiPG) {
 
 function normalizzaListaZaino(rawZaino) {
     if (!rawZaino) return [];
+    const mapItem = (item, idFallback) => ({
+        id: item.id || idFallback,
+        nome: item.nome || "Oggetto",
+        tipo: item.tipo || item.categoria || "oggetto",
+        effettoTipo: item.effettoTipo === "curativo" ? "curativo" : "altro",
+        curaPF: Math.max(0, parseInt(item.curaPF, 10) || 0),
+        peso: parseFloat(String(item.peso ?? 0).replace(",", ".")) || 0,
+        quantita: Math.max(1, parseInt(item.quantita, 10) || 1),
+        costo: item.costo || "",
+        descrizione: item.descrizione || "",
+        danno: item.danno || "",
+        ca: item.ca || "",
+        bonus: item.bonus || ""
+    });
+
     if (Array.isArray(rawZaino)) {
-        return rawZaino.filter(Boolean).map((item, idx) => ({
-            id: item.id || `item_${idx}_${Date.now()}`,
-            nome: item.nome || "Oggetto",
-            tipo: item.tipo || item.categoria || "oggetto",
-            peso: parseFloat(String(item.peso ?? 0).replace(",", ".")) || 0,
-            quantita: Math.max(1, parseInt(item.quantita, 10) || 1),
-            costo: item.costo || "",
-            descrizione: item.descrizione || "",
-            danno: item.danno || "",
-            ca: item.ca || "",
-            bonus: item.bonus || ""
-        }));
+        return rawZaino.filter(Boolean).map((item, idx) => mapItem(item, `item_${idx}_${Date.now()}`));
     }
     if (typeof rawZaino === "object") {
         return Object.entries(rawZaino)
             .filter(([, item]) => item && typeof item === "object")
-            .map(([key, item]) => ({
-                id: item.id || key,
-                nome: item.nome || "Oggetto",
-                tipo: item.tipo || item.categoria || "oggetto",
-                peso: parseFloat(String(item.peso ?? 0).replace(",", ".")) || 0,
-                quantita: Math.max(1, parseInt(item.quantita, 10) || 1),
-                costo: item.costo || "",
-                descrizione: item.descrizione || "",
-                danno: item.danno || "",
-                ca: item.ca || "",
-                bonus: item.bonus || ""
-            }));
+            .map(([key, item]) => mapItem(item, key));
     }
     return [];
 }
@@ -219,10 +213,14 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
             const badgeQta = obj.quantita > 1
                 ? `<span style="position: absolute; top: 3px; right: 5px; background: #ffcc00; color: #111; font-size: 10px; font-weight: bold; padding: 0 4px; border-radius: 3px;">x${obj.quantita}</span>`
                 : "";
+            const badgeCura = obj.effettoTipo === "curativo"
+                ? `<span style="position: absolute; top: 3px; left: 5px; background: #173624; color: #7bed9f; border: 1px solid #7bed9f; font-size: 9px; font-weight: bold; padding: 0 3px; border-radius: 3px;">+${obj.curaPF}</span>`
+                : "";
             slotsZainoHtml += `
                 <div class="slot-zaino-box drop-zone-inv" data-drop-type="zaino" data-index="${i}" draggable="true"
                      title="${obj.nome} (${pesoTotObj}) - Trascina o clicca per opzioni"
                      style="position: relative; background: #2b2b2b; border: 1.5px solid #66ccff; border-radius: 6px; aspect-ratio: 1 / 1; min-height: 68px; padding: 6px; cursor: grab; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; touch-action: none; user-select: none;">
+                    ${badgeCura}
                     ${badgeQta}
                     <div style="font-size: 20px; line-height: 1.1;">${getIconaOggetto(obj)}</div>
                     <div style="font-size: 11px; font-weight: bold; color: #fff; margin-top: 4px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
@@ -242,7 +240,6 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
     }
 
     contenitore.innerHTML = `
-        <!-- RIGA SUPERIORE: ORO (sinistra) + PESO TRASPORTABILE / ATTUALE (destra) -->
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 15px; margin-bottom: 18px;">
             <div style="background: #2a2416; border: 2px solid #ffcc00; border-radius: 8px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; min-width: 200px;">
                 <span style="font-size: 22px;">🪙</span>
@@ -272,10 +269,9 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
             </div>
         </div>
 
-        <!-- AVVISO CONTROLLO SLOT / COMPATIBILITÀ -->
         <div id="avviso-compatibilita-inv" style="display: none; background: #3b1c1c; border: 1.5px solid #ff6b6b; color: #ffb3b3; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px;"></div>
+        <div id="esito-uso-inv" style="display: none; background: #173624; border: 1.5px solid #7bed9f; color: #c8f7dc; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px;"></div>
 
-        <!-- SEZIONE CENTRALE: EQUIPAGGIAMENTO ATTORNO AL PERSONAGGIO -->
         <div style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 16px; margin-bottom: 18px;">
             <div style="font-size: 13px; color: #ff9900; font-weight: bold; margin-bottom: 12px; text-transform: uppercase;">
                 Equipaggiamento Indossato
@@ -305,17 +301,15 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
             </div>
         </div>
 
-        <!-- PANNELLO DETTAGLIO / AZIONI OGGETTO SELEZIONATO -->
         <div id="pannello-azione-oggetto" style="display: none; background: #2c2618; border: 1.5px solid #ffcc00; border-radius: 8px; padding: 12px 15px; margin-bottom: 16px;"></div>
 
-        <!-- SEZIONE INFERIORE: 30 SLOT INVENTARIO DISPONIBILE -->
         <div style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 16px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
                 <div style="font-size: 13px; color: #ff9900; font-weight: bold; text-transform: uppercase;">
                     Zaino — Inventario Disponibile (${statoCorrente.zaino.length} / ${NUMERO_SLOT_ZAINO} slot occupati)
                 </div>
                 <div style="font-size: 12px; color: #aaa;">
-                    Trascina (mouse o dito) o clicca su un oggetto per equipaggiarlo. Solo il Master aggiunge oggetti.
+                    Trascina (mouse o dito) o clicca su un oggetto per equipaggiarlo o usarlo. Solo il Master aggiunge oggetti.
                 </div>
             </div>
 
@@ -351,6 +345,13 @@ function nascondiAvvisoCompatibilita() {
     box.textContent = "";
 }
 
+function mostraEsitoUso(messaggio) {
+    const box = document.getElementById("esito-uso-inv");
+    if (!box) return;
+    box.style.display = "block";
+    box.textContent = `✅ ${messaggio}`;
+}
+
 function getOggettoDaOrigine(origine) {
     if (!origine) return null;
     if (origine.from === "zaino") return statoCorrente.zaino[origine.index] || null;
@@ -364,7 +365,6 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
     const oggettoOrigine = getOggettoDaOrigine(origine);
     if (!oggettoOrigine) return;
 
-    // 1. Da Zaino -> Slot Equipaggiato
     if (origine.from === "zaino" && destinazione.to === "equip") {
         const idx = origine.index;
         const slotDest = destinazione.slot;
@@ -375,14 +375,6 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         }
 
         const precedente = statoCorrente.equipaggiamento[slotDest];
-        if (precedente) {
-            const checkScambio = puoAndareInSlotEquip(precedente, "armaPrimaria");
-            // Se c'è un oggetto equipaggiato, va nello zaino; controlliamo solo che ci sia spazio
-            if (!checkScambio.valido && precedente) {
-                // Scambio diretto verso zaino sempre consentito salvo zaino pieno
-            }
-        }
-
         nascondiAvvisoCompatibilita();
         const nuovoZaino = [...statoCorrente.zaino];
         const nuovoEquip = { ...statoCorrente.equipaggiamento };
@@ -401,7 +393,6 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         return;
     }
 
-    // 2. Da Slot Equipaggiato -> Zaino
     if (origine.from === "equip" && destinazione.to === "zaino") {
         const slotOrig = origine.slot;
         if (statoCorrente.zaino.length >= NUMERO_SLOT_ZAINO) {
@@ -429,7 +420,6 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         return;
     }
 
-    // 3. Da Slot Equipaggiato -> Altro Slot Equipaggiato
     if (origine.from === "equip" && destinazione.to === "equip") {
         const slotA = origine.slot;
         const slotB = destinazione.slot;
@@ -460,7 +450,6 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         return;
     }
 
-    // 4. Da Zaino -> Altro Slot Zaino (riordino)
     if (origine.from === "zaino" && destinazione.to === "zaino") {
         const idxA = origine.index;
         const idxB = destinazione.index;
@@ -702,6 +691,49 @@ function salvaStatoSuFirebase(database, stanzaId, mioNome) {
     }).catch(err => console.error("Errore salvataggio inventario:", err));
 }
 
+async function usaConsumabileDaZaino(index, oggetto, database, stanzaId, mioNome, modal) {
+    const nuovoZaino = [...statoCorrente.zaino];
+    if (!nuovoZaino[index]) return;
+
+    const isCurativo = oggetto.effettoTipo === "curativo";
+    const curaPF = isCurativo ? Math.max(0, parseInt(oggetto.curaPF, 10) || 0) : 0;
+
+    let messaggioCura = "";
+
+    if (isCurativo && curaPF > 0 && database && stanzaId && mioNome) {
+        const pgRef = ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`);
+        const snap = await get(child(ref(database), `stanze/${stanzaId}/personaggi/${mioNome}`));
+        const datiPG = snap.val() || {};
+
+        const livello = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(datiPG.livello, 10) || 1));
+        const pfMax = parseInt(datiPG.pfMax, 10) || calcolaPFMassimi(datiPG, livello).pfMax;
+        const pfAttuali = (datiPG.pfAttuali !== undefined && datiPG.pfAttuali !== null)
+            ? Math.max(0, parseInt(datiPG.pfAttuali, 10) || 0)
+            : pfMax;
+
+        const nuoviPF = Math.min(pfMax, pfAttuali + curaPF);
+        const curatiEffettivi = Math.max(0, nuoviPF - pfAttuali);
+
+        await update(pgRef, {
+            pfAttuali: nuoviPF,
+            pfMax
+        });
+
+        messaggioCura = ` — PF ricaricati: +${curatiEffettivi} (${pfAttuali} → ${nuoviPF}/${pfMax} PF)`;
+    }
+
+    if (nuovoZaino[index].quantita > 1) {
+        nuovoZaino[index] = { ...nuovoZaino[index], quantita: nuovoZaino[index].quantita - 1 };
+    } else {
+        nuovoZaino.splice(index, 1);
+    }
+
+    statoCorrente.zaino = nuovoZaino;
+    salvaStatoSuFirebase(database, stanzaId, mioNome);
+    renderizzaUIInventario(modal, database, stanzaId, mioNome);
+    mostraEsitoUso(`Hai usato "${oggetto.nome}"${messaggioCura}.`);
+}
+
 function equipaggiaDaZaino(indexZaino, slotDestinazione, database, stanzaId, mioNome, modal) {
     eseguiSpostamentoOggetto(
         { from: "zaino", index: indexZaino },
@@ -723,6 +755,9 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
     if (!pannello) return;
 
     const tipo = normalizzaTipoOggetto(oggetto.tipo || oggetto.categoria);
+    const isConsumabile = tipo === "consumabile";
+    const isCurativo = oggetto.effettoTipo === "curativo";
+    const curaPF = Math.max(0, parseInt(oggetto.curaPF, 10) || 0);
     const pesoUnit = formattaPeso(oggetto.peso || 0);
     const pesoTot = formattaPeso(getPesoOggetto(oggetto));
 
@@ -738,10 +773,14 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
         bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="amuleto1" style="background: #c58af9; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Slot Amuleto 1</button>`;
         bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="amuleto2" style="background: #c58af9; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Slot Amuleto 2</button>`;
         bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="amuleto3" style="background: #c58af9; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Slot Amuleto 3</button>`;
-    } else {
+    } else if (!isConsumabile) {
         bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="armaPrimaria" style="background: #555; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Metti in Mano Primaria</button>`;
         bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="armaSecondaria" style="background: #555; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Metti in Mano Secondaria</button>`;
     }
+
+    const labelUsa = isCurativo && curaPF > 0
+        ? `Usa (Cura +${curaPF} PF)`
+        : "Usa";
 
     pannello.style.display = "block";
     pannello.innerHTML = `
@@ -751,7 +790,9 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
                     ${getIconaOggetto(oggetto)} ${oggetto.nome} ${oggetto.quantita > 1 ? `(x${oggetto.quantita})` : ""}
                 </div>
                 <div style="font-size: 12px; color: #ccc; margin-top: 3px;">
-                    Tipo: <b>${oggetto.tipo || "Oggetto"}</b> &bull; Peso unitario: <b>${pesoUnit}</b> &bull; Peso totale: <b>${pesoTot}</b>
+                    Tipo: <b>${oggetto.tipo || "Oggetto"}</b>
+                    &bull; Effetto: <b>${isCurativo ? `Curativo (+${curaPF} PF)` : "Altro"}</b>
+                    &bull; Peso unitario: <b>${pesoUnit}</b> &bull; Peso totale: <b>${pesoTot}</b>
                     ${oggetto.costo ? ` &bull; Costo: <b>${oggetto.costo}</b>` : ""}
                     ${oggetto.danno ? ` &bull; Danno: <b>${oggetto.danno}</b>` : ""}
                     ${oggetto.ca ? ` &bull; CA: <b>${oggetto.ca}</b>` : ""}
@@ -761,8 +802,8 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
             <button type="button" id="btn-chiudi-dettaglio-obj" style="background: transparent; color: #aaa; border: 1px solid #666; border-radius: 4px; padding: 3px 8px; cursor: pointer;">✕</button>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+            ${isConsumabile ? `<button type="button" id="btn-usa-consumabile" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">${labelUsa}</button>` : ""}
             ${bottoniEquip}
-            ${oggetto.quantita > 1 ? `<button type="button" id="btn-consuma-uno" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Usa 1 unità</button>` : ""}
             <button type="button" id="btn-scarta-oggetto" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarta oggetto</button>
         </div>
     `;
@@ -771,22 +812,20 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
         pannello.style.display = "none";
     });
 
+    document.getElementById("btn-usa-consumabile")?.addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        try {
+            await usaConsumabileDaZaino(index, oggetto, database, stanzaId, mioNome, modal);
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
+
     pannello.querySelectorAll(".btn-eq-azione").forEach(btn => {
         btn.addEventListener("click", () => {
             equipaggiaDaZaino(index, btn.dataset.target, database, stanzaId, mioNome, modal);
         });
-    });
-
-    document.getElementById("btn-consuma-uno")?.addEventListener("click", () => {
-        const nuovoZaino = [...statoCorrente.zaino];
-        if (nuovoZaino[index].quantita > 1) {
-            nuovoZaino[index] = { ...nuovoZaino[index], quantita: nuovoZaino[index].quantita - 1 };
-        } else {
-            nuovoZaino.splice(index, 1);
-        }
-        statoCorrente.zaino = nuovoZaino;
-        salvaStatoSuFirebase(database, stanzaId, mioNome);
-        renderizzaUIInventario(modal, database, stanzaId, mioNome);
     });
 
     document.getElementById("btn-scarta-oggetto")?.addEventListener("click", () => {
