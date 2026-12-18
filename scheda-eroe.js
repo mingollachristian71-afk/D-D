@@ -1,6 +1,6 @@
 // scheda-eroe.js - Mostra all'eroe la sua scheda personale completa di caratteristiche, modificatori, CA, PF, esperienza, limite Lv.20, ASI, Abilità e Talenti
 
-import { ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+import { ref, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import { calcolaClasseArmatura } from "./ca-classi.js";
 export const SOGLIA_XP_LEVEL_UP = 100;
 export const LIVELLO_MASSIMO = 20;
@@ -93,6 +93,8 @@ const TALENTI_PER_RAZZA = {
     "Dragonide": ["Adepto Elementale", "Robustezza", "Resiliente"],
     "Tiefling": ["Iniziato alla Magia", "Adepto Elementale", "Attore"]
 };
+
+let unsubscribeScheda = null;
 
 function trovaVoceMappaCaseInsensitive(mappa, chiave) {
     if (!chiave) return [];
@@ -626,6 +628,10 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
 
         document.getElementById('chiudi-scheda-eroe').addEventListener('click', () => {
             modalScheda.style.display = 'none';
+            if (unsubscribeScheda) {
+                unsubscribeScheda();
+                unsubscribeScheda = null;
+            }
         });
     }
 
@@ -634,7 +640,13 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
     document.getElementById('titolo-mia-scheda').textContent = 'Scheda Personaggio: ' + mioNome;
     contenuto.innerHTML = '<p>Caricamento della tua scheda in corso...</p>';
 
-    get(child(ref(database), 'stanze/' + stanzaId + '/personaggi/' + mioNome)).then((snapshot) => {
+    if (unsubscribeScheda) {
+        unsubscribeScheda();
+        unsubscribeScheda = null;
+    }
+
+    const pgRef = ref(database, 'stanze/' + stanzaId + '/personaggi/' + mioNome);
+    unsubscribeScheda = onValue(pgRef, (snapshot) => {
         const dati = snapshot.val();
         if (!dati) {
             contenuto.innerHTML = '<p style="color: #aaa;">Nessun dato trovato per il tuo personaggio in questa sessione.</p>';
@@ -647,7 +659,7 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
             : dati;
 
         renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, datiNormalizzati);
-    }).catch((error) => {
+    }, (error) => {
         console.error("Errore caricamento scheda eroe:", error);
         contenuto.innerHTML = '<p style="color: #d9534f;">Errore nel recupero dei dati della tua scheda.</p>';
     });
