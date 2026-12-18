@@ -2,7 +2,7 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-const URL_MAPPA_LOCALE = new URL("./mappa.png", import.meta.url).href;
+const URL_MAPPA_LOCALE = new URL("mappa.png", import.meta.url).href;
 const URL_MAPPA_RAW_FALLBACK = "https://raw.githubusercontent.com/mingollachristian71-afk/D-D/main/mappa.png";
 
 const LUOGHI_PREDEFINITI = [
