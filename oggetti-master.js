@@ -144,7 +144,8 @@ async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase
     const qta = Math.max(1, parseInt(quantita, 10) || 1);
     const pesoUnit = Math.max(0, parseFloat(String(oggettoBase.peso ?? 0).replace(",", ".")) || 0);
     const caVal = parseInt(oggettoBase.ca ?? oggettoBase.bonusCA ?? 0, 10) || 0;
-    const effettoTipo = oggettoBase.effettoTipo === "curativo" ? "curativo" : "altro";
+    const isConsumabile = String(oggettoBase.tipo || "").toLowerCase() === "consumabile";
+    const effettoTipo = (isConsumabile && oggettoBase.effettoTipo === "curativo") ? "curativo" : "altro";
     const curaPF = effettoTipo === "curativo" ? Math.max(0, parseInt(oggettoBase.curaPF, 10) || 0) : 0;
 
     for (const chiavePG of elencoChiaviPG) {
@@ -243,15 +244,16 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         contenitore.innerHTML = filtrati.map((obj, idx) => {
             const pesoUnit = Math.round((parseFloat(obj.peso) || 0) * 100) / 100;
             const caVal = parseInt(obj.ca ?? obj.bonusCA ?? 0, 10) || 0;
-            const isCurativo = obj.effettoTipo === "curativo";
-            const curaPF = Math.max(0, parseInt(obj.curaPF, 10) || 0);
+            const isConsumabile = String(obj.tipo || "").toLowerCase() === "consumabile";
+            const isCurativo = isConsumabile && obj.effettoTipo === "curativo";
+            const curaPF = isCurativo ? Math.max(0, parseInt(obj.curaPF, 10) || 0) : 0;
 
             return `
                 <div class="oggetto-item" data-obj-id="${obj.id}" style="background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 14px; margin-bottom: 14px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                        <h3 style="color: #ff9900; margin: 0;">${getIconaTipo(obj.tipo)}${obj.nome}</h3>
+                        <h3 style="color: #ff9900; margin: 0;">${getIconaTipo(obj.tipo)} ${obj.nome}</h3>
                         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            ${isCurativo ? `<span style="background: #173624; border: 1px solid #7bed9f; color: #7bed9f; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">💚 Curativo: +${curaPF} PF</span>` : `<span style="background: #2d2d2d; border: 1px solid #777; color: #ccc; padding: 3px 9px; border-radius: 4px; font-size: 12px;">Effetto: Altro</span>`}
+                            ${isCurativo ? `<span style="background: #173624; border: 1px solid #7bed9f; color: #7bed9f; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">💚 Curativo: +${curaPF} PF</span>` : (isConsumabile ? `<span style="background: #2d2d2d; border: 1px solid #777; color: #ccc; padding: 3px 9px; border-radius: 4px; font-size: 12px;">Effetto: Altro</span>` : "")}
                             ${caVal !== 0 ? `<span style="background: #2b2414; border: 1px solid #ffcc00; color: #ffcc00; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">CA: ${caVal >= 0 ? `+${caVal}` : caVal}</span>` : ""}
                             <span style="background: #1b2a38; border: 1px solid #66ccff; color: #66ccff; padding: 3px 9px; border-radius: 4px; font-size: 13px; font-weight: bold;">
                                 Peso: ${pesoUnit} kg
@@ -328,7 +330,6 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                     if (statoBox) {
                         statoBox.style.color = "#7bed9f";
                         statoBox.textContent = `Assegnato "${oggettoScelto.nome}" (x${qta}, ${Math.round((parseFloat(oggettoScelto.peso) || 0) * qta * 100) / 100} kg totali) a: ${selezionati.join(", ")}.`;
-
                     }
                 } catch (err) {
                     console.error("Errore assegnazione oggetto:", err);
@@ -417,7 +418,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                         <option value="Amuleto">Amuleto</option>
                         <option value="Consumabile">Consumabile</option>
                     </select>
-                    <select id="nuovo-obj-effetto-tipo" style="padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #7bed9f;">
+                    <select id="nuovo-obj-effetto-tipo" style="display: none; padding: 7px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #7bed9f;">
                         <option value="altro">Effetto: Altro</option>
                         <option value="curativo">Effetto: Curativo</option>
                     </select>
@@ -439,14 +440,25 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
 
         document.body.appendChild(modalOggetti);
 
+        const selectTipo = document.getElementById('nuovo-obj-tipo');
         const selectEffetto = document.getElementById('nuovo-obj-effetto-tipo');
         const inputCura = document.getElementById('nuovo-obj-cura');
-        selectEffetto?.addEventListener('change', () => {
-            if (!inputCura) return;
-            const isCurativo = selectEffetto.value === 'curativo';
-            inputCura.style.display = isCurativo ? 'inline-block' : 'none';
-            if (!isCurativo) inputCura.value = '';
-        });
+
+        const aggiornaVisibilitaEffetto = () => {
+            const isConsumabile = selectTipo?.value === 'Consumabile';
+            if (selectEffetto) {
+                selectEffetto.style.display = isConsumabile ? 'inline-block' : 'none';
+                if (!isConsumabile) selectEffetto.value = 'altro';
+            }
+            const isCurativo = isConsumabile && selectEffetto?.value === 'curativo';
+            if (inputCura) {
+                inputCura.style.display = isCurativo ? 'inline-block' : 'none';
+                if (!isCurativo) inputCura.value = '';
+            }
+        };
+
+        selectTipo?.addEventListener('change', aggiornaVisibilitaEffetto);
+        selectEffetto?.addEventListener('change', aggiornaVisibilitaEffetto);
 
         document.getElementById('chiudi-oggetti-master').addEventListener('click', () => {
             modalOggetti.style.display = 'none';
@@ -486,12 +498,13 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 alert("Inserisci il nome dell'oggetto.");
                 return;
             }
-            const effettoTipo = effettoInput?.value === "curativo" ? "curativo" : "altro";
+            const tipo = tipoInput?.value || "Oggetto";
+            const isConsumabile = tipo === "Consumabile";
+            const effettoTipo = (isConsumabile && effettoInput?.value === "curativo") ? "curativo" : "altro";
             const curaPF = effettoTipo === "curativo" ? Math.max(0, parseInt(curaInput?.value, 10) || 0) : 0;
             const costo = (costoInput?.value || "").trim() || "-";
             const peso = Math.max(0, parseFloat(String(pesoInput?.value ?? 0).replace(",", ".")) || 0);
             const ca = parseInt(String(caInput?.value ?? 0), 10) || 0;
-            const tipo = tipoInput?.value || "Oggetto";
             const descrizione = (descInput?.value || "").trim();
 
             catalogo.unshift({
@@ -507,15 +520,14 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             });
 
             if (nomeInput) nomeInput.value = "";
+            if (tipoInput) tipoInput.value = "Oggetto";
             if (effettoInput) effettoInput.value = "altro";
-            if (curaInput) {
-                curaInput.value = "";
-                curaInput.style.display = "none";
-            }
+            if (curaInput) curaInput.value = "";
             if (costoInput) costoInput.value = "";
             if (pesoInput) pesoInput.value = "";
             if (caInput) caInput.value = "";
             if (descInput) descInput.value = "";
+            aggiornaVisibilitaEffetto();
 
             renderizzaCatalogo(document.getElementById('input-ricerca-oggetti')?.value || "");
         });
