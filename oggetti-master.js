@@ -327,7 +327,8 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                     const statoBox = document.getElementById('stato-assegnazione-master');
                     if (statoBox) {
                         statoBox.style.color = "#7bed9f";
-                        statoBox.textContent = `Assegnato "${oggettoScelto.nome}" (x${qta}, ${Math.round((parseFloat(oggettoScelto.peso) \vert{}\vert{} 0) * qta * 100) / 100} kg totali) a:${selezionati.join(", ")}.`;
+                        statoBox.textContent = `Assegnato "${oggettoScelto.nome}" (x${qta}, ${Math.round((parseFloat(oggettoScelto.peso) || 0) * qta * 100) / 100} kg totali) a: ${selezionati.join(", ")}.`;
+
                     }
                 } catch (err) {
                     console.error("Errore assegnazione oggetto:", err);
