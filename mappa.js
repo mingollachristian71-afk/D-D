@@ -2,7 +2,7 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-let versioneMappa = "20261219-9";
+let versioneMappa = "20261219-10";
 
 const CATALOGO_MAPPE = [
     { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
@@ -39,12 +39,13 @@ let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna" | "a
 let fazioneTokenSelezionata = "alleato"; // "alleato" | "nemico"
 let staDisegnando = false;
 let trattoCorrente = [];
-let dragToken = null; // { id, pointerId, lastX, lastY, moved }
+let dragToken = null; // { id, pointerId, startClientX, startClientY, startX, startY, moved }
 
 // Stato camera (zoom + pan in pixel relativi a #stage-mappa-mondo)
 const ZOOM_MIN = 1;
 const ZOOM_MAX = 6;
 let camera = { scale: 1, tx: 0, ty: 0 };
+let layoutMappa = { left: 0, top: 0, width: 1, height: 1, natW: 1000, natH: 600 };
 
 // Tracciamento puntatori per pan + pinch-to-zoom
 const puntatoriAttivi = new Map();
@@ -162,8 +163,8 @@ function normalizzaToken(raw) {
                 id: item.id || `token_${idx}_${Date.now()}`,
                 nome,
                 fazione,
-                x: Math.max(1, Math.min(99, Number(item.x) || 50)),
-                y: Math.max(1, Math.min(99, Number(item.y) || 50))
+                x: Math.max(0, Math.min(100, Number(item.x) || 50)),
+                y: Math.max(0, Math.min(100, Number(item.y) || 50))
             };
         });
 }
@@ -242,6 +243,47 @@ function caricaStatoMappaAttiva(stanzaId) {
     camera = { scale: 1, tx: 0, ty: 0 };
 }
 
+function aggiornaLayoutViewport(stage) {
+    const viewport = document.getElementById("viewport-mappa-mondo");
+    const img = document.getElementById("img-mappa-mondo");
+    if (!stage || !viewport) return;
+
+    const stageRect = stage.getBoundingClientRect();
+    if (!stageRect.width || !stageRect.height) return;
+
+    const natW = (img && img.naturalWidth) ? img.naturalWidth : 1000;
+    const natH = (img && img.naturalHeight) ? img.naturalHeight : 600;
+    const ratio = natW / natH;
+    const stageRatio = stageRect.width / stageRect.height;
+
+    let width;
+    let height;
+    if (ratio > stageRatio) {
+        width = stageRect.width;
+        height = stageRect.width / ratio;
+    } else {
+        height = stageRect.height;
+        width = stageRect.height * ratio;
+    }
+
+    const left = (stageRect.width - width) / 2;
+    const top = (stageRect.height - height) / 2;
+
+    layoutMappa = {
+        left,
+        top,
+        width: Math.max(1, width),
+        height: Math.max(1, height),
+        natW,
+        natH
+    };
+
+    viewport.style.left = `${left.toFixed(2)}px`;
+    viewport.style.top = `${top.toFixed(2)}px`;
+    viewport.style.width = `${width.toFixed(2)}px`;
+    viewport.style.height = `${height.toFixed(2)}px`;
+}
+
 function vincolaCamera(stage) {
     const rect = stage.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -254,10 +296,24 @@ function vincolaCamera(stage) {
         return;
     }
 
-    const minTx = rect.width * (1 - camera.scale);
-    const minTy = rect.height * (1 - camera.scale);
-    camera.tx = Math.max(minTx, Math.min(0, camera.tx));
-    camera.ty = Math.max(minTy, Math.min(0, camera.ty));
+    const scaledW = layoutMappa.width * camera.scale;
+    const scaledH = layoutMappa.height * camera.scale;
+
+    if (scaledW <= rect.width) {
+        camera.tx = (rect.width - scaledW) / 2 - layoutMappa.left;
+    } else {
+        const minTx = -layoutMappa.left + (rect.width - scaledW);
+        const maxTx = -layoutMappa.left;
+        camera.tx = Math.max(minTx, Math.min(maxTx, camera.tx));
+    }
+
+    if (scaledH <= rect.height) {
+        camera.ty = (rect.height - scaledH) / 2 - layoutMappa.top;
+    } else {
+        const minTy = -layoutMappa.top + (rect.height - scaledH);
+        const maxTy = -layoutMappa.top;
+        camera.ty = Math.max(minTy, Math.min(maxTy, camera.ty));
+    }
 }
 
 function applicaCamera() {
@@ -265,6 +321,7 @@ function applicaCamera() {
     const viewport = document.getElementById("viewport-mappa-mondo");
     if (!stage || !viewport) return;
 
+    aggiornaLayoutViewport(stage);
     vincolaCamera(stage);
     viewport.style.transform = `translate3d(${camera.tx.toFixed(2)}px, ${camera.ty.toFixed(2)}px, 0) scale(${camera.scale.toFixed(4)})`;
 
@@ -278,7 +335,6 @@ function applicaCamera() {
     stage.querySelectorAll(".token-sagoma-mappa").forEach(el => {
         const selezionato = el.dataset.id === tokenSelezionatoId;
         const dragging = dragToken?.id === el.dataset.id;
-        el.dataset.invScale = invScale.toFixed(3);
         el.style.transform = `translate(-50%, -50%) scale(${(invScale * (dragging ? 1.12 : 1)).toFixed(3)})`;
         el.style.zIndex = dragging ? "16" : (selezionato ? "12" : "9");
     });
@@ -299,6 +355,8 @@ function zoomSuPunto(stage, clientX, clientY, fattore) {
     const rect = stage.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
+    aggiornaLayoutViewport(stage);
+
     const px = clientX - rect.left;
     const py = clientY - rect.top;
 
@@ -306,12 +364,12 @@ function zoomSuPunto(stage, clientX, clientY, fattore) {
     const nuovoScale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, vecchioScale * fattore));
     if (nuovoScale === vecchioScale) return;
 
-    const worldX = (px - camera.tx) / vecchioScale;
-    const worldY = (py - camera.ty) / vecchioScale;
+    const worldX = (px - layoutMappa.left - camera.tx) / vecchioScale;
+    const worldY = (py - layoutMappa.top - camera.ty) / vecchioScale;
 
     camera.scale = nuovoScale;
-    camera.tx = px - worldX * nuovoScale;
-    camera.ty = py - worldY * nuovoScale;
+    camera.tx = px - layoutMappa.left - worldX * nuovoScale;
+    camera.ty = py - layoutMappa.top - worldY * nuovoScale;
 
     applicaCamera();
 }
@@ -497,31 +555,16 @@ function renderizzaDettaglioLuogo(stanzaId) {
     });
 }
 
-function getRettangoloImmagineVisibile(stage) {
-    const img = document.getElementById("img-mappa-mondo");
-    const rect = stage.getBoundingClientRect();
-    if (!rect.width || !rect.height) {
-        return { left: 0, top: 0, width: 1, height: 1 };
-    }
-    if (!img || !img.naturalWidth || !img.naturalHeight) {
-        return { left: 0, top: 0, width: rect.width, height: rect.height };
-    }
-
-    const imgRatio = img.naturalWidth / img.naturalHeight;
-    const boxRatio = rect.width / rect.height;
-    let width = rect.width;
-    let height = rect.height;
-    let left = 0;
-    let top = 0;
-
-    if (imgRatio > boxRatio) {
-        height = rect.width / imgRatio;
-        top = (rect.height - height) / 2;
-    } else {
-        width = rect.height * imgRatio;
-        left = (rect.width - width) / 2;
-    }
-    return { left, top, width, height };
+function getLimitiPercentualiPixel(el) {
+    const raggioPx = (el ? el.offsetWidth : 34) / 2;
+    const minX = Math.min(50, (raggioPx / Math.max(1, layoutMappa.width)) * 100);
+    const minY = Math.min(50, (raggioPx / Math.max(1, layoutMappa.height)) * 100);
+    return {
+        minX,
+        maxX: Math.max(minX, 100 - minX),
+        minY,
+        maxY: Math.max(minY, 100 - minY)
+    };
 }
 
 function renderizzaMappaInterattiva(stanzaId) {
@@ -582,9 +625,9 @@ function renderizzaMappaInterattiva(stanzaId) {
 
     stage.innerHTML = `
         <div id="viewport-mappa-mondo"
-             style="position: relative; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform;">
+             style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform;">
             <img id="img-mappa-mondo" src="${urlImg}" alt="${mappa.titolo}" decoding="async"
-                 style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+                 style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
                         image-rendering: ${renderingCss}; background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
             ${costruisciLayerTrattiSVG()}
             <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
@@ -604,6 +647,7 @@ function renderizzaMappaInterattiva(stanzaId) {
             avviso.textContent = `Sfondo: ${mappa.file} (${imgEl.naturalWidth}x${imgEl.naturalHeight}) • Rotellina / Pinch zoom attivo`;
             avviso.style.color = "#7bed9f";
         }
+        applicaCamera();
     });
 
     imgEl?.addEventListener("error", () => {
@@ -647,12 +691,15 @@ function renderizzaMappaInterattiva(stanzaId) {
             const tok = statoMappa.token.find(t => t.id === el.dataset.id);
             if (!tok) return;
 
+            aggiornaLayoutViewport(stage);
             tokenSelezionatoId = el.dataset.id;
             dragToken = {
                 id: el.dataset.id,
                 pointerId: e.pointerId,
-                lastX: e.clientX,
-                lastY: e.clientY,
+                startClientX: e.clientX,
+                startClientY: e.clientY,
+                startX: tok.x,
+                startY: tok.y,
                 moved: false
             };
 
@@ -672,15 +719,16 @@ function getPercentualiDaEvento(stage, clientX, clientY) {
     const stageRect = stage.getBoundingClientRect();
     if (!stageRect.width || !stageRect.height) return { x: 50, y: 50 };
 
+    aggiornaLayoutViewport(stage);
+
     const localX = clientX - stageRect.left;
     const localY = clientY - stageRect.top;
 
-    const viewX = (localX - camera.tx) / camera.scale;
-    const viewY = (localY - camera.ty) / camera.scale;
+    const viewX = (localX - layoutMappa.left - camera.tx) / camera.scale;
+    const viewY = (localY - layoutMappa.top - camera.ty) / camera.scale;
 
-    const imgBox = getRettangoloImmagineVisibile(stage);
-    const x = ((viewX - imgBox.left) / imgBox.width) * 100;
-    const y = ((viewY - imgBox.top) / imgBox.height) * 100;
+    const x = (viewX / layoutMappa.width) * 100;
+    const y = (viewY / layoutMappa.height) * 100;
 
     return {
         x: Math.max(0, Math.min(100, Math.round(x * 10) / 10)),
@@ -712,6 +760,8 @@ function avviaPinchSePossibile(stage) {
     const [p1, p2] = Array.from(puntatoriAttivi.values());
     const rect = stage.getBoundingClientRect();
 
+    aggiornaLayoutViewport(stage);
+
     const dx = p2.x - p1.x;
     const dy = p2.y - p1.y;
     const dist = Math.hypot(dx, dy) || 1;
@@ -723,8 +773,8 @@ function avviaPinchSePossibile(stage) {
         mode: "pinch",
         startDist: dist,
         startScale: camera.scale,
-        worldX: (midX - camera.tx) / camera.scale,
-        worldY: (midY - camera.ty) / camera.scale
+        worldX: (midX - layoutMappa.left - camera.tx) / camera.scale,
+        worldY: (midY - layoutMappa.top - camera.ty) / camera.scale
     };
 }
 
@@ -1058,23 +1108,20 @@ export function apriMappa(arg1, arg2) {
             if (dragToken && dragToken.pointerId === e.pointerId) {
                 const tok = statoMappa.token.find(t => t.id === dragToken.id);
                 if (tok) {
-                    const dxScreen = e.clientX - dragToken.lastX;
-                    const dyScreen = e.clientY - dragToken.lastY;
-                    dragToken.lastX = e.clientX;
-                    dragToken.lastY = e.clientY;
+                    aggiornaLayoutViewport(stage);
+                    const el = stage.querySelector(`.token-sagoma-mappa[data-id="${tok.id}"]`);
+                    const lim = getLimitiPercentualiPixel(el);
 
-                    const imgBox = getRettangoloImmagineVisibile(stage);
-                    const dxPct = (dxScreen / camera.scale / Math.max(1, imgBox.width)) * 100;
-                    const dyPct = (dyScreen / camera.scale / Math.max(1, imgBox.height)) * 100;
+                    const dxPct = ((e.clientX - dragToken.startClientX) / camera.scale / layoutMappa.width) * 100;
+                    const dyPct = ((e.clientY - dragToken.startClientY) / camera.scale / layoutMappa.height) * 100;
 
-                    tok.x = Math.max(0, Math.min(100, tok.x + dxPct));
-                    tok.y = Math.max(0, Math.min(100, tok.y + dyPct));
+                    tok.x = Math.max(lim.minX, Math.min(lim.maxX, dragToken.startX + dxPct));
+                    tok.y = Math.max(lim.minY, Math.min(lim.maxY, dragToken.startY + dyPct));
                     dragToken.moved = true;
 
-                    const el = stage.querySelector(`.token-sagoma-mappa[data-id="${tok.id}"]`);
                     if (el) {
-                        el.style.left = `${tok.x}%`;
-                        el.style.top = `${tok.y}%`;
+                        el.style.left = `${tok.x.toFixed(2)}%`;
+                        el.style.top = `${tok.y.toFixed(2)}%`;
                     }
                 }
                 return;
@@ -1083,14 +1130,16 @@ export function apriMappa(arg1, arg2) {
             if (puntatoriAttivi.size >= 2 && gestoCamera?.mode === "pinch") {
                 const [p1, p2] = Array.from(puntatoriAttivi.values());
                 const rect = stage.getBoundingClientRect();
+                aggiornaLayoutViewport(stage);
+
                 const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
                 const midX = (p1.x + p2.x) / 2 - rect.left;
                 const midY = (p1.y + p2.y) / 2 - rect.top;
 
                 const nuovoScale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, gestoCamera.startScale * (dist / gestoCamera.startDist)));
                 camera.scale = nuovoScale;
-                camera.tx = midX - gestoCamera.worldX * nuovoScale;
-                camera.ty = midY - gestoCamera.worldY * nuovoScale;
+                camera.tx = midX - layoutMappa.left - gestoCamera.worldX * nuovoScale;
+                camera.ty = midY - layoutMappa.top - gestoCamera.worldY * nuovoScale;
                 applicaCamera();
                 return;
             }
