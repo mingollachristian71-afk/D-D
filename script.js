@@ -11,7 +11,7 @@ import { apriSchermataInventarioEroe } from './inventario-eroe.js';
 import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
-import { apriSchermataDiagnostica, esportaCampagnaJSON } from './diagnostica.js';
+import { apriSchermataDiagnostica, esportaCampagnaJSON, importaCampagnaJSON } from './diagnostica.js';
 
 
 function estraiIdStanzaDaLink(link = window.location.href) {
@@ -158,7 +158,7 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
             btnSchedaEroe.onclick = () => apriSchermataSchedaEroe(database, idStanzaCorrente, mioNome);
         }
     }
-
+}
 
 const firebaseConfig = {
     apiKey: "AIzaSyAZq5MjHGMUJm6r_zZWvToPl76vbwVVJnU",
@@ -336,6 +336,51 @@ document.getElementById('btnCreaAvventura').addEventListener('click', () => {
     });
 });
 
+const inputCaricaCampagna = document.getElementById('inputCaricaCampagna');
+const btnCaricaCampagna = document.getElementById('btnCaricaCampagna');
+
+if (btnCaricaCampagna && inputCaricaCampagna) {
+    btnCaricaCampagna.addEventListener('click', async () => {
+        const file = inputCaricaCampagna.files && inputCaricaCampagna.files[0];
+        const testoOriginale = btnCaricaCampagna.textContent;
+        btnCaricaCampagna.disabled = true;
+        btnCaricaCampagna.textContent = "Caricamento...";
+
+        try {
+            await importaCampagnaJSON(database, file, (stanzaId, datiNormalizzati) => {
+                mioNome = "Master";
+                localStorage.setItem('mioNomeDnd', mioNome);
+                localStorage.setItem('idStanzaPredefinita', stanzaId);
+
+                const urlAggiornato = `${window.location.href.split('?')[0]}?stanza=${encodeURIComponent(stanzaId)}`;
+                window.history.replaceState({}, "", urlAggiornato);
+
+                const datiStanza = {
+                    nome: datiNormalizzati.nome || `Campagna ${stanzaId}`,
+                    giocatori: datiNormalizzati.giocatori || { "Master": "Master" },
+                    stato: datiNormalizzati.stato || 'attesa',
+                    personaggi: datiNormalizzati.personaggi || {}
+                };
+
+                isListening = true;
+                aggiornaUIStanza(datiStanza, stanzaId, urlAggiornato);
+
+                onValue(ref(database, 'stanze/' + stanzaId), (snapshot) => {
+                    const datiAggiornati = snapshot.val();
+                    if (datiAggiornati && datiAggiornati.giocatori) {
+                        aggiornaUIStanza(datiAggiornati, stanzaId, urlAggiornato);
+                    }
+                });
+
+                inputCaricaCampagna.value = "";
+            });
+        } finally {
+            btnCaricaCampagna.disabled = false;
+            btnCaricaCampagna.textContent = testoOriginale;
+        }
+    });
+}
+
 document.getElementById('btnEntraStanza').addEventListener('click', () => {
     mioNome = document.getElementById('inputNomeGiocatore').value;
     if (mioNome.trim() === "") return alert("Inserisci un nome!");
@@ -366,6 +411,7 @@ document.querySelectorAll('#caratteristiche-container .stat').forEach(select => 
         });
     });
 });
+
 
 const TUTTE_LE_ABILITA = [
     "Acrobazia", "Addestramento Animali", "Arcano", "Atletica",
