@@ -437,8 +437,9 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
                 localStorage.setItem('mioNomeDnd', mioNome);
                 localStorage.setItem('idStanzaPredefinita', stanzaId);
 
-                const urlAggiornato = `${window.location.href.split('?')[0]}?stanza=${encodeURIComponent(stanzaId)}`;
-                window.history.replaceState({}, "", urlAggiornato);
+                const baseUrl = `${window.location.origin}${window.location.pathname}`;
+                const linkInvito = `${baseUrl}?stanza=${encodeURIComponent(stanzaId)}`;
+                window.history.replaceState({}, "", linkInvito);
 
                 const datiStanza = {
                     nome: datiNormalizzati.nome || `Campagna ${stanzaId}`,
@@ -447,15 +448,52 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
                     personaggi: datiNormalizzati.personaggi || {}
                 };
 
-                isListening = true;
-                aggiornaUIStanza(datiStanza, stanzaId, urlAggiornato);
+                nascondiTutteSchermate();
+                const homeScr = document.getElementById('home-screen');
+                if (homeScr) {
+                    homeScr.style.display = 'block';
+                    homeScr.innerHTML = `
+                        <h1>Campagna caricata!</h1>
+                        <p>Stanza: <b>${stanzaId}</b></p>
+                        <p>Invia questo link ai giocatori:</p>
+                        <input type="text" id="inputLinkInvitoCampagna" value="${linkInvito}" readonly style="width: 100%; max-width: 520px; padding: 8px;">
+                        <br><br>
+                        <button type="button" id="btnCopiaLinkInvito">Copia link</button>
+                        <button type="button" id="btnApriStanzaCaricata">Entra nella stanza</button>
+                    `;
 
-                onValue(ref(database, 'stanze/' + stanzaId), (snapshot) => {
-                    const datiAggiornati = snapshot.val();
-                    if (datiAggiornati && datiAggiornati.giocatori) {
-                        aggiornaUIStanza(datiAggiornati, stanzaId, urlAggiornato);
+                    const btnCopia = document.getElementById('btnCopiaLinkInvito');
+                    const inputLink = document.getElementById('inputLinkInvitoCampagna');
+                    if (btnCopia && inputLink) {
+                        btnCopia.addEventListener('click', async () => {
+                            try {
+                                await navigator.clipboard.writeText(inputLink.value);
+                                btnCopia.textContent = "Copiato!";
+                            } catch (_) {
+                                inputLink.select();
+                                document.execCommand("copy");
+                                btnCopia.textContent = "Copiato!";
+                            }
+                        });
                     }
-                });
+
+                    const btnApri = document.getElementById('btnApriStanzaCaricata');
+                    if (btnApri) {
+                        btnApri.addEventListener('click', () => {
+                            aggiornaUIStanza(datiStanza, stanzaId, linkInvito);
+                        });
+                    }
+                }
+
+                if (!isListening) {
+                    isListening = true;
+                    onValue(ref(database, 'stanze/' + stanzaId), (snapshot) => {
+                        const datiAggiornati = snapshot.val();
+                        if (datiAggiornati && datiAggiornati.giocatori && document.getElementById('btnApriStanzaCaricata') === null) {
+                            aggiornaUIStanza(datiAggiornati, stanzaId, linkInvito);
+                        }
+                    });
+                }
 
                 inputCaricaCampagna.value = "";
             });
@@ -529,6 +567,7 @@ const NOMI_CARATTERISTICHE = {
     saggezza: "Saggezza",
     carisma: "Carisma"
 };
+
 
 const TUTTE_LE_CARATTERISTICHE = Object.keys(NOMI_CARATTERISTICHE);
 
