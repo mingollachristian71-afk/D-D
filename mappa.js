@@ -1,9 +1,9 @@
-// mappa.js - Mappa del mondo su mappa.png con fallback SVG + localStorage + sync Firebase su richiesta
+// mappa.js - Mappa del mondo su immagine (localStorage) + sincronizzazione Firebase solo su richiesta
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-const URL_MAPPA_LOCALE = new URL("./mappa.png", import.meta.url).href;
-const URL_MAPPA_RAW = "https://raw.githubusercontent.com/mingollachristian71-afk/D-D/main/mappa.png";
+const PERCORSO_IMMAGINE_MAPPA = "./mappa.png";
+let versioneMappa = "20261219-2";
 
 const LUOGHI_PREDEFINITI = [
     {
@@ -56,7 +56,11 @@ let luogoSelezionatoId = LUOGHI_PREDEFINITI[0].id;
 let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna"
 let staDisegnando = false;
 let trattoCorrente = [];
-let statoSfondo = { modalita: "loading", url: "" };
+
+function getUrlMappa() {
+    const base = new URL(PERCORSO_IMMAGINE_MAPPA, import.meta.url).href;
+    return `${base}?v=${encodeURIComponent(versioneMappa)}`;
+}
 
 function estraiIdStanzaSicuro(stanzaPassata) {
     if (stanzaPassata && String(stanzaPassata).trim() !== "") {
@@ -182,49 +186,6 @@ async function sincronizzaSuFirebase(database, stanzaId) {
     }
 }
 
-function testaImmagine(url) {
-    return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(true);
-        img.onerror = () => resolve(false);
-        img.src = url;
-    });
-}
-
-async function risolviSfondoMappa() {
-    if (statoSfondo.modalita === "img" && statoSfondo.url) return statoSfondo;
-
-    const urlCacheBusted = `${URL_MAPPA_LOCALE}${URL_MAPPA_LOCALE.includes("?") ? "&" : "?"}t=${Date.now()}`;
-    if (await testaImmagine(urlCacheBusted)) {
-        statoSfondo = { modalita: "img", url: URL_MAPPA_LOCALE };
-        return statoSfondo;
-    }
-
-    const rawCacheBusted = `${URL_MAPPA_RAW}?t=${Date.now()}`;
-    if (await testaImmagine(rawCacheBusted)) {
-        statoSfondo = { modalita: "img", url: URL_MAPPA_RAW };
-        return statoSfondo;
-    }
-
-    statoSfondo = { modalita: "svg", url: "" };
-    return statoSfondo;
-}
-
-function costruisciSVGBackup(lineeTratti) {
-    return `
-        <svg id="svg-mappa-mondo" viewBox="0 0 1000 600" preserveAspectRatio="none"
-             style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; z-index: 1;">
-            <rect x="0" y="0" width="1000" height="600" fill="#4e6d8e" />
-            <path d="M180,150 Q350,80 510,140 Q690,90 840,210 Q870,380 740,510 Q520,540 310,470 Q170,370 180,150 Z"
-                  fill="#7da856" stroke="#3c5a27" stroke-width="4" opacity="0.7" />
-            <text x="500" y="300" text-anchor="middle" fill="#eef6ff" font-size="22" opacity="0.85">
-                Fallback SVG attivo (mappa.png non accessibile)
-            </text>
-            <g id="layer-tratti-mappa" style="pointer-events: none;">${lineeTratti}</g>
-        </svg>
-    `;
-}
-
 function costruisciLayerTrattiSVG() {
     const lineeTratti = (statoMappa.tratti || [])
         .map(tratto => {
@@ -233,14 +194,7 @@ function costruisciLayerTrattiSVG() {
         })
         .join("");
 
-    if (statoSfondo.modalita === "svg") {
-        return costruisciSVGBackup(lineeTratti);
-    }
-
     return `
-        <img id="img-mappa-mondo" src="${statoSfondo.url || URL_MAPPA_LOCALE}" alt="Mappa del Mondo"
-             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-                    background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
         <svg id="svg-mappa-mondo" viewBox="0 0 1000 600" preserveAspectRatio="none"
              style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; z-index: 3;">
             <g id="layer-tratti-mappa">${lineeTratti}</g>
@@ -309,7 +263,12 @@ function renderizzaMappaInterattiva(stanzaId) {
         `;
     }).join("");
 
+    const urlImg = getUrlMappa();
+
     stage.innerHTML = `
+        <img id="img-mappa-mondo" src="${urlImg}" alt="Mappa del Mondo" decoding="async"
+             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+                    background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
         ${costruisciLayerTrattiSVG()}
         <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
             ${markersHtml}
@@ -317,15 +276,21 @@ function renderizzaMappaInterattiva(stanzaId) {
     `;
 
     const avviso = document.getElementById("avviso-immagine-mappa");
-    if (avviso) {
-        if (statoSfondo.modalita === "img") {
-            avviso.textContent = "Sfondo: mappa.png caricato • Salvataggio locale + sync Firebase su richiesta";
+    const imgEl = document.getElementById("img-mappa-mondo");
+
+    imgEl?.addEventListener("load", () => {
+        if (avviso) {
+            avviso.textContent = `Sfondo: ${PERCORSO_IMMAGINE_MAPPA} caricato (${imgEl.naturalWidth}x${imgEl.naturalHeight}) • v=${versioneMappa}`;
             avviso.style.color = "#7bed9f";
-        } else if (statoSfondo.modalita === "svg") {
-            avviso.textContent = 'mappa.png non caricata (controlla Console F12 / file nel repo) • Fallback SVG attivo';
-            avviso.style.color = "#ffcc00";
         }
-    }
+    });
+
+    imgEl?.addEventListener("error", () => {
+        if (avviso) {
+            avviso.textContent = `Errore caricamento ${PERCORSO_IMMAGINE_MAPPA} (v=${versioneMappa}) — controlla deploy Pages o F12 Network`;
+            avviso.style.color = "#ff9999";
+        }
+    });
 
     stage.querySelectorAll(".pin-luogo-mappa").forEach(btn => {
         btn.style.pointerEvents = "auto";
@@ -417,13 +382,14 @@ export function apriMappa(arg1, arg2) {
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #3c3c3c; padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap;">
                 <div>
                     <h2 style="margin: 0; color: #ffcc00;">Mappa del Mondo</h2>
-                    <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f;">Caricamento mappa.png...</div>
+                    <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f;">Caricamento ${PERCORSO_IMMAGINE_MAPPA}...</div>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                     <button type="button" id="btn-modo-esplora" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Esplora</button>
                     <button type="button" id="btn-modo-luogo" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+ Aggiungi Città / Luogo</button>
                     <button type="button" id="btn-modo-disegna" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">✏️ Disegna sulla Mappa</button>
                     <button type="button" id="btn-pulisci-tratti" style="background: #333; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Pulisci tratti</button>
+                    <button type="button" id="btn-ricarica-img" style="background: #444; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Ricarica img</button>
                     <button type="button" id="btn-scarica-fb" style="background: #2b4c7e; color: #fff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarica da FB</button>
                     <button type="button" id="btn-salva-mappa-fb" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Salva su FB</button>
                     <button type="button" id="chiudi-mappa-gioco" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Chiudi</button>
@@ -498,6 +464,11 @@ export function apriMappa(arg1, arg2) {
         document.getElementById("btn-pulisci-tratti").addEventListener("click", () => {
             statoMappa.tratti = [];
             salvaInLocale(stanzaId);
+            renderizzaMappaInterattiva(stanzaId);
+        });
+
+        document.getElementById("btn-ricarica-img").addEventListener("click", () => {
+            versioneMappa = String(Date.now());
             renderizzaMappaInterattiva(stanzaId);
         });
 
@@ -591,7 +562,4 @@ export function apriMappa(arg1, arg2) {
 
     modalMappa.style.display = "flex";
     renderizzaMappaInterattiva(stanzaId);
-    risolviSfondoMappa().then(() => {
-        renderizzaMappaInterattiva(stanzaId);
-    });
 }
