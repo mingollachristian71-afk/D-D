@@ -18,8 +18,12 @@ const CATALOGO_MAPPE = [
     { id: "images", titolo: "Villaggio (Images)", file: "./images.jpe", categoria: "Città" },
     { id: "santuario", titolo: "Santuario", file: "./Santuario.jpe", categoria: "Dungeon" },
     { id: "tempio", titolo: "Tempio", file: "./tempio.jpeg", categoria: "Dungeon" },
-    { id: "villaggio", titolo: "Villaggio", file: "./villaggio.jpeg", categoria: "Città" }
+    { id: "villaggio", titolo: "Villaggio", file: "./villaggio.jpeg", categoria: "Città" },
+    { id: "battlemap_gridded", titolo: "Battlemap Griglia", file: "./battlemap-gridded.png", categoria: "Tattiche" },
+    { id: "battlemap_gridded_1", titolo: "Battlemap Griglia 1", file: "./battlemap-gridded%20(1).png", categoria: "Tattiche" },
+    { id: "battlemap_gridded_2", titolo: "Battlemap Griglia 2", file: "./battlemap-gridded(2).png", categoria: "Tattiche" }
 ];
+
 
 const LUOGHI_PREDEFINITI = [];
 
