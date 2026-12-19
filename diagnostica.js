@@ -558,3 +558,77 @@ export function apriSchermataDiagnostica(database, stanzaId) {
         contenuto.innerHTML = `<p style="color: #ff7675;">Errore durante il recupero dei dati dei personaggi.</p>`;
     });
 }
+// ... fine di diagnostica.js (fuori da apriSchermataDiagnostica)
+
+function normalizzaDatiCampagna(datiStanza) {
+    const base = datiStanza && typeof datiStanza === "object" ? datiStanza : {};
+    const personaggiRaw = base.personaggi && typeof base.personaggi === "object" ? base.personaggi : {};
+    const personaggiNormalizzati = {};
+
+    for (const [chiave, pg] of Object.entries(personaggiRaw)) {
+        if (!pg || typeof pg !== "object") continue;
+        personaggiNormalizzati[chiave] = {
+            ...pg,
+            livello: Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(pg.livello, 10) || 1)),
+            xp: Math.max(0, parseInt(pg.xp, 10) || 0),
+            bonusASI: pg.bonusASI && typeof pg.bonusASI === "object" ? pg.bonusASI : {},
+            scelteLivelloASI: pg.scelteLivelloASI && typeof pg.scelteLivelloASI === "object" ? pg.scelteLivelloASI : {},
+            talenti: Array.isArray(pg.talenti) ? pg.talenti : []
+        };
+    }
+
+    return {
+        ...base,
+        personaggi: personaggiNormalizzati
+    };
+}
+
+export async function esportaCampagnaJSON(database, stanzaId, btnEl) {
+    const db = database || databaseAttivo;
+    const stanza = stanzaId || stanzaIdAttiva;
+
+    if (!db || !stanza) {
+        alert("Database o stanza non disponibili per il salvataggio.");
+        return;
+    }
+
+    const testoOriginale = btnEl ? btnEl.textContent : "";
+    if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Salvataggio...";
+    }
+
+    try {
+        const snapshot = await get(ref(db, `stanze/${stanza}`));
+        const datiStanza = snapshot.exists() ? snapshot.val() : {};
+
+        const payload = {
+            versioneExport: 1,
+            esportatoIl: new Date().toISOString(),
+            stanzaId: stanza,
+            datiCampagna: normalizzaDatiCampagna(datiStanza),
+            appuntiMasterLocali: { ...appuntiPGLocali }
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const dataFile = new Date().toISOString().slice(0, 10);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `campagna-${stanza}-${dataFile}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+        console.error("Errore durante l'esportazione della campagna:", error);
+        alert("Errore durante il download del file della campagna.");
+    } finally {
+        if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = testoOriginale || "Salva Campagna";
+        }
+    }
+}
