@@ -3,59 +3,27 @@
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
 const PERCORSO_IMMAGINE_MAPPA = "./mappa.png";
-let versioneMappa = "20261219-2";
+let versioneMappa = "20261219-3";
 
-const LUOGHI_PREDEFINITI = [
-    {
-        id: "drakova",
-        nome: "Drakova",
-        tipo: "Regno",
-        x: 24,
-        y: 23,
-        descrizione: "Territorio settentrionale affacciato sui canali e sulle isole artiche."
-    },
-    {
-        id: "tormund",
-        nome: "Tormund",
-        tipo: "Regno",
-        x: 28,
-        y: 38,
-        descrizione: "Regno interno del continente occidentale, crocevia tra coste e entroterra."
-    },
-    {
-        id: "oristam",
-        nome: "Oristam",
-        tipo: "Regno",
-        x: 59,
-        y: 31,
-        descrizione: "Dominio settentrionale del continente orientale, vicino ai passaggi fluviali."
-    },
-    {
-        id: "ironwall",
-        nome: "Ironwall",
-        tipo: "Regno",
-        x: 53,
-        y: 77,
-        descrizione: "Bastione meridionale fortificato affacciato sui mari del sud."
-    },
-    {
-        id: "xiloth",
-        nome: "Xiloth",
-        tipo: "Regno",
-        x: 75,
-        y: 80,
-        descrizione: "Regione sud-orientale estesa lungo la costa meridionale."
-    }
-];
+const LUOGHI_PREDEFINITI = [];
 
 let statoMappa = {
-    luoghi: [...LUOGHI_PREDEFINITI],
+    luoghi: [],
     tratti: []
 };
-let luogoSelezionatoId = LUOGHI_PREDEFINITI[0].id;
+let luogoSelezionatoId = "";
 let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna"
 let staDisegnando = false;
 let trattoCorrente = [];
+
+// Stato camera (zoom + pan in pixel relativi a #stage-mappa-mondo)
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 8;
+let camera = { scale: 1, tx: 0, ty: 0 };
+
+// Tracciamento puntatori per pan + pinch-to-zoom
+const puntatoriAttivi = new Map();
+let gestoCamera = null;
 
 function getUrlMappa() {
     const base = new URL(PERCORSO_IMMAGINE_MAPPA, import.meta.url).href;
@@ -93,12 +61,12 @@ function getIconaLuogo(tipo) {
 }
 
 function normalizzaLuoghi(raw) {
-    if (!raw) return [...LUOGHI_PREDEFINITI];
+    if (!raw) return [];
     const lista = Array.isArray(raw)
         ? raw
         : (typeof raw === "object" ? Object.values(raw) : []);
 
-    const puliti = lista
+    return lista
         .filter(item => item && typeof item === "object" && item.nome)
         .map((item, idx) => ({
             id: item.id || `luogo_${idx}_${Date.now()}`,
@@ -108,8 +76,6 @@ function normalizzaLuoghi(raw) {
             y: Math.max(2, Math.min(98, Number(item.y) || 50)),
             descrizione: String(item.descrizione || "")
         }));
-
-    return puliti.length > 0 ? puliti : [...LUOGHI_PREDEFINITI];
 }
 
 function normalizzaTratti(raw) {
@@ -186,6 +152,63 @@ async function sincronizzaSuFirebase(database, stanzaId) {
     }
 }
 
+function vincolaCamera(stage) {
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    camera.scale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, camera.scale));
+    if (camera.scale === 1) {
+        camera.tx = 0;
+        camera.ty = 0;
+        return;
+    }
+
+    const minTx = rect.width * (1 - camera.scale);
+    const minTy = rect.height * (1 - camera.scale);
+    camera.tx = Math.max(minTx, Math.min(0, camera.tx));
+    camera.ty = Math.max(minTy, Math.min(0, camera.ty));
+}
+
+function applicaCamera() {
+    const stage = document.getElementById("stage-mappa-mondo");
+    const viewport = document.getElementById("viewport-mappa-mondo");
+    if (!stage || !viewport) return;
+
+    vincolaCamera(stage);
+    viewport.style.transform = `translate3d(${camera.tx.toFixed(2)}px, ${camera.ty.toFixed(2)}px, 0) scale(${camera.scale.toFixed(4)})`;
+
+    const invScale = 1 / Math.sqrt(camera.scale);
+    stage.querySelectorAll(".pin-luogo-mappa").forEach(btn => {
+        const selezionato = btn.dataset.id === luogoSelezionatoId;
+        btn.style.transform = `translate(-50%, -50%) scale(${invScale.toFixed(3)})`;
+        btn.style.zIndex = selezionato ? "8" : "5";
+    });
+
+    const badge = document.getElementById("badge-zoom-mappa");
+    if (badge) badge.textContent = `${Math.round(camera.scale * 100)}%`;
+}
+
+function zoomSuPunto(stage, clientX, clientY, fattore) {
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+
+    const vecchioScale = camera.scale;
+    const nuovoScale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, vecchioScale * fattore));
+    if (nuovoScale === vecchioScale) return;
+
+    const worldX = (px - camera.tx) / vecchioScale;
+    const worldY = (py - camera.ty) / vecchioScale;
+
+    camera.scale = nuovoScale;
+    camera.tx = px - worldX * nuovoScale;
+    camera.ty = py - worldY * nuovoScale;
+
+    applicaCamera();
+}
+
 function costruisciLayerTrattiSVG() {
     const lineeTratti = (statoMappa.tratti || [])
         .map(tratto => {
@@ -206,9 +229,9 @@ function renderizzaDettaglioLuogo(stanzaId) {
     const box = document.getElementById("dettaglio-luogo-mappa");
     if (!box) return;
 
-    const luogo = statoMappa.luoghi.find(l => l.id === luogoSelezionatoId) || statoMappa.luoghi[0];
+    const luogo = statoMappa.luoghi.find(l => l.id === luogoSelezionatoId);
     if (!luogo) {
-        box.innerHTML = `<span style="color: #aaa;">Nessun luogo selezionato.</span>`;
+        box.innerHTML = `<span style="color: #aaa;">Nessun pin posizionato. Usa "+ Aggiungi Città / Luogo" per aggiungerne uno.</span>`;
         return;
     }
 
@@ -230,12 +253,8 @@ function renderizzaDettaglioLuogo(stanzaId) {
     `;
 
     document.getElementById("btn-elimina-luogo-mappa")?.addEventListener("click", () => {
-        if (statoMappa.luoghi.length <= 1) {
-            alert("Lascia almeno un luogo sulla mappa.");
-            return;
-        }
         statoMappa.luoghi = statoMappa.luoghi.filter(l => l.id !== luogo.id);
-        luogoSelezionatoId = statoMappa.luoghi[0].id;
+        luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
         salvaInLocale(stanzaId);
         renderizzaMappaInterattiva(stanzaId);
     });
@@ -256,7 +275,8 @@ function renderizzaMappaInterattiva(stanzaId) {
                            border: 2px solid ${selezionato ? "#fff" : "#ffcc00"};
                            border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: bold;
                            cursor: pointer; z-index: 5; box-shadow: 0 3px 10px rgba(0,0,0,0.65);
-                           display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
+                           display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+                           transform-origin: center center;">
                 <span>${getIconaLuogo(luogo.tipo)}</span>
                 <span>${luogo.nome}</span>
             </button>
@@ -266,12 +286,15 @@ function renderizzaMappaInterattiva(stanzaId) {
     const urlImg = getUrlMappa();
 
     stage.innerHTML = `
-        <img id="img-mappa-mondo" src="${urlImg}" alt="Mappa del Mondo" decoding="async"
-             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-                    background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
-        ${costruisciLayerTrattiSVG()}
-        <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
-            ${markersHtml}
+        <div id="viewport-mappa-mondo"
+             style="position: relative; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform;">
+            <img id="img-mappa-mondo" src="${urlImg}" alt="Mappa del Mondo" decoding="async"
+                 style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+                        background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
+            ${costruisciLayerTrattiSVG()}
+            <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
+                ${markersHtml}
+            </div>
         </div>
     `;
 
@@ -280,7 +303,7 @@ function renderizzaMappaInterattiva(stanzaId) {
 
     imgEl?.addEventListener("load", () => {
         if (avviso) {
-            avviso.textContent = `Sfondo: ${PERCORSO_IMMAGINE_MAPPA} caricato (${imgEl.naturalWidth}x${imgEl.naturalHeight}) • v=${versioneMappa}`;
+            avviso.textContent = `Sfondo: ${PERCORSO_IMMAGINE_MAPPA} (${imgEl.naturalWidth}x${imgEl.naturalHeight}) • Rotellina / Pinch zoom attivo`;
             avviso.style.color = "#7bed9f";
         }
     });
@@ -303,6 +326,7 @@ function renderizzaMappaInterattiva(stanzaId) {
         });
     });
 
+    applicaCamera();
     renderizzaDettaglioLuogo(stanzaId);
 }
 
@@ -311,8 +335,11 @@ function getPercentualiDaEvento(stage, clientX, clientY) {
     const stageRect = stage.getBoundingClientRect();
     if (!stageRect.width || !stageRect.height) return { x: 50, y: 50 };
 
-    let left = stageRect.left;
-    let top = stageRect.top;
+    const camX = (clientX - stageRect.left - camera.tx) / camera.scale;
+    const camY = (clientY - stageRect.top - camera.ty) / camera.scale;
+
+    let left = 0;
+    let top = 0;
     let width = stageRect.width;
     let height = stageRect.height;
 
@@ -322,16 +349,16 @@ function getPercentualiDaEvento(stage, clientX, clientY) {
         if (imgRatio > boxRatio) {
             width = stageRect.width;
             height = stageRect.width / imgRatio;
-            top = stageRect.top + (stageRect.height - height) / 2;
+            top = (stageRect.height - height) / 2;
         } else {
             height = stageRect.height;
             width = stageRect.height * imgRatio;
-            left = stageRect.left + (stageRect.width - width) / 2;
+            left = (stageRect.width - width) / 2;
         }
     }
 
-    const x = Math.max(0, Math.min(100, ((clientX - left) / width) * 100));
-    const y = Math.max(0, Math.min(100, ((clientY - top) / height) * 100));
+    const x = Math.max(0, Math.min(100, ((camX - left) / width) * 100));
+    const y = Math.max(0, Math.min(100, ((camY - top) / height) * 100));
     return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
 }
 
@@ -352,6 +379,27 @@ function aggiornaAnteprimaTratto() {
         layerTratti.appendChild(anteprima);
     }
     anteprima.setAttribute("points", pts);
+}
+
+function avviaPinchSePossibile(stage) {
+    if (puntatoriAttivi.size < 2) return;
+    const [p1, p2] = Array.from(puntatoriAttivi.values());
+    const rect = stage.getBoundingClientRect();
+
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    const dist = Math.hypot(dx, dy) || 1;
+
+    const midX = (p1.x + p2.x) / 2 - rect.left;
+    const midY = (p1.y + p2.y) / 2 - rect.top;
+
+    gestoCamera = {
+        mode: "pinch",
+        startDist: dist,
+        startScale: camera.scale,
+        worldX: (midX - camera.tx) / camera.scale,
+        worldY: (midY - camera.ty) / camera.scale
+    };
 }
 
 export function apriMappa(arg1, arg2) {
@@ -389,6 +437,7 @@ export function apriMappa(arg1, arg2) {
                     <button type="button" id="btn-modo-luogo" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+ Aggiungi Città / Luogo</button>
                     <button type="button" id="btn-modo-disegna" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">✏️ Disegna sulla Mappa</button>
                     <button type="button" id="btn-pulisci-tratti" style="background: #333; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Pulisci tratti</button>
+                    <button type="button" id="btn-reset-zoom" style="background: #333; color: #ffcc00; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Reset <span id="badge-zoom-mappa">100%</span></button>
                     <button type="button" id="btn-ricarica-img" style="background: #444; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Ricarica img</button>
                     <button type="button" id="btn-scarica-fb" style="background: #2b4c7e; color: #fff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarica da FB</button>
                     <button type="button" id="btn-salva-mappa-fb" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Salva su FB</button>
@@ -442,7 +491,7 @@ export function apriMappa(arg1, arg2) {
                 barraLuogo.style.display = modalitaEditor === "aggiungi_luogo" ? "flex" : "none";
             }
             if (stage) {
-                stage.style.cursor = modalitaEditor === "esplora" ? "default" : "crosshair";
+                stage.style.cursor = modalitaEditor === "disegna" ? "crosshair" : (camera.scale > 1 ? "grab" : "default");
             }
         };
 
@@ -458,6 +507,12 @@ export function apriMappa(arg1, arg2) {
 
         document.getElementById("btn-modo-disegna").addEventListener("click", () => {
             modalitaEditor = "disegna";
+            aggiornaBottoniModalita();
+        });
+
+        document.getElementById("btn-reset-zoom").addEventListener("click", () => {
+            camera = { scale: 1, tx: 0, ty: 0 };
+            applicaCamera();
             aggiornaBottoniModalita();
         });
 
@@ -494,7 +549,29 @@ export function apriMappa(arg1, arg2) {
         });
 
         const stage = document.getElementById("stage-mappa-mondo");
+
+        stage.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            const fattore = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+            zoomSuPunto(stage, e.clientX, e.clientY, fattore);
+            aggiornaBottoniModalita();
+        }, { passive: false });
+
+        stage.addEventListener("contextmenu", (e) => {
+            if (camera.scale > 1) e.preventDefault();
+        });
+
         stage.addEventListener("pointerdown", (e) => {
+            puntatoriAttivi.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            stage.setPointerCapture?.(e.pointerId);
+
+            if (puntatoriAttivi.size >= 2) {
+                staDisegnando = false;
+                trattoCorrente = [];
+                avviaPinchSePossibile(stage);
+                return;
+            }
+
             const coords = getPercentualiDaEvento(stage, e.clientX, e.clientY);
 
             if (modalitaEditor === "aggiungi_luogo") {
@@ -525,39 +602,92 @@ export function apriMappa(arg1, arg2) {
                 return;
             }
 
-            if (modalitaEditor === "disegna") {
+            const forzaPan = e.button === 1 || e.button === 2 || e.shiftKey;
+            if (modalitaEditor === "disegna" && !forzaPan) {
                 staDisegnando = true;
                 trattoCorrente = [coords];
-                stage.setPointerCapture?.(e.pointerId);
+                return;
+            }
+
+            if (camera.scale > 1 || forzaPan) {
+                gestoCamera = {
+                    mode: "pan",
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    startTx: camera.tx,
+                    startTy: camera.ty
+                };
+                stage.style.cursor = "grabbing";
             }
         });
 
         stage.addEventListener("pointermove", (e) => {
+            if (puntatoriAttivi.has(e.pointerId)) {
+                puntatoriAttivi.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            }
+
+            if (puntatoriAttivi.size >= 2 && gestoCamera?.mode === "pinch") {
+                const [p1, p2] = Array.from(puntatoriAttivi.values());
+                const rect = stage.getBoundingClientRect();
+                const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+                const midX = (p1.x + p2.x) / 2 - rect.left;
+                const midY = (p1.y + p2.y) / 2 - rect.top;
+
+                const nuovoScale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, gestoCamera.startScale * (dist / gestoCamera.startDist)));
+                camera.scale = nuovoScale;
+                camera.tx = midX - gestoCamera.worldX * nuovoScale;
+                camera.ty = midY - gestoCamera.worldY * nuovoScale;
+                applicaCamera();
+                return;
+            }
+
+            if (gestoCamera?.mode === "pan") {
+                camera.tx = gestoCamera.startTx + (e.clientX - gestoCamera.startX);
+                camera.ty = gestoCamera.startTy + (e.clientY - gestoCamera.startY);
+                applicaCamera();
+                return;
+            }
+
             if (!staDisegnando || modalitaEditor !== "disegna") return;
             const coords = getPercentualiDaEvento(stage, e.clientX, e.clientY);
             trattoCorrente.push(coords);
             aggiornaAnteprimaTratto();
         });
 
-        const chiudiTratto = () => {
-            if (!staDisegnando) return;
-            staDisegnando = false;
-            if (trattoCorrente.length > 1) {
-                statoMappa.tratti = [...statoMappa.tratti, trattoCorrente];
-                salvaInLocale(stanzaId);
-                renderizzaMappaInterattiva(stanzaId);
+        const rilasciaPuntatore = (e) => {
+            puntatoriAttivi.delete(e.pointerId);
+
+            if (puntatoriAttivi.size < 2 && gestoCamera?.mode === "pinch") {
+                gestoCamera = null;
             }
-            trattoCorrente = [];
+
+            if (gestoCamera?.mode === "pan") {
+                gestoCamera = null;
+                aggiornaBottoniModalita();
+            }
+
+            if (staDisegnando) {
+                staDisegnando = false;
+                if (trattoCorrente.length > 1) {
+                    statoMappa.tratti = [...statoMappa.tratti, trattoCorrente];
+                    salvaInLocale(stanzaId);
+                    renderizzaMappaInterattiva(stanzaId);
+                }
+                trattoCorrente = [];
+            }
         };
 
-        stage.addEventListener("pointerup", chiudiTratto);
-        stage.addEventListener("pointercancel", chiudiTratto);
+        stage.addEventListener("pointerup", rilasciaPuntatore);
+        stage.addEventListener("pointercancel", rilasciaPuntatore);
     }
 
     const locale = caricaDaLocale(stanzaId);
     if (locale) {
         statoMappa = locale;
-        luogoSelezionatoId = statoMappa.luoghi[0]?.id || luogoSelezionatoId;
+        luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
+    } else {
+        statoMappa = { luoghi: [...LUOGHI_PREDEFINITI], tratti: [] };
+        luogoSelezionatoId = "";
     }
 
     modalMappa.style.display = "flex";
