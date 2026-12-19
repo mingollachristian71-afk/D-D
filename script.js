@@ -11,7 +11,8 @@ import { apriSchermataInventarioEroe } from './inventario-eroe.js';
 import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
-import { apriSchermataDiagnostica } from './diagnostica.js';
+import { apriSchermataDiagnostica, esportaCampagnaJSON } from './diagnostica.js';
+
 
 function estraiIdStanzaDaLink(link = window.location.href) {
     try {
