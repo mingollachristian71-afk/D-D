@@ -15,8 +15,12 @@ const CATALOGO_MAPPE = [
     { id: "castello1", titolo: "Castello 1", file: "./castello1.jpg", categoria: "Fortezze" },
     { id: "cimitero", titolo: "Cimitero", file: "./cimitero.jpeg", categoria: "Esterni" },
     { id: "dungeon", titolo: "Dungeon", file: "./dungeon.jpeg", categoria: "Dungeon" },
-    { id: "villaggio", titolo: "Villaggio", file: "./villaggio.jpeg", categoria: "Città" }
+    { id: "villaggio", titolo: "Villaggio", file: "./villaggio.jpeg", categoria: "Città" },
+    { id: "villaggio1", titolo: "Villaggio 1", file: "./villaggio1.jpg", categoria: "Città" },
+    { id: "villaggio2", titolo: "Villaggio 2", file: "./villaggio2.jpg", categoria: "Città" },
+    { id: "villaggio3", titolo: "Villaggio 3", file: "./villaggio3.jpg", categoria: "Città" }
 ];
+
 
 
 
