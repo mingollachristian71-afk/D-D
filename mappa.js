@@ -2,7 +2,7 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-let versioneMappa = "20261219-6";
+let versioneMappa = "20261219-7";
 
 const CATALOGO_MAPPE = [
     { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
@@ -22,9 +22,6 @@ const CATALOGO_MAPPE = [
     { id: "sotterraneo", titolo: "sotterraneo", file: "./sotteraneo.jpg", categoria: "Città" }
 ];
 
-
-
-
 const LUOGHI_PREDEFINITI = [];
 
 let mappaAttivaId = CATALOGO_MAPPE[0].id;
@@ -33,12 +30,16 @@ let nitidezzaAttiva = true;
 
 let statoMappa = {
     luoghi: [],
-    tratti: []
+    tratti: [],
+    token: []
 };
 let luogoSelezionatoId = "";
-let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna"
+let tokenSelezionatoId = "";
+let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna" | "aggiungi_token"
+let fazioneTokenSelezionata = "alleato"; // "alleato" | "nemico"
 let staDisegnando = false;
 let trattoCorrente = [];
+let dragToken = null; // { id, pointerId, moved }
 
 // Stato camera (zoom + pan in pixel relativi a #stage-mappa-mondo)
 const ZOOM_MIN = 1;
@@ -95,6 +96,20 @@ function getIconaLuogo(tipo) {
     return "📍";
 }
 
+function getSagomaSvg(fazione) {
+    const isNemico = fazione === "nemico";
+    const bg = isNemico ? "#7d1d1d" : "#185c37";
+    const stroke = isNemico ? "#ff6b6b" : "#51cf66";
+    const fill = isNemico ? "#ffe3e3" : "#d3f9d8";
+    return `
+        <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" style="display:block;pointer-events:none;">
+            <circle cx="32" cy="32" r="29" fill="${bg}" stroke="${stroke}" stroke-width="3.5" />
+            <circle cx="32" cy="23" r="10" fill="${fill}" />
+            <path d="M13 54c2-11 10-18 19-18s17 7 19 18" fill="${fill}" />
+        </svg>
+    `;
+}
+
 function normalizzaLuoghi(raw) {
     if (!raw) return [];
     const lista = Array.isArray(raw)
@@ -132,6 +147,27 @@ function normalizzaTratti(raw) {
         .filter(tratto => tratto.length > 1);
 }
 
+function normalizzaToken(raw) {
+    if (!raw) return [];
+    const lista = Array.isArray(raw)
+        ? raw
+        : (typeof raw === "object" ? Object.values(raw) : []);
+
+    return lista
+        .filter(item => item && typeof item === "object")
+        .map((item, idx) => {
+            const nome = String(item.nome || `Token ${idx + 1}`).trim() || `Token ${idx + 1}`;
+            const fazione = item.fazione === "nemico" ? "nemico" : "alleato";
+            return {
+                id: item.id || `token_${idx}_${Date.now()}`,
+                nome,
+                fazione,
+                x: Math.max(1, Math.min(99, Number(item.x) || 50)),
+                y: Math.max(1, Math.min(99, Number(item.y) || 50))
+            };
+        });
+}
+
 function salvaInLocale(stanzaId) {
     try {
         localStorage.setItem(chiaveStorageMappa(stanzaId, mappaAttivaId), JSON.stringify(statoMappa));
@@ -145,7 +181,8 @@ function caricaDaLocale(stanzaId) {
         const parsed = JSON.parse(raw);
         return {
             luoghi: normalizzaLuoghi(parsed.luoghi),
-            tratti: normalizzaTratti(parsed.tratti)
+            tratti: normalizzaTratti(parsed.tratti),
+            token: normalizzaToken(parsed.token)
         };
     } catch (_) {
         return null;
@@ -160,7 +197,8 @@ async function caricaUnaVoltaDaFirebase(database, stanzaId) {
         if (!dati) return null;
         return {
             luoghi: normalizzaLuoghi(dati.luoghi),
-            tratti: normalizzaTratti(dati.tratti)
+            tratti: normalizzaTratti(dati.tratti),
+            token: normalizzaToken(dati.token)
         };
     } catch (err) {
         console.error("Errore lettura mappa da Firebase:", err);
@@ -177,6 +215,7 @@ async function sincronizzaSuFirebase(database, stanzaId) {
         await update(ref(database, percorsoFirebaseMappa(stanzaId, mappaAttivaId)), {
             luoghi: statoMappa.luoghi,
             tratti: statoMappa.tratti,
+            token: statoMappa.token,
             mappaId: mappaAttivaId,
             aggiornatoIl: Date.now()
         });
@@ -193,10 +232,13 @@ function caricaStatoMappaAttiva(stanzaId) {
     if (locale) {
         statoMappa = locale;
         luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
+        tokenSelezionatoId = statoMappa.token[0]?.id || "";
     } else {
-        statoMappa = { luoghi: [...LUOGHI_PREDEFINITI], tratti: [] };
+        statoMappa = { luoghi: [...LUOGHI_PREDEFINITI], tratti: [], token: [] };
         luogoSelezionatoId = "";
+        tokenSelezionatoId = "";
     }
+    dragToken = null;
     camera = { scale: 1, tx: 0, ty: 0 };
 }
 
@@ -233,6 +275,14 @@ function applicaCamera() {
         btn.style.zIndex = selezionato ? "8" : "5";
     });
 
+    stage.querySelectorAll(".token-sagoma-mappa").forEach(el => {
+        const selezionato = el.dataset.id === tokenSelezionatoId;
+        const dragging = dragToken?.id === el.dataset.id;
+        el.dataset.invScale = invScale.toFixed(3);
+        el.style.transform = `translate(-50%, -50%) scale(${(invScale * (dragging ? 1.12 : 1)).toFixed(3)})`;
+        el.style.zIndex = dragging ? "16" : (selezionato ? "12" : "9");
+    });
+
     const badge = document.getElementById("badge-zoom-mappa");
     if (badge) badge.textContent = `${Math.round(camera.scale * 100)}%`;
 }
@@ -240,6 +290,7 @@ function applicaCamera() {
 function resetCamera() {
     puntatoriAttivi.clear();
     gestoCamera = null;
+    dragToken = null;
     camera = { scale: 1, tx: 0, ty: 0 };
     applicaCamera();
 }
@@ -351,36 +402,96 @@ function aggiornaIntestazioneMappa() {
     if (titolo) titolo.textContent = mappa.titolo;
 }
 
+function aggiornaStatoDockToken() {
+    const btnAlleato = document.getElementById("btn-token-alleato");
+    const btnNemico = document.getElementById("btn-token-nemico");
+    const statoTxt = document.getElementById("stato-modalita-token");
+    const attivoToken = modalitaEditor === "aggiungi_token";
+
+    if (btnAlleato) {
+        const on = attivoToken && fazioneTokenSelezionata === "alleato";
+        btnAlleato.style.outline = on ? "2px solid #7bed9f" : "none";
+        btnAlleato.style.background = on ? "#1f3d2b" : "#181d22";
+    }
+    if (btnNemico) {
+        const on = attivoToken && fazioneTokenSelezionata === "nemico";
+        btnNemico.style.outline = on ? "2px solid #ff8787" : "none";
+        btnNemico.style.background = on ? "#431b1b" : "#181d22";
+    }
+    if (statoTxt) {
+        if (attivoToken) {
+            statoTxt.textContent = `Clicca sulla mappa per piazzare sagoma ${fazioneTokenSelezionata === "nemico" ? "ROSSA" : "VERDE"}`;
+            statoTxt.style.color = fazioneTokenSelezionata === "nemico" ? "#ff8787" : "#7bed9f";
+        } else {
+            statoTxt.textContent = "Tieni premuto il tasto sinistro su una sagoma per spostarla";
+            statoTxt.style.color = "#b8c4d0";
+        }
+    }
+}
+
 function renderizzaDettaglioLuogo(stanzaId) {
     const box = document.getElementById("dettaglio-luogo-mappa");
     if (!box) return;
 
+    const tokenSel = (statoMappa.token || []).find(t => t.id === tokenSelezionatoId);
     const luogo = statoMappa.luoghi.find(l => l.id === luogoSelezionatoId);
-    if (!luogo) {
-        box.innerHTML = `<span style="color: #aaa;">Nessun pin posizionato. Usa "+ Aggiungi Città / Luogo" per aggiungerne uno.</span>`;
-        return;
-    }
 
-    box.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
+    const tokenHtml = tokenSel ? `
+        <div style="display: flex; align-items: center; gap: 8px; background: #1a1e24; border: 1px solid ${tokenSel.fazione === "nemico" ? "#ff6b6b" : "#51cf66"}; border-radius: 6px; padding: 4px 10px;">
+            <span style="font-size: 12px; font-weight: bold; color: ${tokenSel.fazione === "nemico" ? "#ff8787" : "#7bed9f"};">
+                Sagoma ${tokenSel.fazione === "nemico" ? "Rossa" : "Verde"}: ${tokenSel.nome}
+            </span>
+            <button type="button" id="btn-rinomina-token-sel" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 2px 7px; cursor: pointer; font-size: 11px;">Rinomina</button>
+            <button type="button" id="btn-elimina-token-sel" style="background: #8b2626; color: #fff; border: 1px solid #d9534f; border-radius: 4px; padding: 2px 7px; cursor: pointer; font-size: 11px;">Rimuovi</button>
+        </div>
+    ` : "";
+
+    const luogoHtml = luogo ? `
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; width: 100%;">
             <div>
-                <div style="font-size: 16px; font-weight: bold; color: #ffcc00;">
+                <div style="font-size: 15px; font-weight: bold; color: #ffcc00;">
                     ${getIconaLuogo(luogo.tipo)} ${luogo.nome}
                     <span style="font-size: 12px; background: #333; color: #66ccff; padding: 2px 8px; border-radius: 4px; margin-left: 6px;">${luogo.tipo}</span>
                 </div>
-                <p style="margin: 6px 0 0 0; font-size: 13px; color: #e5e5e5;">
+                <p style="margin: 4px 0 0 0; font-size: 12px; color: #e5e5e5;">
                     ${luogo.descrizione || "Nessuna descrizione disponibile per questo luogo."}
                 </p>
             </div>
-            <button type="button" id="btn-elimina-luogo-mappa" style="background: #8b2626; color: #fff; border: 1px solid #d9534f; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-size: 12px;">
+            <button type="button" id="btn-elimina-luogo-mappa" style="background: #8b2626; color: #fff; border: 1px solid #d9534f; border-radius: 4px; padding: 4px 9px; cursor: pointer; font-size: 11px;">
                 Rimuovi pin
             </button>
+        </div>
+    ` : `<span style="color: #aaa; font-size: 12px;">Nessun pin posizionato.</span>`;
+
+    box.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            ${tokenHtml}
+            ${luogoHtml}
         </div>
     `;
 
     document.getElementById("btn-elimina-luogo-mappa")?.addEventListener("click", () => {
         statoMappa.luoghi = statoMappa.luoghi.filter(l => l.id !== luogo.id);
         luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
+        salvaInLocale(stanzaId);
+        renderizzaMappaInterattiva(stanzaId);
+    });
+
+    document.getElementById("btn-rinomina-token-sel")?.addEventListener("click", () => {
+        if (!tokenSel) return;
+        const nuovoNome = prompt("Nuovo nome per la sagoma:", tokenSel.nome);
+        if (nuovoNome === null) return;
+        const pulito = nuovoNome.trim();
+        if (!pulito) return;
+        tokenSel.nome = pulito;
+        salvaInLocale(stanzaId);
+        renderizzaMappaInterattiva(stanzaId);
+    });
+
+    document.getElementById("btn-elimina-token-sel")?.addEventListener("click", () => {
+        if (!tokenSel) return;
+        statoMappa.token = statoMappa.token.filter(t => t.id !== tokenSel.id);
+        tokenSelezionatoId = statoMappa.token[0]?.id || "";
         salvaInLocale(stanzaId);
         renderizzaMappaInterattiva(stanzaId);
     });
@@ -412,6 +523,34 @@ function renderizzaMappaInterattiva(stanzaId) {
         `;
     }).join("");
 
+    const tokensHtml = (statoMappa.token || []).map(tok => {
+        const selezionato = tok.id === tokenSelezionatoId;
+        const iniziale = String(tok.nome || "?").trim().charAt(0).toUpperCase() || "?";
+        const isNemico = tok.fazione === "nemico";
+        const badgeBg = isNemico ? "#c92a2a" : "#2b8a3e";
+        const badgeBorder = selezionato ? "#ffcc00" : "#ffffff";
+
+        return `
+            <div class="token-sagoma-mappa" data-id="${tok.id}" data-full-name="${tok.nome.replace(/"/g, "&quot;")}"
+                 title="${tok.nome} (${isNemico ? "Nemico" : "Alleato"})"
+                 style="position: absolute; left: ${tok.x}%; top: ${tok.y}%; transform: translate(-50%, -50%);
+                        transform-origin: center center; pointer-events: auto; cursor: grab; user-select: none;
+                        touch-action: none; display: inline-flex; align-items: center; justify-content: center;
+                        z-index: ${selezionato ? "12" : "9"}; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.75));">
+                ${getSagomaSvg(tok.fazione)}
+                <span class="etichetta-token-sagoma"
+                      data-iniziale="${iniziale}"
+                      style="position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%);
+                             background: ${badgeBg}; color: #fff; border: 1.5px solid ${badgeBorder};
+                             border-radius: 999px; padding: 0 6px; min-width: 18px; height: 18px;
+                             line-height: 15px; font-size: 11px; font-weight: bold; text-align: center;
+                             white-space: nowrap; transition: all 0.12s ease;">
+                    ${iniziale}
+                </span>
+            </div>
+        `;
+    }).join("");
+
     const urlImg = getUrlMappa(mappa);
 
     stage.innerHTML = `
@@ -423,6 +562,9 @@ function renderizzaMappaInterattiva(stanzaId) {
             ${costruisciLayerTrattiSVG()}
             <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
                 ${markersHtml}
+            </div>
+            <div id="layer-token-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 9;">
+                ${tokensHtml}
             </div>
         </div>
     `;
@@ -451,6 +593,35 @@ function renderizzaMappaInterattiva(stanzaId) {
             if (modalitaEditor !== "esplora") return;
             luogoSelezionatoId = btn.dataset.id;
             renderizzaMappaInterattiva(stanzaId);
+            renderizzaDettaglioLuogo(stanzaId);
+        });
+    });
+
+    stage.querySelectorAll(".token-sagoma-mappa").forEach(el => {
+        const badge = el.querySelector(".etichetta-token-sagoma");
+        const nomeCompleto = el.dataset.fullName || "";
+        const iniziale = badge?.dataset.iniziale || "?";
+
+        el.addEventListener("pointerenter", () => {
+            if (badge) badge.textContent = nomeCompleto;
+            el.style.zIndex = "20";
+        });
+
+        el.addEventListener("pointerleave", () => {
+            if (dragToken?.id === el.dataset.id) return;
+            if (badge) badge.textContent = iniziale;
+            el.style.zIndex = el.dataset.id === tokenSelezionatoId ? "12" : "9";
+        });
+
+        el.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0) return;
+            e.stopPropagation();
+            tokenSelezionatoId = el.dataset.id;
+            dragToken = { id: el.dataset.id, pointerId: e.pointerId, moved: false };
+            stage.setPointerCapture?.(e.pointerId);
+            el.style.cursor = "grabbing";
+            if (badge) badge.textContent = nomeCompleto;
+            applicaCamera();
             renderizzaDettaglioLuogo(stanzaId);
         });
     });
@@ -596,7 +767,28 @@ export function apriMappa(arg1, arg2) {
                 <div id="stage-mappa-mondo" style="position: relative; width: 100%; height: 100%; touch-action: none;"></div>
             </div>
 
-            <div id="dettaglio-luogo-mappa" style="flex-shrink: 0; max-height: 110px; overflow-y: auto; background: #252525; border: 1px solid #444; border-radius: 8px; padding: 10px 14px; margin-top: 10px;"></div>
+            <div id="dock-token-mappa" style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #181a1f; border: 1px solid #3d4450; border-radius: 8px; padding: 7px 12px; margin-top: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" id="btn-token-alleato" title="Piazza sagoma verde (Alleato)"
+                            style="display: inline-flex; align-items: center; gap: 7px; background: #181d22; color: #d3f9d8; border: 1px solid #51cf66; border-radius: 999px; padding: 3px 11px 3px 4px; cursor: pointer; font-size: 12px; font-weight: bold;">
+                        ${getSagomaSvg("alleato")}
+                        <span>Alleato</span>
+                    </button>
+                    <button type="button" id="btn-token-nemico" title="Piazza sagoma rossa (Nemico)"
+                            style="display: inline-flex; align-items: center; gap: 7px; background: #181d22; color: #ffe3e3; border: 1px solid #ff6b6b; border-radius: 999px; padding: 3px 11px 3px 4px; cursor: pointer; font-size: 12px; font-weight: bold;">
+                        ${getSagomaSvg("nemico")}
+                        <span>Nemico</span>
+                    </button>
+                    <input type="text" id="input-nome-token" placeholder="Nome opzionale (es. Goblin)"
+                           style="padding: 5px 9px; border-radius: 4px; border: 1px solid #555; background: #121417; color: #fff; font-size: 12px; width: 170px;">
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span id="stato-modalita-token" style="font-size: 12px; color: #b8c4d0;">Tieni premuto il tasto sinistro su una sagoma per spostarla</span>
+                    <button type="button" id="btn-pulisci-token" style="background: #2b1d1d; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 4px 9px; cursor: pointer; font-size: 11px;">Rimuovi sagome</button>
+                </div>
+            </div>
+
+            <div id="dettaglio-luogo-mappa" style="flex-shrink: 0; max-height: 110px; overflow-y: auto; background: #252525; border: 1px solid #444; border-radius: 8px; padding: 10px 14px; margin-top: 8px;"></div>
         `;
 
         document.body.appendChild(modalMappa);
@@ -630,8 +822,11 @@ export function apriMappa(arg1, arg2) {
                 barraLuogo.style.display = modalitaEditor === "aggiungi_luogo" ? "flex" : "none";
             }
             if (stage) {
-                stage.style.cursor = modalitaEditor === "disegna" ? "crosshair" : (camera.scale > 1 ? "grab" : "default");
+                stage.style.cursor = (modalitaEditor === "disegna" || modalitaEditor === "aggiungi_token")
+                    ? "crosshair"
+                    : (camera.scale > 1 ? "grab" : "default");
             }
+            aggiornaStatoDockToken();
         };
 
         aggiornaBottoniModalita();
@@ -654,6 +849,33 @@ export function apriMappa(arg1, arg2) {
         document.getElementById("btn-modo-disegna").addEventListener("click", () => {
             modalitaEditor = "disegna";
             aggiornaBottoniModalita();
+        });
+
+        document.getElementById("btn-token-alleato").addEventListener("click", () => {
+            if (modalitaEditor === "aggiungi_token" && fazioneTokenSelezionata === "alleato") {
+                modalitaEditor = "esplora";
+            } else {
+                fazioneTokenSelezionata = "alleato";
+                modalitaEditor = "aggiungi_token";
+            }
+            aggiornaBottoniModalita();
+        });
+
+        document.getElementById("btn-token-nemico").addEventListener("click", () => {
+            if (modalitaEditor === "aggiungi_token" && fazioneTokenSelezionata === "nemico") {
+                modalitaEditor = "esplora";
+            } else {
+                fazioneTokenSelezionata = "nemico";
+                modalitaEditor = "aggiungi_token";
+            }
+            aggiornaBottoniModalita();
+        });
+
+        document.getElementById("btn-pulisci-token").addEventListener("click", () => {
+            statoMappa.token = [];
+            tokenSelezionatoId = "";
+            salvaInLocale(stanzaId);
+            renderizzaMappaInterattiva(stanzaId);
         });
 
         document.getElementById("btn-reset-zoom").addEventListener("click", () => {
@@ -689,6 +911,7 @@ export function apriMappa(arg1, arg2) {
             }
             statoMappa = datiFb;
             luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
+            tokenSelezionatoId = statoMappa.token[0]?.id || "";
             salvaInLocale(stanzaId);
             renderizzaMappaInterattiva(stanzaId);
             alert("Mappa scaricata da Firebase e salvata in locale!");
@@ -722,11 +945,37 @@ export function apriMappa(arg1, arg2) {
             if (puntatoriAttivi.size >= 2) {
                 staDisegnando = false;
                 trattoCorrente = [];
+                dragToken = null;
                 avviaPinchSePossibile(stage);
                 return;
             }
 
             const coords = getPercentualiDaEvento(stage, e.clientX, e.clientY);
+
+            if (modalitaEditor === "aggiungi_token" && e.button === 0) {
+                const inputNome = document.getElementById("input-nome-token");
+                const predefinito = (inputNome?.value || "").trim();
+                const labelDefault = fazioneTokenSelezionata === "nemico" ? "Nemico" : "Alleato";
+                const inserito = predefinito || prompt(`Nome della sagoma ${fazioneTokenSelezionata === "nemico" ? "rossa" : "verde"}:`, labelDefault);
+                if (inserito === null) return;
+                const nome = inserito.trim() || labelDefault;
+
+                const nuovoToken = {
+                    id: `token_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+                    nome,
+                    fazione: fazioneTokenSelezionata,
+                    x: coords.x,
+                    y: coords.y
+                };
+                statoMappa.token = [...(statoMappa.token || []), nuovoToken];
+                tokenSelezionatoId = nuovoToken.id;
+                if (inputNome) inputNome.value = "";
+                modalitaEditor = "esplora";
+                salvaInLocale(stanzaId);
+                aggiornaBottoniModalita();
+                renderizzaMappaInterattiva(stanzaId);
+                return;
+            }
 
             if (modalitaEditor === "aggiungi_luogo") {
                 const nomeInput = document.getElementById("input-nuovo-luogo-nome");
@@ -780,6 +1029,22 @@ export function apriMappa(arg1, arg2) {
                 puntatoriAttivi.set(e.pointerId, { x: e.clientX, y: e.clientY });
             }
 
+            if (dragToken && dragToken.pointerId === e.pointerId) {
+                const tok = statoMappa.token.find(t => t.id === dragToken.id);
+                if (tok) {
+                    const coords = getPercentualiDaEvento(stage, e.clientX, e.clientY);
+                    tok.x = coords.x;
+                    tok.y = coords.y;
+                    dragToken.moved = true;
+                    const el = stage.querySelector(`.token-sagoma-mappa[data-id="${tok.id}"]`);
+                    if (el) {
+                        el.style.left = `${tok.x}%`;
+                        el.style.top = `${tok.y}%`;
+                    }
+                }
+                return;
+            }
+
             if (puntatoriAttivi.size >= 2 && gestoCamera?.mode === "pinch") {
                 const [p1, p2] = Array.from(puntatoriAttivi.values());
                 const rect = stage.getBoundingClientRect();
@@ -810,6 +1075,24 @@ export function apriMappa(arg1, arg2) {
 
         const rilasciaPuntatore = (e) => {
             puntatoriAttivi.delete(e.pointerId);
+
+            if (dragToken && dragToken.pointerId === e.pointerId) {
+                const wasMoved = dragToken.moved;
+                const draggedId = dragToken.id;
+                dragToken = null;
+                if (wasMoved) {
+                    salvaInLocale(stanzaId);
+                }
+                const el = stage.querySelector(`.token-sagoma-mappa[data-id="${draggedId}"]`);
+                if (el) {
+                    el.style.cursor = "grab";
+                    const badge = el.querySelector(".etichetta-token-sagoma");
+                    if (badge && !el.matches(":hover")) {
+                        badge.textContent = badge.dataset.iniziale || "?";
+                    }
+                }
+                applicaCamera();
+            }
 
             if (puntatoriAttivi.size < 2 && gestoCamera?.mode === "pinch") {
                 gestoCamera = null;
