@@ -5,7 +5,7 @@ import { apriSchermataRegole } from './rules.js';
 import { apriSchermataAbilita } from './abilities.js';
 import { apriSchermataEnciclopedia } from './encyclopedia.js';
 import { apriSchermataBestiario } from './bestiario.js';
-import { apriSchermataAppunti, raccogliESalvaAppunti } from './appunti.js';
+import { apriSchermataAppunti, raccogliESalvaAppunti, sincronizzaAppuntiEroeDaDB } from './appunti.js';
 import { apriSchermataOggettiMaster } from './oggetti-master.js';
 import { apriSchermataInventarioEroe } from './inventario-eroe.js';
 import { apriSchermataSchedaEroe } from './scheda-eroe.js';
@@ -58,6 +58,14 @@ function risolviChiavePGAttivo(datiStanza = null, nomeGiocatore = mioNome) {
     }
 
     return salvata || nomeGiocatore;
+}
+
+function escapeHTML(testo) {
+    return String(testo ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 }
 
 function assicuraSelettorePGLogin(personaggi = {}) {
@@ -143,7 +151,8 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     if (btnAppunti) {
         btnAppunti.onclick = () => {
             const isMaster = (mioNome === "Master");
-            apriSchermataAppunti(database, idStanzaCorrente, mioNome, isMaster);
+            const chiavePGAttivo = isMaster ? "" : risolviChiavePGAttivo(null, mioNome);
+            apriSchermataAppunti(database, idStanzaCorrente, mioNome, isMaster, chiavePGAttivo);
         };
     }
 
@@ -209,6 +218,8 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         }
     } else {
         const chiavePGAttivo = risolviChiavePGAttivo(null, mioNome);
+        sincronizzaAppuntiEroeDaDB(database, idStanzaCorrente, mioNome, chiavePGAttivo).catch(() => {});
+
         if (btnOggettiMaster) {
             btnOggettiMaster.style.display = 'none';
         }
@@ -316,7 +327,111 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
     const isMaster = (mioNome === "Master");
     nascondiTutteSchermate();
 
-    if (dati.stato === 'attesa') {
+    if (dati.stato === 'attesa_pg') {
+        const homeScr = document.getElementById('home-screen');
+        homeScr.style.display = 'block';
+
+        const vociPG = Object.entries(ultimoPersonaggiStanza).filter(([, pg]) => pg && typeof pg === "object");
+        const assegnatiCount = vociPG.filter(([, pg]) => Boolean(pg.giocatoreAssegnato)).length;
+        const totalePG = vociPG.length;
+        const mioPGAssegnato = vociPG.find(([, pg]) => pg.giocatoreAssegnato === mioNome);
+
+        const cardsHTML = vociPG.length > 0
+            ? vociPG.map(([chiave, pg]) => {
+                const nomePG = pg.nomePG || chiave;
+                const classe = pg.classe || "Classe N/D";
+                const razza = pg.razza || "Razza N/D";
+                const livello = pg.livello || 1;
+                const assegnatoA = pg.giocatoreAssegnato || "";
+                const presoDaMe = assegnatoA === mioNome;
+                const occupatoDaAltro = Boolean(assegnatoA && !presoDaMe);
+
+                let azioneHTML = "";
+                if (!isMaster) {
+                    if (presoDaMe) {
+                        azioneHTML = `<span style="color:#7bed9f;font-weight:bold;">✅ È il tuo PG</span>`;
+                    } else if (occupatoDaAltro) {
+                        azioneHTML = `<span style="color:#ff7675;">In uso da ${escapeHTML(assegnatoA)}</span>`;
+                    } else if (!mioPGAssegnato) {
+                        azioneHTML = `<button type="button" class="btn-prendi-pg" data-chiave-pg="${encodeURIComponent(chiave)}">Prendi questo PG</button>`;
+                    } else {
+                        azioneHTML = `<span style="color:#aaa;">Hai già preso ${escapeHTML(mioPGAssegnato[1].nomePG || mioPGAssegnato[0])}</span>`;
+                    }
+                } else {
+                    azioneHTML = assegnatoA
+                        ? `<span style="color:#7bed9f;">Assegnato a: <b>${escapeHTML(assegnatoA)}</b></span>`
+                        : `<span style="color:#ffcc00;">Libero</span>`;
+                }
+
+                return `
+                    <div style="border:1px solid #555;border-radius:8px;padding:12px;margin:8px 0;background:#252525;">
+                        <div style="font-size:18px;font-weight:bold;color:#ffcc00;">${escapeHTML(nomePG)}</div>
+                        <div style="font-size:13px;color:#ccc;">${escapeHTML(razza)} • ${escapeHTML(classe)} • Liv. ${escapeHTML(livello)}</div>
+                        <div style="margin-top:8px;">${azioneHTML}</div>
+                    </div>
+                `;
+            }).join('')
+            : `<p>Nessun personaggio presente nella campagna importata.</p>`;
+
+        const btnForzaAvvio = isMaster
+            ? `<button type="button" id="btnForzaAvvioGioco" style="margin-top:12px;">Avvia subito la sessione</button>`
+            : "";
+
+        homeScr.innerHTML = `
+            <h1>${escapeHTML(dati.nome || stanzaId)}</h1>
+            ${linkStanza ? `<p>Link d'invito: <b>${escapeHTML(linkStanza)}</b></p>` : ""}
+            <p>Personaggi assegnati: <b>${assegnatiCount} / ${totalePG}</b></p>
+            <div>${cardsHTML}</div>
+            ${btnForzaAvvio}
+        `;
+
+        homeScr.querySelectorAll('.btn-prendi-pg').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const chiavePG = decodeURIComponent(btn.getAttribute('data-chiave-pg') || "");
+                if (!chiavePG || !mioNome) return;
+
+                btn.disabled = true;
+                try {
+                    const snapAssegnato = await get(ref(database, `stanze/${stanzaId}/personaggi/${chiavePG}/giocatoreAssegnato`));
+                    const giaAssegnatoA = snapAssegnato.exists() ? snapAssegnato.val() : "";
+                    if (giaAssegnatoA && giaAssegnatoA !== mioNome) {
+                        alert(`Questo personaggio è già stato preso da ${giaAssegnatoA}.`);
+                        return;
+                    }
+
+                    localStorage.setItem('chiavePGAttivo', chiavePG);
+
+                    await update(ref(database, `stanze/${stanzaId}`), {
+                        [`giocatori/${mioNome}`]: "Giocatore",
+                        [`personaggi/${chiavePG}/giocatoreAssegnato`]: mioNome,
+                        [`personaggi/${chiavePG}/creato`]: true
+                    });
+
+                    const snapStanza = await get(ref(database, `stanze/${stanzaId}`));
+                    const datiAgg = snapStanza.val();
+                    const pgMap = (datiAgg && datiAgg.personaggi && typeof datiAgg.personaggi === "object")
+                        ? datiAgg.personaggi
+                        : {};
+                    const elencoPG = Object.values(pgMap).filter(pg => pg && typeof pg === "object");
+                    const tuttiAssegnati = elencoPG.length > 0 && elencoPG.every(pg => Boolean(pg.giocatoreAssegnato));
+
+                    if (tuttiAssegnati) {
+                        await update(ref(database, `stanze/${stanzaId}`), { stato: 'gioco_attivo' });
+                    }
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+
+        const btnForza = document.getElementById('btnForzaAvvioGioco');
+        if (btnForza) {
+            btnForza.addEventListener('click', () => {
+                update(ref(database, `stanze/${stanzaId}`), { stato: 'gioco_attivo' });
+            });
+        }
+    }
+    else if (dati.stato === 'attesa') {
         document.getElementById('home-screen').style.display = 'block';
         const lista = Object.entries(dati.giocatori).map(([nome, ruolo]) => {
             return `<li>${ruolo === "Master" ? "Master" : nome}</li>`;
@@ -444,7 +559,7 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
                 const datiStanza = {
                     nome: datiNormalizzati.nome || `Campagna ${stanzaId}`,
                     giocatori: datiNormalizzati.giocatori || { "Master": "Master" },
-                    stato: datiNormalizzati.stato || 'attesa',
+                    stato: 'attesa_pg',
                     personaggi: datiNormalizzati.personaggi || {}
                 };
 
@@ -454,12 +569,12 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
                     homeScr.style.display = 'block';
                     homeScr.innerHTML = `
                         <h1>Campagna caricata!</h1>
-                        <p>Stanza: <b>${stanzaId}</b></p>
+                        <p>Stanza: <b>${escapeHTML(stanzaId)}</b></p>
                         <p>Invia questo link ai giocatori:</p>
-                        <input type="text" id="inputLinkInvitoCampagna" value="${linkInvito}" readonly style="width: 100%; max-width: 520px; padding: 8px;">
+                        <input type="text" id="inputLinkInvitoCampagna" value="${escapeHTML(linkInvito)}" readonly style="width: 100%; max-width: 520px; padding: 8px;">
                         <br><br>
                         <button type="button" id="btnCopiaLinkInvito">Copia link</button>
-                        <button type="button" id="btnApriStanzaCaricata">Entra nella stanza</button>
+                        <button type="button" id="btnApriStanzaCaricata">Vai alla sala d'attesa PG</button>
                     `;
 
                     const btnCopia = document.getElementById('btnCopiaLinkInvito');
@@ -479,7 +594,8 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
 
                     const btnApri = document.getElementById('btnApriStanzaCaricata');
                     if (btnApri) {
-                        btnApri.addEventListener('click', () => {
+                        btnApri.addEventListener('click', async () => {
+                            await update(ref(database, `stanze/${stanzaId}`), { stato: 'attesa_pg' });
                             aggiornaUIStanza(datiStanza, stanzaId, linkInvito);
                         });
                     }
