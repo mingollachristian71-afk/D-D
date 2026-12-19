@@ -44,23 +44,28 @@ export function apriSchermataAppunti(database, stanzaId, mioNome, isMaster) {
         const textarea = document.getElementById('testo-appunti-personali');
         textarea.addEventListener('input', (e) => {
             const testo = e.target.value;
-            if (isMaster) {
+            const ruoloCorrente = modalAppunti.dataset.isMaster === "true";
+            const nomeCorrente = modalAppunti.dataset.mioNome || "";
+            if (ruoloCorrente) {
                 appuntiMasterLocali = testo;
-            } else {
-                appuntiEroiLocali[mioNome] = testo;
+            } else if (nomeCorrente) {
+                appuntiEroiLocali[nomeCorrente] = testo;
             }
         });
     }
+
+    modalAppunti.dataset.isMaster = isMaster ? "true" : "false";
+    modalAppunti.dataset.mioNome = mioNome || "";
 
     // Mostra la modale
     modalAppunti.style.display = 'flex';
     const titolo = document.getElementById('titolo-appunti');
     const textarea = document.getElementById('testo-appunti-personali');
-    
+
     if (titolo) {
         titolo.textContent = isMaster ? 'Appunti di Sessione (Master)' : 'Appunti Personali di ' + mioNome;
     }
-    
+
     // Riempie la textarea con il testo salvato in precedenza nella sessione corrente
     if (textarea) {
         if (isMaster) {
@@ -75,23 +80,41 @@ export function apriSchermataAppunti(database, stanzaId, mioNome, isMaster) {
 export function raccogliESalvaAppunti(database, stanzaId, isMaster, mioNome) {
     if (isMaster) {
         return update(ref(database, 'stanze/' + stanzaId), { appuntiMaster: appuntiMasterLocali });
-    } else {
-        const testoEroe = appuntiEroiLocali[mioNome] || "";
-        return update(ref(database, 'stanze/' + stanzaId + '/personaggi/' + mioNome), { appuntiPersonali: testoEroe });
     }
+    const testoEroe = appuntiEroiLocali[mioNome] || "";
+    return update(ref(database, 'stanze/' + stanzaId + '/personaggi/' + mioNome), { appuntiPersonali: testoEroe });
 }
+
 export function esportaAppuntiPersonaliSnapshot() {
-    // Se usi localStorage o una mappa locale, restituisci un oggetto piano { [chiave]: testo }
-    const risultato = {};
-    if (typeof appuntiLocali === "object" && appuntiLocali) {
-        Object.assign(risultato, appuntiLocali);
-    }
-    return risultato;
+    return {
+        master: appuntiMasterLocali || "",
+        eroi: { ...appuntiEroiLocali }
+    };
 }
 
 export function importaAppuntiPersonaliSnapshot(snapshot = {}) {
     if (!snapshot || typeof snapshot !== "object") return;
-    if (typeof appuntiLocali === "object" && appuntiLocali) {
-        Object.assign(appuntiLocali, snapshot);
+
+    if (typeof snapshot.master === "string") {
+        appuntiMasterLocali = snapshot.master;
+    } else if (typeof snapshot.appuntiMaster === "string") {
+        appuntiMasterLocali = snapshot.appuntiMaster;
+    }
+
+    if (snapshot.eroi && typeof snapshot.eroi === "object") {
+        appuntiEroiLocali = { ...snapshot.eroi };
+    } else {
+        const { master, appuntiMaster, ...resto } = snapshot;
+        if (Object.keys(resto).length > 0) {
+            appuntiEroiLocali = { ...resto };
+        }
+    }
+
+    const modalAppunti = document.getElementById('modal-appunti');
+    const textarea = document.getElementById('testo-appunti-personali');
+    if (modalAppunti && textarea && modalAppunti.style.display !== 'none') {
+        const isMaster = modalAppunti.dataset.isMaster === "true";
+        const nome = modalAppunti.dataset.mioNome || "";
+        textarea.value = isMaster ? appuntiMasterLocali : (appuntiEroiLocali[nome] || "");
     }
 }
