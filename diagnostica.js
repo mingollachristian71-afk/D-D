@@ -601,12 +601,20 @@ export async function esportaCampagnaJSON(database, stanzaId, btnEl) {
         const snapshot = await get(ref(db, `stanze/${stanza}`));
         const datiStanza = snapshot.exists() ? snapshot.val() : {};
 
+        let appuntiPersonali = {};
+        try {
+            appuntiPersonali = esportaAppuntiPersonaliSnapshot() || {};
+        } catch (errAppunti) {
+            console.warn("Impossibile esportare gli appunti personali:", errAppunti);
+        }
+
         const payload = {
-            versioneExport: 1,
+            versioneExport: 2,
             esportatoIl: new Date().toISOString(),
             stanzaId: stanza,
             datiCampagna: normalizzaDatiCampagna(datiStanza),
-            appuntiMasterLocali: { ...appuntiPGLocali }
+            appuntiMasterLocali: { ...appuntiPGLocali },
+            appuntiPersonaliLocali: appuntiPersonali
         };
 
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
@@ -667,6 +675,15 @@ export async function importaCampagnaJSON(database, file, onCaricata) {
 
         if (parsed.appuntiMasterLocali && typeof parsed.appuntiMasterLocali === "object") {
             Object.assign(appuntiPGLocali, parsed.appuntiMasterLocali);
+            ultimiPersonaggiCache = {};
+        }
+
+        if (parsed.appuntiPersonaliLocali && typeof parsed.appuntiPersonaliLocali === "object") {
+            try {
+                importaAppuntiPersonaliSnapshot(parsed.appuntiPersonaliLocali);
+            } catch (errAppunti) {
+                console.warn("Impossibile ripristinare gli appunti personali:", errAppunti);
+            }
         }
 
         if (typeof onCaricata === "function") {
