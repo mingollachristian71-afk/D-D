@@ -2,6 +2,7 @@
 
 import { ref, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import {
+    SOGLIA_XP_LEVEL_UP,
     getSogliaXPPerLivello,
     LIVELLO_MASSIMO,
     LISTA_CARATTERISTICHE,
