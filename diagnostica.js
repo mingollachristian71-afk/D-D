@@ -367,7 +367,6 @@ function collegaEventiCard(contenutoEl) {
         const chiaveCodificata = cardEl.getAttribute("data-pg-key") || "";
         const chiaveGiocatore = decodeURIComponent(chiaveCodificata);
 
-        // Controllo PF (+ / -)
         const inputHP = cardEl.querySelector(".input-hp-delta");
         const btnHPAdd = cardEl.querySelector(".btn-hp-add");
         const btnHPSub = cardEl.querySelector(".btn-hp-sub");
@@ -396,7 +395,6 @@ function collegaEventiCard(contenutoEl) {
             });
         }
 
-        // Controllo XP
         const inputEl = cardEl.querySelector(".input-xp-pg");
         const btnAssegna = cardEl.querySelector(".btn-assegna-xp-pg");
 
@@ -422,7 +420,6 @@ function collegaEventiCard(contenutoEl) {
             });
         });
 
-        // Appunti locali in memoria del browser (nessuna chiamata a Firebase)
         const textareaAppunti = cardEl.querySelector(".textarea-appunti-pg");
         if (textareaAppunti) {
             textareaAppunti.value = appuntiPGLocali[chiaveGiocatore] || "";
@@ -601,11 +598,21 @@ export async function esportaCampagnaJSON(database, stanzaId, btnEl) {
         const snapshot = await get(ref(db, `stanze/${stanza}`));
         const datiStanza = snapshot.exists() ? snapshot.val() : {};
 
-        let appuntiPersonali = {};
+        let appuntiPersonali = { master: "", eroi: {} };
         try {
-            appuntiPersonali = esportaAppuntiPersonaliSnapshot() || {};
+            const snap = esportaAppuntiPersonaliSnapshot();
+            if (snap && typeof snap === "object") {
+                appuntiPersonali = {
+                    master: typeof snap.master === "string" ? snap.master : "",
+                    eroi: snap.eroi && typeof snap.eroi === "object" ? { ...snap.eroi } : {}
+                };
+            }
         } catch (errAppunti) {
             console.warn("Impossibile esportare gli appunti personali:", errAppunti);
+        }
+
+        if (!appuntiPersonali.master && typeof datiStanza.appuntiMaster === "string") {
+            appuntiPersonali.master = datiStanza.appuntiMaster;
         }
 
         const payload = {
@@ -673,17 +680,25 @@ export async function importaCampagnaJSON(database, file, onCaricata) {
 
         await set(ref(database, `stanze/${stanzaId}`), datiNormalizzati);
 
+        Object.keys(appuntiPGLocali).forEach(k => delete appuntiPGLocali[k]);
         if (parsed.appuntiMasterLocali && typeof parsed.appuntiMasterLocali === "object") {
             Object.assign(appuntiPGLocali, parsed.appuntiMasterLocali);
             ultimiPersonaggiCache = {};
         }
 
-        if (parsed.appuntiPersonaliLocali && typeof parsed.appuntiPersonaliLocali === "object") {
-            try {
-                importaAppuntiPersonaliSnapshot(parsed.appuntiPersonaliLocali);
-            } catch (errAppunti) {
-                console.warn("Impossibile ripristinare gli appunti personali:", errAppunti);
-            }
+        const snapshotPersonali = parsed.appuntiPersonaliLocali || {
+            master: datiNormalizzati.appuntiMaster,
+            eroi: Object.fromEntries(
+                Object.entries(datiNormalizzati.personaggi || {})
+                    .filter(([, pg]) => pg && typeof pg.appuntiPersonali === "string")
+                    .map(([k, pg]) => [k, pg.appuntiPersonali])
+            )
+        };
+
+        try {
+            importaAppuntiPersonaliSnapshot(snapshotPersonali);
+        } catch (errAppunti) {
+            console.warn("Impossibile ripristinare gli appunti personali:", errAppunti);
         }
 
         if (typeof onCaricata === "function") {
