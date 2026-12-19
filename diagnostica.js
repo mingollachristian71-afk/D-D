@@ -632,3 +632,49 @@ export async function esportaCampagnaJSON(database, stanzaId, btnEl) {
         }
     }
 }
+export async function importaCampagnaJSON(database, file, onCaricata) {
+    if (!database) {
+        alert("Database non disponibile per il caricamento.");
+        return;
+    }
+    if (!file) {
+        alert("Seleziona prima un file .json della campagna.");
+        return;
+    }
+
+    try {
+        const testo = await file.text();
+        const parsed = JSON.parse(testo);
+
+        const rawStanza = parsed && typeof parsed === "object" && parsed.datiCampagna
+            ? parsed.datiCampagna
+            : parsed;
+
+        if (!rawStanza || typeof rawStanza !== "object") {
+            alert("File JSON non valido.");
+            return;
+        }
+
+        const stanzaId = (parsed.stanzaId || rawStanza.idStanza || rawStanza.nome || `campagna-${Date.now()}`)
+            .toString()
+            .trim()
+            .replace(/[.#$/[\]]/g, "_");
+
+        const datiNormalizzati = normalizzaDatiCampagna(rawStanza);
+        datiNormalizzati.importataIl = new Date().toISOString();
+
+        await set(ref(database, `stanze/${stanzaId}`), datiNormalizzati);
+
+        if (parsed.appuntiMasterLocali && typeof parsed.appuntiMasterLocali === "object") {
+            Object.assign(appuntiPGLocali, parsed.appuntiMasterLocali);
+        }
+
+        alert(`Campagna caricata nella stanza "${stanzaId}".`);
+        if (typeof onCaricata === "function") {
+            onCaricata(stanzaId, datiNormalizzati);
+        }
+    } catch (error) {
+        console.error("Errore durante l'importazione della campagna:", error);
+        alert("Impossibile leggere o importare il file JSON.");
+    }
+}
