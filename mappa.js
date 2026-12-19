@@ -2,7 +2,7 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-let versioneMappa = "20261219-8";
+let versioneMappa = "20261219-9";
 
 const CATALOGO_MAPPE = [
     { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
@@ -39,7 +39,7 @@ let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna" | "a
 let fazioneTokenSelezionata = "alleato"; // "alleato" | "nemico"
 let staDisegnando = false;
 let trattoCorrente = [];
-let dragToken = null; // { id, pointerId, offsetX, offsetY, moved }
+let dragToken = null; // { id, pointerId, lastX, lastY, moved }
 
 // Stato camera (zoom + pan in pixel relativi a #stage-mappa-mondo)
 const ZOOM_MIN = 1;
@@ -497,6 +497,33 @@ function renderizzaDettaglioLuogo(stanzaId) {
     });
 }
 
+function getRettangoloImmagineVisibile(stage) {
+    const img = document.getElementById("img-mappa-mondo");
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+        return { left: 0, top: 0, width: 1, height: 1 };
+    }
+    if (!img || !img.naturalWidth || !img.naturalHeight) {
+        return { left: 0, top: 0, width: rect.width, height: rect.height };
+    }
+
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+    const boxRatio = rect.width / rect.height;
+    let width = rect.width;
+    let height = rect.height;
+    let left = 0;
+    let top = 0;
+
+    if (imgRatio > boxRatio) {
+        height = rect.width / imgRatio;
+        top = (rect.height - height) / 2;
+    } else {
+        width = rect.height * imgRatio;
+        left = (rect.width - width) / 2;
+    }
+    return { left, top, width, height };
+}
+
 function renderizzaMappaInterattiva(stanzaId) {
     const stage = document.getElementById("stage-mappa-mondo");
     if (!stage) return;
@@ -621,21 +648,15 @@ function renderizzaMappaInterattiva(stanzaId) {
             if (!tok) return;
 
             tokenSelezionatoId = el.dataset.id;
-            const stageRect = stage.getBoundingClientRect();
-            const imgBox = getRettangoloImmagineVisibile(stage);
-
-            const tokenClientX = stageRect.left + camera.tx + (imgBox.left + (tok.x / 100) * imgBox.width) * camera.scale;
-            const tokenClientY = stageRect.top + camera.ty + (imgBox.top + (tok.y / 100) * imgBox.height) * camera.scale;
-
             dragToken = {
                 id: el.dataset.id,
                 pointerId: e.pointerId,
-                offsetX: e.clientX - tokenClientX,
-                offsetY: e.clientY - tokenClientY,
+                lastX: e.clientX,
+                lastY: e.clientY,
                 moved: false
             };
 
-            el.setPointerCapture?.(e.pointerId);
+            stage.setPointerCapture?.(e.pointerId);
             el.style.cursor = "grabbing";
             if (badge) badge.textContent = nomeCompleto;
             applicaCamera();
@@ -645,33 +666,6 @@ function renderizzaMappaInterattiva(stanzaId) {
 
     applicaCamera();
     renderizzaDettaglioLuogo(stanzaId);
-}
-
-function getRettangoloImmagineVisibile(stage) {
-    const img = document.getElementById("img-mappa-mondo");
-    const rect = stage.getBoundingClientRect();
-    if (!rect.width || !rect.height) {
-        return { left: 0, top: 0, width: 1, height: 1 };
-    }
-    if (!img || !img.naturalWidth || !img.naturalHeight) {
-        return { left: 0, top: 0, width: rect.width, height: rect.height };
-    }
-
-    const imgRatio = img.naturalWidth / img.naturalHeight;
-    const boxRatio = rect.width / rect.height;
-    let width = rect.width;
-    let height = rect.height;
-    let left = 0;
-    let top = 0;
-
-    if (imgRatio > boxRatio) {
-        height = rect.width / imgRatio;
-        top = (rect.height - height) / 2;
-    } else {
-        width = rect.height * imgRatio;
-        left = (rect.width - width) / 2;
-    }
-    return { left, top, width, height };
 }
 
 function getPercentualiDaEvento(stage, clientX, clientY) {
@@ -1064,14 +1058,19 @@ export function apriMappa(arg1, arg2) {
             if (dragToken && dragToken.pointerId === e.pointerId) {
                 const tok = statoMappa.token.find(t => t.id === dragToken.id);
                 if (tok) {
-                    const coords = getPercentualiDaEvento(
-                        stage,
-                        e.clientX - dragToken.offsetX,
-                        e.clientY - dragToken.offsetY
-                    );
-                    tok.x = coords.x;
-                    tok.y = coords.y;
+                    const dxScreen = e.clientX - dragToken.lastX;
+                    const dyScreen = e.clientY - dragToken.lastY;
+                    dragToken.lastX = e.clientX;
+                    dragToken.lastY = e.clientY;
+
+                    const imgBox = getRettangoloImmagineVisibile(stage);
+                    const dxPct = (dxScreen / camera.scale / Math.max(1, imgBox.width)) * 100;
+                    const dyPct = (dyScreen / camera.scale / Math.max(1, imgBox.height)) * 100;
+
+                    tok.x = Math.max(0, Math.min(100, tok.x + dxPct));
+                    tok.y = Math.max(0, Math.min(100, tok.y + dyPct));
                     dragToken.moved = true;
+
                     const el = stage.querySelector(`.token-sagoma-mappa[data-id="${tok.id}"]`);
                     if (el) {
                         el.style.left = `${tok.x}%`;
@@ -1116,12 +1115,12 @@ export function apriMappa(arg1, arg2) {
                 const wasMoved = dragToken.moved;
                 const draggedId = dragToken.id;
                 dragToken = null;
+                stage.releasePointerCapture?.(e.pointerId);
                 if (wasMoved) {
                     salvaInLocale(stanzaId);
                 }
                 const el = stage.querySelector(`.token-sagoma-mappa[data-id="${draggedId}"]`);
                 if (el) {
-                    el.releasePointerCapture?.(e.pointerId);
                     el.style.cursor = "grab";
                     const badge = el.querySelector(".etichetta-token-sagoma");
                     if (badge && !el.matches(":hover")) {
@@ -1129,6 +1128,7 @@ export function apriMappa(arg1, arg2) {
                     }
                 }
                 applicaCamera();
+                return;
             }
 
             if (puntatoriAttivi.size < 2 && gestoCamera?.mode === "pinch") {
