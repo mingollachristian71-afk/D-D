@@ -18,7 +18,7 @@ const CATALOGO_MAPPE = [
     { id: "villaggio", titolo: "Villaggio", file: "./villaggio.jpeg", categoria: "Città" },
     { id: "villaggio1", titolo: "Villaggio 1", file: "./villaggio1.jpg", categoria: "Città" },
     { id: "villaggio2", titolo: "Villaggio 2", file: "./villaggio2.jpg", categoria: "Città" },
-    { id: "villaggio3", titolo: "Villaggio 3", file: "./villaggio3.jpe", categoria: "Città" }
+    { id: "villaggio3", titolo: "Villaggio 3", file: "./villaggio3.jpg", categoria: "Città" }
 ];
 
 
