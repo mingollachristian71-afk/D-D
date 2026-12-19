@@ -33,9 +33,7 @@ export function getSogliaXPPerLivello(livello) {
     const liv = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livello, 10) || 1));
     if (liv >= LIVELLO_MASSIMO) return 0;
 
-    const corrente = SOGLIA_XP_TOTALE_LIVELLO[liv] ?? 0;
-    const prossimo = SOGLIA_XP_TOTALE_LIVELLO[liv + 1] ?? corrente;
-    return Math.max(0, prossimo - corrente);
+    return SOGLIA_XP_TOTALE_LIVELLO[liv + 1] ?? 0;
 }
 
 const LIVELLI_ASI_TALENTO = [4, 8, 12, 16, 19];
