@@ -5,7 +5,7 @@ import { calcolaClasseArmatura } from "./ca-classi.js";
 
 export const LIVELLO_MASSIMO = 20;
 
-// XP necessari per passare dal livello indicato al livello successivo (differenziale per livello, base D&D 5e)
+// XP totali cumulativi richiesti per raggiungere ciascun livello (base D&D 5e)
 export const SOGLIA_XP_TOTALE_LIVELLO = {
     1: 0,
     2: 300,
@@ -29,11 +29,13 @@ export const SOGLIA_XP_TOTALE_LIVELLO = {
     20: 355000
 };
 
-
 export function getSogliaXPPerLivello(livello) {
     const liv = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livello, 10) || 1));
     if (liv >= LIVELLO_MASSIMO) return 0;
-    return SOGLIA_XP_LEVEL_UP[liv] || 300;
+
+    const corrente = SOGLIA_XP_TOTALE_LIVELLO[liv] ?? 0;
+    const prossimo = SOGLIA_XP_TOTALE_LIVELLO[liv + 1] ?? corrente;
+    return Math.max(0, prossimo - corrente);
 }
 
 const LIVELLI_ASI_TALENTO = [4, 8, 12, 16, 19];
