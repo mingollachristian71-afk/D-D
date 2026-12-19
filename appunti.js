@@ -80,3 +80,18 @@ export function raccogliESalvaAppunti(database, stanzaId, isMaster, mioNome) {
         return update(ref(database, 'stanze/' + stanzaId + '/personaggi/' + mioNome), { appuntiPersonali: testoEroe });
     }
 }
+export function esportaAppuntiPersonaliSnapshot() {
+    // Se usi localStorage o una mappa locale, restituisci un oggetto piano { [chiave]: testo }
+    const risultato = {};
+    if (typeof appuntiLocali === "object" && appuntiLocali) {
+        Object.assign(risultato, appuntiLocali);
+    }
+    return risultato;
+}
+
+export function importaAppuntiPersonaliSnapshot(snapshot = {}) {
+    if (!snapshot || typeof snapshot !== "object") return;
+    if (typeof appuntiLocali === "object" && appuntiLocali) {
+        Object.assign(appuntiLocali, snapshot);
+    }
+}
