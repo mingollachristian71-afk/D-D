@@ -2,7 +2,7 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-let versioneMappa = "20261219-7";
+let versioneMappa = "20261219-8";
 
 const CATALOGO_MAPPE = [
     { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
@@ -39,7 +39,7 @@ let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna" | "a
 let fazioneTokenSelezionata = "alleato"; // "alleato" | "nemico"
 let staDisegnando = false;
 let trattoCorrente = [];
-let dragToken = null; // { id, pointerId, moved }
+let dragToken = null; // { id, pointerId, offsetX, offsetY, moved }
 
 // Stato camera (zoom + pan in pixel relativi a #stage-mappa-mondo)
 const ZOOM_MIN = 1;
@@ -616,9 +616,26 @@ function renderizzaMappaInterattiva(stanzaId) {
         el.addEventListener("pointerdown", (e) => {
             if (e.button !== 0) return;
             e.stopPropagation();
+
+            const tok = statoMappa.token.find(t => t.id === el.dataset.id);
+            if (!tok) return;
+
             tokenSelezionatoId = el.dataset.id;
-            dragToken = { id: el.dataset.id, pointerId: e.pointerId, moved: false };
-            stage.setPointerCapture?.(e.pointerId);
+            const stageRect = stage.getBoundingClientRect();
+            const imgBox = getRettangoloImmagineVisibile(stage);
+
+            const tokenClientX = stageRect.left + camera.tx + (imgBox.left + (tok.x / 100) * imgBox.width) * camera.scale;
+            const tokenClientY = stageRect.top + camera.ty + (imgBox.top + (tok.y / 100) * imgBox.height) * camera.scale;
+
+            dragToken = {
+                id: el.dataset.id,
+                pointerId: e.pointerId,
+                offsetX: e.clientX - tokenClientX,
+                offsetY: e.clientY - tokenClientY,
+                moved: false
+            };
+
+            el.setPointerCapture?.(e.pointerId);
             el.style.cursor = "grabbing";
             if (badge) badge.textContent = nomeCompleto;
             applicaCamera();
@@ -630,36 +647,51 @@ function renderizzaMappaInterattiva(stanzaId) {
     renderizzaDettaglioLuogo(stanzaId);
 }
 
-function getPercentualiDaEvento(stage, clientX, clientY) {
+function getRettangoloImmagineVisibile(stage) {
     const img = document.getElementById("img-mappa-mondo");
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+        return { left: 0, top: 0, width: 1, height: 1 };
+    }
+    if (!img || !img.naturalWidth || !img.naturalHeight) {
+        return { left: 0, top: 0, width: rect.width, height: rect.height };
+    }
+
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+    const boxRatio = rect.width / rect.height;
+    let width = rect.width;
+    let height = rect.height;
+    let left = 0;
+    let top = 0;
+
+    if (imgRatio > boxRatio) {
+        height = rect.width / imgRatio;
+        top = (rect.height - height) / 2;
+    } else {
+        width = rect.height * imgRatio;
+        left = (rect.width - width) / 2;
+    }
+    return { left, top, width, height };
+}
+
+function getPercentualiDaEvento(stage, clientX, clientY) {
     const stageRect = stage.getBoundingClientRect();
     if (!stageRect.width || !stageRect.height) return { x: 50, y: 50 };
 
-    const camX = (clientX - stageRect.left - camera.tx) / camera.scale;
-    const camY = (clientY - stageRect.top - camera.ty) / camera.scale;
+    const localX = clientX - stageRect.left;
+    const localY = clientY - stageRect.top;
 
-    let left = 0;
-    let top = 0;
-    let width = stageRect.width;
-    let height = stageRect.height;
+    const viewX = (localX - camera.tx) / camera.scale;
+    const viewY = (localY - camera.ty) / camera.scale;
 
-    if (img && img.naturalWidth && img.naturalHeight) {
-        const imgRatio = img.naturalWidth / img.naturalHeight;
-        const boxRatio = stageRect.width / stageRect.height;
-        if (imgRatio > boxRatio) {
-            width = stageRect.width;
-            height = stageRect.width / imgRatio;
-            top = (stageRect.height - height) / 2;
-        } else {
-            height = stageRect.height;
-            width = stageRect.height * imgRatio;
-            left = (stageRect.width - width) / 2;
-        }
-    }
+    const imgBox = getRettangoloImmagineVisibile(stage);
+    const x = ((viewX - imgBox.left) / imgBox.width) * 100;
+    const y = ((viewY - imgBox.top) / imgBox.height) * 100;
 
-    const x = Math.max(0, Math.min(100, ((camX - left) / width) * 100));
-    const y = Math.max(0, Math.min(100, ((camY - top) / height) * 100));
-    return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+    return {
+        x: Math.max(0, Math.min(100, Math.round(x * 10) / 10)),
+        y: Math.max(0, Math.min(100, Math.round(y * 10) / 10))
+    };
 }
 
 function aggiornaAnteprimaTratto() {
@@ -1032,7 +1064,11 @@ export function apriMappa(arg1, arg2) {
             if (dragToken && dragToken.pointerId === e.pointerId) {
                 const tok = statoMappa.token.find(t => t.id === dragToken.id);
                 if (tok) {
-                    const coords = getPercentualiDaEvento(stage, e.clientX, e.clientY);
+                    const coords = getPercentualiDaEvento(
+                        stage,
+                        e.clientX - dragToken.offsetX,
+                        e.clientY - dragToken.offsetY
+                    );
                     tok.x = coords.x;
                     tok.y = coords.y;
                     dragToken.moved = true;
@@ -1085,6 +1121,7 @@ export function apriMappa(arg1, arg2) {
                 }
                 const el = stage.querySelector(`.token-sagoma-mappa[data-id="${draggedId}"]`);
                 if (el) {
+                    el.releasePointerCapture?.(e.pointerId);
                     el.style.cursor = "grab";
                     const badge = el.querySelector(".etichetta-token-sagoma");
                     if (badge && !el.matches(":hover")) {
