@@ -1,9 +1,9 @@
-// mappa.js - Mappa del mondo su immagine (localStorage) + sincronizzazione Firebase solo su richiesta
+// mappa.js - Mappa del mondo su mappa.png con fallback SVG + localStorage + sync Firebase su richiesta
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-const URL_MAPPA_LOCALE = new URL("mappa.png", import.meta.url).href;
-const URL_MAPPA_RAW_FALLBACK = "https://raw.githubusercontent.com/mingollachristian71-afk/D-D/main/mappa.png";
+const URL_MAPPA_LOCALE = new URL("./mappa.png", import.meta.url).href;
+const URL_MAPPA_RAW = "https://raw.githubusercontent.com/mingollachristian71-afk/D-D/main/mappa.png";
 
 const LUOGHI_PREDEFINITI = [
     {
@@ -56,6 +56,7 @@ let luogoSelezionatoId = LUOGHI_PREDEFINITI[0].id;
 let modalitaEditor = "esplora"; // "esplora" | "aggiungi_luogo" | "disegna"
 let staDisegnando = false;
 let trattoCorrente = [];
+let statoSfondo = { modalita: "loading", url: "" };
 
 function estraiIdStanzaSicuro(stanzaPassata) {
     if (stanzaPassata && String(stanzaPassata).trim() !== "") {
@@ -181,6 +182,49 @@ async function sincronizzaSuFirebase(database, stanzaId) {
     }
 }
 
+function testaImmagine(url) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+    });
+}
+
+async function risolviSfondoMappa() {
+    if (statoSfondo.modalita === "img" && statoSfondo.url) return statoSfondo;
+
+    const urlCacheBusted = `${URL_MAPPA_LOCALE}${URL_MAPPA_LOCALE.includes("?") ? "&" : "?"}t=${Date.now()}`;
+    if (await testaImmagine(urlCacheBusted)) {
+        statoSfondo = { modalita: "img", url: URL_MAPPA_LOCALE };
+        return statoSfondo;
+    }
+
+    const rawCacheBusted = `${URL_MAPPA_RAW}?t=${Date.now()}`;
+    if (await testaImmagine(rawCacheBusted)) {
+        statoSfondo = { modalita: "img", url: URL_MAPPA_RAW };
+        return statoSfondo;
+    }
+
+    statoSfondo = { modalita: "svg", url: "" };
+    return statoSfondo;
+}
+
+function costruisciSVGBackup(lineeTratti) {
+    return `
+        <svg id="svg-mappa-mondo" viewBox="0 0 1000 600" preserveAspectRatio="none"
+             style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; z-index: 1;">
+            <rect x="0" y="0" width="1000" height="600" fill="#4e6d8e" />
+            <path d="M180,150 Q350,80 510,140 Q690,90 840,210 Q870,380 740,510 Q520,540 310,470 Q170,370 180,150 Z"
+                  fill="#7da856" stroke="#3c5a27" stroke-width="4" opacity="0.7" />
+            <text x="500" y="300" text-anchor="middle" fill="#eef6ff" font-size="22" opacity="0.85">
+                Fallback SVG attivo (mappa.png non accessibile)
+            </text>
+            <g id="layer-tratti-mappa" style="pointer-events: none;">${lineeTratti}</g>
+        </svg>
+    `;
+}
+
 function costruisciLayerTrattiSVG() {
     const lineeTratti = (statoMappa.tratti || [])
         .map(tratto => {
@@ -189,7 +233,14 @@ function costruisciLayerTrattiSVG() {
         })
         .join("");
 
+    if (statoSfondo.modalita === "svg") {
+        return costruisciSVGBackup(lineeTratti);
+    }
+
     return `
+        <img id="img-mappa-mondo" src="${statoSfondo.url || URL_MAPPA_LOCALE}" alt="Mappa del Mondo"
+             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+                    background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
         <svg id="svg-mappa-mondo" viewBox="0 0 1000 600" preserveAspectRatio="none"
              style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; z-index: 3;">
             <g id="layer-tratti-mappa">${lineeTratti}</g>
@@ -259,39 +310,22 @@ function renderizzaMappaInterattiva(stanzaId) {
     }).join("");
 
     stage.innerHTML = `
-        <img id="img-mappa-mondo" src="${URL_MAPPA_LOCALE}" alt="Mappa del Mondo"
-             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-                    background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
         ${costruisciLayerTrattiSVG()}
         <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
             ${markersHtml}
         </div>
     `;
 
-    const imgEl = document.getElementById("img-mappa-mondo");
-    imgEl?.addEventListener("load", () => {
-        const avviso = document.getElementById("avviso-immagine-mappa");
-        if (avviso) {
+    const avviso = document.getElementById("avviso-immagine-mappa");
+    if (avviso) {
+        if (statoSfondo.modalita === "img") {
             avviso.textContent = "Sfondo: mappa.png caricato • Salvataggio locale + sync Firebase su richiesta";
             avviso.style.color = "#7bed9f";
+        } else if (statoSfondo.modalita === "svg") {
+            avviso.textContent = 'mappa.png non caricata (controlla Console F12 / file nel repo) • Fallback SVG attivo';
+            avviso.style.color = "#ffcc00";
         }
-    });
-    imgEl?.addEventListener("error", () => {
-        const avviso = document.getElementById("avviso-immagine-mappa");
-        if (!imgEl.dataset.fallbackProvato) {
-            imgEl.dataset.fallbackProvato = "1";
-            imgEl.src = URL_MAPPA_RAW_FALLBACK;
-            if (avviso) {
-                avviso.textContent = "Percorso relativo non trovato, provo fallback da GitHub raw...";
-                avviso.style.color = "#ffcc00";
-            }
-            return;
-        }
-        if (avviso) {
-            avviso.textContent = 'Immagine "mappa.png" non caricata né in locale né da GitHub raw.';
-            avviso.style.color = "#ff9999";
-        }
-    });
+    }
 
     stage.querySelectorAll(".pin-luogo-mappa").forEach(btn => {
         btn.style.pointerEvents = "auto";
@@ -383,7 +417,7 @@ export function apriMappa(arg1, arg2) {
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #3c3c3c; padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap;">
                 <div>
                     <h2 style="margin: 0; color: #ffcc00;">Mappa del Mondo</h2>
-                    <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f;">Sfondo: mappa.png • Salvataggio locale + sync Firebase su richiesta</div>
+                    <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f;">Caricamento mappa.png...</div>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                     <button type="button" id="btn-modo-esplora" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Esplora</button>
@@ -557,4 +591,7 @@ export function apriMappa(arg1, arg2) {
 
     modalMappa.style.display = "flex";
     renderizzaMappaInterattiva(stanzaId);
+    risolviSfondoMappa().then(() => {
+        renderizzaMappaInterattiva(stanzaId);
+    });
 }
