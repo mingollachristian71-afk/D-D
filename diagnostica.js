@@ -2,7 +2,6 @@
 
 import { ref, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import {
-    SOGLIA_XP_LEVEL_UP,
     getSogliaXPPerLivello,
     LIVELLO_MASSIMO,
     LISTA_CARATTERISTICHE,
@@ -496,7 +495,7 @@ export function apriSchermataDiagnostica(database, stanzaId) {
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 12px; gap: 12px;">
                 <div>
                     <h2 style="margin: 0; color: #ffcc00;">Diagnostica Personaggi (Master)</h2>
-                    <div id="sottotitolo-diagnostica" style="font-size: 12px; color: #aaa; margin-top: 2px;">Monitoraggio in tempo reale &bull; Soglie per livello (Lv.1: ${SOGLIA_XP_LEVEL_UP[1]} XP) &bull; Max Liv. ${LIVELLO_MASSIMO}</div>
+                    <div id="sottotitolo-diagnostica" style="font-size: 12px; color: #aaa; margin-top: 2px;">Monitoraggio in tempo reale &bull; Soglie XP per livello (Lv.1: ${getSogliaXPPerLivello(1)} XP) &bull; Max Liv. ${LIVELLO_MASSIMO}</div>
                 </div>
                 <button id="chiudi-diagnostica-master" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
             </div>
@@ -527,7 +526,7 @@ export function apriSchermataDiagnostica(database, stanzaId) {
     }
 
     if (sottotitolo) {
-        sottotitolo.textContent = `Stanza: ${stanzaIdAttiva} • Soglie XP per livello (Lv.1: ${SOGLIA_XP_LEVEL_UP[1]} XP) • Max Liv. ${LIVELLO_MASSIMO}`;
+        sottotitolo.textContent = `Stanza: ${stanzaIdAttiva} • Soglie XP per livello (Lv.1: ${getSogliaXPPerLivello(1)} XP) • Max Liv. ${LIVELLO_MASSIMO}`;
     }
     contenuto.innerHTML = `<p style="color: #ccc;">Caricamento personaggi dalla stanza...</p>`;
 
