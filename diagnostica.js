@@ -669,7 +669,6 @@ export async function importaCampagnaJSON(database, file, onCaricata) {
             Object.assign(appuntiPGLocali, parsed.appuntiMasterLocali);
         }
 
-        alert(`Campagna caricata nella stanza "${stanzaId}".`);
         if (typeof onCaricata === "function") {
             onCaricata(stanzaId, datiNormalizzati);
         }
