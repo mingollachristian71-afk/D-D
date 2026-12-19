@@ -6,19 +6,19 @@ let versioneMappa = "20261219-6";
 
 const CATALOGO_MAPPE = [
     { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
-    { id: "cabina", titolo: "Cabina", file: "./cabina.jpg", categoria: "Interni" },
+    { id: "cabina", titolo: "Cabina", file: "./cabina.jpeg", categoria: "Interni" },
     { id: "capitale", titolo: "Capitale", file: "./capitale.jpg", categoria: "Città" },
     { id: "capitale1", titolo: "Capitale 1", file: "./capitale1.jpe", categoria: "Città" },
     { id: "capitale2", titolo: "Capitale 2", file: "./capitale2.jpe", categoria: "Città" },
     { id: "casa", titolo: "Casa", file: "./casa.jpeg", categoria: "Interni" },
-    { id: "castello", titolo: "Castello", file: "./castello.jpg", categoria: "Fortezze" },
+    { id: "castello", titolo: "Castello", file: "./castello.jpeg", categoria: "Fortezze" },
     { id: "castello1", titolo: "Castello 1", file: "./castello1.jpg", categoria: "Fortezze" },
-    { id: "cimitero", titolo: "Cimitero", file: "./cimitero.jpg", categoria: "Esterni" },
-    { id: "dungeon", titolo: "Dungeon", file: "./dungeon.jpg", categoria: "Dungeon" },
+    { id: "cimitero", titolo: "Cimitero", file: "./cimitero.jpeg", categoria: "Esterni" },
+    { id: "dungeon", titolo: "Dungeon", file: "./dungeon.jpeg", categoria: "Dungeon" },
     { id: "images", titolo: "Villaggio (Images)", file: "./images.jpe", categoria: "Città" },
     { id: "santuario", titolo: "Santuario", file: "./Santuario.jpe", categoria: "Dungeon" },
-    { id: "tempio", titolo: "Tempio", file: "./tempio.jpg", categoria: "Dungeon" },
-    { id: "villaggio", titolo: "Villaggio", file: "./villaggio.jpg", categoria: "Città" }
+    { id: "tempio", titolo: "Tempio", file: "./tempio.jpeg", categoria: "Dungeon" },
+    { id: "villaggio", titolo: "Villaggio", file: "./villaggio.jpeg", categoria: "Città" }
 ];
 
 const LUOGHI_PREDEFINITI = [];
