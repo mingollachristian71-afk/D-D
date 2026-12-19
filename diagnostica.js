@@ -558,7 +558,6 @@ export function apriSchermataDiagnostica(database, stanzaId) {
         contenuto.innerHTML = `<p style="color: #ff7675;">Errore durante il recupero dei dati dei personaggi.</p>`;
     });
 }
-// ... fine di diagnostica.js (fuori da apriSchermataDiagnostica)
 
 function normalizzaDatiCampagna(datiStanza) {
     const base = datiStanza && typeof datiStanza === "object" ? datiStanza : {};
@@ -632,6 +631,7 @@ export async function esportaCampagnaJSON(database, stanzaId, btnEl) {
         }
     }
 }
+
 export async function importaCampagnaJSON(database, file, onCaricata) {
     if (!database) {
         alert("Database non disponibile per il caricamento.");
