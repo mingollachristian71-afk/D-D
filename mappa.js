@@ -2,7 +2,7 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-let versioneMappa = "20261219-5";
+let versioneMappa = "20261219-6";
 
 const CATALOGO_MAPPE = [
     { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
@@ -25,7 +25,7 @@ const LUOGHI_PREDEFINITI = [];
 
 let mappaAttivaId = CATALOGO_MAPPE[0].id;
 let pannelloMappeAperto = false;
-let nitidezzaAttiva = false;
+let nitidezzaAttiva = true;
 
 let statoMappa = {
     luoghi: [],
@@ -564,7 +564,7 @@ export function apriMappa(arg1, arg2) {
                     <button type="button" id="btn-modo-disegna" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">✏️ Disegna sulla Mappa</button>
                     <button type="button" id="btn-pulisci-tratti" style="background: #333; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Pulisci tratti</button>
                     <button type="button" id="btn-reset-zoom" style="background: #333; color: #ffcc00; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Reset <span id="badge-zoom-mappa">100%</span></button>
-                    <button type="button" id="btn-toggle-nitidezza" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Nitido: Off</button>
+                    <button type="button" id="btn-toggle-nitidezza" style="background: #2f4f4f; color: #fff; border: 1px solid #7bed9f; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Nitido: On</button>
                     <button type="button" id="btn-ricarica-img" style="background: #444; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Ricarica img</button>
                     <button type="button" id="btn-scarica-fb" style="background: #2b4c7e; color: #fff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarica da FB</button>
                     <button type="button" id="btn-salva-mappa-fb" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Salva su FB</button>
@@ -629,6 +629,8 @@ export function apriMappa(arg1, arg2) {
                 stage.style.cursor = modalitaEditor === "disegna" ? "crosshair" : (camera.scale > 1 ? "grab" : "default");
             }
         };
+
+        aggiornaBottoniModalita();
 
         document.getElementById("btn-modo-esplora").addEventListener("click", () => {
             modalitaEditor = "esplora";
