@@ -2,7 +2,7 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-let versioneMappa = "20261219-4";
+let versioneMappa = "20261219-5";
 
 const CATALOGO_MAPPE = [
     { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
@@ -25,6 +25,7 @@ const LUOGHI_PREDEFINITI = [];
 
 let mappaAttivaId = CATALOGO_MAPPE[0].id;
 let pannelloMappeAperto = false;
+let nitidezzaAttiva = false;
 
 let statoMappa = {
     luoghi: [],
@@ -37,7 +38,7 @@ let trattoCorrente = [];
 
 // Stato camera (zoom + pan in pixel relativi a #stage-mappa-mondo)
 const ZOOM_MIN = 1;
-const ZOOM_MAX = 8;
+const ZOOM_MAX = 6;
 let camera = { scale: 1, tx: 0, ty: 0 };
 
 // Tracciamento puntatori per pan + pinch-to-zoom
@@ -199,8 +200,9 @@ function vincolaCamera(stage) {
     const rect = stage.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
-    camera.scale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, camera.scale));
-    if (camera.scale === 1) {
+    camera.scale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Number(camera.scale) || 1));
+    if (camera.scale <= 1.001) {
+        camera.scale = 1;
         camera.tx = 0;
         camera.ty = 0;
         return;
@@ -229,6 +231,13 @@ function applicaCamera() {
 
     const badge = document.getElementById("badge-zoom-mappa");
     if (badge) badge.textContent = `${Math.round(camera.scale * 100)}%`;
+}
+
+function resetCamera() {
+    puntatoriAttivi.clear();
+    gestoCamera = null;
+    camera = { scale: 1, tx: 0, ty: 0 };
+    applicaCamera();
 }
 
 function zoomSuPunto(stage, clientX, clientY, fattore) {
@@ -378,6 +387,7 @@ function renderizzaMappaInterattiva(stanzaId) {
     if (!stage) return;
 
     const mappa = getMappaCorrente();
+    const renderingCss = nitidezzaAttiva ? "crisp-edges" : "auto";
 
     const markersHtml = statoMappa.luoghi.map(luogo => {
         const selezionato = luogo.id === luogoSelezionatoId;
@@ -405,7 +415,7 @@ function renderizzaMappaInterattiva(stanzaId) {
              style="position: relative; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform;">
             <img id="img-mappa-mondo" src="${urlImg}" alt="${mappa.titolo}" decoding="async"
                  style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-                        background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
+                        image-rendering: ${renderingCss}; background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
             ${costruisciLayerTrattiSVG()}
             <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
                 ${markersHtml}
@@ -535,14 +545,14 @@ export function apriMappa(arg1, arg2) {
         modalMappa = document.createElement("div");
         modalMappa.id = "modal-mappa-gioco";
         modalMappa.style.cssText = `
-            position: fixed; top: 5%; left: 6%; width: 88%; height: 90%;
+            position: fixed; top: 5%; left: 6%; width: 88%; height: 90%; max-height: 90vh;
             background: #1c1c1c; color: #fff; padding: 18px 20px; border-radius: 10px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.88); z-index: 1000; display: flex; flex-direction: column;
-            font-family: sans-serif; box-sizing: border-box;
+            box-shadow: 0 0 30px rgba(0,0,0,0.88); z-index: 2000; display: flex; flex-direction: column;
+            font-family: sans-serif; box-sizing: border-box; overflow: hidden;
         `;
 
         modalMappa.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #3c3c3c; padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+            <div style="position: relative; z-index: 20; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #3c3c3c; padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap;">
                 <div>
                     <h2 id="titolo-mappa-attiva" style="margin: 0; color: #ffcc00;">Mappa del Mondo</h2>
                     <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f;">Caricamento mappa...</div>
@@ -554,6 +564,7 @@ export function apriMappa(arg1, arg2) {
                     <button type="button" id="btn-modo-disegna" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">✏️ Disegna sulla Mappa</button>
                     <button type="button" id="btn-pulisci-tratti" style="background: #333; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Pulisci tratti</button>
                     <button type="button" id="btn-reset-zoom" style="background: #333; color: #ffcc00; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Reset <span id="badge-zoom-mappa">100%</span></button>
+                    <button type="button" id="btn-toggle-nitidezza" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Nitido: Off</button>
                     <button type="button" id="btn-ricarica-img" style="background: #444; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Ricarica img</button>
                     <button type="button" id="btn-scarica-fb" style="background: #2b4c7e; color: #fff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarica da FB</button>
                     <button type="button" id="btn-salva-mappa-fb" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Salva su FB</button>
@@ -561,9 +572,9 @@ export function apriMappa(arg1, arg2) {
                 </div>
             </div>
 
-            <div id="pannello-galleria-mappe" style="display: none; background: #22262c; border: 1px solid #66ccff; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;"></div>
+            <div id="pannello-galleria-mappe" style="flex-shrink: 0; display: none; background: #22262c; border: 1px solid #66ccff; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;"></div>
 
-            <div id="barra-nuovo-luogo" style="display: none; background: #282419; border: 1px solid #ffcc00; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <div id="barra-nuovo-luogo" style="flex-shrink: 0; display: none; background: #282419; border: 1px solid #ffcc00; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <span style="font-size: 13px; color: #ffcc00; font-weight: bold;">Clicca un punto della mappa per posizionarci:</span>
                 <input type="text" id="input-nuovo-luogo-nome" placeholder="Nome (es. Baia d'Argento)" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
                 <select id="select-nuovo-luogo-tipo" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
@@ -577,11 +588,11 @@ export function apriMappa(arg1, arg2) {
                 <input type="text" id="input-nuovo-luogo-desc" placeholder="Breve nota sul luogo" style="flex: 1; min-width: 160px; padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
             </div>
 
-            <div style="flex: 1; min-height: 260px; position: relative; background: #4e6d8e; border: 2px solid #444; border-radius: 8px; overflow: hidden;">
+            <div style="flex: 1 1 auto; min-height: 0; position: relative; background: #4e6d8e; border: 2px solid #444; border-radius: 8px; overflow: hidden;">
                 <div id="stage-mappa-mondo" style="position: relative; width: 100%; height: 100%; touch-action: none;"></div>
             </div>
 
-            <div id="dettaglio-luogo-mappa" style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 10px 14px; margin-top: 10px;"></div>
+            <div id="dettaglio-luogo-mappa" style="flex-shrink: 0; max-height: 110px; overflow-y: auto; background: #252525; border: 1px solid #444; border-radius: 8px; padding: 10px 14px; margin-top: 10px;"></div>
         `;
 
         document.body.appendChild(modalMappa);
@@ -590,6 +601,7 @@ export function apriMappa(arg1, arg2) {
             const bEsplora = document.getElementById("btn-modo-esplora");
             const bLuogo = document.getElementById("btn-modo-luogo");
             const bDisegna = document.getElementById("btn-modo-disegna");
+            const bNitidezza = document.getElementById("btn-toggle-nitidezza");
             const barraLuogo = document.getElementById("barra-nuovo-luogo");
             const stage = document.getElementById("stage-mappa-mondo");
 
@@ -604,6 +616,11 @@ export function apriMappa(arg1, arg2) {
             if (bDisegna) {
                 bDisegna.style.background = modalitaEditor === "disegna" ? "#ffcc00" : "#333";
                 bDisegna.style.color = modalitaEditor === "disegna" ? "#111" : "#fff";
+            }
+            if (bNitidezza) {
+                bNitidezza.textContent = nitidezzaAttiva ? "Nitido: On" : "Nitido: Off";
+                bNitidezza.style.background = nitidezzaAttiva ? "#2f4f4f" : "#333";
+                bNitidezza.style.borderColor = nitidezzaAttiva ? "#7bed9f" : "#666";
             }
             if (barraLuogo) {
                 barraLuogo.style.display = modalitaEditor === "aggiungi_luogo" ? "flex" : "none";
@@ -634,9 +651,14 @@ export function apriMappa(arg1, arg2) {
         });
 
         document.getElementById("btn-reset-zoom").addEventListener("click", () => {
-            camera = { scale: 1, tx: 0, ty: 0 };
-            applicaCamera();
+            resetCamera();
             aggiornaBottoniModalita();
+        });
+
+        document.getElementById("btn-toggle-nitidezza").addEventListener("click", () => {
+            nitidezzaAttiva = !nitidezzaAttiva;
+            aggiornaBottoniModalita();
+            renderizzaMappaInterattiva(stanzaId);
         });
 
         document.getElementById("btn-pulisci-tratti").addEventListener("click", () => {
@@ -647,6 +669,8 @@ export function apriMappa(arg1, arg2) {
 
         document.getElementById("btn-ricarica-img").addEventListener("click", () => {
             versioneMappa = String(Date.now());
+            resetCamera();
+            aggiornaBottoniModalita();
             renderizzaPannelloMappe(stanzaId);
             renderizzaMappaInterattiva(stanzaId);
         });
