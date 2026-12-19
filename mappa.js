@@ -1,11 +1,30 @@
-// mappa.js - Mappa del mondo su immagine (localStorage) + sincronizzazione Firebase solo su richiesta
+// mappa.js - Mappa del mondo + galleria mappe interne (localStorage) + sincronizzazione Firebase solo su richiesta
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-const PERCORSO_IMMAGINE_MAPPA = "./mappa.png";
-let versioneMappa = "20261219-3";
+let versioneMappa = "20261219-4";
+
+const CATALOGO_MAPPE = [
+    { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
+    { id: "cabina", titolo: "Cabina", file: "./cabina.jpg", categoria: "Interni" },
+    { id: "capitale", titolo: "Capitale", file: "./capitale.jpg", categoria: "Città" },
+    { id: "capitale1", titolo: "Capitale 1", file: "./capitale1.jpe", categoria: "Città" },
+    { id: "capitale2", titolo: "Capitale 2", file: "./capitale2.jpe", categoria: "Città" },
+    { id: "casa", titolo: "Casa", file: "./casa.jpeg", categoria: "Interni" },
+    { id: "castello", titolo: "Castello", file: "./castello.jpg", categoria: "Fortezze" },
+    { id: "castello1", titolo: "Castello 1", file: "./castello1.jpg", categoria: "Fortezze" },
+    { id: "cimitero", titolo: "Cimitero", file: "./cimitero.jpg", categoria: "Esterni" },
+    { id: "dungeon", titolo: "Dungeon", file: "./dungeon.jpg", categoria: "Dungeon" },
+    { id: "images", titolo: "Villaggio (Images)", file: "./images.jpe", categoria: "Città" },
+    { id: "santuario", titolo: "Santuario", file: "./Santuario.jpe", categoria: "Dungeon" },
+    { id: "tempio", titolo: "Tempio", file: "./tempio.jpg", categoria: "Dungeon" },
+    { id: "villaggio", titolo: "Villaggio", file: "./villaggio.jpg", categoria: "Città" }
+];
 
 const LUOGHI_PREDEFINITI = [];
+
+let mappaAttivaId = CATALOGO_MAPPE[0].id;
+let pannelloMappeAperto = false;
 
 let statoMappa = {
     luoghi: [],
@@ -25,8 +44,12 @@ let camera = { scale: 1, tx: 0, ty: 0 };
 const puntatoriAttivi = new Map();
 let gestoCamera = null;
 
-function getUrlMappa() {
-    const base = new URL(PERCORSO_IMMAGINE_MAPPA, import.meta.url).href;
+function getMappaCorrente() {
+    return CATALOGO_MAPPE.find(m => m.id === mappaAttivaId) || CATALOGO_MAPPE[0];
+}
+
+function getUrlMappa(mappaObj = getMappaCorrente()) {
+    const base = new URL(mappaObj.file, import.meta.url).href;
     return `${base}?v=${encodeURIComponent(versioneMappa)}`;
 }
 
@@ -46,8 +69,15 @@ function estraiIdStanzaSicuro(stanzaPassata) {
     return "locale";
 }
 
-function chiaveStorageMappa(stanzaId) {
-    return `mappa_mondo_${stanzaId || "locale"}`;
+function chiaveStorageMappa(stanzaId, mappaId = mappaAttivaId) {
+    const stanza = stanzaId || "locale";
+    if (mappaId === "mondo") return `mappa_mondo_${stanza}`;
+    return `mappa_mondo_${stanza}__${mappaId}`;
+}
+
+function percorsoFirebaseMappa(stanzaId, mappaId = mappaAttivaId) {
+    if (mappaId === "mondo") return `stanze/${stanzaId}/mappa`;
+    return `stanze/${stanzaId}/mappe/${mappaId}`;
 }
 
 function getIconaLuogo(tipo) {
@@ -99,13 +129,13 @@ function normalizzaTratti(raw) {
 
 function salvaInLocale(stanzaId) {
     try {
-        localStorage.setItem(chiaveStorageMappa(stanzaId), JSON.stringify(statoMappa));
+        localStorage.setItem(chiaveStorageMappa(stanzaId, mappaAttivaId), JSON.stringify(statoMappa));
     } catch (_) {}
 }
 
 function caricaDaLocale(stanzaId) {
     try {
-        const raw = localStorage.getItem(chiaveStorageMappa(stanzaId));
+        const raw = localStorage.getItem(chiaveStorageMappa(stanzaId, mappaAttivaId));
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         return {
@@ -120,7 +150,7 @@ function caricaDaLocale(stanzaId) {
 async function caricaUnaVoltaDaFirebase(database, stanzaId) {
     if (!database || !stanzaId || stanzaId === "locale") return null;
     try {
-        const snap = await get(child(ref(database), `stanze/${stanzaId}/mappa`));
+        const snap = await get(child(ref(database), percorsoFirebaseMappa(stanzaId, mappaAttivaId)));
         const dati = snap.val();
         if (!dati) return null;
         return {
@@ -139,17 +169,30 @@ async function sincronizzaSuFirebase(database, stanzaId) {
         return;
     }
     try {
-        await update(ref(database, `stanze/${stanzaId}/mappa`), {
+        await update(ref(database, percorsoFirebaseMappa(stanzaId, mappaAttivaId)), {
             luoghi: statoMappa.luoghi,
             tratti: statoMappa.tratti,
+            mappaId: mappaAttivaId,
             aggiornatoIl: Date.now()
         });
         salvaInLocale(stanzaId);
-        alert("Mappa inviata su Firebase per questa stanza!");
+        alert(`Mappa "${getMappaCorrente().titolo}" inviata su Firebase per questa stanza!`);
     } catch (err) {
         console.error("Errore salvataggio mappa su Firebase:", err);
         alert("Errore durante l'invio su Firebase: " + err.message);
     }
+}
+
+function caricaStatoMappaAttiva(stanzaId) {
+    const locale = caricaDaLocale(stanzaId);
+    if (locale) {
+        statoMappa = locale;
+        luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
+    } else {
+        statoMappa = { luoghi: [...LUOGHI_PREDEFINITI], tratti: [] };
+        luogoSelezionatoId = "";
+    }
+    camera = { scale: 1, tx: 0, ty: 0 };
 }
 
 function vincolaCamera(stage) {
@@ -225,6 +268,76 @@ function costruisciLayerTrattiSVG() {
     `;
 }
 
+function renderizzaPannelloMappe(stanzaId) {
+    const panel = document.getElementById("pannello-galleria-mappe");
+    const btnMappe = document.getElementById("btn-galleria-mappe");
+    if (!panel) return;
+
+    panel.style.display = pannelloMappeAperto ? "block" : "none";
+    if (btnMappe) {
+        btnMappe.style.background = pannelloMappeAperto ? "#ffcc00" : "#2d3a4b";
+        btnMappe.style.color = pannelloMappeAperto ? "#111" : "#fff";
+        btnMappe.style.borderColor = pannelloMappeAperto ? "#ffcc00" : "#66ccff";
+    }
+    if (!pannelloMappeAperto) return;
+
+    panel.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+            <span style="font-size: 13px; font-weight: bold; color: #ffcc00;">Seleziona una mappa (clicca l'anteprima per aprirla):</span>
+            <button type="button" id="btn-torna-mondo-rapido" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer; font-size: 12px;">
+                🌍 Mappa del Mondo
+            </button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; max-height: 225px; overflow-y: auto; padding-right: 4px;">
+            ${CATALOGO_MAPPE.map(m => {
+                const attiva = m.id === mappaAttivaId;
+                return `
+                    <button type="button" class="card-anteprima-mappa" data-id="${m.id}"
+                            style="text-align: left; background: ${attiva ? "#2f2a17" : "#161616"};
+                                   border: 2px solid ${attiva ? "#ffcc00" : "#444"};
+                                   border-radius: 6px; padding: 5px; cursor: pointer; color: #fff;
+                                   display: flex; flex-direction: column; gap: 4px;">
+                        <div style="width: 100%; aspect-ratio: 16 / 10; background: #26323f; border-radius: 4px; overflow: hidden;">
+                            <img src="${getUrlMappa(m)}" alt="${m.titolo}" loading="lazy" decoding="async"
+                                 style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                        </div>
+                        <div style="font-size: 11px; font-weight: bold; color: ${attiva ? "#ffcc00" : "#fff"}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            ${m.titolo}
+                        </div>
+                        <div style="font-size: 10px; color: #9ab;">${m.categoria}</div>
+                    </button>
+                `;
+            }).join("")}
+        </div>
+    `;
+
+    document.getElementById("btn-torna-mondo-rapido")?.addEventListener("click", () => {
+        selezionaMappa("mondo", stanzaId);
+    });
+
+    panel.querySelectorAll(".card-anteprima-mappa").forEach(card => {
+        card.addEventListener("click", () => {
+            selezionaMappa(card.dataset.id, stanzaId);
+        });
+    });
+}
+
+function selezionaMappa(nuovoId, stanzaId) {
+    if (!CATALOGO_MAPPE.some(m => m.id === nuovoId)) return;
+    mappaAttivaId = nuovoId;
+    pannelloMappeAperto = false;
+    caricaStatoMappaAttiva(stanzaId);
+    aggiornaIntestazioneMappa();
+    renderizzaPannelloMappe(stanzaId);
+    renderizzaMappaInterattiva(stanzaId);
+}
+
+function aggiornaIntestazioneMappa() {
+    const titolo = document.getElementById("titolo-mappa-attiva");
+    const mappa = getMappaCorrente();
+    if (titolo) titolo.textContent = mappa.titolo;
+}
+
 function renderizzaDettaglioLuogo(stanzaId) {
     const box = document.getElementById("dettaglio-luogo-mappa");
     if (!box) return;
@@ -264,6 +377,8 @@ function renderizzaMappaInterattiva(stanzaId) {
     const stage = document.getElementById("stage-mappa-mondo");
     if (!stage) return;
 
+    const mappa = getMappaCorrente();
+
     const markersHtml = statoMappa.luoghi.map(luogo => {
         const selezionato = luogo.id === luogoSelezionatoId;
         return `
@@ -283,12 +398,12 @@ function renderizzaMappaInterattiva(stanzaId) {
         `;
     }).join("");
 
-    const urlImg = getUrlMappa();
+    const urlImg = getUrlMappa(mappa);
 
     stage.innerHTML = `
         <div id="viewport-mappa-mondo"
              style="position: relative; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform;">
-            <img id="img-mappa-mondo" src="${urlImg}" alt="Mappa del Mondo" decoding="async"
+            <img id="img-mappa-mondo" src="${urlImg}" alt="${mappa.titolo}" decoding="async"
                  style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
                         background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
             ${costruisciLayerTrattiSVG()}
@@ -303,14 +418,14 @@ function renderizzaMappaInterattiva(stanzaId) {
 
     imgEl?.addEventListener("load", () => {
         if (avviso) {
-            avviso.textContent = `Sfondo: ${PERCORSO_IMMAGINE_MAPPA} (${imgEl.naturalWidth}x${imgEl.naturalHeight}) • Rotellina / Pinch zoom attivo`;
+            avviso.textContent = `Sfondo: ${mappa.file} (${imgEl.naturalWidth}x${imgEl.naturalHeight}) • Rotellina / Pinch zoom attivo`;
             avviso.style.color = "#7bed9f";
         }
     });
 
     imgEl?.addEventListener("error", () => {
         if (avviso) {
-            avviso.textContent = `Errore caricamento ${PERCORSO_IMMAGINE_MAPPA} (v=${versioneMappa}) — controlla deploy Pages o F12 Network`;
+            avviso.textContent = `Errore caricamento ${mappa.file} (v=${versioneMappa}) — controlla file su GitHub o F12 Network`;
             avviso.style.color = "#ff9999";
         }
     });
@@ -429,11 +544,12 @@ export function apriMappa(arg1, arg2) {
         modalMappa.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #3c3c3c; padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap;">
                 <div>
-                    <h2 style="margin: 0; color: #ffcc00;">Mappa del Mondo</h2>
-                    <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f;">Caricamento ${PERCORSO_IMMAGINE_MAPPA}...</div>
+                    <h2 id="titolo-mappa-attiva" style="margin: 0; color: #ffcc00;">Mappa del Mondo</h2>
+                    <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f;">Caricamento mappa...</div>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                     <button type="button" id="btn-modo-esplora" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Esplora</button>
+                    <button type="button" id="btn-galleria-mappe" style="background: #2d3a4b; color: #fff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">🖼️ Mappe</button>
                     <button type="button" id="btn-modo-luogo" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+ Aggiungi Città / Luogo</button>
                     <button type="button" id="btn-modo-disegna" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">✏️ Disegna sulla Mappa</button>
                     <button type="button" id="btn-pulisci-tratti" style="background: #333; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Pulisci tratti</button>
@@ -444,6 +560,8 @@ export function apriMappa(arg1, arg2) {
                     <button type="button" id="chiudi-mappa-gioco" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Chiudi</button>
                 </div>
             </div>
+
+            <div id="pannello-galleria-mappe" style="display: none; background: #22262c; border: 1px solid #66ccff; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;"></div>
 
             <div id="barra-nuovo-luogo" style="display: none; background: #282419; border: 1px solid #ffcc00; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <span style="font-size: 13px; color: #ffcc00; font-weight: bold;">Clicca un punto della mappa per posizionarci:</span>
@@ -500,6 +618,11 @@ export function apriMappa(arg1, arg2) {
             aggiornaBottoniModalita();
         });
 
+        document.getElementById("btn-galleria-mappe").addEventListener("click", () => {
+            pannelloMappeAperto = !pannelloMappeAperto;
+            renderizzaPannelloMappe(stanzaId);
+        });
+
         document.getElementById("btn-modo-luogo").addEventListener("click", () => {
             modalitaEditor = "aggiungi_luogo";
             aggiornaBottoniModalita();
@@ -524,6 +647,7 @@ export function apriMappa(arg1, arg2) {
 
         document.getElementById("btn-ricarica-img").addEventListener("click", () => {
             versioneMappa = String(Date.now());
+            renderizzaPannelloMappe(stanzaId);
             renderizzaMappaInterattiva(stanzaId);
         });
 
@@ -681,15 +805,9 @@ export function apriMappa(arg1, arg2) {
         stage.addEventListener("pointercancel", rilasciaPuntatore);
     }
 
-    const locale = caricaDaLocale(stanzaId);
-    if (locale) {
-        statoMappa = locale;
-        luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
-    } else {
-        statoMappa = { luoghi: [...LUOGHI_PREDEFINITI], tratti: [] };
-        luogoSelezionatoId = "";
-    }
-
+    caricaStatoMappaAttiva(stanzaId);
+    aggiornaIntestazioneMappa();
+    renderizzaPannelloMappe(stanzaId);
     modalMappa.style.display = "flex";
     renderizzaMappaInterattiva(stanzaId);
 }
