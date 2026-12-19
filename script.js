@@ -106,9 +106,10 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         console.warn("Pulsante mappa non trovato nel DOM");
     }
 
-    // --- PULSANTI OGGETTI / INVENTARIO / SCHEDA / DIAGNOSTICA ---
+    // --- PULSANTI OGGETTI / INVENTARIO / SCHEDA / DIAGNOSTICA / SALVA CAMPAGNA ---
     const btnOggettiMaster = document.getElementById('btn-oggetti-master');
     const btnDiagnostica = document.getElementById('btn-diagnostica');
+    const btnSalvaCampagna = document.getElementById('btn-salva-campagna');
     const btnInventarioEroe = document.getElementById('btn-inventario-eroe');
     const btnSchedaEroe = document.getElementById('btn-scheda-eroe');
 
@@ -124,6 +125,13 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
                 apriSchermataDiagnostica(database, idStanzaAttiva);
             };
         }
+        if (btnSalvaCampagna) {
+            btnSalvaCampagna.style.display = 'inline-block';
+            btnSalvaCampagna.onclick = (e) => {
+                const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
+                esportaCampagnaJSON(database, idStanzaAttiva, e.currentTarget);
+            };
+        }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'none';
         }
@@ -137,6 +145,9 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         if (btnDiagnostica) {
             btnDiagnostica.style.display = 'none';
         }
+        if (btnSalvaCampagna) {
+            btnSalvaCampagna.style.display = 'none';
+        }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'inline-block';
             btnInventarioEroe.onclick = () => apriSchermataInventarioEroe(mioNome);
@@ -146,7 +157,7 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
             btnSchedaEroe.onclick = () => apriSchermataSchedaEroe(database, idStanzaCorrente, mioNome);
         }
     }
-}
+
 
 const firebaseConfig = {
     apiKey: "AIzaSyAZq5MjHGMUJm6r_zZWvToPl76vbwVVJnU",
