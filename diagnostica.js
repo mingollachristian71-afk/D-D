@@ -1,6 +1,6 @@
 // diagnostica.js - Pannello Diagnostica esclusivo per il Master
 
-import { ref, onValue, update, get } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+import { ref, onValue, update, get, set } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import {
     getSogliaXPPerLivello,
     LIVELLO_MASSIMO,
