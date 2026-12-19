@@ -3,6 +3,7 @@
 import { ref, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import {
     SOGLIA_XP_LEVEL_UP,
+    getSogliaXPPerLivello,
     LIVELLO_MASSIMO,
     LISTA_CARATTERISTICHE,
     calcolaModificatoreNumero,
@@ -40,36 +41,42 @@ function getPFAttualiNormalizzati(dati, pfMaxCalcolati) {
 }
 
 function calcolaAvanzamentoXP(livelloAttuale, xpAttuali, xpAggiunti) {
-    const livIniziale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livelloAttuale, 10) || 1));
-    const xpIniziali = livIniziale >= LIVELLO_MASSIMO ? 0 : Math.max(0, parseInt(xpAttuali, 10) || 0);
+    let livello = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livelloAttuale, 10) || 1));
+    let xp = livello >= LIVELLO_MASSIMO ? 0 : Math.max(0, parseInt(xpAttuali, 10) || 0);
     const deltaXP = Math.max(0, parseInt(xpAggiunti, 10) || 0);
 
-    if (livIniziale >= LIVELLO_MASSIMO || deltaXP <= 0) {
+    if (livello >= LIVELLO_MASSIMO || deltaXP <= 0) {
         return {
-            nuovoLivello: livIniziale,
-            nuoviXP: livIniziale >= LIVELLO_MASSIMO ? 0 : xpIniziali,
+            nuovoLivello: livello,
+            nuoviXP: livello >= LIVELLO_MASSIMO ? 0 : xp,
             livelliSaliti: 0,
-            raggiuntoMax: livIniziale >= LIVELLO_MASSIMO
+            raggiuntoMax: livello >= LIVELLO_MASSIMO
         };
     }
 
-    const totaleXP = xpIniziali + deltaXP;
-    const livelliPotenziali = Math.floor(totaleXP / SOGLIA_XP_LEVEL_UP);
-    const livelliDisponibiliFinoAlMax = LIVELLO_MASSIMO - livIniziale;
+    const livelloPartenza = livello;
+    xp += deltaXP;
 
-    if (livelliPotenziali >= livelliDisponibiliFinoAlMax) {
+    while (livello < LIVELLO_MASSIMO) {
+        const soglia = getSogliaXPPerLivello(livello);
+        if (!soglia || xp < soglia) break;
+        xp -= soglia;
+        livello += 1;
+    }
+
+    if (livello >= LIVELLO_MASSIMO) {
         return {
             nuovoLivello: LIVELLO_MASSIMO,
             nuoviXP: 0,
-            livelliSaliti: Math.max(0, livelliDisponibiliFinoAlMax),
+            livelliSaliti: LIVELLO_MASSIMO - livelloPartenza,
             raggiuntoMax: true
         };
     }
 
     return {
-        nuovoLivello: livIniziale + livelliPotenziali,
-        nuoviXP: totaleXP % SOGLIA_XP_LEVEL_UP,
-        livelliSaliti: livelliPotenziali,
+        nuovoLivello: livello,
+        nuoviXP: xp,
+        livelliSaliti: livello - livelloPartenza,
         raggiuntoMax: false
     };
 }
@@ -85,7 +92,10 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
     const livelloAttuale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(dati.livello, 10) || 1));
     const isLivelloMax = livelloAttuale >= LIVELLO_MASSIMO;
     const xpAttuali = isLivelloMax ? 0 : Math.max(0, parseInt(dati.xp, 10) || 0);
-    const percentualeXP = isLivelloMax ? 100 : Math.min(100, Math.max(0, Math.round((xpAttuali / SOGLIA_XP_LEVEL_UP) * 100)));
+    const sogliaAttuale = getSogliaXPPerLivello(livelloAttuale);
+    const percentualeXP = isLivelloMax || sogliaAttuale <= 0
+        ? 100
+        : Math.min(100, Math.max(0, Math.round((xpAttuali / sogliaAttuale) * 100)));
 
     const infoPF = calcolaPFMassimi(dati, livelloAttuale);
     const pfMaxCalcolati = infoPF.pfMax;
@@ -182,7 +192,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px;">
                     <span><b>Livello:</b> <span style="color: #ffcc00; font-weight: bold;">${livelloAttuale}</span>/${LIVELLO_MASSIMO}</span>
                     <span style="color: #66ccff; font-weight: bold;">
-                        ${isLivelloMax ? "0 / 100 XP (MAX)" : `${xpAttuali} / ${SOGLIA_XP_LEVEL_UP} XP`}
+                        ${isLivelloMax ? "MAX (0 XP)" : `${xpAttuali} / ${sogliaAttuale.toLocaleString("it-IT")} XP`}
                     </span>
                 </div>
                 <div style="width: 100%; background: #151515; border: 1px solid #555; border-radius: 6px; height: 13px; overflow: hidden; margin-bottom: 10px;">
@@ -314,6 +324,7 @@ async function assegnaXPAPersonaggio(chiaveGiocatore, quantitaXP, cardEl) {
 
     const xpAttuali = Math.max(0, parseInt(datiAttuali.xp, 10) || 0);
     const avanzamento = calcolaAvanzamentoXP(livelloAttuale, xpAttuali, xpDaAggiungere);
+    const nuovaSoglia = getSogliaXPPerLivello(avanzamento.nuovoLivello);
 
     const vecchiPF = calcolaPFMassimi(datiAttuali, livelloAttuale);
     const nuoviPF = calcolaPFMassimi(datiAttuali, avanzamento.nuovoLivello);
@@ -337,8 +348,8 @@ async function assegnaXPAPersonaggio(chiaveGiocatore, quantitaXP, cardEl) {
     if (esitoEl) {
         esitoEl.style.color = "#ffcc00";
         esitoEl.textContent = avanzamento.livelliSaliti > 0
-            ? `+${xpDaAggiungere} XP -> Level Up! Ora Liv. ${avanzamento.nuovoLivello} (${avanzamento.nuoviXP}/${SOGLIA_XP_LEVEL_UP} XP)`
-            : `+${xpDaAggiungere} XP assegnati (${avanzamento.nuoviXP}/${SOGLIA_XP_LEVEL_UP} XP).`;
+            ? `+${xpDaAggiungere} XP -> Level Up! Ora Liv. ${avanzamento.nuovoLivello} (${avanzamento.nuoviXP}/${nuovaSoglia || 0} XP)`
+            : `+${xpDaAggiungere} XP assegnati (${avanzamento.nuoviXP}/${nuovaSoglia} XP).`;
     }
 
     try {
@@ -485,7 +496,7 @@ export function apriSchermataDiagnostica(database, stanzaId) {
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 12px; gap: 12px;">
                 <div>
                     <h2 style="margin: 0; color: #ffcc00;">Diagnostica Personaggi (Master)</h2>
-                    <div id="sottotitolo-diagnostica" style="font-size: 12px; color: #aaa; margin-top: 2px;">Monitoraggio in tempo reale &bull; Soglia Level-Up: ${SOGLIA_XP_LEVEL_UP} XP &bull; Max Liv. ${LIVELLO_MASSIMO}</div>
+                    <div id="sottotitolo-diagnostica" style="font-size: 12px; color: #aaa; margin-top: 2px;">Monitoraggio in tempo reale &bull; Soglie per livello (Lv.1: ${SOGLIA_XP_LEVEL_UP[1]} XP) &bull; Max Liv. ${LIVELLO_MASSIMO}</div>
                 </div>
                 <button id="chiudi-diagnostica-master" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
             </div>
@@ -516,7 +527,7 @@ export function apriSchermataDiagnostica(database, stanzaId) {
     }
 
     if (sottotitolo) {
-        sottotitolo.textContent = `Stanza: ${stanzaIdAttiva} • Soglia Level-Up: ${SOGLIA_XP_LEVEL_UP} XP • Max Liv. ${LIVELLO_MASSIMO}`;
+        sottotitolo.textContent = `Stanza: ${stanzaIdAttiva} • Soglie XP per livello (Lv.1: ${SOGLIA_XP_LEVEL_UP[1]} XP) • Max Liv. ${LIVELLO_MASSIMO}`;
     }
     contenuto.innerHTML = `<p style="color: #ccc;">Caricamento personaggi dalla stanza...</p>`;
 
