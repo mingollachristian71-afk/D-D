@@ -2,8 +2,40 @@
 
 import { ref, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import { calcolaClasseArmatura } from "./ca-classi.js";
-export const SOGLIA_XP_LEVEL_UP = 100;
+
 export const LIVELLO_MASSIMO = 20;
+
+// XP necessari per passare dal livello indicato al livello successivo (differenziale per livello, base D&D 5e)
+export const SOGLIA_XP_TOTALE_LIVELLO = {
+    1: 0,
+    2: 300,
+    3: 900,
+    4: 2700,
+    5: 6500,
+    6: 14000,
+    7: 23000,
+    8: 34000,
+    9: 48000,
+    10: 64000,
+    11: 85000,
+    12: 100000,
+    13: 120000,
+    14: 140000,
+    15: 165000,
+    16: 195000,
+    17: 225000,
+    18: 265000,
+    19: 305000,
+    20: 355000
+};
+
+
+export function getSogliaXPPerLivello(livello) {
+    const liv = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(livello, 10) || 1));
+    if (liv >= LIVELLO_MASSIMO) return 0;
+    return SOGLIA_XP_LEVEL_UP[liv] || 300;
+}
+
 const LIVELLI_ASI_TALENTO = [4, 8, 12, 16, 19];
 
 export const LISTA_CARATTERISTICHE = [
@@ -366,6 +398,7 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
     const livelloAttuale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(dati.livello, 10) || 1));
     const isLivelloMax = livelloAttuale >= LIVELLO_MASSIMO;
     const xpAttuali = Math.max(0, parseInt(dati.xp, 10) || 0);
+    const sogliaXPAttuale = getSogliaXPPerLivello(livelloAttuale);
 
     const infoPF = calcolaPFMassimi(dati, livelloAttuale);
     const pfMaxCalcolati = infoPF.pfMax;
@@ -375,7 +408,9 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
 
     const infoCA = calcolaClasseArmatura(dati);
 
-    const percentualeXP = isLivelloMax ? 100 : Math.min(100, Math.round((xpAttuali / SOGLIA_XP_LEVEL_UP) * 100));
+    const percentualeXP = isLivelloMax || sogliaXPAttuale <= 0
+        ? 100
+        : Math.min(100, Math.round((xpAttuali / sogliaXPAttuale) * 100));
     const livelliASIPendenti = getLivelliASIPendenti(dati, livelloAttuale);
 
     const talentiPosseduti = getTalentiPosseduti(dati);
@@ -485,7 +520,7 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
                     <div><b>Livello:</b> <span style="color: #ffcc00; font-size: 17px; font-weight: bold;">${livelloAttuale}</span> / ${LIVELLO_MASSIMO}</div>
                     <div>
                         <b>XP:</b> <span id="valore-xp-attuale" style="color: #66ccff; font-weight: bold;">${xpAttuali}</span>
-                        ${isLivelloMax ? " (Livello Massimo Raggiunto)" : ` / ${SOGLIA_XP_LEVEL_UP} XP`}
+                        ${isLivelloMax ? " (Livello Massimo Raggiunto)" : ` / ${sogliaXPAttuale.toLocaleString("it-IT")} XP`}
                     </div>
                 </div>
 
