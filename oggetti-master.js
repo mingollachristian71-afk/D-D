@@ -2,11 +2,14 @@
 
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
+const STORAGE_KEY_CATALOGO_CUSTOM = "dnd_catalogo_oggetti_custom_v1";
+
 const OGGETTI_INIZIALI = [
     {
         "id": "razioni",
         "nome": "Razioni",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "viaggio", "sostentamento"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.0,
@@ -21,6 +24,7 @@ const OGGETTI_INIZIALI = [
         "id": "sacca_biliare_tossica",
         "nome": "Sacca Biliare Tossica",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "veleno"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -35,6 +39,7 @@ const OGGETTI_INIZIALI = [
         "id": "pozione_guarigione_minore",
         "nome": "Pozione di Guarigione Minore",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "curativo", "pozione"],
         "effettoTipo": "curativo",
         "curaPF": 8,
         "peso": 0.5,
@@ -49,6 +54,7 @@ const OGGETTI_INIZIALI = [
         "id": "pozione_guarigione_media",
         "nome": "Pozione di Guarigione Media",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "curativo", "pozione"],
         "effettoTipo": "curativo",
         "curaPF": 18,
         "peso": 0.5,
@@ -63,6 +69,7 @@ const OGGETTI_INIZIALI = [
         "id": "pozione_guarigione_grande",
         "nome": "Pozione di Guarigione Grande",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "curativo", "pozione"],
         "effettoTipo": "curativo",
         "curaPF": 32,
         "peso": 0.5,
@@ -77,6 +84,7 @@ const OGGETTI_INIZIALI = [
         "id": "pozione_respiro_astrale",
         "nome": "Pozione di Respiro Astrale",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "pozione", "astrale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -91,6 +99,7 @@ const OGGETTI_INIZIALI = [
         "id": "boccetta_acido_concentrato",
         "nome": "Boccetta di Acido Concentrato",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "acido", "lancio"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -105,6 +114,7 @@ const OGGETTI_INIZIALI = [
         "id": "boccetta_polvere_pirofagica",
         "nome": "Boccetta di Polvere Pirofagica",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "fuoco", "lancio"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -119,6 +129,7 @@ const OGGETTI_INIZIALI = [
         "id": "aculei_incandescenti",
         "nome": "Aculei Incandescenti",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "fuoco", "munizioni"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.1,
@@ -133,6 +144,7 @@ const OGGETTI_INIZIALI = [
         "id": "antitossina_lande",
         "nome": "Antitossina delle Lande",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "veleno", "antidoto"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -147,6 +159,7 @@ const OGGETTI_INIZIALI = [
         "id": "dardi_pesanti_perfetti_50",
         "nome": "Dardi Pesanti perfetti (50x)",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "munizioni", "balestra"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.5,
@@ -161,6 +174,7 @@ const OGGETTI_INIZIALI = [
         "id": "unguento_rammendo_rapido",
         "nome": "Unguento di Rammendo Rapido",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "riparazione"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -175,6 +189,7 @@ const OGGETTI_INIZIALI = [
         "id": "boccette_acido_corrosivo_naturale",
         "nome": "Boccette di Acido Corrosivo Naturale",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "acido"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -189,6 +204,7 @@ const OGGETTI_INIZIALI = [
         "id": "pozione_celerita_breve",
         "nome": "Pozione di Celerità Breve",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "pozione", "velocita"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -203,6 +219,7 @@ const OGGETTI_INIZIALI = [
         "id": "elisir_visione_notturna",
         "nome": "Elisir di Visione Notturna",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "elisir", "scurovisione"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -217,6 +234,7 @@ const OGGETTI_INIZIALI = [
         "id": "pozione_guarigione_superiore",
         "nome": "Pozione di Guarigione Superiore",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "curativo", "pozione"],
         "effettoTipo": "curativo",
         "curaPF": 14,
         "peso": 0.5,
@@ -231,6 +249,7 @@ const OGGETTI_INIZIALI = [
         "id": "veleno_echidna_concentrato",
         "nome": "Veleno di Echidna Concentrato",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "veleno"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -245,6 +264,7 @@ const OGGETTI_INIZIALI = [
         "id": "fiala_nebbia_miasmatica",
         "nome": "Fiala di Nebbia Miasmatica",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "veleno", "area"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -259,6 +279,7 @@ const OGGETTI_INIZIALI = [
         "id": "carica_voltana_monouso",
         "nome": "Carica Voltana Monouso",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "fulmine"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.4,
@@ -273,6 +294,7 @@ const OGGETTI_INIZIALI = [
         "id": "elisir_tempra_divina",
         "nome": "Elisir di Tempra Divina",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "elisir", "pf-temporanei"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -287,6 +309,7 @@ const OGGETTI_INIZIALI = [
         "id": "pozione_guarigione_suprema",
         "nome": "Pozione di Guarigione Suprema",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "curativo", "pozione"],
         "effettoTipo": "curativo",
         "curaPF": 28,
         "peso": 0.5,
@@ -301,6 +324,7 @@ const OGGETTI_INIZIALI = [
         "id": "fiala_essenza_liminale",
         "nome": "Fiala di Essenza Liminale",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "pf-temporanei", "rituale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -315,6 +339,7 @@ const OGGETTI_INIZIALI = [
         "id": "torcia_resina_catramata",
         "nome": "Torcia di Resina Catramata",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "fuoco", "luce"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -329,6 +354,7 @@ const OGGETTI_INIZIALI = [
         "id": "benda_alchemica_antisettica",
         "nome": "Benda Alchemica Antisettica",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "medico", "pf-temporanei"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -343,6 +369,7 @@ const OGGETTI_INIZIALI = [
         "id": "fiala_grasso_incendiario",
         "nome": "Fiala di Grasso Incendiario",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "fuoco", "area"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -357,6 +384,7 @@ const OGGETTI_INIZIALI = [
         "id": "siero_adrenalina_legione",
         "nome": "Siero d'Adrenalina della Legione",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "mischia", "bonus"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -371,6 +399,7 @@ const OGGETTI_INIZIALI = [
         "id": "inalatore_spore_purificate",
         "nome": "Inalatore di Spore Purificate",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "purificazione"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -385,6 +414,7 @@ const OGGETTI_INIZIALI = [
         "id": "bomba_criogenica_frammentazione",
         "nome": "Bomba Criogenica a Frammentazione",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "freddo", "area"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.6,
@@ -399,6 +429,7 @@ const OGGETTI_INIZIALI = [
         "id": "elisir_eco_sonoro",
         "nome": "Elisir di Eco Sonoro",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "elisir", "sonoro"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -413,6 +444,7 @@ const OGGETTI_INIZIALI = [
         "id": "polvere_sbarramento_astrale",
         "nome": "Polvere di Sbarramento Astrale",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "astrale", "difesa"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.4,
@@ -427,6 +459,7 @@ const OGGETTI_INIZIALI = [
         "id": "cristallo_carica_radiosa",
         "nome": "Cristallo di Carica Radiosa",
         "tipo": "Consumabile",
+        "tags": ["consumabile", "radioso"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -441,8 +474,9 @@ const OGGETTI_INIZIALI = [
         "id": "fiala_sangue_confine",
         "nome": "Fiala di Sangue del Confine",
         "tipo": "Consumabile",
-        "effettoTipo": "altro",
-        "curaPF": 0,
+        "tags": ["consumabile", "curativo", "confine"],
+        "effettoTipo": "curativo",
+        "curaPF": 21,
         "peso": 0.3,
         "costo": "950 MO",
         "vendita": "475 MO",
@@ -455,6 +489,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_velenaro",
         "nome": "Kit Velenaro",
         "tipo": "Kit",
+        "tags": ["kit", "veleno", "crafting"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -470,6 +505,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_bomba_alchemica_incendiaria",
         "nome": "Kit Bomba Alchemica / Incendiaria",
         "tipo": "Kit",
+        "tags": ["kit", "fuoco", "alchimia"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -485,6 +521,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_corrosivo_neutralizzante",
         "nome": "Kit Corrosivo / Neutralizzante",
         "tipo": "Kit",
+        "tags": ["kit", "acido", "alchimia"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -500,6 +537,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_criogenico_conservazione",
         "nome": "Kit Criogenico / Conservazione",
         "tipo": "Kit",
+        "tags": ["kit", "freddo", "alchimia"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -515,6 +553,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_elettrico_accumulatori",
         "nome": "Kit Elettrico / Accumulatori",
         "tipo": "Kit",
+        "tags": ["kit", "fulmine", "tecnica"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -530,6 +569,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_alchemico_miasmatico",
         "nome": "Kit Alchemico / Miasmatico",
         "tipo": "Kit",
+        "tags": ["kit", "veleno", "alchimia"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -545,6 +585,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_medico_chirurgico",
         "nome": "Kit Medico / Chirurgico",
         "tipo": "Kit",
+        "tags": ["kit", "medico", "cura"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -560,6 +601,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_forgiatura_armeria",
         "nome": "Kit Forgiatura e Armeria",
         "tipo": "Kit",
+        "tags": ["kit", "forgiatura", "riparazione"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -575,6 +617,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_costrutti_automa",
         "nome": "Kit Costrutti e Automa",
         "tipo": "Kit",
+        "tags": ["kit", "costrutti", "meccanica"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -590,6 +633,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_rituale_astrale",
         "nome": "Kit Rituale / Astrale",
         "tipo": "Kit",
+        "tags": ["kit", "astrale", "rituale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -605,6 +649,7 @@ const OGGETTI_INIZIALI = [
         "id": "kit_munizioni_balistica",
         "nome": "Kit Munizioni e Balistica",
         "tipo": "Kit",
+        "tags": ["kit", "munizioni", "balistica"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -620,6 +665,7 @@ const OGGETTI_INIZIALI = [
         "id": "dente_ossidiana",
         "nome": "Dente d'Ossidiana",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "materiale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -634,6 +680,7 @@ const OGGETTI_INIZIALI = [
         "id": "elmo_infranto_soldato",
         "nome": "Elmo Infranto da Soldato",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "rottame"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.5,
@@ -648,6 +695,7 @@ const OGGETTI_INIZIALI = [
         "id": "zanna_frattura",
         "nome": "Zanna della Frattura",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "necrotico"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -662,6 +710,7 @@ const OGGETTI_INIZIALI = [
         "id": "cristallo_terra_fusa",
         "nome": "Cristallo di Terra Fusa",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "materiale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -676,6 +725,7 @@ const OGGETTI_INIZIALI = [
         "id": "piastre_chitina_grezza",
         "nome": "Piastre di Chitina Grezza",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "materiale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.8,
@@ -690,6 +740,7 @@ const OGGETTI_INIZIALI = [
         "id": "orecchie_secche",
         "nome": "Orecchie secche",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "trofeo"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.1,
@@ -704,6 +755,7 @@ const OGGETTI_INIZIALI = [
         "id": "ghiandola_acida_integra",
         "nome": "Ghiandola Acida Integra",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "acido"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -718,6 +770,7 @@ const OGGETTI_INIZIALI = [
         "id": "schegge_ghiaccio_eterno",
         "nome": "Schegge di Ghiaccio Eterno",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "freddo"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -732,6 +785,7 @@ const OGGETTI_INIZIALI = [
         "id": "pelliccia_contaminata",
         "nome": "Pelliccia Contaminata",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "materiale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.2,
@@ -746,6 +800,7 @@ const OGGETTI_INIZIALI = [
         "id": "spore_allucinogene_intatte",
         "nome": "Spore Allucinogene intatte",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "veleno"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -760,6 +815,7 @@ const OGGETTI_INIZIALI = [
         "id": "appunti_mostri",
         "nome": "Appunti sui mostri",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "lore"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.4,
@@ -774,6 +830,7 @@ const OGGETTI_INIZIALI = [
         "id": "frammenti_magma_solidificato",
         "nome": "Frammenti di Magma Solidificato",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "fuoco"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.7,
@@ -788,6 +845,7 @@ const OGGETTI_INIZIALI = [
         "id": "essenza_cenere_calda",
         "nome": "Essenza di Cenere Calda",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "fuoco"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -802,6 +860,7 @@ const OGGETTI_INIZIALI = [
         "id": "secrezione_adesiva",
         "nome": "Secrezione Adesiva",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "materiale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.4,
@@ -816,6 +875,7 @@ const OGGETTI_INIZIALI = [
         "id": "nucleo_fango_alchemico",
         "nome": "Nucleo di Fango Alchemico",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "alchimia"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -830,6 +890,7 @@ const OGGETTI_INIZIALI = [
         "id": "attrezzi_cerusico",
         "nome": "Attrezzi da Cerusico",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "medico", "strumenti"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.0,
@@ -844,6 +905,7 @@ const OGGETTI_INIZIALI = [
         "id": "ingranaggi_acciaio_armonico",
         "nome": "Ingranaggi d'Acciaio Armonico",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "meccanica"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -858,6 +920,7 @@ const OGGETTI_INIZIALI = [
         "id": "polvere_etere_necrotico",
         "nome": "Polvere di Etere Necrotico",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "necrotico"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -872,6 +935,7 @@ const OGGETTI_INIZIALI = [
         "id": "cuore_ghiaccio_astrale",
         "nome": "Cuore di Ghiaccio Astrale",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "freddo", "astrale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.6,
@@ -886,6 +950,7 @@ const OGGETTI_INIZIALI = [
         "id": "scintilla_condensata_boccetta",
         "nome": "Scintilla Condensata in Boccetta",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "fulmine"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -900,6 +965,7 @@ const OGGETTI_INIZIALI = [
         "id": "essenza_miasma_puro",
         "nome": "Essenza di Miasma Puro",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "veleno"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -914,6 +980,7 @@ const OGGETTI_INIZIALI = [
         "id": "piume_cristallo_astrale",
         "nome": "Piume di Cristallo Astrale",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "astrale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.1,
@@ -928,6 +995,7 @@ const OGGETTI_INIZIALI = [
         "id": "gemma_intatta",
         "nome": "Gemma intatta",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "prezioso"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.1,
@@ -942,6 +1010,7 @@ const OGGETTI_INIZIALI = [
         "id": "cuore_pietra_magica",
         "nome": "Cuore di Pietra Magica",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "costrutti"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.2,
@@ -956,6 +1025,7 @@ const OGGETTI_INIZIALI = [
         "id": "note_alchemiche",
         "nome": "Note Alchemiche",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "alchimia", "lore"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -970,6 +1040,7 @@ const OGGETTI_INIZIALI = [
         "id": "piume_conduttive_vespera",
         "nome": "Piume Conduttive di Vespera",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "fulmine"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.1,
@@ -984,6 +1055,7 @@ const OGGETTI_INIZIALI = [
         "id": "batteria_luce_fusa",
         "nome": "Batteria di Luce Fusa",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "energia"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.6,
@@ -998,6 +1070,7 @@ const OGGETTI_INIZIALI = [
         "id": "zanne_piombo_fuso",
         "nome": "Zanne di Piombo fuso",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "materiale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.9,
@@ -1012,6 +1085,7 @@ const OGGETTI_INIZIALI = [
         "id": "zanne_piaga",
         "nome": "Zanne di Piaga",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "veleno"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -1026,6 +1100,7 @@ const OGGETTI_INIZIALI = [
         "id": "essenza_notte_liquida",
         "nome": "Essenza di Notte Liquida",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "ombra"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.4,
@@ -1040,6 +1115,7 @@ const OGGETTI_INIZIALI = [
         "id": "nucleo_carne_maledetta",
         "nome": "Nucleo di Carne Maledetta",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "necrotico"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.7,
@@ -1054,6 +1130,7 @@ const OGGETTI_INIZIALI = [
         "id": "polvere_etere_astrale",
         "nome": "Polvere di Etere Astrale",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "astrale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -1068,6 +1145,7 @@ const OGGETTI_INIZIALI = [
         "id": "linfa_acida_purificabile",
         "nome": "Linfa Acida Purificabile",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "acido"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -1082,6 +1160,7 @@ const OGGETTI_INIZIALI = [
         "id": "ingranaggi_bronzo_armonico",
         "nome": "Ingranaggi in Bronzo Armonico",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "meccanica"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.6,
@@ -1096,6 +1175,7 @@ const OGGETTI_INIZIALI = [
         "id": "ghiandola_elettrica",
         "nome": "Ghiandola Elettrica",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "fulmine"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.4,
@@ -1110,6 +1190,7 @@ const OGGETTI_INIZIALI = [
         "id": "lingotti_ferro_astrale_fuso",
         "nome": "Lingotti di Ferro Astrale Fuso",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "forgiatura", "astrale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.5,
@@ -1124,6 +1205,7 @@ const OGGETTI_INIZIALI = [
         "id": "cuori_legno_astrale",
         "nome": "Cuori di Legno Astrale",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "astrale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.0,
@@ -1138,6 +1220,7 @@ const OGGETTI_INIZIALI = [
         "id": "essenza_suono_cristallizzato",
         "nome": "Essenza di Suono Cristallizzato",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "sonoro"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -1152,6 +1235,7 @@ const OGGETTI_INIZIALI = [
         "id": "caldaia_alchemica",
         "nome": "Caldaia Alchemica",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "alchimia"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 4.0,
@@ -1166,6 +1250,7 @@ const OGGETTI_INIZIALI = [
         "id": "occhio_basilisco_integro",
         "nome": "Occhio di Basilisco integro",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "arcano"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.3,
@@ -1180,6 +1265,7 @@ const OGGETTI_INIZIALI = [
         "id": "cuore_magma_intatto",
         "nome": "Cuore di Magma Intatto",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "fuoco"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.2,
@@ -1194,6 +1280,7 @@ const OGGETTI_INIZIALI = [
         "id": "cristalli_voltani_puri",
         "nome": "Cristalli Voltani Puri",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "fulmine"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.4,
@@ -1208,6 +1295,7 @@ const OGGETTI_INIZIALI = [
         "id": "ghiandola_miasmatica_integrata",
         "nome": "Ghiandola Miasmatica Integrata",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "veleno"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.6,
@@ -1222,6 +1310,7 @@ const OGGETTI_INIZIALI = [
         "id": "nucleo_mercurio_liquido",
         "nome": "Nucleo di Mercurio Liquido",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "alchimia"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.0,
@@ -1236,6 +1325,7 @@ const OGGETTI_INIZIALI = [
         "id": "cuori_elementali_puri",
         "nome": "Cuori Elementali Puri",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "elementale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.8,
@@ -1250,6 +1340,7 @@ const OGGETTI_INIZIALI = [
         "id": "cervello_astrale_cristallizzato",
         "nome": "Cervello Astrale Cristallizzato",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "astrale"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.7,
@@ -1264,6 +1355,7 @@ const OGGETTI_INIZIALI = [
         "id": "frammenti_roccia_astrale",
         "nome": "Frammenti di Roccia Astrale",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "astrale", "forgiatura"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 1.8,
@@ -1278,6 +1370,7 @@ const OGGETTI_INIZIALI = [
         "id": "cuore_rigenerativo",
         "nome": "Cuore Rigenerativo",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "cura"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.9,
@@ -1292,6 +1385,7 @@ const OGGETTI_INIZIALI = [
         "id": "essenza_incorrotta_confine",
         "nome": "Essenza Incorrotta del Confine",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "unico", "confine"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.2,
@@ -1306,6 +1400,7 @@ const OGGETTI_INIZIALI = [
         "id": "nucleo_genetico_spaccatura",
         "nome": "Nucleo Genetico della Spaccatura",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "bottino", "artefatto", "unico"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 0.5,
@@ -1320,6 +1415,7 @@ const OGGETTI_INIZIALI = [
         "id": "incudine_tascabile_sven",
         "nome": "Incudine tascabile di Sven",
         "tipo": "Oggetto",
+        "tags": ["oggetto", "artefatto", "forgiatura", "unico"],
         "effettoTipo": "altro",
         "curaPF": 0,
         "peso": 2.0,
@@ -1329,8 +1425,278 @@ const OGGETTI_INIZIALI = [
         "proprieta": "Vendita: Non in vendita",
         "comeOttenere": "Bottino, mercanti o scavi.",
         "descrizione": "Artefatto da forgiatura per creare o potenziare armi fino a +2."
-    }
+    },
+
+    // --- 1. ARMATURE LEGGERE ---
+    { "id": "vesti_semplici_tessuto", "nome": "Vesti Semplici di Tessuto", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "magia"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "2 MO", "vendita": "1 MO", "ca": 10, "proprieta": "CA: 10 + Mod. Destrezza | Nessuna penalità alla magia", "comeOttenere": "Empori o mercanti.", "descrizione": "CA: 10 + Mod. Destrezza. Leggerissime, nessuna protezione reale." },
+    { "id": "abiti_imbottiti_rinforzati", "nome": "Abiti Imbottiti Rinforzati", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.0, "costo": "5 MO", "vendita": "2 MO", "ca": 11, "proprieta": "CA: 11 + Mod. Destrezza | Svantaggio a Furtività", "comeOttenere": "Empori o mercanti.", "descrizione": "CA: 11 + Mod. Destrezza. Strati di tessuto e lana grezza." },
+    { "id": "giubba_cuoio_bollito", "nome": "Giubba di Cuoio Bollito", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera"], "effettoTipo": "altro", "curaPF": 0, "peso": 5.0, "costo": "10 MO", "vendita": "5 MO", "ca": 11, "proprieta": "CA: 11 + Mod. Destrezza", "comeOttenere": "Empori o mercanti.", "descrizione": "CA: 11 + Mod. Destrezza. Cuoio irrigidito a caldo senza perdere flessibilità." },
+    { "id": "armatura_cuoio_borchiato", "nome": "Armatura in Cuoio Borchiato", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera"], "effettoTipo": "altro", "curaPF": 0, "peso": 6.0, "costo": "45 MO", "vendita": "22 MO", "ca": 12, "proprieta": "CA: 12 + Mod. Destrezza", "comeOttenere": "Empori o mercanti.", "descrizione": "CA: 12 + Mod. Destrezza. Borchie metalliche nei punti chiave contro fendenti leggeri." },
+    { "id": "giubba_predatore_zone_contaminate", "nome": "Giubba del Predatore delle Zone Contaminate", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "veleno", "acido"], "effettoTipo": "altro", "curaPF": 0, "peso": 5.5, "costo": "75 MO", "vendita": "37 MO", "ca": 12, "proprieta": "CA: 12 + Mod. Destrezza | +1 TS contro i veleni", "comeOttenere": "Empori o bottino.", "descrizione": "CA: 12 + Mod. Destrezza. Resine alchemiche contro i miasmi acidi." },
+    { "id": "corpetto_cuoio_intarsiato_elfico", "nome": "Corpetto di Cuoio Intarsiato (Stile Elfico)", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "destrezza"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.5, "costo": "120 MO", "vendita": "60 MO", "ca": 13, "proprieta": "CA: 13 + Mod. Destrezza | Nessun limite alla Destrezza", "comeOttenere": "Mercanti elfici o bottino.", "descrizione": "CA: 13 + Mod. Destrezza. Flessibilità totale per classi agili." },
+    { "id": "vesti_ombra_selia", "nome": "Vesti d'Ombra di Selia", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "furtivita", "ombra"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "250 MO", "vendita": "125 MO", "ca": 13, "proprieta": "CA: 13 + Mod. Destrezza | +2 Furtività in Penombra/Oscurità", "comeOttenere": "Reliquia o bottino.", "descrizione": "CA: 13 + Mod. Destrezza. Bonus furtivo condizionato all'illuminazione." },
+    { "id": "brigantina_leggera", "nome": "Brigantina Leggera", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 9.0, "costo": "200 MO", "vendita": "100 MO", "ca": 14, "proprieta": "CA: 14 + Mod. Destrezza (max +2) | Svantaggio a Furtività", "comeOttenere": "Armerie.", "descrizione": "CA: 14 + Mod. Destrezza (max +2). Piccole piastre d'acciaio cucite su pelle." },
+    { "id": "armatura_chitina_mostro", "nome": "Armatura di Chitina di Mostro", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "acido", "bottino"], "effettoTipo": "altro", "curaPF": 0, "peso": 8.0, "costo": "350 MO", "vendita": "175 MO", "ca": 14, "proprieta": "CA: 14 + Mod. Destrezza (max +2) | Resistenza Acido ridotta di 2", "comeOttenere": "Bottino o forgiatura.", "descrizione": "CA: 14 + Mod. Destrezza (max +2). Corazza ricavata da aberrazioni della Grande Guerra." },
+    { "id": "vesti_astrali_oracolo", "nome": "Vesti Astrali dell'Oracolo", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "astrale", "pf-temporanei"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "600 MO", "vendita": "300 MO", "ca": 15, "proprieta": "CA: 15 + Mod. Destrezza (max +2) | Legame Eredità Divina", "comeOttenere": "Reliquia o bottino.", "descrizione": "CA: 15 + Mod. Destrezza (max +2). Quando attivi PF Temporanei, la CA aumenta di un ulteriore +1." },
+    { "id": "pelle_serpente_ombra", "nome": "Pelle di Serpente d'Ombra (bottino)", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "bottino", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "15 MO", "vendita": "7 MO", "ca": 11, "proprieta": "CA: 11 + Mod. Destrezza | +1 Furtività in Oscurità", "comeOttenere": "Bottino.", "descrizione": "CA: 11 + Mod. Destrezza. Pelle scura e flessibile adatta per mantelli o armature leggere orientate alla furtività." },
+    { "id": "pelle_ombra_vivente", "nome": "Pelle di Ombra Vivente (bottino)", "tipo": "Armatura Leggera", "tags": ["armatura", "armatura leggera", "bottino", "ombra"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "120 MO", "vendita": "60 MO", "ca": 13, "proprieta": "CA: 13 + Mod. Destrezza | +1 Furtività in Penombra/Oscurità", "comeOttenere": "Bottino.", "descrizione": "CA: 13 + Mod. Destrezza. Mantello o armatura leggera reattiva che sfuma i contorni nell'ombra." },
+
+    // --- 2. ARMATURE MEDIE ---
+    { "id": "giaco_maglia_leggero", "nome": "Giaco di Maglia Leggero", "tipo": "Armatura Media", "tags": ["armatura", "armatura media"], "effettoTipo": "altro", "curaPF": 0, "peso": 10.0, "costo": "50 MO", "vendita": "25 MO", "ca": 13, "proprieta": "CA: 13 + Mod. Destrezza (max +2)", "comeOttenere": "Armerie.", "descrizione": "CA: 13 + Mod. Destrezza (max +2). Anelli metallici intrecciati su tunica spessa." },
+    { "id": "corazza_scaglie", "nome": "Corazza di Scaglie", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 20.0, "costo": "50 MO", "vendita": "25 MO", "ca": 14, "proprieta": "CA: 14 + Mod. Destrezza (max +2) | Svantaggio a Furtività", "comeOttenere": "Armerie.", "descrizione": "CA: 14 + Mod. Destrezza (max +2). Scaglie sovrapposte come pigne." },
+    { "id": "pettorina_acciaio", "nome": "Pettorina d'Acciaio", "tipo": "Armatura Media", "tags": ["armatura", "armatura media"], "effettoTipo": "altro", "curaPF": 0, "peso": 9.0, "costo": "400 MO", "vendita": "200 MO", "ca": 14, "proprieta": "CA: 14 + Mod. Destrezza (max +2)", "comeOttenere": "Armerie.", "descrizione": "CA: 14 + Mod. Destrezza (max +2). Protegge organi vitali lasciando liberi gli arti." },
+    { "id": "corazza_piastre_parziali", "nome": "Corazza a Piastre Parziali (Brigantina Pesante)", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 18.0, "costo": "750 MO", "vendita": "375 MO", "ca": 15, "proprieta": "CA: 15 + Mod. Destrezza (max +2) | Svantaggio a Furtività", "comeOttenere": "Armerie.", "descrizione": "CA: 15 + Mod. Destrezza (max +2). Piastre rigide rivettate su torace e spalle." },
+    { "id": "corazza_mithril_sentinella", "nome": "Corazza di Mithril della Sentinella", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "mithril", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 6.0, "costo": "1.200 MO", "vendita": "600 MO", "ca": 14, "proprieta": "CA: 14 + Mod. Destrezza (max +2) | Nessun Svantaggio a Furtività, nessun requisito Forza", "comeOttenere": "Armerie d'élite.", "descrizione": "CA: 14 + Mod. Destrezza (max +2). Metallo ultraleggero che elimina malus di movimento e furtività." },
+    { "id": "veste_corazzata_byron", "nome": "Veste Corazzata di Byron", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "reliquia"], "effettoTipo": "altro", "curaPF": 0, "peso": 12.0, "costo": "900 MO", "vendita": "450 MO", "ca": 15, "proprieta": "CA: 15 + Mod. Destrezza (max +2) | +1 TS contro spinte/atterramenti", "comeOttenere": "Reliquia.", "descrizione": "CA: 15 + Mod. Destrezza (max +2). Consacrata al Dio della Guerra contro effetti di controllo posizionale." },
+    { "id": "armatura_cuoio_acciaio_sven", "nome": "Armatura di Cuoio Rinforzato con Acciaio di Sven", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "contundente"], "effettoTipo": "altro", "curaPF": 0, "peso": 14.0, "costo": "1.100 MO", "vendita": "550 MO", "ca": 16, "proprieta": "CA: 16 + Mod. Destrezza (max +1) | Danni contundenti -2", "comeOttenere": "Forgiatura di Sven.", "descrizione": "CA: 16 + Mod. Destrezza (max +1). Forgiata dal Dio Minore della Fucina per assorbire l'impatto." },
+    { "id": "corazza_scaglie_echidna", "nome": "Corazza di Scaglie di Echidna", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "acido"], "effettoTipo": "altro", "curaPF": 0, "peso": 13.0, "costo": "850 MO", "vendita": "425 MO", "ca": 15, "proprieta": "CA: 15 + Mod. Destrezza (max +2) | Rimbalzo acido 1d4", "comeOttenere": "Bottino o reliquia.", "descrizione": "CA: 15 + Mod. Destrezza (max +2). Chi colpisce in mischia subisce 1d4 danni da acido." },
+    { "id": "corazza_solare_solenis", "nome": "Corazza Solare di Solenis", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "freddo"], "effettoTipo": "altro", "curaPF": 0, "peso": 12.0, "costo": "950 MO", "vendita": "475 MO", "ca": 15, "proprieta": "CA: 15 + Mod. Destrezza (max +2) | Immunità a penalità da freddo/gelo", "comeOttenere": "Reliquia.", "descrizione": "CA: 15 + Mod. Destrezza (max +2). Emana calore costante negli ambienti gelidi." },
+    { "id": "armatura_giudizio_oltre_limite", "nome": "Armatura del Giudizio Oltre Limite", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 15.0, "costo": "1.500 MO", "vendita": "750 MO", "ca": 16, "proprieta": "CA: 16 + Mod. Destrezza (max +1) | Svantaggio a Furtività", "comeOttenere": "Bottino epico.", "descrizione": "CA: 16 + Mod. Destrezza (max +1). Riduce di 1 punto (minimo 1) il danno autoinflitto da abilità." },
+    { "id": "pelle_serpente_roccioso", "nome": "Pelle di Serpente Roccioso (bottino)", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "bottino"], "effettoTipo": "altro", "curaPF": 0, "peso": 10.0, "costo": "30 MO", "vendita": "15 MO", "ca": 12, "proprieta": "CA: 12 + Mod. Destrezza (max +2) | +1 Naturale/Camuffamento su roccia", "comeOttenere": "Bottino.", "descrizione": "CA: 12 + Mod. Destrezza (max +2). Rinforzo o camuffamento per armature leggere/medie in ambienti rocciosi." },
+    { "id": "pelle_manticora", "nome": "Pelle di Manticora (bottino)", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "bottino", "fuoco"], "effettoTipo": "altro", "curaPF": 0, "peso": 12.0, "costo": "120 MO", "vendita": "60 MO", "ca": 14, "proprieta": "CA: 14 + Mod. Destrezza (max +2) | -2 danni da Fuoco", "comeOttenere": "Bottino.", "descrizione": "CA: 14 + Mod. Destrezza (max +2). Corazza o mantello resistente al calore intenso e alle vampate." },
+    { "id": "pelle_serpente_nebbie", "nome": "Pelle di Serpente delle Nebbie (bottino)", "tipo": "Armatura Media", "tags": ["armatura", "armatura media", "bottino", "acido", "veleno"], "effettoTipo": "altro", "curaPF": 0, "peso": 11.0, "costo": "220 MO", "vendita": "110 MO", "ca": 14, "proprieta": "CA: 14 + Mod. Destrezza (max +2) | +1 TS veleni/gas, -2 Acido", "comeOttenere": "Bottino.", "descrizione": "CA: 14 + Mod. Destrezza (max +2). Tessuto o corazza media che respinge vapori corrosivi e riduce di 2 i danni da Acido." },
+
+    // --- 3. ARMATURE PESANTI ---
+    { "id": "strisce_acciaio_ring_mail", "nome": "Strisce d'Acciaio (Ring Mail)", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 20.0, "costo": "30 MO", "vendita": "15 MO", "ca": 14, "proprieta": "CA: 14 | Svantaggio a Furtività", "comeOttenere": "Armerie.", "descrizione": "CA: 14. Anelli metallici pesanti cuciti su cuoio rigido." },
+    { "id": "cotta_maglia_completa", "nome": "Cotta di Maglia Completa", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 27.5, "costo": "75 MO", "vendita": "37 MO", "ca": 16, "proprieta": "CA: 16 | Forza 13, Svantaggio a Furtività", "comeOttenere": "Armerie.", "descrizione": "CA: 16. Copertura quasi totale di anelli intrecciati." },
+    { "id": "corazza_rinforzata_splint", "nome": "Corazza Rinforzata (Splint)", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 30.0, "costo": "200 MO", "vendita": "100 MO", "ca": 17, "proprieta": "CA: 17 | Forza 15, Svantaggio a Furtività", "comeOttenere": "Armerie.", "descrizione": "CA: 17. Stecche verticali d'acciaio su cuoio flessibile." },
+    { "id": "armatura_completa_piastre_plate", "nome": "Armatura Completa a Piastre (Plate)", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 32.5, "costo": "1.500 MO", "vendita": "750 MO", "ca": 18, "proprieta": "CA: 18 | Forza 15, Svantaggio a Furtività", "comeOttenere": "Armerie.", "descrizione": "CA: 18. Piastre anatomiche su misura su tutto il corpo." },
+    { "id": "cotta_pesante_legione", "nome": "Cotta Pesante della Legione", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "formazione"], "effettoTipo": "altro", "curaPF": 0, "peso": 28.0, "costo": "400 MO", "vendita": "200 MO", "ca": 17, "proprieta": "CA: 17 | Forza 14, +1 CA se adiacente a un alleato", "comeOttenere": "Armerie militari.", "descrizione": "CA: 17. Progettata per combattimenti in formazione stretta." },
+    { "id": "armatura_piastre_crociato_byron", "nome": "Armatura a Piastre del Crociato di Byron", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "reliquia"], "effettoTipo": "altro", "curaPF": 0, "peso": 32.0, "costo": "2.500 MO", "vendita": "1.250 MO", "ca": 18, "proprieta": "CA: 18 | Forza 16, +1 TS mentali (SAG, INT, CAR)", "comeOttenere": "Reliquia.", "descrizione": "CA: 18. Simboli sacri incisi sull'acciaio contro effetti mentali." },
+    { "id": "piastre_mastino_aisu", "nome": "Piastre del Mastino di Aisu", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "freddo"], "effettoTipo": "altro", "curaPF": 0, "peso": 31.0, "costo": "2.200 MO", "vendita": "1.100 MO", "ca": 18, "proprieta": "CA: 18 | Forza 15, Resistenza al Freddo", "comeOttenere": "Reliquia.", "descrizione": "CA: 18. Trattamenti runici delle tundre contro il gelo." },
+    { "id": "armatura_pesante_fabbro_astrale_sven", "nome": "Armatura Pesante del Fabbro Astrale (Sven)", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "astrale", "reliquia"], "effettoTipo": "altro", "curaPF": 0, "peso": 30.0, "costo": "4.000 MO", "vendita": "2.000 MO", "ca": 19, "proprieta": "CA: 19 | Forza 17, +1 CA fisso (19 di base)", "comeOttenere": "Forgiatura astrale.", "descrizione": "CA: 19. Forgiata con metalli celesti." },
+    { "id": "piastre_behemoth", "nome": "Piastre del Behemoth", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "critici"], "effettoTipo": "altro", "curaPF": 0, "peso": 40.0, "costo": "6.000 MO", "vendita": "3.000 MO", "ca": 20, "proprieta": "CA: 20 | Forza 18, Velocità -3m, immunità critici minori", "comeOttenere": "Bottino epico.", "descrizione": "CA: 20. I colpi critici subiti infliggono danno normale." },
+    { "id": "egida_sheridan", "nome": "L'Egida di Sheridan (Armatura Divina Primordiale)", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "artefatto", "unico"], "effettoTipo": "altro", "curaPF": 0, "peso": 28.0, "costo": "Inestimabile / Artefatto", "vendita": "Non in vendita", "ca": 21, "proprieta": "CA: 21 | Forza 20, Immunità elementale, danni fisici -3", "comeOttenere": "Artefatto.", "descrizione": "CA: 21. Armatura definitiva del Creatore." },
+    { "id": "armatura_piastre_usurata", "nome": "Armatura a Piastre Usurata (bottino)", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "bottino"], "effettoTipo": "altro", "curaPF": 0, "peso": 33.0, "costo": "250 MO", "vendita": "120 MO", "ca": 17, "proprieta": "CA: 17 (18 riparata) | Forza 15, Svantaggio a Furtività", "comeOttenere": "Bottino.", "descrizione": "CA: 17 (18 una volta riparata). Piastre arrugginite e incrostate; dopo riparazione e sanificazione torna a CA 18 piena." },
+    { "id": "piastre_chitina_abissale", "nome": "Piastre di Chitina Abissale (bottino)", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "bottino", "acido"], "effettoTipo": "altro", "curaPF": 0, "peso": 26.0, "costo": "80 MO (cad.)", "vendita": "40 MO (cad.)", "ca": 17, "proprieta": "CA: 17 + Mod. DES (max +1) | Forza 14, -2 danni Acido", "comeOttenere": "Bottino.", "descrizione": "CA: 17 + Mod. Destrezza (max +1). Componente denso e corrosivo ideale per forgiare armature pesanti resistenti all'acido." },
+    { "id": "mantello_carneficina_spettrale", "nome": "Mantello della Carneficina Spettrale (bottino)", "tipo": "Armatura Pesante", "tags": ["armatura", "armatura pesante", "bottino", "artefatto", "necrotico"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.0, "costo": "Unico", "vendita": "500 MO", "ca": 1, "proprieta": "CA: +1 (cumulabile) | Artefatto, -2 danni Necrotici", "comeOttenere": "Bottino fine campagna.", "descrizione": "CA: +1 CA (cumulabile con armatura). Velo spettrale di fine campagna che riduce i danni necrotici subiti." },
+
+    // --- SCUDI ---
+    { "id": "brocchiero_leggero", "nome": "Brocchiero Leggero", "tipo": "Scudo", "tags": ["scudo", "azione bonus"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "8 MO", "vendita": "4 MO", "ca": 1, "proprieta": "CA: +1 | Estrazione con Azione Bonus", "comeOttenere": "Armerie.", "descrizione": "Piccolo scudo da pugno, rapido da sollevare; può essere estratto o riposto con un'Azione Bonus." },
+    { "id": "scudo_fanteria_legno", "nome": "Scudo da Fanteria in Legno", "tipo": "Scudo", "tags": ["scudo", "fuoco"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "7 MO", "vendita": "3 MO", "ca": 2, "proprieta": "CA: +2 | Vulnerabile al fuoco", "comeOttenere": "Armerie.", "descrizione": "Scudo in legno rinforzato con bordi in ferro; subisce danni extra o svantaggio contro effetti incendiari." },
+    { "id": "scudo_torre_standard", "nome": "Scudo Torre Standard (Metallo)", "tipo": "Scudo", "tags": ["scudo"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "10 MO", "vendita": "5 MO", "ca": 2, "proprieta": "CA: +2", "comeOttenere": "Armerie.", "descrizione": "Solido scudo rettangolare in ferro battuto; protezione base affidabile." },
+    { "id": "scudo_grande_goccia_kite", "nome": "Scudo Grande a goccia (Kite Shield)", "tipo": "Scudo", "tags": ["scudo", "area"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "15 MO", "vendita": "7 MO", "ca": 2, "proprieta": "CA: +2 | +1 TS contro attacchi ad area frontali", "comeOttenere": "Armerie.", "descrizione": "Copre dalle ginocchia alle spalle e concede +1 ai TS contro attacchi ad area frontali." },
+    { "id": "scudo_torretta_pesante", "nome": "Scudo Torretta Pesante", "tipo": "Scudo", "tags": ["scudo", "copertura"], "effettoTipo": "altro", "curaPF": 0, "peso": 8.0, "costo": "50 MO", "vendita": "25 MO", "ca": 3, "proprieta": "CA: +3 | Forza 15, Velocità -1,5m, Copertura Moderata", "comeOttenere": "Armerie d'assedio.", "descrizione": "Scudo d'assedio; quando ti ripari dietro di esso ottieni Copertura Moderata (+5 CA)." },
+    { "id": "scudo_ishtar_rinascita", "nome": "Scudo di Ishtar (Rinascita)", "tipo": "Scudo", "tags": ["scudo", "reliquia", "cura"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "300 MO", "vendita": "150 MO", "ca": 2, "proprieta": "CA: +2 | Reliquia, 1/combattimento", "comeOttenere": "Reliquia.", "descrizione": "Scudo consacrato; 1/combattimento cura un alleato adiacente colpito di 1d8 PF all'inizio del turno successivo." },
+    { "id": "scudo_elettrico_vespera", "nome": "Scudo Elettrico di Vespera", "tipo": "Scudo", "tags": ["scudo", "reliquia", "fulmine"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "450 MO", "vendita": "225 MO", "ca": 2, "proprieta": "CA: +2 | Reliquia, Scarica 1d6 Fulmine", "comeOttenere": "Reliquia.", "descrizione": "Scudo conduttivo; se un nemico colpisce in mischia sprigiona una scarica da 1d6 danni da fulmine." },
+    { "id": "scudo_fede_vestal", "nome": "Scudo della Fede di Vestal", "tipo": "Scudo", "tags": ["scudo", "reliquia", "aura"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "400 MO", "vendita": "200 MO", "ca": 2, "proprieta": "CA: +2 | Reliquia, +1 CA agli alleati entro 1,5m", "comeOttenere": "Reliquia.", "descrizione": "Scudo protettivo; estende un alone che concede +1 CA agli alleati entro 1,5m." },
+    { "id": "scudo_spinoso_echidna", "nome": "Scudo Spinoso di Echidna", "tipo": "Scudo", "tags": ["scudo", "reliquia", "perforante"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.0, "costo": "350 MO", "vendita": "175 MO", "ca": 2, "proprieta": "CA: +2 | Reliquia, Spuntoni 1d6 Perforante", "comeOttenere": "Reliquia.", "descrizione": "Scudo irto di spine; se un nemico fallisce un attacco in mischia subisce 1d6 danni perforanti." },
+    { "id": "occhio_equinox_scudo", "nome": "L'Occhio di Equinox (Scudo del Confine)", "tipo": "Scudo", "tags": ["scudo", "artefatto", "confine"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.0, "costo": "1.200 MO", "vendita": "600 MO", "ca": 3, "proprieta": "CA: +3 | Artefatto, Anti-invisibilità (3m)", "comeOttenere": "Artefatto.", "descrizione": "Scudo legato al Dio della Morte e della Pace; annulla bonus di occultamento degli invisibili entro 3m." },
+    { "id": "guscio_magnesio_magnetico", "nome": "Guscio di Magnesio Magnetico (bottino)", "tipo": "Scudo", "tags": ["scudo", "bottino", "proiettili"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "16 MO", "vendita": "8 MO", "ca": 1, "proprieta": "CA: +1 | Bottino, -2 danni proiettili metallici", "comeOttenere": "Bottino.", "descrizione": "Scudo conduttivo (bottino); devia parzialmente frecce, quadrelli e proiettili metallici." },
+    { "id": "piastra_sangue_byron", "nome": "Piastra di Sangue di Byron (bottino)", "tipo": "Scudo", "tags": ["scudo", "bottino", "maledetto", "mischia"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "180 MO", "vendita": "90 MO", "ca": 2, "proprieta": "CA: +2 | Bottino/Maledetto, +1 danni mischia", "comeOttenere": "Bottino.", "descrizione": "Scudo legato al dominio marziale; +1 danno in mischia (1/turno) e a 0 PF rilascia 1d4 PF Temp. all'alleato vicino." },
+    { "id": "scudo_rotondo_frassino", "nome": "Scudo Rotondo di Frassino", "tipo": "Scudo", "tags": ["scudo", "leggero"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.5, "costo": "12 MO", "vendita": "6 MO", "ca": 2, "proprieta": "CA: +2 | Leggero, no Svantaggio in marcia", "comeOttenere": "Armerie.", "descrizione": "Scudo circolare ben bilanciato; non affatica durante le marce forzate." },
+    { "id": "buckler_runico_sven", "nome": "Buckler Runico di Sven", "tipo": "Scudo", "tags": ["scudo", "reliquia", "contundente"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.0, "costo": "220 MO", "vendita": "110 MO", "ca": 1, "proprieta": "CA: +1 | Reliquia, +1 danni contundenti (1/turno)", "comeOttenere": "Reliquia.", "descrizione": "Scudo compatto inciso per l'impatto; 1/turno aggiunge +1 danno contundente." },
+    { "id": "egida_vetro_astrale", "nome": "Egida di Vetro Astrale", "tipo": "Scudo", "tags": ["scudo", "reliquia", "astrale", "forza"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "550 MO", "vendita": "275 MO", "ca": 2, "proprieta": "CA: +2 | Reliquia, Rifrazione 1d4 Forza (6m)", "comeOttenere": "Reliquia.", "descrizione": "Lastra cristallina che assorbe l'impatto e sprigiona 1d4 danni da forza verso il bersaglio più vicino entro 6m." },
+    { "id": "scudo_peste_bottino", "nome": "Scudo della Peste (Bottino)", "tipo": "Scudo", "tags": ["scudo", "bottino", "maledetto", "veleno"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "140 MO", "vendita": "70 MO", "ca": 2, "proprieta": "CA: +2 | Bottino/Maledetto, +1 TS malattie/veleni", "comeOttenere": "Bottino.", "descrizione": "+1 ai TS contro malattie e veleni, ma emana un odore che impone Svantaggio a Furtività in spazi chiusi." },
+    { "id": "bastione_crepuscolo", "nome": "Bastione del Crepuscolo (Equinox & Selia)", "tipo": "Scudo", "tags": ["scudo", "artefatto", "necrotico", "ombra"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.0, "costo": "1.800 MO", "vendita": "900 MO", "ca": 3, "proprieta": "CA: +3 | Artefatto, -2 Necrotici, +1 CA alleati occultati", "comeOttenere": "Artefatto.", "descrizione": "Scudo cerimoniale del confine; riduce di 2 i danni necrotici subiti e proietta un'ombra di 3m." },
+
+    // --- ARMI LEGGERE ---
+    { "id": "spada_corta_usurata", "nome": "Spada Corta usurata (bottino)", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "bottino", "mischia"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.0, "costo": "8 MO", "vendita": "3 MO", "ca": 0, "proprieta": "1d6 Perforante | Leggera, Schermaglia", "comeOttenere": "Bottino.", "descrizione": "Arma semplice da mischia (bottino); svantaggio o malus se non ripulita." },
+    { "id": "pugnale_stivale", "nome": "Pugnale da Stivale", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "lancio"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.5, "costo": "2 MO", "vendita": "1 MO", "ca": 0, "proprieta": "1d4 Perforante | Accuratezza, Leggera, Lancio (6/18m)", "comeOttenere": "Armerie.", "descrizione": "Arma semplice da mischia/lancio; facile da nascondere sulla persona." },
+    { "id": "falcetto_erborista", "nome": "Falcetto da Erborista", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "tagliente"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.0, "costo": "1 MO", "vendita": "5 MR", "ca": 0, "proprieta": "1d4 Tagliente | Leggera", "comeOttenere": "Mercanti.", "descrizione": "Arma semplice da mischia; vantaggio nel raccogliere componenti vegetali." },
+    { "id": "raffio_pescatore", "nome": "Raffio da Pescatore", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "perforante"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "2 MO", "vendita": "1 MO", "ca": 0, "proprieta": "1d4 Perforante | Accuratezza, Leggera", "comeOttenere": "Mercanti.", "descrizione": "Arma semplice da mischia; +1 ai tiri per agganciare o disarmare." },
+    { "id": "accetta_legna", "nome": "Accetta da Legna", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "lancio", "tagliente"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "5 MO", "vendita": "2 MO", "ca": 0, "proprieta": "1d6 Tagliente | Leggera, Lancio (6/18m)", "comeOttenere": "Armerie.", "descrizione": "Arma semplice da mischia/lancio; utile anche nei lavori da campo." },
+    { "id": "spada_corta_legione", "nome": "Spada Corta da Legione", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "mischia"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.0, "costo": "10 MO", "vendita": "5 MO", "ca": 0, "proprieta": "1d6 Perforante | Accuratezza, Leggera", "comeOttenere": "Armerie militari.", "descrizione": "Arma da guerra da mischia; permette attacchi rapidi e fluidi." },
+    { "id": "balestra_polso_ingranata", "nome": "Balestra da Polso Ingranata", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "distanza"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.2, "costo": "100 MO", "vendita": "50 MO", "ca": 0, "proprieta": "1d4 Perforante | Distanza (9/27m), Leggera, Ricarica", "comeOttenere": "Armerie speciali.", "descrizione": "Arma da guerra a distanza; lascia libera l'altra mano." },
+    { "id": "cerbottana_caccia_ombra", "nome": "Cerbottana da Caccia Ombra", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "distanza", "veleno"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.5, "costo": "10 MO", "vendita": "5 MO", "ca": 0, "proprieta": "1 Perforante + Veleno | Distanza (8/32m), Ricarica", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra a distanza; silenziosa, ideale per applicare tossine." },
+    { "id": "shuriken_ferro_5", "nome": "Shuriken di Ferro (Set da 5)", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "lancio"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.5, "costo": "5 MO", "vendita": "2 MO", "ca": 0, "proprieta": "1d4 Tagliente | Accuratezza, Leggera, Lancio (6/18m)", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra da lancio; scagliabili rapidamente in sequenza." },
+    { "id": "lama_uncinata_echidna", "nome": "Lama Uncinata di Echidna", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "reliquia", "mischia"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.2, "costo": "80 MO", "vendita": "40 MO", "ca": 0, "proprieta": "1d6 Tagliente | Reliquia, Accuratezza, Leggera", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma da mischia rara; vantaggio ai tiri per disarmare o atterrare." },
+    { "id": "stocco_notte_selia", "nome": "Stocco della Notte di Selia", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "reliquia", "psichico"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.0, "costo": "400 MO", "vendita": "200 MO", "ca": 0, "proprieta": "1d8 Psichico | Reliquia, Accuratezza", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma da mischia rara; ignora CA fornita da scudi o armature non magiche." },
+    { "id": "lama_risonante_fion", "nome": "Lama Risonante di Fion", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "reliquia", "sonoro"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.2, "costo": "450 MO", "vendita": "225 MO", "ca": 0, "proprieta": "1d8 Sonoro | Reliquia, Accuratezza", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma da mischia rara; su critico stordisce il bersaglio fino al turno successivo." },
+    { "id": "frammento_falce_astrale", "nome": "Frammento di Falce Astrale (bottino)", "tipo": "Arma Leggera", "tags": ["arma", "arma leggera", "bottino", "artefatto", "necrotico"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.9, "costo": "Unico", "vendita": "Non in vendita", "ca": 0, "proprieta": "1d8 Forza/Necrotico | Bottino, Leggera, Lancio (9/27m)", "comeOttenere": "Bottino.", "descrizione": "Reliquia/catalizzatore divino; torna in mano a fine turno o componente di forgiatura." },
+
+    // --- ARMI MEDIE ---
+    { "id": "bordone_viandante", "nome": "Bordone del Viandante (Bastone)", "tipo": "Arma Media", "tags": ["arma", "arma media", "contundente"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.0, "costo": "2 MA", "vendita": "1 MA", "ca": 0, "proprieta": "1d6 Contundente (1d8 2 mani) | Versatile", "comeOttenere": "Mercanti.", "descrizione": "Arma semplice da mischia; può servire da focus magico o da passeggio." },
+    { "id": "mazza_chiodata_milizia", "nome": "Mazza Chiodata da Milizia", "tipo": "Arma Media", "tags": ["arma", "arma media", "contundente"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.0, "costo": "5 MO", "vendita": "2 MO", "ca": 0, "proprieta": "1d6 Contundente", "comeOttenere": "Armerie.", "descrizione": "Arma semplice da mischia; efficace contro le armature leggere." },
+    { "id": "giavellotto_caccia", "nome": "Giavellotto da Caccia", "tipo": "Arma Media", "tags": ["arma", "arma media", "lancio"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.0, "costo": "5 MA", "vendita": "2 MA", "ca": 0, "proprieta": "1d6 Perforante | Lancio (9/36m)", "comeOttenere": "Armerie.", "descrizione": "Arma semplice da lancio a media gittata." },
+    { "id": "lancia_corta", "nome": "Lancia Corta", "tipo": "Arma Media", "tags": ["arma", "arma media", "lancio"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "1 MO", "vendita": "5 MR", "ca": 0, "proprieta": "1d6 Perforante (1d8 2 mani) | Versatile, Lancio (6/18m)", "comeOttenere": "Armerie.", "descrizione": "Arma semplice versatile; alterna mischia e lancio rapido." },
+    { "id": "balestra_leggera", "nome": "Balestra Leggera", "tipo": "Arma Media", "tags": ["arma", "arma media", "distanza"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.5, "costo": "25 MO", "vendita": "12 MO", "ca": 0, "proprieta": "1d8 Perforante | Distanza (24/96m), Due Mani, Ricarica", "comeOttenere": "Armerie.", "descrizione": "Arma semplice a distanza; balestra base per classi non marziali." },
+    { "id": "balestra_leggera_10_dardi", "nome": "Balestra Leggera (con 10 dardi) (bottino)", "tipo": "Arma Media", "tags": ["arma", "arma media", "distanza", "bottino"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "25 MO", "vendita": "12 MO", "ca": 0, "proprieta": "1d8 Perforante | Bottino, Distanza (24/96m), Ricarica", "comeOttenere": "Bottino.", "descrizione": "Arma semplice a distanza (bottino); include 10 dardi." },
+    { "id": "arco_corto_frassino", "nome": "Arco Corto in Frassino", "tipo": "Arma Media", "tags": ["arma", "arma media", "distanza"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.0, "costo": "25 MO", "vendita": "12 MO", "ca": 0, "proprieta": "1d6 Perforante | Distanza (24/96m), Due Mani", "comeOttenere": "Armerie.", "descrizione": "Arma semplice a distanza; arco leggero senza ricarica." },
+    { "id": "spada_lunga_tempra_zero", "nome": "Spada Lunga in Acciaio Tempra Zero", "tipo": "Arma Media", "tags": ["arma", "arma media", "tagliente"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "15 MO", "vendita": "7 MO", "ca": 0, "proprieta": "1d8 Tagliente (1d10 2 mani) | Versatile", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra da mischia; l'arma standard dei cavalieri." },
+    { "id": "spada_lunga_bottino", "nome": "Spada Lunga (bottino)", "tipo": "Arma Media", "tags": ["arma", "arma media", "bottino", "tagliente"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "15 MO", "vendita": "7 MO", "ca": 0, "proprieta": "1d8 Tagliente (1d10 2 mani) | Bottino, Versatile", "comeOttenere": "Bottino.", "descrizione": "Arma da guerra da mischia (bottino); variante base recuperata dai predoni." },
+    { "id": "spada_lunga_acciaio_solido", "nome": "Spada Lunga d'Acciaio Solido (bottino)", "tipo": "Arma Media", "tags": ["arma", "arma media", "bottino", "tagliente"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "40 MO", "vendita": "20 MO", "ca": 0, "proprieta": "1d8 Tagliente (1d10 2 mani) | Bottino, Versatile", "comeOttenere": "Bottino.", "descrizione": "Arma da guerra da mischia (bottino); arma a una o due mani ben bilanciata." },
+    { "id": "stocco_duello", "nome": "Stocco da Duello", "tipo": "Arma Media", "tags": ["arma", "arma media", "perforante"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.0, "costo": "25 MO", "vendita": "12 MO", "ca": 0, "proprieta": "1d8 Perforante | Accuratezza", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra da mischia; affonda con precisione nei punti scoperti." },
+    { "id": "ascia_battaglia_bicipite", "nome": "Ascia da Battaglia Bicipite", "tipo": "Arma Media", "tags": ["arma", "arma media", "tagliente"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.0, "costo": "10 MO", "vendita": "5 MO", "ca": 0, "proprieta": "1d8 Tagliente (1d10 2 mani) | Versatile", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra da mischia; bilanciata per spaccare scudi e legname." },
+    { "id": "tridente_tempesta_vespera", "nome": "Tridente della Tempesta di Vespera", "tipo": "Arma Media", "tags": ["arma", "arma media", "lancio", "fulmine"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.0, "costo": "15 MO", "vendita": "7 MO", "ca": 0, "proprieta": "1d8 Perforante (1d10 2 mani) | Versatile, Lancio (6/18m)", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra versatile/lancio; usata per trattenere e trafiggere." },
+    { "id": "mazza_chiodata_pesante", "nome": "Mazza Chiodata Pesante (Stella del Mattino)", "tipo": "Arma Media", "tags": ["arma", "arma media", "perforante"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.0, "costo": "15 MO", "vendita": "7 MO", "ca": 0, "proprieta": "1d8 Perforante", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra da mischia; unisce forza contundente a punte perforanti." },
+    { "id": "arco_composto_corno_acciaio", "nome": "Arco Composto di Corno e Acciaio", "tipo": "Arma Media", "tags": ["arma", "arma media", "distanza"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "75 MO", "vendita": "37 MO", "ca": 0, "proprieta": "1d8 Perforante | Distanza (40/160m), Due Mani", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra a distanza; aggiunge fino a +2 dal Mod. Forza ai danni." },
+    { "id": "arbalesta_doppia_raffica", "nome": "Arbalesta Doppia da Raffica", "tipo": "Arma Media", "tags": ["arma", "arma media", "distanza"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "150 MO", "vendita": "75 MO", "ca": 0, "proprieta": "1d8 Perforante | Distanza (18/72m), Due Mani, Ricarica", "comeOttenere": "Armerie speciali.", "descrizione": "Arma da guerra a distanza; può scoccare due dardi contemporaneamente." },
+    { "id": "rete_cattura_rinforzata", "nome": "Rete da Cattura Rinforzata", "tipo": "Arma Media", "tags": ["arma", "arma media", "distanza", "controllo"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "20 MO", "vendita": "10 MO", "ca": 0, "proprieta": "Nessuno | Distanza (3/9m), Speciale", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra speciale a distanza; applica la condizione Trattenuto." },
+    { "id": "giavellotto_uncinato_caccia", "nome": "Giavellotto Uncinato da Caccia", "tipo": "Arma Media", "tags": ["arma", "arma media", "lancio"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.2, "costo": "15 MO", "vendita": "7 MO", "ca": 0, "proprieta": "1d6 Perforante | Lancio (9/36m)", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra da lancio; +1d4 danni se la vittima si muove nel turno successivo." },
+    { "id": "falcione_fratture", "nome": "Falcione delle Fratture", "tipo": "Arma Media", "tags": ["arma", "arma media", "reliquia", "critici"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.5, "costo": "120 MO", "vendita": "60 MO", "ca": 0, "proprieta": "1d10 Tagliente (1d12 2 mani) | Reliquia, Versatile", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma da mischia rara; colpi critici con 19–20." },
+    { "id": "lancia_singolare_oracoli", "nome": "Lancia Singolare degli Oracoli", "tipo": "Arma Media", "tags": ["arma", "arma media", "reliquia", "forza"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.0, "costo": "250 MO", "vendita": "125 MO", "ca": 0, "proprieta": "1d8 Forza/Perforante (1d10 2 mani) | Reliquia, Versatile", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma da mischia rara; converte danni fisici nel tipo della divinità invocata." },
+    { "id": "arco_solare_solenis", "nome": "Arco Solare di Solenis", "tipo": "Arma Media", "tags": ["arma", "arma media", "reliquia", "radioso", "fuoco"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "600 MO", "vendita": "300 MO", "ca": 0, "proprieta": "1d8 Radioso/Fuoco | Reliquia, Distanza (45/180m)", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma a distanza rara; non richiede frecce fisiche e crea dardi di luce solare." },
+
+    // --- ARMI PESANTI ---
+    { "id": "spadone_due_mani_carneficina", "nome": "Spadone a Due Mani da Carneficina", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "tagliente"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "50 MO", "vendita": "25 MO", "ca": 0, "proprieta": "2d6 Tagliente | Pesante, Due Mani", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra pesante da mischia; devastante contro gruppi di nemici." },
+    { "id": "maglio_guerra_guardiacaccia", "nome": "Maglio da Guerra della Guardiacaccia", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "contundente"], "effettoTipo": "altro", "curaPF": 0, "peso": 5.0, "costo": "10 MO", "vendita": "5 MO", "ca": 0, "proprieta": "2d6 Contundente | Pesante, Due Mani", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra pesante da mischia; ignora parte della resistenza di piastre e corazze." },
+    { "id": "alabarda_guarnigione", "nome": "Alabarda della Guarnigione", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "portata"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "20 MO", "vendita": "10 MO", "ca": 0, "proprieta": "1d10 Tagliente | Pesante, Due Mani, Portata (3m)", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra pesante da mischia; controllo dello spazio in formazione." },
+    { "id": "lancia_cavaliere", "nome": "Lancia da Cavaliere", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "portata"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.0, "costo": "10 MO", "vendita": "5 MO", "ca": 0, "proprieta": "1d12 Perforante | Portata (3m), Speciale", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra speciale da mischia; devastante a cavallo." },
+    { "id": "arco_lungo_tasso", "nome": "Arco Lungo in Legno di Tasso", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "distanza"], "effettoTipo": "altro", "curaPF": 0, "peso": 1.5, "costo": "50 MO", "vendita": "25 MO", "ca": 0, "proprieta": "1d8 Perforante | Distanza (45/180m), Pesante, Due Mani", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra pesante a distanza; arco da lunga gittata per tiratori scelti." },
+    { "id": "balestra_pesante_assedio", "nome": "Balestra Pesante da Assedio", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "distanza"], "effettoTipo": "altro", "curaPF": 0, "peso": 9.0, "costo": "50 MO", "vendita": "25 MO", "ca": 0, "proprieta": "1d10 Perforante | Distanza (30/120m), Pesante, Ricarica", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra pesante a distanza; colpi ad alto impatto, richiede ricarica." },
+    { "id": "arco_lungo_ricurvo_esploratori", "nome": "Arco Lungo Ricurvo degli Esploratori", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "distanza"], "effettoTipo": "altro", "curaPF": 0, "peso": 2.0, "costo": "120 MO", "vendita": "60 MO", "ca": 0, "proprieta": "1d10 Perforante | Distanza (50/200m), Pesante, Forza 13", "comeOttenere": "Armerie.", "descrizione": "Arma da guerra pesante a distanza; requisito Forza 13, gittata massima estesa." },
+    { "id": "martello_forgia_stellare_sven", "nome": "Martello della Forgia Stellare (Sven)", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "reliquia", "fuoco"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.5, "costo": "300 MO", "vendita": "150 MO", "ca": 0, "proprieta": "1d10 Contundente/Fuoco | Reliquia, Pesante, Due Mani", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma pesante rara; +1d4 danni da Fuoco contro strutture e armature pesanti." },
+    { "id": "martello_guerra_consacrato_sven", "nome": "Martello da Guerra Consacrato a Sven (bottino)", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "bottino", "reliquia", "fuoco", "radioso"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.5, "costo": "300 MO", "vendita": "150 MO", "ca": 0, "proprieta": "1d10 Contundente + 1d4 Fuoco/Radioso | Bottino, Pesante", "comeOttenere": "Bottino.", "descrizione": "Reliquia/arma pesante (bottino); +1d4 Fuoco se corrotta o Radiosi se purificata (1/turno)." },
+    { "id": "maglio_deformazione_abissale", "nome": "Maglio della Deformazione Abissale", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "reliquia", "acido"], "effettoTipo": "altro", "curaPF": 0, "peso": 5.5, "costo": "500 MO", "vendita": "250 MO", "ca": 0, "proprieta": "2d6 Acido | Reliquia, Pesante, Due Mani", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma pesante rara; sui colpi a segno riduce la CA del bersaglio di -1 fino a fine scontro." },
+    { "id": "catena_chiodata_giudizio", "nome": "Catena Chiodata del Giudizio", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "reliquia", "portata"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.0, "costo": "200 MO", "vendita": "100 MO", "ca": 0, "proprieta": "2d4 Perforante/Forza | Reliquia, Portata (3m), Due Mani", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma pesante rara; può essere usata per afferrare a distanza." },
+    { "id": "falce_confine_equinox", "nome": "Falce del Confine di Equinox", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "reliquia", "necrotico", "portata"], "effettoTipo": "altro", "curaPF": 0, "peso": 4.0, "costo": "850 MO", "vendita": "425 MO", "ca": 0, "proprieta": "1d10 Necrotico/Tagliente | Reliquia, Pesante, Portata", "comeOttenere": "Reliquia.", "descrizione": "Reliquia/arma pesante rara; impedisce a chi subisce danno di recuperare PF per 1 turno." },
+    { "id": "spadone_infernale", "nome": "Spadone dell'Infernale (bottino)", "tipo": "Arma Pesante", "tags": ["arma", "arma pesante", "bottino", "reliquia", "fuoco"], "effettoTipo": "altro", "curaPF": 0, "peso": 3.5, "costo": "240 MO", "vendita": "120 MO", "ca": 0, "proprieta": "2d6 Tagliente + 1d6 Fuoco | Bottino, Pesante, Due Mani", "comeOttenere": "Bottino.", "descrizione": "Reliquia/arma pesante (bottino); aggiunge 1d6 danni da Fuoco a un colpo a segno per turno." },
+
+    // --- AMULETI ---
+    { "id": "ciondolo_contapassi", "nome": "Ciondolo del Contapassi", "tipo": "Amuleto", "tags": ["amuleto", "movimento", "danni"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "25 MO", "vendita": "12 MO", "ca": 0, "proprieta": "+1 danno su carica (6m in linea retta)", "comeOttenere": "Mercanti.", "descrizione": "Quando ti muovi in linea retta per almeno 6m senza fermarti, il prossimo attacco ottiene +1 al danno." },
+    { "id": "medaglione_spilla_rotta", "nome": "Medaglione della Spilla Rotta", "tipo": "Amuleto", "tags": ["amuleto", "pf-temporanei"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "30 MO", "vendita": "15 MO", "ca": 0, "proprieta": "1d4 PF Temporanei | Automatico", "comeOttenere": "Mercanti.", "descrizione": "Se un'arma non magica si rompe o subisce un malus contro di te, ottieni 1d4 PF Temporanei." },
+    { "id": "amuleto_filtro_rame", "nome": "Amuleto del Filtro di Rame", "tipo": "Amuleto", "tags": ["amuleto", "veleno"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "40 MO", "vendita": "20 MO", "ca": 0, "proprieta": "Vantaggio TS inalazione | Passivo", "comeOttenere": "Mercanti.", "descrizione": "Concede Vantaggio ai Tiri Salvezza contro l'inalazione di fumi, spore o nebbie tossiche." },
+    { "id": "talismano_bilancia_sbilenca", "nome": "Talismano della Bilancia Sbilenca", "tipo": "Amuleto", "tags": ["amuleto", "danni"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "55 MO", "vendita": "27 MO", "ca": 0, "proprieta": "Rilancio 1–2 sui dadi danno | 1/Riposo Breve", "comeOttenere": "Mercanti.", "descrizione": "Quando ottieni 1 o 2 su un dado di danno (non d20), puoi ritirarlo e devi usare il nuovo risultato." },
+    { "id": "corda_intrecciata_marinaio", "nome": "Corda Intrecciata del Marinaio", "tipo": "Amuleto", "tags": ["amuleto", "acqua"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.3, "costo": "35 MO", "vendita": "17 MO", "ca": 0, "proprieta": "No Svantaggio nuoto, respiro x2", "comeOttenere": "Mercanti.", "descrizione": "In acqua profonda non subisci Svantaggio ad Atletica per nuotare e raddoppi l'apnea." },
+    { "id": "piastrina_tamburino", "nome": "Piastrina del Tamburino", "tipo": "Amuleto", "tags": ["amuleto", "pf-temporanei", "supporto"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "45 MO", "vendita": "22 MO", "ca": 0, "proprieta": "+2 PF Temporanei su Aiuto | Raggio 9m", "comeOttenere": "Mercanti.", "descrizione": "Quando usi l'Azione di Aiuto su un alleato entro 9m, ottiene anche 2 PF Temporanei." },
+    { "id": "occhio_vetro_cartografo", "nome": "Occhio di Vetro del Cartografo", "tipo": "Amuleto", "tags": ["amuleto", "esplorazione"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "60 MO", "vendita": "30 MO", "ca": 0, "proprieta": "+3 Investigazione o Percezione | 1/Riposo Lungo", "comeOttenere": "Mercanti.", "descrizione": "Dopo 1 minuto di ispezione su mappa o congegno, +3 a Investigazione o Percezione." },
+    { "id": "spilla_schivacolpi", "nome": "Spilla del Schivacolpi", "tipo": "Amuleto", "tags": ["amuleto", "movimento", "difesa"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "70 MO", "vendita": "35 MO", "ca": 0, "proprieta": "Spostamento 1,5m | Nessun attacco d'opportunità", "comeOttenere": "Mercanti.", "descrizione": "Se un nemico ti manca in mischia con margine 1, ti muovi di 1,5m senza attacchi d'opportunità." },
+    { "id": "campanello_mutevole", "nome": "Campanello Mutevole", "tipo": "Amuleto", "tags": ["amuleto", "sonoro", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "50 MO", "vendita": "25 MO", "ca": 0, "proprieta": "Svantaggio Furtività (4,5m), no sorprese sonore", "comeOttenere": "Mercanti.", "descrizione": "Finché suona, Svantaggio a Furtività entro 4,5m, ma niente sorprese sonore." },
+    { "id": "gemma_rammendo_rapido", "nome": "Gemma del Rammendo Rapido", "tipo": "Amuleto", "tags": ["amuleto", "riparazione"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "80 MO", "vendita": "40 MO", "ca": 0, "proprieta": "Riparazione non magica | Riposo Breve", "comeOttenere": "Mercanti.", "descrizione": "Ripara un'arma o armatura non magica danneggiata senza materiali aggiuntivi." },
+    { "id": "collana_riflesso_acciaio", "nome": "Collana del Riflesso d'Acciaio", "tipo": "Amuleto", "tags": ["amuleto", "difesa", "proiettili"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "320 MO", "vendita": "160 MO", "ca": 0, "proprieta": "Riduzione 1d10 + Mod. (DES/COS) | 1/round", "comeOttenere": "Mercanti d'élite.", "descrizione": "Il primo proiettile non magico a distanza del round infligge 1d10 + Mod. danni in meno." },
+    { "id": "sigillo_faglia_minore", "nome": "Sigillo della Faglia Minore", "tipo": "Amuleto", "tags": ["amuleto", "teletrasporto"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "450 MO", "vendita": "225 MO", "ca": 0, "proprieta": "Scambio posizione (9m) | Azione Bonus, 1/combattimento", "comeOttenere": "Reliquia.", "descrizione": "Scambi di posizione con un oggetto o alleato consenziente entro 9m." },
+    { "id": "ciondolo_contrappeso_divino", "nome": "Ciondolo del Contrappeso Divino", "tipo": "Amuleto", "tags": ["amuleto", "armatura", "forza"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "500 MO", "vendita": "250 MO", "ca": 0, "proprieta": "Requisiti Forza -1, no malus velocità", "comeOttenere": "Reliquia.", "descrizione": "Riduce di 1 i requisiti di Forza di armature/scudi e annulla il malus di velocità." },
+    { "id": "maschera_ossidiana_selia", "nome": "Maschera d'Ossidiana di Selia", "tipo": "Amuleto", "tags": ["amuleto", "psichico", "furtivita"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.4, "costo": "580 MO", "vendita": "290 MO", "ca": 0, "proprieta": "+1d6 Psichico | Penombra/Oscurità, 1/turno", "comeOttenere": "Reliquia.", "descrizione": "Armi Accuratezza o Leggere infliggono +1d6 danni psichici extra." },
+    { "id": "anello_pendaglio_sven", "nome": "Anello-Pendaglio di Sven", "tipo": "Amuleto", "tags": ["amuleto", "contundente"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "620 MO", "vendita": "310 MO", "ca": 0, "proprieta": "+1d8 Contundente | Ricarica 5-6", "comeOttenere": "Reliquia.", "descrizione": "Contro armature metalliche o costrutti in mischia, +1d8 danni contundenti." },
+    { "id": "cuore_brina_aisu", "nome": "Cuore di Brina di Aisu", "tipo": "Amuleto", "tags": ["amuleto", "freddo", "pf-temporanei"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.3, "costo": "1.400 MO", "vendita": "700 MO", "ca": 0, "proprieta": "Resistenza Freddo, conversione PF Temp. | 1/Riposo Lungo", "comeOttenere": "Reliquia.", "descrizione": "Converte metà dei danni da freddo subiti in PF Temporanei fino al turno successivo." },
+    { "id": "prisma_doppia_scia", "nome": "Prisma della Doppia Scia", "tipo": "Amuleto", "tags": ["amuleto", "danni", "area"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "1.850 MO", "vendita": "925 MO", "ca": 0, "proprieta": "Replica 50% danno base (3m) | 1/turno", "comeOttenere": "Reliquia.", "descrizione": "Una replica spettrale infligge metà danno base a un secondo bersaglio entro 3m." },
+    { "id": "reliquiario_giuramento_spezzato", "nome": "Reliquiario del Giuramento Spezzato", "tipo": "Amuleto", "tags": ["amuleto", "cura", "necrotico"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.3, "costo": "2.200 MO", "vendita": "1.100 MO", "ca": 0, "proprieta": "Anti-blocco cure, PF Temp. da necrotico | 1/Riposo Lungo", "comeOttenere": "Reliquia.", "descrizione": "Le cure ricevute non possono essere bloccate; danno necrotico genera PF Temp." },
+    { "id": "corona_scintille_vespera", "nome": "Corona di Scintille di Vespera", "tipo": "Amuleto", "tags": ["amuleto", "fulmine", "critici"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.3, "costo": "2.600 MO", "vendita": "1.300 MO", "ca": 0, "proprieta": "+1d8 Fulmine, arco critico 2d6 (6m)", "comeOttenere": "Reliquia.", "descrizione": "+1d8 danni da fulmine in movimento; su critico l'arco salta entro 6m per 2d6." },
+    { "id": "occhio_confine_sheridan_equinox", "nome": "Occhio del Confine (Sheridan & Equinox)", "tipo": "Amuleto", "tags": ["amuleto", "artefatto", "confine", "teletrasporto"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "4.000 MO", "vendita": "Non in vendita", "ca": 0, "proprieta": "Resta a 1 PF, teletrasporto 12m, +2d6 | Artefatto", "comeOttenere": "Artefatto.", "descrizione": "A 0 PF resti a 1 PF, teletrasporti 12m e i prossimi attacchi fanno +2d6 radiosi o necrotici." },
+    { "id": "medaglione_guerra_scheggiato", "nome": "Medaglione di Guerra scheggiato (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "sociale"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "12 MO", "vendita": "5 MO", "ca": 0, "proprieta": "+2 Carisma (fazione/battaglia) | Bottino", "comeOttenere": "Bottino.", "descrizione": "+2 a Intimidire o Persuasione contro fazioni legate alla battaglia d'origine." },
+    { "id": "anelli_strappati_vittime", "nome": "Anelli strappati alle vittime (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "indagine"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "20 MO", "vendita": "10 MO", "ca": 0, "proprieta": "Ripetizione Intuizione/Indagare | Bottino", "comeOttenere": "Bottino.", "descrizione": "Ripeti una prova di Intuizione o Indagare davanti a PNG legati alle vittime." },
+    { "id": "cristallo_risonanza_vocale", "nome": "Cristallo di Risonanza Vocale (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "sonoro"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "24 MO", "vendita": "12 MO", "ca": 0, "proprieta": "+1 CD sonoro/canti, raggio 90m | Bottino", "comeOttenere": "Bottino.", "descrizione": "Amplifica voce o segnali fino a 90m e concede +1 alla CD di effetti sonori." },
+    { "id": "medaglia_militare_consacrata", "nome": "Medaglia Militare Consacrata (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "pf-temporanei"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "60 MO", "vendita": "30 MO", "ca": 0, "proprieta": "3 PF Temporanei (9m) | Bottino", "comeOttenere": "Bottino.", "descrizione": "Autorità militare e, come Azione Bonus, 3 PF Temporanei a un alleato entro 9m." },
+    { "id": "simbolo_sacro_corrotto_ishtar", "nome": "Simbolo Sacro Corrotto di Ishtar (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "radioso", "necrotico"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "160 MO", "vendita": "80 MO", "ca": 0, "proprieta": "Conversione radioso/necrotico | Bottino", "comeOttenere": "Bottino.", "descrizione": "Converte danni radiosi in necrotici o viceversa (1/turno)." },
+    { "id": "diapason_argento_astrale", "nome": "Diapason d'Argento Astrale (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "sonoro", "astrale"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "180 MO", "vendita": "90 MO", "ca": 0, "proprieta": "2d6 Sonoro (barriere/costrutti) | Bottino", "comeOttenere": "Bottino.", "descrizione": "Come Azione infligge 2d6 danni sonori a una barriera o costrutto entro 9m." },
+    { "id": "nucleo_fuoco_celeste", "nome": "Nucleo di Fuoco Celeste (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "fuoco", "radioso"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "200 MO", "vendita": "100 MO", "ca": 0, "proprieta": "+1d4 Fuoco o Radioso | Bottino", "comeOttenere": "Bottino.", "descrizione": "Attacchi o incantesimi aggiungono +1d4 danni di Fuoco o Radiosi." },
+    { "id": "cristal_cuore_aisu", "nome": "Cristal-Cuore di Aisu (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "freddo"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.3, "costo": "240 MO", "vendita": "120 MO", "ca": 0, "proprieta": "Riduzione Freddo 3, rallentamento 3m | Bottino", "comeOttenere": "Bottino.", "descrizione": "Riduce di 3 i danni da freddo e rallenta di 3m il bersaglio colpito da freddo." },
+    { "id": "occhio_psionico_intatto", "nome": "Occhio Psionico Intatto (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "psichico"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "400 MO", "vendita": "200 MO", "ca": 0, "proprieta": "Vantaggio Percezione, +1d6 Psichico | Bottino", "comeOttenere": "Bottino.", "descrizione": "Vantaggio a Percezione contro invisibili e +1d6 danni psichici extra." },
+    { "id": "cuore_tempesta", "nome": "Cuore della Tempesta (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "fulmine", "movimento"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.3, "costo": "400 MO", "vendita": "200 MO", "ca": 0, "proprieta": "Scatto 9m, 2d6 Fulmine | Bottino", "comeOttenere": "Bottino.", "descrizione": "Azione Bonus: scatti 9m lasciando una scarica da 2d6 fulmine adiacente." },
+    { "id": "nucleo_triplo_conflitto", "nome": "Nucleo Triplo del Conflitto (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "fuoco", "acido", "fulmine"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.3, "costo": "600 MO", "vendita": "300 MO", "ca": 0, "proprieta": "+1d6 Fuoco/Acido/Fulmine | Bottino", "comeOttenere": "Bottino.", "descrizione": "Scegli uno dei tre elementi a inizio turno per aggiungere +1d6." },
+    { "id": "cristallo_gravita_pura", "nome": "Cristallo di Gravità Pura (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "artefatto", "controllo"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.4, "costo": "800 MO", "vendita": "400 MO", "ca": 0, "proprieta": "Attrazione/spinta 6m (9m) | Bottino", "comeOttenere": "Bottino.", "descrizione": "Come Azione attiri o spingi di 6m una creatura Grande o inferiore entro 9m." },
+    { "id": "gemma_anime_infrante", "nome": "Gemma delle Anime Infrante (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "reliquia", "necrotico"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "Unico", "vendita": "600 MO", "ca": 0, "proprieta": "Cariche (max 3): +1d8 PF Temp. o Necrotico", "comeOttenere": "Bottino.", "descrizione": "Accumula cariche da nemici morti entro 9m spendibili per +1d8 PF Temp. o Necrotico." },
+    { "id": "cuore_gelo_assoluto", "nome": "Cuore del Gelo Assoluto (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "freddo", "unico"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.5, "costo": "Unico", "vendita": "800 MO", "ca": 0, "proprieta": "Immunità gelo, area difficile 6m | 1/Riposo Lungo", "comeOttenere": "Bottino.", "descrizione": "Immunità alle penalità di gelo e congela il terreno in un raggio di 6m." },
+    { "id": "scintilla_creatore", "nome": "Scintilla del Creatore (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "artefatto", "unico", "cura"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.2, "costo": "Unico", "vendita": "Non in vendita", "ca": 0, "proprieta": "Resurrezione (metà PF) | Artefatto unico", "comeOttenere": "Bottino.", "descrizione": "Riporta in vita una creatura morta da non più di 24 ore con metà PF." },
+    { "id": "pietra_equilibrio_cosmico", "nome": "Pietra dell'Equilibrio Cosmico (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "artefatto", "unico"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.6, "costo": "Unico", "vendita": "Non in vendita", "ca": 0, "proprieta": "Sigilla/plasma territori, stabilizza 18m", "comeOttenere": "Bottino.", "descrizione": "Sigilla Zone Inabitabili e in combattimento stabilizza alleati a 0 PF entro 18m." },
+    { "id": "eredita_divina_suprema", "nome": "Eredità Divina Suprema (bottino)", "tipo": "Amuleto", "tags": ["amuleto", "bottino", "unico"], "effettoTipo": "altro", "curaPF": 0, "peso": 0.1, "costo": "Unico", "vendita": "Non in vendita", "ca": 0, "proprieta": "+1 caratteristica o +2 CD | Ricompensa finale", "comeOttenere": "Bottino.", "descrizione": "Benedizione divina: +1 a un punteggio di caratteristica o +2 a una CD." }
 ];
+
+const listenersCatalogo = new Set();
+
+function slugifyId(testo) {
+    return String(testo || "oggetto")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_|_$/g, "") || "oggetto";
+}
+
+function normalizzaOggettoCustom(obj) {
+    if (!obj || typeof obj !== "object" || !obj.nome) return null;
+    const tipo = String(obj.tipo || "Oggetto");
+    const isDifensivo = tipo.toLowerCase().includes("armatura") || tipo.toLowerCase().includes("scudo");
+    const isConsumabile = tipo.toLowerCase() === "consumabile";
+    const effettoTipo = (isConsumabile && obj.effettoTipo === "curativo") ? "curativo" : "altro";
+    const curaPF = effettoTipo === "curativo" ? Math.max(0, parseInt(obj.curaPF, 10) || 0) : 0;
+    const ca = isDifensivo ? Math.max(0, parseInt(obj.ca, 10) || 0) : 0;
+    const peso = Math.max(0, parseFloat(String(obj.peso ?? 0).replace(",", ".")) || 0);
+    const baseTags = Array.isArray(obj.tags) ? obj.tags.map(t => String(t).toLowerCase().trim()).filter(Boolean) : [];
+    const tags = Array.from(new Set([
+        tipo.toLowerCase(),
+        ...(isDifensivo ? ["difesa"] : []),
+        ...(effettoTipo === "curativo" ? ["curativo"] : []),
+        "custom",
+        ...baseTags
+    ]));
+    return {
+        ...obj,
+        id: String(obj.id || `${slugifyId(obj.nome)}_${Date.now()}`),
+        nome: String(obj.nome).trim(),
+        tipo,
+        tags,
+        effettoTipo,
+        curaPF,
+        peso,
+        costo: String(obj.costo || "—"),
+        vendita: String(obj.vendita || ""),
+        ca,
+        proprieta: obj.proprieta || (ca > 0 ? `CA: ${tipo.toLowerCase().includes("scudo") ? "+" : ""}${ca}` : ""),
+        comeOttenere: obj.comeOttenere || "Creato dal Master.",
+        descrizione: String(obj.descrizione || ""),
+        custom: true
+    };
+}
+
+function caricaCatalogoPersonalizzato() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY_CATALOGO_CUSTOM);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(normalizzaOggettoCustom).filter(Boolean);
+    } catch (_) {
+        return [];
+    }
+}
+
+function salvaCatalogoPersonalizzato(listaCustom) {
+    const normalizzati = (Array.isArray(listaCustom) ? listaCustom : [])
+        .map(normalizzaOggettoCustom)
+        .filter(Boolean);
+    try {
+        localStorage.setItem(STORAGE_KEY_CATALOGO_CUSTOM, JSON.stringify(normalizzati));
+    } catch (_) {}
+    listenersCatalogo.forEach(fn => {
+        try { fn(normalizzati); } catch (_) {}
+    });
+    return normalizzati;
+}
+
+// --- COLLEGAMENTO SALVA / CARICA CAMPAGNA (diagnostica.js) ---
+export function ottieniCatalogoPersonalizzatoMaster() {
+    return caricaCatalogoPersonalizzato().map(o => ({ ...o }));
+}
+
+export function importaCatalogoPersonalizzatoMaster(listaOggetti = [], { sostituisci = false } = {}) {
+    const incoming = (Array.isArray(listaOggetti) ? listaOggetti : [])
+        .map(normalizzaOggettoCustom)
+        .filter(Boolean);
+    if (sostituisci) {
+        return salvaCatalogoPersonalizzato(incoming);
+    }
+    const attuali = caricaCatalogoPersonalizzato();
+    const mappa = new Map(attuali.map(o => [o.id, o]));
+    for (const o of incoming) {
+        mappa.set(o.id, o);
+    }
+    return salvaCatalogoPersonalizzato(Array.from(mappa.values()));
+}
+
+export function salvaCatalogoPersonalizzatoCampagna(listaOggetti = []) {
+    return importaCatalogoPersonalizzatoMaster(listaOggetti, { sostituisci: true });
+}
+
+export async function sincronizzaCatalogoMasterConStanza(database, stanzaId) {
+    const db = database || getDatabase();
+    const id = risolviStanzaId(stanzaId);
+    if (!db || !id) return false;
+    const custom = ottieniCatalogoPersonalizzatoMaster();
+    await update(ref(db, `stanze/${id}`), { catalogoOggettiCustom: custom });
+    return true;
+}
+
+if (typeof window !== "undefined") {
+    window.addEventListener("dnd:campagna-caricata", (ev) => {
+        const d = ev && ev.detail ? ev.detail : {};
+        const lista = d.catalogoOggettiCustom || d.oggettiCustomMaster || (d.stanza && d.stanza.catalogoOggettiCustom);
+        if (Array.isArray(lista)) {
+            importaCatalogoPersonalizzatoMaster(lista, { sostituisci: false });
+        }
+    });
+}
 
 function estraiIdStanzaDaLink(link = window.location.href) {
     if (!link) return "";
@@ -1474,9 +1840,30 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         localStorage.setItem("stanzaIdAttuale", stanzaId);
     }
 
-    let catalogo = [...OGGETTI_INIZIALI];
+    let customCatalogo = caricaCatalogoPersonalizzato();
+    let catalogo = [...customCatalogo, ...OGGETTI_INIZIALI];
     let giocatori = [];
     let modalOggetti = document.getElementById("modal-oggetti-master");
+
+    const ricomponiCatalogo = () => {
+        customCatalogo = caricaCatalogoPersonalizzato();
+        catalogo = [...customCatalogo, ...OGGETTI_INIZIALI];
+    };
+
+    const aggiornaCampiCreazione = () => {
+        const tipo = document.getElementById("crea-tipo")?.value || "Oggetto";
+        const boxArmatura = document.getElementById("box-crea-armatura");
+        const boxConsumabile = document.getElementById("box-crea-consumabile");
+        const effetto = document.getElementById("crea-effetto-consumabile")?.value || "altro";
+        const boxPF = document.getElementById("box-crea-pf");
+
+        const isDifensivo = tipo.toLowerCase().includes("armatura") || tipo.toLowerCase().includes("scudo");
+        const isConsumabile = tipo.toLowerCase() === "consumabile";
+
+        if (boxArmatura) boxArmatura.style.display = isDifensivo ? "inline-flex" : "none";
+        if (boxConsumabile) boxConsumabile.style.display = isConsumabile ? "inline-flex" : "none";
+        if (boxPF) boxPF.style.display = (isConsumabile && effetto === "curativo") ? "inline-flex" : "none";
+    };
 
     const renderizzaListaPG = () => {
         const boxPG = document.getElementById("lista-pg-assegnazione");
@@ -1500,29 +1887,50 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         `).join("");
     };
 
-    const renderizzaCatalogo = (filtro = "") => {
+    const renderizzaCatalogo = (filtroTesto = "", filtroTag = "") => {
         const contenitore = document.getElementById("contenitore-oggetti-master");
         if (!contenitore) return;
-        const q = filtro.trim().toLowerCase();
-        const filtrati = catalogo.filter(o =>
-            !q ||
-            o.nome.toLowerCase().includes(q) ||
-            (o.tipo || "").toLowerCase().includes(q) ||
-            (o.descrizione || "").toLowerCase().includes(q) ||
-            (o.proprieta || "").toLowerCase().includes(q)
-        );
+        const q = filtroTesto.trim().toLowerCase();
+        const tagQ = filtroTag.trim().toLowerCase();
+
+        const filtrati = catalogo.filter(o => {
+            const matchesTesto = !q ||
+                o.nome.toLowerCase().includes(q) ||
+                (o.tipo || "").toLowerCase().includes(q) ||
+                (o.descrizione || "").toLowerCase().includes(q) ||
+                (o.proprieta || "").toLowerCase().includes(q);
+
+            const tagsObj = [
+                ...(Array.isArray(o.tags) ? o.tags : []),
+                o.tipo || "",
+                ...(String(o.proprieta || "").toLowerCase().split(/[|,]/).map(s => s.trim()))
+            ].map(t => String(t).toLowerCase());
+
+            const matchesTag = !tagQ || tagsObj.some(t => t.includes(tagQ));
+            return matchesTesto && matchesTag;
+        });
+
         if (filtrati.length === 0) {
             contenitore.innerHTML = `<p style="color:#aaa;">Nessun oggetto trovato.</p>`;
             return;
         }
+
         contenitore.innerHTML = filtrati.map((obj, idx) => {
             const isConsumabile = String(obj.tipo || "").toLowerCase() === "consumabile";
             const isCurativo = isConsumabile && obj.effettoTipo === "curativo";
+            const caBadge = (parseInt(obj.ca, 10) || 0) > 0
+                ? `<span style="background:#2b233d;border:1px solid #c58af9;color:#e0c3fc;padding:3px 9px;border-radius:4px;font-size:12px;font-weight:bold;">CA: ${obj.tipo.toLowerCase().includes("scudo") ? "+" : ""}${obj.ca}</span>`
+                : "";
+            const tagsBadges = (Array.isArray(obj.tags) ? obj.tags : [])
+                .map(t => `<button type="button" class="chip-tag-inline" data-tag="${t}" style="background:#1c1c1c;border:1px solid #555;color:#bbb;border-radius:12px;padding:2px 8px;font-size:11px;cursor:pointer;">#${t}</button>`)
+                .join(" ");
+
             return `
                 <div class="oggetto-item" data-obj-id="${obj.id}" style="background:#2a2a2a;border:1px solid #444;border-radius:8px;padding:14px;margin-bottom:14px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                        <h3 style="color:#ff9900;margin:0;">${getIconaTipo(obj.tipo)} ${obj.nome}</h3>
+                        <h3 style="color:#ff9900;margin:0;">${getIconaTipo(obj.tipo)} ${obj.nome}${obj.custom ? ' <span style="font-size:11px;background:#3a2e00;color:#ffcc00;padding:2px 6px;border-radius:4px;">CUSTOM</span>' : ''}</h3>
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                            ${caBadge}
                             ${isCurativo ? `<span style="background:#173624;border:1px solid #7bed9f;color:#7bed9f;padding:3px 9px;border-radius:4px;font-size:13px;font-weight:bold;">💚 Curativo: +${obj.curaPF} PF</span>` : (isConsumabile ? `<span style="background:#2d2d2d;border:1px solid #777;color:#ccc;padding:3px 9px;border-radius:4px;font-size:12px;">Effetto: Altro</span>` : "")}
                             <span style="background:#1b2a38;border:1px solid #66ccff;color:#66ccff;padding:3px 9px;border-radius:4px;font-size:13px;font-weight:bold;">Peso: ${obj.peso} kg</span>
                             <button type="button" class="btn-elimina-oggetto" data-obj-id="${obj.id}" style="background:#8b2626;color:#fff;border:1px solid #d9534f;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:12px;font-weight:bold;">🗑️ Elimina</button>
@@ -1530,7 +1938,8 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                     </div>
                     <p style="color:#ccc;font-size:13px;margin:6px 0;"><b>Tipo:</b> ${obj.tipo} &bull; <b>Costo:</b> <span style="color:#ffcc00;">${obj.costo || "-"}</span>${obj.vendita ? ` &bull; <b>Vendita:</b> ${obj.vendita}` : ""}</p>
                     ${obj.requisito ? `<p style="color:#c58af9;font-size:12px;margin:4px 0;"><b>Requisito:</b> ${obj.requisito}</p>` : ""}
-                    <p style="color:#eee;font-size:13px;margin:6px 0 10px 0;">${obj.descrizione || ""}</p>
+                    <p style="color:#eee;font-size:13px;margin:6px 0 8px 0;">${obj.descrizione || ""}</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">${tagsBadges}</div>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                         <label style="font-size:13px;color:#ddd;">Quantità: <input type="number" class="qta-oggetto-master" data-index="${idx}" min="1" value="1" style="width:65px;padding:5px;background:#181818;color:#fff;border:1px solid #666;border-radius:4px;"></label>
                         <button type="button" class="btn-assegna-oggetto" data-obj-id="${obj.id}" style="background:#28a745;color:#fff;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;font-weight:bold;">Assegna ai PG selezionati</button>
@@ -1539,10 +1948,29 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             `;
         }).join("");
 
+        contenitore.querySelectorAll(".chip-tag-inline").forEach(chip => {
+            chip.addEventListener("click", () => {
+                const inputTag = document.getElementById("input-ricerca-tag");
+                if (inputTag) {
+                    inputTag.value = chip.dataset.tag || "";
+                    renderizzaCatalogo(
+                        document.getElementById("input-ricerca-oggetti")?.value || "",
+                        inputTag.value
+                    );
+                }
+            });
+        });
+
         contenitore.querySelectorAll(".btn-elimina-oggetto").forEach(btn => {
             btn.addEventListener("click", () => {
-                catalogo = catalogo.filter(o => o.id !== btn.dataset.objId);
-                renderizzaCatalogo(document.getElementById("input-ricerca-oggetti")?.value || "");
+                const idElim = btn.dataset.objId;
+                catalogo = catalogo.filter(o => o.id !== idElim);
+                customCatalogo = customCatalogo.filter(o => o.id !== idElim);
+                salvaCatalogoPersonalizzato(customCatalogo);
+                renderizzaCatalogo(
+                    document.getElementById("input-ricerca-oggetti")?.value || "",
+                    document.getElementById("input-ricerca-tag")?.value || ""
+                );
             });
         });
 
@@ -1571,15 +1999,27 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         });
     };
 
+    const onCatalogoAggiornato = () => {
+        ricomponiCatalogo();
+        if (modalOggetti && modalOggetti.style.display !== "none") {
+            renderizzaCatalogo(
+                document.getElementById("input-ricerca-oggetti")?.value || "",
+                document.getElementById("input-ricerca-tag")?.value || ""
+            );
+        }
+    };
+    listenersCatalogo.add(onCatalogoAggiornato);
+
     if (!modalOggetti) {
         modalOggetti = document.createElement("div");
         modalOggetti.id = "modal-oggetti-master";
-        modalOggetti.style.cssText = "position:fixed;top:6%;left:8%;width:84%;height:88%;background:#222;color:#fff;padding:20px;border-radius:10px;z-index:1000;overflow-y:auto;font-family:sans-serif;";
+        modalOggetti.style.cssText = "position:fixed;top:5%;left:7%;width:86%;height:90%;background:#222;color:#fff;padding:20px;border-radius:10px;z-index:1000;overflow-y:auto;font-family:sans-serif;";
         modalOggetti.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #444;padding-bottom:10px;">
                 <h2 style="margin:0;color:#ffcc00;">Catalogo e Assegnazione Oggetti (Solo Master)</h2>
                 <button id="chiudi-oggetti-master" style="background:#d9534f;color:#fff;border:none;padding:6px 12px;cursor:pointer;border-radius:4px;font-weight:bold;">Chiudi</button>
             </div>
+
             <div style="background:#2a2416;border:1.5px solid #ffcc00;border-radius:8px;padding:12px 14px;margin-top:14px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
                     <div><b style="color:#ffcc00;">1. Seleziona PG:</b> Stanza: <input type="text" id="input-stanza-master" style="width:130px;padding:3px 6px;background:#181818;color:#fff;border:1px solid #666;border-radius:4px;"></div>
@@ -1592,8 +2032,59 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 <div id="lista-pg-assegnazione" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
                 <div id="stato-assegnazione-master" style="margin-top:8px;font-size:13px;color:#7bed9f;"></div>
             </div>
-            <div style="margin:14px 0;">
-                <input type="text" id="input-ricerca-oggetti" placeholder="Cerca consumabile, kit o oggetto..." style="width:100%;padding:10px;font-size:15px;border-radius:5px;border:1px solid #555;background:#333;color:#fff;box-sizing:border-box;">
+
+            <details style="background:#1c2530;border:1px solid #4a78a8;border-radius:8px;padding:12px 14px;margin-top:14px;">
+                <summary style="cursor:pointer;font-weight:bold;color:#8cc8ff;">➕ Crea nuovo oggetto personalizzato (incluso in Salva Campagna)</summary>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center;">
+                    <input type="text" id="crea-nome" placeholder="Nome (es. Excalibur)" style="flex:1;min-width:180px;padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;">
+                    <select id="crea-tipo" style="padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;">
+                        <option value="Arma Leggera">Arma Leggera</option>
+                        <option value="Arma Media">Arma Media</option>
+                        <option value="Arma Pesante">Arma Pesante</option>
+                        <option value="Scudo">Scudo</option>
+                        <option value="Armatura Leggera">Armatura Leggera</option>
+                        <option value="Armatura Media">Armatura Media</option>
+                        <option value="Armatura Pesante">Armatura Pesante</option>
+                        <option value="Amuleto">Amuleto</option>
+                        <option value="Consumabile">Consumabile</option>
+                        <option value="Kit">Kit</option>
+                        <option value="Oggetto">Oggetto</option>
+                    </select>
+                    <input type="text" id="crea-costo" placeholder="Costo in oro (es. 500 MO)" style="width:150px;padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;">
+                    <input type="number" id="crea-peso" placeholder="Peso kg" step="0.1" min="0" value="1" style="width:90px;padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;">
+
+                    <label id="box-crea-armatura" style="display:none;align-items:center;gap:6px;font-size:13px;color:#e0c3fc;">
+                        CA aggiuntiva:
+                        <input type="number" id="crea-ca" min="0" value="2" style="width:70px;padding:7px;background:#111;color:#fff;border:1px solid #c58af9;border-radius:4px;">
+                    </label>
+
+                    <label id="box-crea-consumabile" style="display:none;align-items:center;gap:6px;font-size:13px;color:#7bed9f;">
+                        Effetto:
+                        <select id="crea-effetto-consumabile" style="padding:7px;background:#111;color:#fff;border:1px solid #7bed9f;border-radius:4px;">
+                            <option value="altro">altro</option>
+                            <option value="curativo">curativo</option>
+                        </select>
+                    </label>
+
+                    <label id="box-crea-pf" style="display:none;align-items:center;gap:6px;font-size:13px;color:#7bed9f;">
+                        PF curati:
+                        <input type="number" id="crea-cura-pf" min="1" value="10" style="width:80px;padding:7px;background:#111;color:#fff;border:1px solid #7bed9f;border-radius:4px;">
+                    </label>
+                </div>
+                <textarea id="crea-descrizione" placeholder="Descrizione e proprietà..." rows="2" style="width:100%;margin-top:10px;padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;box-sizing:border-box;"></textarea>
+                <div style="margin-top:10px;">
+                    <button type="button" id="btn-salva-nuovo-oggetto" style="background:#0d6efd;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-weight:bold;">Aggiungi al catalogo</button>
+                </div>
+            </details>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px 0;">
+                <input type="text" id="input-ricerca-oggetti" placeholder="Cerca per nome o descrizione..." style="width:100%;padding:10px;font-size:14px;border-radius:5px;border:1px solid #555;background:#333;color:#fff;box-sizing:border-box;">
+                <input type="text" id="input-ricerca-tag" placeholder="Cerca per tag (es. scudo, armatura leggera, fuoco, reliquia)..." style="width:100%;padding:10px;font-size:14px;border-radius:5px;border:1px solid #8cc8ff;background:#252c36;color:#fff;box-sizing:border-box;">
+            </div>
+            <div id="barre-tag-rapidi" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                ${["", "armatura leggera", "armatura media", "armatura pesante", "scudo", "arma leggera", "arma media", "arma pesante", "amuleto", "consumabile", "reliquia", "artefatto", "bottino"].map(t =>
+                    `<button type="button" class="btn-tag-rapido" data-tag="${t}" style="background:#2d2d2d;border:1px solid #555;color:#eee;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer;">${t ? `#${t}` : "Tutti"}</button>`
+                ).join("")}
             </div>
             <div id="contenitore-oggetti-master"></div>
         `;
@@ -1608,12 +2099,82 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             giocatori = await caricaGiocatoriStanza(database, stanzaId);
             renderizzaListaPG();
         });
-        document.getElementById("input-ricerca-oggetti").addEventListener("input", e => renderizzaCatalogo(e.target.value));
+
+        document.getElementById("crea-tipo").addEventListener("change", aggiornaCampiCreazione);
+        document.getElementById("crea-effetto-consumabile").addEventListener("change", aggiornaCampiCreazione);
+        aggiornaCampiCreazione();
+
+        document.getElementById("btn-salva-nuovo-oggetto").addEventListener("click", async () => {
+            const nome = (document.getElementById("crea-nome")?.value || "").trim();
+            if (!nome) return alert("Inserisci il nome dell'oggetto.");
+
+            const tipo = document.getElementById("crea-tipo")?.value || "Oggetto";
+            const costoRaw = (document.getElementById("crea-costo")?.value || "").trim();
+            const costo = costoRaw ? (/\bMO\b/i.test(costoRaw) ? costoRaw : `${costoRaw} MO`) : "—";
+            const peso = Math.max(0, parseFloat(document.getElementById("crea-peso")?.value || "0") || 0);
+            const descrizione = (document.getElementById("crea-descrizione")?.value || "").trim();
+
+            const isDifensivo = tipo.toLowerCase().includes("armatura") || tipo.toLowerCase().includes("scudo");
+            const isConsumabile = tipo.toLowerCase() === "consumabile";
+            const ca = isDifensivo ? Math.max(0, parseInt(document.getElementById("crea-ca")?.value || "0", 10) || 0) : 0;
+            const effettoTipo = isConsumabile ? (document.getElementById("crea-effetto-consumabile")?.value || "altro") : "altro";
+            const curaPF = (isConsumabile && effettoTipo === "curativo")
+                ? Math.max(0, parseInt(document.getElementById("crea-cura-pf")?.value || "0", 10) || 0)
+                : 0;
+
+            const nuovoOggetto = normalizzaOggettoCustom({
+                id: `${slugifyId(nome)}_${Date.now()}`,
+                nome,
+                tipo,
+                effettoTipo,
+                curaPF,
+                peso,
+                costo,
+                vendita: "",
+                ca,
+                descrizione,
+                custom: true
+            });
+
+            customCatalogo = [nuovoOggetto, ...customCatalogo];
+            salvaCatalogoPersonalizzato(customCatalogo);
+            ricomponiCatalogo();
+
+            if (stanzaId) {
+                try { await sincronizzaCatalogoMasterConStanza(database, stanzaId); } catch (_) {}
+            }
+
+            document.getElementById("crea-nome").value = "";
+            document.getElementById("crea-costo").value = "";
+            document.getElementById("crea-descrizione").value = "";
+            document.getElementById("input-ricerca-oggetti").value = "";
+            document.getElementById("input-ricerca-tag").value = "";
+            renderizzaCatalogo("", "");
+        });
+
+        const triggerFiltro = () => renderizzaCatalogo(
+            document.getElementById("input-ricerca-oggetti")?.value || "",
+            document.getElementById("input-ricerca-tag")?.value || ""
+        );
+        document.getElementById("input-ricerca-oggetti").addEventListener("input", triggerFiltro);
+        document.getElementById("input-ricerca-tag").addEventListener("input", triggerFiltro);
+
+        document.querySelectorAll(".btn-tag-rapido").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const inputTag = document.getElementById("input-ricerca-tag");
+                if (inputTag) inputTag.value = btn.dataset.tag || "";
+                triggerFiltro();
+            });
+        });
     } else {
         modalOggetti.style.display = "block";
     }
 
-    renderizzaCatalogo(document.getElementById("input-ricerca-oggetti")?.value || "");
+    ricomponiCatalogo();
+    renderizzaCatalogo(
+        document.getElementById("input-ricerca-oggetti")?.value || "",
+        document.getElementById("input-ricerca-tag")?.value || ""
+    );
     caricaGiocatoriStanza(database, stanzaId).then(lista => {
         giocatori = lista;
         renderizzaListaPG();
