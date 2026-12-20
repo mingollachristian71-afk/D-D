@@ -1,6 +1,6 @@
-// mappa.js - Mappa del mondo + galleria mappe interne (localStorage) + sincronizzazione Firebase solo su richiesta
+// mappa.js - Mappa del mondo + galleria mappe interne + sincronizzazione Firebase in tempo reale per mappa
 
-import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+import { getDatabase, ref, get, child, update, onValue } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
 let versioneMappa = "20261219-10";
 
@@ -27,6 +27,11 @@ const LUOGHI_PREDEFINITI = [];
 let mappaAttivaId = CATALOGO_MAPPE[0].id;
 let pannelloMappeAperto = false;
 let nitidezzaAttiva = true;
+
+let databaseAttivo = null;
+let stanzaIdAttiva = "locale";
+let unsubscribeMappaLive = null;
+let ultimoInvioLocaleTs = 0;
 
 let statoMappa = {
     luoghi: [],
@@ -85,6 +90,13 @@ function chiaveStorageMappa(stanzaId, mappaId = mappaAttivaId) {
 function percorsoFirebaseMappa(stanzaId, mappaId = mappaAttivaId) {
     if (mappaId === "mondo") return `stanze/${stanzaId}/mappa`;
     return `stanze/${stanzaId}/mappe/${mappaId}`;
+}
+
+function fermaAscoltoMappaLive() {
+    if (typeof unsubscribeMappaLive === "function") {
+        unsubscribeMappaLive();
+        unsubscribeMappaLive = null;
+    }
 }
 
 function getIconaLuogo(tipo) {
@@ -169,15 +181,15 @@ function normalizzaToken(raw) {
         });
 }
 
-function salvaInLocale(stanzaId) {
+function salvaInLocale(stanzaId, mappaId = mappaAttivaId) {
     try {
-        localStorage.setItem(chiaveStorageMappa(stanzaId, mappaAttivaId), JSON.stringify(statoMappa));
+        localStorage.setItem(chiaveStorageMappa(stanzaId, mappaId), JSON.stringify(statoMappa));
     } catch (_) {}
 }
 
-function caricaDaLocale(stanzaId) {
+function caricaDaLocale(stanzaId, mappaId = mappaAttivaId) {
     try {
-        const raw = localStorage.getItem(chiaveStorageMappa(stanzaId, mappaAttivaId));
+        const raw = localStorage.getItem(chiaveStorageMappa(stanzaId, mappaId));
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         return {
@@ -190,10 +202,10 @@ function caricaDaLocale(stanzaId) {
     }
 }
 
-async function caricaUnaVoltaDaFirebase(database, stanzaId) {
+async function caricaUnaVoltaDaFirebase(database, stanzaId, mappaId = mappaAttivaId) {
     if (!database || !stanzaId || stanzaId === "locale") return null;
     try {
-        const snap = await get(child(ref(database), percorsoFirebaseMappa(stanzaId, mappaAttivaId)));
+        const snap = await get(child(ref(database), percorsoFirebaseMappa(stanzaId, mappaId)));
         const dati = snap.val();
         if (!dati) return null;
         return {
@@ -207,29 +219,86 @@ async function caricaUnaVoltaDaFirebase(database, stanzaId) {
     }
 }
 
-async function sincronizzaSuFirebase(database, stanzaId) {
+async function inviaStatoMappaLiveSuFirebase(database = databaseAttivo, stanzaId = stanzaIdAttiva, mappaId = mappaAttivaId, { mostraAvviso = false } = {}) {
+    salvaInLocale(stanzaId, mappaId);
+
     if (!database || !stanzaId || stanzaId === "locale") {
-        alert("Salvato in locale sul browser (nessuna stanza Firebase attiva).");
+        if (mostraAvviso) {
+            alert("Salvato in locale sul browser (nessuna stanza Firebase attiva).");
+        }
         return;
     }
+
+    ultimoInvioLocaleTs = Date.now();
+
     try {
-        await update(ref(database, percorsoFirebaseMappa(stanzaId, mappaAttivaId)), {
+        await update(ref(database, percorsoFirebaseMappa(stanzaId, mappaId)), {
             luoghi: statoMappa.luoghi,
             tratti: statoMappa.tratti,
             token: statoMappa.token,
-            mappaId: mappaAttivaId,
-            aggiornatoIl: Date.now()
+            mappaId,
+            aggiornatoIl: ultimoInvioLocaleTs
         });
-        salvaInLocale(stanzaId);
-        alert(`Mappa "${getMappaCorrente().titolo}" inviata su Firebase per questa stanza!`);
+        if (mostraAvviso) {
+            alert(`Mappa "${getMappaCorrente().titolo}" inviata su Firebase per questa stanza!`);
+        }
     } catch (err) {
         console.error("Errore salvataggio mappa su Firebase:", err);
-        alert("Errore durante l'invio su Firebase: " + err.message);
+        if (mostraAvviso) {
+            alert("Errore durante l'invio su Firebase: " + err.message);
+        }
     }
 }
 
+function avviaAscoltoMappaLive(database, stanzaId, mappaId = mappaAttivaId) {
+    fermaAscoltoMappaLive();
+
+    if (!database || !stanzaId || stanzaId === "locale") return;
+
+    const mappaAscoltataId = mappaId;
+    const mappaRef = ref(database, percorsoFirebaseMappa(stanzaId, mappaAscoltataId));
+
+    unsubscribeMappaLive = onValue(mappaRef, (snapshot) => {
+        // Se l'utente ha già cambiato mappa nel frattempo, ignora questo snapshot
+        if (mappaAscoltataId !== mappaAttivaId) return;
+
+        const dati = snapshot.val();
+        if (!dati || typeof dati !== "object") return;
+
+        // Evita di sovrascrivere un eco immediato del proprio invio durante un drag attivo
+        if (dragToken) return;
+
+        const remoto = {
+            luoghi: normalizzaLuoghi(dati.luoghi),
+            tratti: normalizzaTratti(dati.tratti),
+            token: normalizzaToken(dati.token)
+        };
+
+        const jsonLocale = JSON.stringify(statoMappa);
+        const jsonRemoto = JSON.stringify(remoto);
+        if (jsonLocale === jsonRemoto) return;
+
+        statoMappa = remoto;
+        if (!statoMappa.luoghi.some(l => l.id === luogoSelezionatoId)) {
+            luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
+        }
+        if (!statoMappa.token.some(t => t.id === tokenSelezionatoId)) {
+            tokenSelezionatoId = statoMappa.token[0]?.id || "";
+        }
+
+        salvaInLocale(stanzaId, mappaAscoltataId);
+
+        const modalMappa = document.getElementById("modal-mappa-gioco");
+        if (modalMappa && modalMappa.style.display !== "none") {
+            renderizzaMappaInterattiva(stanzaId);
+        }
+    }, (err) => {
+        console.error("Errore ascolto live mappa Firebase:", err);
+    });
+}
+
 function caricaStatoMappaAttiva(stanzaId) {
-    const locale = caricaDaLocale(stanzaId);
+    const locale = caricaDaLocale(stanzaId, mappaAttivaId);
     if (locale) {
         statoMappa = locale;
         luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
@@ -447,11 +516,13 @@ function renderizzaPannelloMappe(stanzaId) {
 function selezionaMappa(nuovoId, stanzaId) {
     if (!CATALOGO_MAPPE.some(m => m.id === nuovoId)) return;
     mappaAttivaId = nuovoId;
+    stanzaIdAttiva = stanzaId || stanzaIdAttiva;
     pannelloMappeAperto = false;
-    caricaStatoMappaAttiva(stanzaId);
+    caricaStatoMappaAttiva(stanzaIdAttiva);
     aggiornaIntestazioneMappa();
-    renderizzaPannelloMappe(stanzaId);
-    renderizzaMappaInterattiva(stanzaId);
+    renderizzaPannelloMappe(stanzaIdAttiva);
+    renderizzaMappaInterattiva(stanzaIdAttiva);
+    avviaAscoltoMappaLive(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
 }
 
 function aggiornaIntestazioneMappa() {
@@ -478,10 +549,10 @@ function aggiornaStatoDockToken() {
     }
     if (statoTxt) {
         if (attivoToken) {
-            statoTxt.textContent = `Clicca sulla mappa per piazzare sagoma ${fazioneTokenSelezionata === "nemico" ? "ROSSA" : "VERDE"}`;
+            statoTxt.textContent = `Clicca sulla mappa per piazzare sagoma ${fazioneTokenSelezionata === "nemico" ? "ROSSA" : "VERDE"} (live)`;
             statoTxt.style.color = fazioneTokenSelezionata === "nemico" ? "#ff8787" : "#7bed9f";
         } else {
-            statoTxt.textContent = "Tieni premuto il tasto sinistro su una sagoma per spostarla";
+            statoTxt.textContent = "Tieni premuto il tasto sinistro su una sagoma per spostarla (sincronizzata in tempo reale)";
             statoTxt.style.color = "#b8c4d0";
         }
     }
@@ -531,7 +602,7 @@ function renderizzaDettaglioLuogo(stanzaId) {
     document.getElementById("btn-elimina-luogo-mappa")?.addEventListener("click", () => {
         statoMappa.luoghi = statoMappa.luoghi.filter(l => l.id !== luogo.id);
         luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
-        salvaInLocale(stanzaId);
+        inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaId, mappaAttivaId);
         renderizzaMappaInterattiva(stanzaId);
     });
 
@@ -542,7 +613,7 @@ function renderizzaDettaglioLuogo(stanzaId) {
         const pulito = nuovoNome.trim();
         if (!pulito) return;
         tokenSel.nome = pulito;
-        salvaInLocale(stanzaId);
+        inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaId, mappaAttivaId);
         renderizzaMappaInterattiva(stanzaId);
     });
 
@@ -550,7 +621,7 @@ function renderizzaDettaglioLuogo(stanzaId) {
         if (!tokenSel) return;
         statoMappa.token = statoMappa.token.filter(t => t.id !== tokenSel.id);
         tokenSelezionatoId = statoMappa.token[0]?.id || "";
-        salvaInLocale(stanzaId);
+        inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaId, mappaAttivaId);
         renderizzaMappaInterattiva(stanzaId);
     });
 }
@@ -644,7 +715,7 @@ function renderizzaMappaInterattiva(stanzaId) {
 
     imgEl?.addEventListener("load", () => {
         if (avviso) {
-            avviso.textContent = `Sfondo: ${mappa.file} (${imgEl.naturalWidth}x${imgEl.naturalHeight}) • Rotellina / Pinch zoom attivo`;
+            avviso.textContent = `Sfondo: ${mappa.file} (${imgEl.naturalWidth}x${imgEl.naturalHeight}) • Live sync attiva su "${mappa.titolo}"`;
             avviso.style.color = "#7bed9f";
         }
         applicaCamera();
@@ -790,6 +861,9 @@ export function apriMappa(arg1, arg2) {
         stanzaId = estraiIdStanzaSicuro(arg1);
     }
 
+    databaseAttivo = database;
+    stanzaIdAttiva = stanzaId;
+
     let modalMappa = document.getElementById("modal-mappa-gioco");
 
     if (!modalMappa) {
@@ -914,7 +988,7 @@ export function apriMappa(arg1, arg2) {
 
         document.getElementById("btn-galleria-mappe").addEventListener("click", () => {
             pannelloMappeAperto = !pannelloMappeAperto;
-            renderizzaPannelloMappe(stanzaId);
+            renderizzaPannelloMappe(stanzaIdAttiva);
         });
 
         document.getElementById("btn-modo-luogo").addEventListener("click", () => {
@@ -950,8 +1024,8 @@ export function apriMappa(arg1, arg2) {
         document.getElementById("btn-pulisci-token").addEventListener("click", () => {
             statoMappa.token = [];
             tokenSelezionatoId = "";
-            salvaInLocale(stanzaId);
-            renderizzaMappaInterattiva(stanzaId);
+            inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
+            renderizzaMappaInterattiva(stanzaIdAttiva);
         });
 
         document.getElementById("btn-reset-zoom").addEventListener("click", () => {
@@ -962,25 +1036,25 @@ export function apriMappa(arg1, arg2) {
         document.getElementById("btn-toggle-nitidezza").addEventListener("click", () => {
             nitidezzaAttiva = !nitidezzaAttiva;
             aggiornaBottoniModalita();
-            renderizzaMappaInterattiva(stanzaId);
+            renderizzaMappaInterattiva(stanzaIdAttiva);
         });
 
         document.getElementById("btn-pulisci-tratti").addEventListener("click", () => {
             statoMappa.tratti = [];
-            salvaInLocale(stanzaId);
-            renderizzaMappaInterattiva(stanzaId);
+            inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
+            renderizzaMappaInterattiva(stanzaIdAttiva);
         });
 
         document.getElementById("btn-ricarica-img").addEventListener("click", () => {
             versioneMappa = String(Date.now());
             resetCamera();
             aggiornaBottoniModalita();
-            renderizzaPannelloMappe(stanzaId);
-            renderizzaMappaInterattiva(stanzaId);
+            renderizzaPannelloMappe(stanzaIdAttiva);
+            renderizzaMappaInterattiva(stanzaIdAttiva);
         });
 
         document.getElementById("btn-scarica-fb").addEventListener("click", async () => {
-            const datiFb = await caricaUnaVoltaDaFirebase(database, stanzaId);
+            const datiFb = await caricaUnaVoltaDaFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
             if (!datiFb) {
                 alert("Nessuna mappa salvata su Firebase per questa stanza.");
                 return;
@@ -988,17 +1062,18 @@ export function apriMappa(arg1, arg2) {
             statoMappa = datiFb;
             luogoSelezionatoId = statoMappa.luoghi[0]?.id || "";
             tokenSelezionatoId = statoMappa.token[0]?.id || "";
-            salvaInLocale(stanzaId);
-            renderizzaMappaInterattiva(stanzaId);
+            salvaInLocale(stanzaIdAttiva, mappaAttivaId);
+            renderizzaMappaInterattiva(stanzaIdAttiva);
             alert("Mappa scaricata da Firebase e salvata in locale!");
         });
 
         document.getElementById("btn-salva-mappa-fb").addEventListener("click", () => {
-            sincronizzaSuFirebase(database, stanzaId);
+            inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId, { mostraAvviso: true });
         });
 
         document.getElementById("chiudi-mappa-gioco").addEventListener("click", () => {
             modalMappa.style.display = "none";
+            fermaAscoltoMappaLive();
         });
 
         const stage = document.getElementById("stage-mappa-mondo");
@@ -1047,9 +1122,9 @@ export function apriMappa(arg1, arg2) {
                 tokenSelezionatoId = nuovoToken.id;
                 if (inputNome) inputNome.value = "";
                 modalitaEditor = "esplora";
-                salvaInLocale(stanzaId);
+                inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
                 aggiornaBottoniModalita();
-                renderizzaMappaInterattiva(stanzaId);
+                renderizzaMappaInterattiva(stanzaIdAttiva);
                 return;
             }
 
@@ -1076,8 +1151,8 @@ export function apriMappa(arg1, arg2) {
                 if (nomeInput) nomeInput.value = "";
                 if (descInput) descInput.value = "";
 
-                salvaInLocale(stanzaId);
-                renderizzaMappaInterattiva(stanzaId);
+                inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
+                renderizzaMappaInterattiva(stanzaIdAttiva);
                 return;
             }
 
@@ -1166,7 +1241,7 @@ export function apriMappa(arg1, arg2) {
                 dragToken = null;
                 stage.releasePointerCapture?.(e.pointerId);
                 if (wasMoved) {
-                    salvaInLocale(stanzaId);
+                    inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
                 }
                 const el = stage.querySelector(`.token-sagoma-mappa[data-id="${draggedId}"]`);
                 if (el) {
@@ -1193,8 +1268,8 @@ export function apriMappa(arg1, arg2) {
                 staDisegnando = false;
                 if (trattoCorrente.length > 1) {
                     statoMappa.tratti = [...statoMappa.tratti, trattoCorrente];
-                    salvaInLocale(stanzaId);
-                    renderizzaMappaInterattiva(stanzaId);
+                    inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
+                    renderizzaMappaInterattiva(stanzaIdAttiva);
                 }
                 trattoCorrente = [];
             }
@@ -1204,9 +1279,10 @@ export function apriMappa(arg1, arg2) {
         stage.addEventListener("pointercancel", rilasciaPuntatore);
     }
 
-    caricaStatoMappaAttiva(stanzaId);
+    caricaStatoMappaAttiva(stanzaIdAttiva);
     aggiornaIntestazioneMappa();
-    renderizzaPannelloMappe(stanzaId);
+    renderizzaPannelloMappe(stanzaIdAttiva);
     modalMappa.style.display = "flex";
-    renderizzaMappaInterattiva(stanzaId);
+    renderizzaMappaInterattiva(stanzaIdAttiva);
+    avviaAscoltoMappaLive(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
 }
