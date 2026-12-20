@@ -1,5 +1,6 @@
 // diagnostica.js - Pannello Diagnostica esclusivo per il Master
 import { esportaAppuntiPersonaliSnapshot, importaAppuntiPersonaliSnapshot } from "./appunti.js";
+import { ottieniCatalogoPersonalizzatoMaster, importaCatalogoPersonalizzatoMaster } from "./oggetti-master.js";
 import { ref, onValue, update, get, set } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 import {
     getSogliaXPPerLivello,
@@ -615,11 +616,29 @@ export async function esportaCampagnaJSON(database, stanzaId, btnEl) {
             appuntiPersonali.master = datiStanza.appuntiMaster;
         }
 
+        let catalogoOggettiCustom = [];
+        try {
+            const customLocale = ottieniCatalogoPersonalizzatoMaster();
+            if (Array.isArray(customLocale) && customLocale.length > 0) {
+                catalogoOggettiCustom = customLocale;
+            } else if (Array.isArray(datiStanza.catalogoOggettiCustom)) {
+                catalogoOggettiCustom = datiStanza.catalogoOggettiCustom;
+            }
+        } catch (errOggetti) {
+            console.warn("Impossibile esportare gli oggetti custom del Master:", errOggetti);
+        }
+
+        const datiCampagnaNormalizzati = normalizzaDatiCampagna(datiStanza);
+        if (catalogoOggettiCustom.length > 0) {
+            datiCampagnaNormalizzati.catalogoOggettiCustom = catalogoOggettiCustom;
+        }
+
         const payload = {
-            versioneExport: 2,
+            versioneExport: 3,
             esportatoIl: new Date().toISOString(),
             stanzaId: stanza,
-            datiCampagna: normalizzaDatiCampagna(datiStanza),
+            datiCampagna: datiCampagnaNormalizzati,
+            catalogoOggettiCustom,
             appuntiMasterLocali: { ...appuntiPGLocali },
             appuntiPersonaliLocali: appuntiPersonali
         };
@@ -678,7 +697,21 @@ export async function importaCampagnaJSON(database, file, onCaricata) {
         const datiNormalizzati = normalizzaDatiCampagna(rawStanza);
         datiNormalizzati.importataIl = new Date().toISOString();
 
+        const listaOggettiCustom = Array.isArray(parsed.catalogoOggettiCustom)
+            ? parsed.catalogoOggettiCustom
+            : (Array.isArray(parsed.oggettiCustomMaster)
+                ? parsed.oggettiCustomMaster
+                : (Array.isArray(datiNormalizzati.catalogoOggettiCustom) ? datiNormalizzati.catalogoOggettiCustom : []));
+
+        datiNormalizzati.catalogoOggettiCustom = listaOggettiCustom;
+
         await set(ref(database, `stanze/${stanzaId}`), datiNormalizzati);
+
+        try {
+            importaCatalogoPersonalizzatoMaster(listaOggettiCustom, { sostituisci: true });
+        } catch (errOggetti) {
+            console.warn("Impossibile ripristinare gli oggetti custom del Master:", errOggetti);
+        }
 
         Object.keys(appuntiPGLocali).forEach(k => delete appuntiPGLocali[k]);
         if (parsed.appuntiMasterLocali && typeof parsed.appuntiMasterLocali === "object") {
@@ -699,6 +732,16 @@ export async function importaCampagnaJSON(database, file, onCaricata) {
             importaAppuntiPersonaliSnapshot(snapshotPersonali);
         } catch (errAppunti) {
             console.warn("Impossibile ripristinare gli appunti personali:", errAppunti);
+        }
+
+        if (typeof window !== "undefined") {
+            window.dispatchEvent(new CustomEvent("dnd:campagna-caricata", {
+                detail: {
+                    stanzaId,
+                    stanza: datiNormalizzati,
+                    catalogoOggettiCustom: listaOggettiCustom
+                }
+            }));
         }
 
         if (typeof onCaricata === "function") {
