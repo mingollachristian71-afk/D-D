@@ -85,7 +85,22 @@ Le 9 combinazioni:
 - Caotico Neutrale: imprevedibili, giocatori d'azzardo, anime libere legate solo a sé stesse.
 - Legale Malvagio: tiranni, inquisitori spietati, sindacati che rispettano il codice interno.
 - Neutrale Malvagio: opportunisti senza scrupoli, assassini a contratto, egoisti puri.
-- Caotico Malvagio: distruttori, signori della guerra, creature guidate da furia o sadismo.`
+- Caotico Malvagio: distruttori, signori della guerra, creature guidate da furia o sadismo.
+
+- Barbaro: spesso Caotico (Caotico Buono, Caotico Neutrale, Caotico Malvagio), legato all'istinto e alla furia.
+- Bardo: spesso Caotico o Neutrale (Caotico Buono, Caotico Neutrale, Neutrale Buono), più libero e imprevedibile.
+- Chierico: qualunque allineamento, spesso legato alla divinità o al dominio scelto (es. Legale Buono, Neutrale Buono, Legale Malvagio).
+- Druido: tende al Neutrale (Neutrale Puro, Neutrale Buono, Caotico Neutrale) per via dell'equilibrio naturale.
+- Guerriero: qualunque allineamento, con forte presenza di Legale Neutrale, Legale Buono o Neutrale.
+- Ladro: spesso Caotico o Neutrale (Caotico Neutrale, Caotico Buono, Neutrale Malvagio), attento all'opportunità.
+- Mago: qualunque allineamento, spesso Neutrale o Legale (Neutrale Puro, Legale Neutrale, Neutrale Malvagio) per studio e metodo.
+- Monaco: tende al Legale (Legale Neutrale, Legale Buono, Legale Malvagio) per disciplina e codice.
+- Paladino: tende al Legale o al Buono (Legale Buono, Neutrale Buono, Legale Neutrale), ma dipende dal Giuramento.
+- Ranger: spesso Neutrale o Buono (Neutrale Buono, Neutrale Puro, Caotico Buono), legato al territorio.
+- Stregone: qualunque allineamento, spesso Caotico o Neutrale (Caotico Neutrale, Caotico Buono, Neutrale Malvagio).
+- Warlock: qualunque allineamento, spesso influenzato dal Patto (es. Neutrale, Caotico Neutrale, Legale Malvagio, Caotico Malvagio).
+- Oracolo: tende al Legale o al Buono oppure a discrezione del tavolo.
+- Evocatore: tende al Neutrale.`
     },
     {
         titolo: "Copertura",
