@@ -128,6 +128,14 @@ const TALENTI_PER_RAZZA = {
 
 let unsubscribeScheda = null;
 
+function escapaHTML(testo) {
+    return String(testo || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
 function trovaVoceMappaCaseInsensitive(mappa, chiave) {
     if (!chiave) return [];
     const pulita = String(chiave).trim().toLowerCase();
@@ -322,64 +330,58 @@ function renderizzaPannelloASI(livelliPendenti, dati) {
     const listaTalentiFinale = talentiFiltrati.length > 0 ? talentiFiltrati : talentiDisponibili;
 
     const opzioniStatHtml = LISTA_CARATTERISTICHE.map(car =>
-        `<option value="${car}">${car.charAt(0).toUpperCase() + car.slice(1)}</option>`
+        `<option value="${escapaHTML(car)}">${escapaHTML(car.charAt(0).toUpperCase() + car.slice(1))}</option>`
     ).join("");
 
     const opzioniTalentiHtml = listaTalentiFinale.map(talento =>
-        `<option value="${talento}">${talento}</option>`
+        `<option value="${escapaHTML(talento)}">${escapaHTML(talento)}</option>`
     ).join("");
 
+    const selectStyle = "background: #1b1d24; color: #fff; border: 1px solid #485066; border-radius: 5px; padding: 7px 10px; font-size: 13px;";
+
     return `
-        <div id="pannello-asi-talento" style="margin-top: 20px; background: #3b2f1b; border: 2px solid #ffcc00; border-radius: 6px; padding: 15px;">
+        <div id="pannello-asi-talento" style="margin-top: 16px; background: linear-gradient(180deg, #352b17 0%, #262015 100%); border: 1.5px solid #ffcc00; border-left: 4px solid #ffcc00; border-radius: 8px; padding: 15px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
             <h4 style="margin: 0 0 6px 0; color: #ffcc00; font-size: 16px;">
                 Incremento Caratteristica o Talento — Livello ${livelloDaConfigurare}
-                ${livelliPendenti.length > 1 ? `<span style="font-size: 12px; color: #ddd;">(Ancora ${livelliPendenti.length} scelte in sospeso)</span>` : ""}
+                ${livelliPendenti.length > 1 ? `<span style="font-size: 12px; color: #ddd; font-weight: normal;">(Ancora ${livelliPendenti.length} scelte in sospeso)</span>` : ""}
             </h4>
-            <p style="margin: 0 0 12px 0; font-size: 13px; color: #eee;">
+            <p style="margin: 0 0 12px 0; font-size: 13px; color: #e2e5ec;">
                 Scegli una delle opzioni disponibili: <b>+2</b> a una caratteristica, <b>+1</b> a due caratteristiche diverse, oppure <b>1 Talento</b>.
             </p>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px;">
+                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px;">
                     <input type="radio" name="tipo-scelta-asi" value="plus2" checked>
                     <span>+2 a una caratteristica</span>
                 </label>
-                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px;">
                     <input type="radio" name="tipo-scelta-asi" value="plus1x2">
                     <span>+1 a due caratteristiche</span>
                 </label>
-                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px;">
                     <input type="radio" name="tipo-scelta-asi" value="talento">
                     <span>Scegli 1 Talento</span>
                 </label>
             </div>
 
             <div id="opzione-asi-plus2" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
-                <label for="select-asi-stat-2" style="font-size: 13px;">Caratteristica (+2):</label>
-                <select id="select-asi-stat-2" style="background: #222; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px;">
-                    ${opzioniStatHtml}
-                </select>
+                <label for="select-asi-stat-2" style="font-size: 13px; color: #ddd;">Caratteristica (+2):</label>
+                <select id="select-asi-stat-2" style="${selectStyle}">${opzioniStatHtml}</select>
             </div>
 
             <div id="opzione-asi-plus1x2" style="display: none; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
-                <label for="select-asi-stat-1a" style="font-size: 13px;">Prima stat (+1):</label>
-                <select id="select-asi-stat-1a" style="background: #222; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px;">
-                    ${opzioniStatHtml}
-                </select>
-                <label for="select-asi-stat-1b" style="font-size: 13px;">Seconda stat (+1):</label>
-                <select id="select-asi-stat-1b" style="background: #222; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px;">
-                    ${opzioniStatHtml}
-                </select>
+                <label for="select-asi-stat-1a" style="font-size: 13px; color: #ddd;">Prima stat (+1):</label>
+                <select id="select-asi-stat-1a" style="${selectStyle}">${opzioniStatHtml}</select>
+                <label for="select-asi-stat-1b" style="font-size: 13px; color: #ddd;">Seconda stat (+1):</label>
+                <select id="select-asi-stat-1b" style="${selectStyle}">${opzioniStatHtml}</select>
             </div>
 
             <div id="opzione-asi-talento" style="display: none; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
-                <label for="select-asi-talento" style="font-size: 13px;">Talento (${dati.classe || "Classe"} / ${dati.razza || "Razza"}):</label>
-                <select id="select-asi-talento" style="background: #222; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; min-width: 220px;">
-                    ${opzioniTalentiHtml}
-                </select>
+                <label for="select-asi-talento" style="font-size: 13px; color: #ddd;">Talento (${escapaHTML(dati.classe || "Classe")} / ${escapaHTML(dati.razza || "Razza")}):</label>
+                <select id="select-asi-talento" style="${selectStyle} min-width: 220px;">${opzioniTalentiHtml}</select>
             </div>
 
-            <button type="button" id="btn-conferma-asi" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-weight: bold;">
+            <button type="button" id="btn-conferma-asi" style="background: linear-gradient(180deg, #ffd43b 0%, #e0a800 100%); color: #15161a; border: 1px solid #ffcc00; border-radius: 5px; padding: 7px 14px; cursor: pointer; font-weight: bold; font-size: 13px;">
                 Conferma scelta Livello ${livelloDaConfigurare}
             </button>
         </div>
@@ -411,11 +413,16 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
     const percentualeXP = isLivelloMax || sogliaXPAttuale <= 0
         ? 100
         : Math.min(100, Math.round((xpAttuali / sogliaXPAttuale) * 100));
+    const percentualePF = pfMaxCalcolati > 0
+        ? Math.min(100, Math.max(0, Math.round((pfAttuali / pfMaxCalcolati) * 100)))
+        : 0;
     const livelliASIPendenti = getLivelliASIPendenti(dati, livelloAttuale);
 
     const talentiPosseduti = getTalentiPosseduti(dati);
     const abilitaPossedute = getAbilitaSceltePersonaggio(dati);
     const storicoASI = getStoricoScelteASI(dati);
+
+    const cardStyle = "background: linear-gradient(180deg, #2c2d35 0%, #23242b 100%); border: 1px solid #454857; border-left: 4px solid #ffcc00; border-radius: 8px; padding: 14px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.28);";
 
     let cardsCaratteristicheHtml = "";
     let trovate = false;
@@ -431,80 +438,87 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
             const mod = formattaModificatore(totale);
 
             const tagRazza = bonusRazza !== 0
-                ? ` <span style="color: #66ccff; font-weight: bold;">${bonusRazza > 0 ? "+" + bonusRazza : bonusRazza}r</span>`
+                ? ` <span style="color: #8cc8ff; font-weight: bold; font-size: 12px;">${bonusRazza > 0 ? "+" + bonusRazza : bonusRazza}r</span>`
                 : "";
             const tagASI = bonusASI !== 0
-                ? ` <span style="color: #7bed9f; font-weight: bold;">${bonusASI > 0 ? "+" + bonusASI : bonusASI}asi</span>`
+                ? ` <span style="color: #7bed9f; font-weight: bold; font-size: 12px;">${bonusASI > 0 ? "+" + bonusASI : bonusASI}asi</span>`
                 : "";
 
-            cardsCaratteristicheHtml += `<div style="background: #222; padding: 8px 12px; border-radius: 4px; border: 1px solid #555; font-size: 16px;"><b>${car.toUpperCase()}:</b> ${valNum}${tagRazza}${tagASI} <span style="color: #ffcc00;">(${mod})</span></div>`;
+            cardsCaratteristicheHtml += `<div style="background: #1b1d24; padding: 8px 12px; border-radius: 6px; border: 1px solid #485066; font-size: 15px;"><b style="color: #e2e5ec;">${escapaHTML(car.toUpperCase())}:</b> ${valNum}${tagRazza}${tagASI} <span style="color: #ffcc00; font-weight: bold;">(${escapaHTML(mod)})</span></div>`;
         }
     });
 
     if (!trovate) {
-        cardsCaratteristicheHtml += `<span style="color: #888;">Nessuna caratteristica registrata.</span>`;
+        cardsCaratteristicheHtml += `<span style="color: #9aa0b2; font-size: 13px;">Nessuna caratteristica registrata.</span>`;
     }
 
     const badgesTalentiHtml = talentiPosseduti.length > 0
-        ? talentiPosseduti.map(t => `<span style="background: #222; border: 1px solid #ffcc00; border-radius: 4px; padding: 5px 10px; font-size: 14px; color: #ffcc00;">${t}</span>`).join("")
-        : `<span style="color: #888; font-size: 13px;">Nessun talento scelto finora.</span>`;
+        ? talentiPosseduti.map(t => `<span style="background: #332a14; border: 1px solid #a67c00; border-radius: 4px; padding: 4px 9px; font-size: 13px; color: #ffcc00; font-weight: bold;">${escapaHTML(t)}</span>`).join("")
+        : `<span style="color: #9aa0b2; font-size: 13px;">Nessun talento scelto finora.</span>`;
 
     const badgesAbilitaHtml = abilitaPossedute.length > 0
-        ? abilitaPossedute.map(a => `<span style="background: #222; border: 1px solid #66ccff; border-radius: 4px; padding: 5px 10px; font-size: 14px; color: #66ccff;">${a}</span>`).join("")
-        : `<span style="color: #888; font-size: 13px;">Nessuna abilità scelta finora.</span>`;
+        ? abilitaPossedute.map(a => `<span style="background: #182230; border: 1px solid #8cc8ff; border-radius: 4px; padding: 4px 9px; font-size: 13px; color: #8cc8ff; font-weight: bold;">${escapaHTML(a)}</span>`).join("")
+        : `<span style="color: #9aa0b2; font-size: 13px;">Nessuna abilità scelta finora.</span>`;
 
     const storicoHtml = storicoASI.length > 0
-        ? `<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #444; font-size: 13px; color: #ccc;">
-               <b>Scelte Livello ASI/Talento:</b> ${storicoASI.join(" • ")}
+        ? `<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #454857; font-size: 13px; color: #cfd4e0;">
+               <b style="color: #ffcc00;">Scelte Livello ASI/Talento:</b> ${escapaHTML(storicoASI.join(" • "))}
            </div>`
         : "";
 
     const modCosLabel = infoPF.modCos >= 0 ? `+${infoPF.modCos}` : `${infoPF.modCos}`;
 
     contenuto.innerHTML = `
-        <div style="background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 20px;">
-            <h3 style="color: #ffcc00; margin-top: 0; border-bottom: 1px solid #444; padding-bottom: 8px;">
-                ${nomePG} <span style="font-size: 16px; color: #fff; font-weight: normal;">(${mioNome})</span> 
-                <span style="font-size: 14px; color: #aaa; font-weight: normal; float: right;">${razza}${varianteRazza} - ${classe}</span>
-            </h3>
-            <p style="margin: 10px 0;"><b>Descrizione:</b> ${descrizione}</p>
-            <p style="margin: 10px 0;"><b>Obiettivo:</b> ${obiettivo}</p>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="${cardStyle}">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #454857; padding-bottom: 8px;">
+                    <h3 style="color: #ffcc00; margin: 0; font-size: 19px;">
+                        ${escapaHTML(nomePG)} <span style="font-size: 15px; color: #f1f3f5; font-weight: normal;">(${escapaHTML(mioNome)})</span>
+                    </h3>
+                    <span style="background: #1b1d24; border: 1px solid #485066; color: #cfd4e0; border-radius: 14px; padding: 3px 10px; font-size: 12px;">${escapaHTML(razza + varianteRazza)} • ${escapaHTML(classe)}</span>
+                </div>
+                <p style="margin: 10px 0 6px 0; color: #f1f3f5; font-size: 14px;"><b>Descrizione:</b> ${escapaHTML(descrizione)}</p>
+                <p style="margin: 0; color: #f1f3f5; font-size: 14px;"><b>Obiettivo:</b> ${escapaHTML(obiettivo)}</p>
+            </div>
 
-            <div style="margin-top: 15px; background: #333; padding: 15px; border-radius: 5px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;">
-                <div>
-                    <h4 style="margin: 0 0 6px 0; color: #ff9900; font-size: 16px;">Punti Vita (Classe: ${classe}):</h4>
-                    <div style="font-size: 20px; font-weight: bold; color: #7bed9f;">
-                        ${pfAttuali} / ${pfMaxCalcolati} PF <span style="font-size: 13px; color: #ccc; font-weight: normal;">(Livello ${livelloAttuale}/${LIVELLO_MASSIMO})</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch;">
+                <div style="${cardStyle} flex: 2; min-width: 240px;">
+                    <h4 style="margin: 0 0 6px 0; color: #ff9900; font-size: 15px;">Punti Vita (Classe: ${escapaHTML(classe)})</h4>
+                    <div style="font-size: 21px; font-weight: bold; color: #7bed9f;">
+                        ${pfAttuali} / ${pfMaxCalcolati} PF <span style="font-size: 13px; color: #cfd4e0; font-weight: normal;">(Livello ${livelloAttuale}/${LIVELLO_MASSIMO})</span>
                     </div>
-                    <div style="font-size: 12px; color: #bbb; margin-top: 4px;">
+                    <div style="width: 100%; background: #1b1d24; border: 1px solid #485066; border-radius: 6px; height: 8px; overflow: hidden; margin: 8px 0 6px 0;">
+                        <div style="width: ${percentualePF}%; height: 100%; background: #7bed9f; transition: width 0.2s ease;"></div>
+                    </div>
+                    <div style="font-size: 12px; color: #b8becc;">
                         1° liv: ${infoPF.base1} (${modCosLabel} Cos) &bull; Liv. 2+: ${infoPF.perLivello} (${modCosLabel} Cos)/liv
                     </div>
                 </div>
 
-                <div style="background: #222; border: 1.5px solid #ffcc00; border-radius: 6px; padding: 10px 16px; min-width: 170px;">
-                    <div style="font-size: 12px; color: #ffcc00; font-weight: bold; text-transform: uppercase;">Classe Armatura</div>
-                    <div style="font-size: 22px; font-weight: bold; color: #fff; margin-top: 2px;">CA ${infoCA.ca}</div>
-                    <div style="font-size: 11px; color: #bbb; margin-top: 2px;">${infoCA.dettaglioTesto}</div>
+                <div style="background: linear-gradient(180deg, #2c2d35 0%, #1f2027 100%); border: 1.5px solid #ffcc00; border-radius: 8px; padding: 14px 18px; min-width: 185px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.28);">
+                    <div style="font-size: 12px; color: #ffcc00; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4px;">Classe Armatura</div>
+                    <div style="font-size: 24px; font-weight: bold; color: #fff; margin-top: 2px;">CA ${escapaHTML(infoCA.ca)}</div>
+                    <div style="font-size: 12px; color: #b8becc; margin-top: 3px;">${escapaHTML(infoCA.dettaglioTesto)}</div>
                 </div>
             </div>
-            
-            <div style="margin-top: 20px; background: #333; padding: 15px; border-radius: 5px;">
-                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Caratteristiche e Modificatori:</h4>
-                <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+
+            <div style="${cardStyle}">
+                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 15px;">Caratteristiche e Modificatori</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                     ${cardsCaratteristicheHtml}
                 </div>
             </div>
 
-            <div style="margin-top: 20px; background: #333; padding: 15px; border-radius: 5px;">
-                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Abilità e Talenti:</h4>
+            <div style="${cardStyle}">
+                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 15px;">Abilità e Talenti</h4>
                 <div style="margin-bottom: 12px;">
-                    <div style="font-size: 13px; color: #bbb; margin-bottom: 6px;"><b>Abilità scelte:</b></div>
+                    <div style="font-size: 12px; color: #b8becc; margin-bottom: 6px;"><b>Abilità scelte:</b></div>
                     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                         ${badgesAbilitaHtml}
                     </div>
                 </div>
                 <div>
-                    <div style="font-size: 13px; color: #bbb; margin-bottom: 6px;"><b>Talenti:</b></div>
+                    <div style="font-size: 12px; color: #b8becc; margin-bottom: 6px;"><b>Talenti:</b></div>
                     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                         ${badgesTalentiHtml}
                     </div>
@@ -514,21 +528,21 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
 
             ${renderizzaPannelloASI(livelliASIPendenti, dati)}
 
-            <div style="margin-top: 20px; background: #333; padding: 15px; border-radius: 5px;">
-                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 16px;">Esperienza (XP) e Livello (Max Lv. ${LIVELLO_MASSIMO}):</h4>
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
+            <div style="${cardStyle}">
+                <h4 style="margin: 0 0 10px 0; color: #ff9900; font-size: 15px;">Esperienza (XP) e Livello (Max Lv. ${LIVELLO_MASSIMO})</h4>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; font-size: 14px;">
                     <div><b>Livello:</b> <span style="color: #ffcc00; font-size: 17px; font-weight: bold;">${livelloAttuale}</span> / ${LIVELLO_MASSIMO}</div>
                     <div>
-                        <b>XP:</b> <span id="valore-xp-attuale" style="color: #66ccff; font-weight: bold;">${xpAttuali}</span>
+                        <b>XP:</b> <span id="valore-xp-attuale" style="color: #8cc8ff; font-weight: bold;">${xpAttuali}</span>
                         ${isLivelloMax ? " (Livello Massimo Raggiunto)" : ` / ${sogliaXPAttuale.toLocaleString("it-IT")} XP`}
                     </div>
                 </div>
 
-                <div style="width: 100%; background: #222; border: 1px solid #555; border-radius: 6px; height: 14px; overflow: hidden; margin-bottom: 8px;">
+                <div style="width: 100%; background: #1b1d24; border: 1px solid #485066; border-radius: 6px; height: 14px; overflow: hidden; margin-bottom: 8px;">
                     <div style="width: ${percentualeXP}%; height: 100%; background: ${isLivelloMax ? "#7bed9f" : "#ffcc00"}; transition: width 0.2s ease;"></div>
                 </div>
 
-                <div id="messaggio-level-up" style="font-size: 13px; color: #ccc;">
+                <div id="messaggio-level-up" style="font-size: 13px; color: #cfd4e0;">
                     ${isLivelloMax
                         ? `Hai raggiunto il livello massimo (${LIVELLO_MASSIMO}).`
                         : "L'avanzamento di livello automatico da scheda è disattivato."}
@@ -643,19 +657,20 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
         modalScheda = document.createElement('div');
         modalScheda.id = 'modal-scheda-eroe';
         modalScheda.style.cssText = `
-            position: fixed; top: 10%; left: 10%; width: 80%; height: 80%;
-            background: #222; color: #fff; padding: 20px; border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto;
-            font-family: sans-serif;
+            position: fixed; top: 8%; left: 9%; width: 82%; height: 84%;
+            background: linear-gradient(180deg, #23242b 0%, #1b1c22 100%); color: #fff; padding: 20px;
+            border: 1px solid #485066; border-radius: 10px;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.65); z-index: 1000; overflow-y: auto;
+            font-family: sans-serif; text-align: left;
         `;
 
         modalScheda.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px;">
-                <h2 id="titolo-mia-scheda">La mia Scheda</h2>
-                <button id="chiudi-scheda-eroe" style="background: #d9534f; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">Chiudi</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #454857; padding-bottom: 10px;">
+                <h2 id="titolo-mia-scheda" style="margin: 0; color: #ffcc00;">La mia Scheda</h2>
+                <button id="chiudi-scheda-eroe" style="background: linear-gradient(180deg, #d9534f 0%, #9b2926 100%); color: #fff; border: 1px solid #e05a62; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
             </div>
             <div id="contenuto-mia-scheda" style="margin-top: 15px;">
-                <p>Caricamento della tua scheda in corso...</p>
+                <p style="color: #cfd4e0;">Caricamento della tua scheda in corso...</p>
             </div>
         `;
 
@@ -673,7 +688,7 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
     modalScheda.style.display = 'block';
     const contenuto = document.getElementById('contenuto-mia-scheda');
     document.getElementById('titolo-mia-scheda').textContent = 'Scheda Personaggio: ' + mioNome;
-    contenuto.innerHTML = '<p>Caricamento della tua scheda in corso...</p>';
+    contenuto.innerHTML = '<p style="color: #cfd4e0;">Caricamento della tua scheda in corso...</p>';
 
     if (unsubscribeScheda) {
         unsubscribeScheda();
@@ -684,7 +699,7 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
     unsubscribeScheda = onValue(pgRef, (snapshot) => {
         const dati = snapshot.val();
         if (!dati) {
-            contenuto.innerHTML = '<p style="color: #aaa;">Nessun dato trovato per il tuo personaggio in questa sessione.</p>';
+            contenuto.innerHTML = '<p style="color: #9aa0b2;">Nessun dato trovato per il tuo personaggio in questa sessione.</p>';
             return;
         }
 
@@ -696,6 +711,6 @@ export function apriSchermataSchedaEroe(database, stanzaId, mioNome) {
         renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, datiNormalizzati);
     }, (error) => {
         console.error("Errore caricamento scheda eroe:", error);
-        contenuto.innerHTML = '<p style="color: #d9534f;">Errore nel recupero dei dati della tua scheda.</p>';
+        contenuto.innerHTML = '<p style="color: #ff8787;">Errore nel recupero dei dati della tua scheda.</p>';
     });
 }
