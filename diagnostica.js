@@ -19,8 +19,78 @@ let databaseAttivo = null;
 let stanzaIdAttiva = "";
 let ultimiPersonaggiCache = {};
 
-// Oggetto in memoria locale del browser per mantenere gli appunti di ogni PG finché il gioco resta aperto
+// Oggetto in memoria locale specchiato su localStorage per mantenere gli appunti di ogni PG
 const appuntiPGLocali = {};
+
+function storageDisponibile() {
+    try {
+        const k = "__test_diag_ls__";
+        window.localStorage.setItem(k, "1");
+        window.localStorage.removeItem(k);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+const HAS_LS = typeof window !== "undefined" && storageDisponibile();
+
+function chiavePersonaggiLS(stanzaId) {
+    return `rpg_diag_personaggi_${stanzaId || "default"}_v1`;
+}
+
+function chiaveAppuntiPGLS(stanzaId) {
+    return `rpg_diag_appunti_pg_${stanzaId || "default"}_v1`;
+}
+
+function leggiJSONLS(key, fallback) {
+    if (!HAS_LS) return fallback;
+    try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function scriviJSONLS(key, value) {
+    if (!HAS_LS) return;
+    try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+        // Quota piena o modalità privata: resta in memoria
+    }
+}
+
+function caricaPersonaggiCacheLS(stanzaId) {
+    if (!stanzaId) return {};
+    const dati = leggiJSONLS(chiavePersonaggiLS(stanzaId), {});
+    return (dati && typeof dati === "object") ? dati : {};
+}
+
+function salvaPersonaggiCacheLS(stanzaId, dati) {
+    if (!stanzaId) return;
+    scriviJSONLS(chiavePersonaggiLS(stanzaId), (dati && typeof dati === "object") ? dati : {});
+}
+
+function caricaAppuntiPGLS(stanzaId) {
+    if (!stanzaId) return {};
+    const dati = leggiJSONLS(chiaveAppuntiPGLS(stanzaId), {});
+    return (dati && typeof dati === "object") ? dati : {};
+}
+
+function salvaAppuntiPGLS(stanzaId, dati) {
+    if (!stanzaId) return;
+    scriviJSONLS(chiaveAppuntiPGLS(stanzaId), (dati && typeof dati === "object") ? dati : {});
+}
+
+function sincronizzaAppuntiPGInMemoria(stanzaId, sorgente = null) {
+    Object.keys(appuntiPGLocali).forEach(k => delete appuntiPGLocali[k]);
+    const dati = sorgente && typeof sorgente === "object" ? sorgente : caricaAppuntiPGLS(stanzaId);
+    Object.entries(dati).forEach(([k, v]) => {
+        if (typeof v === "string") appuntiPGLocali[k] = v;
+    });
+}
 
 function escapeHTML(testo) {
     return String(testo ?? "")
@@ -265,6 +335,7 @@ async function modificaPFPersonaggio(chiaveGiocatore, delta, direzione, cardEl) 
         ...datiAttuali,
         ...aggiornamenti
     };
+    salvaPersonaggiCacheLS(stanzaIdAttiva, ultimiPersonaggiCache);
 
     if (esitoEl) {
         if (direzione === "add") {
@@ -344,6 +415,7 @@ async function assegnaXPAPersonaggio(chiaveGiocatore, quantitaXP, cardEl) {
         ...datiAttuali,
         ...aggiornamenti
     };
+    salvaPersonaggiCacheLS(stanzaIdAttiva, ultimiPersonaggiCache);
 
     if (esitoEl) {
         esitoEl.style.color = "#ffcc00";
@@ -434,6 +506,7 @@ function collegaEventiCard(contenutoEl) {
             textareaAppunti.addEventListener("blur", () => { textareaAppunti.style.borderColor = "#555"; });
             textareaAppunti.addEventListener("input", (e) => {
                 appuntiPGLocali[chiaveGiocatore] = e.target.value;
+                salvaAppuntiPGLS(stanzaIdAttiva, appuntiPGLocali);
             });
         }
     });
@@ -465,6 +538,7 @@ function aggiornaCardEsistenti(contenuto, vociPG) {
             : (appuntiPGLocali[chiaveGiocatore] || "");
 
         appuntiPGLocali[chiaveGiocatore] = valoreAppuntiAttuale;
+        salvaAppuntiPGLS(stanzaIdAttiva, appuntiPGLocali);
 
         const tmp = document.createElement("div");
         tmp.innerHTML = renderizzaCardPersonaggio(chiaveGiocatore, datiPG);
@@ -534,7 +608,17 @@ export function apriSchermataDiagnostica(database, stanzaId) {
     if (sottotitolo) {
         sottotitolo.textContent = `Stanza: ${stanzaIdAttiva} • Soglie XP per livello (Lv.1: ${getSogliaXPPerLivello(1)} XP) • Max Liv. ${LIVELLO_MASSIMO}`;
     }
-    contenuto.innerHTML = `<p style="color: #ccc;">Caricamento personaggi dalla stanza...</p>`;
+
+    // Ripristina subito cache personaggi e appunti PG da localStorage
+    sincronizzaAppuntiPGInMemoria(stanzaIdAttiva);
+    const cacheLS = caricaPersonaggiCacheLS(stanzaIdAttiva);
+    const vociCache = Object.entries(cacheLS).filter(([, dati]) => dati && typeof dati === "object");
+    if (vociCache.length > 0) {
+        ultimiPersonaggiCache = Object.fromEntries(vociCache);
+        aggiornaCardEsistenti(contenuto, vociCache);
+    } else {
+        contenuto.innerHTML = `<p style="color: #ccc;">Caricamento personaggi dalla stanza...</p>`;
+    }
 
     if (typeof unsubscribeDiagnostica === "function") {
         unsubscribeDiagnostica();
@@ -546,6 +630,7 @@ export function apriSchermataDiagnostica(database, stanzaId) {
         const personaggi = snapshot.val();
         if (!personaggi || typeof personaggi !== "object") {
             ultimiPersonaggiCache = {};
+            salvaPersonaggiCacheLS(stanzaIdAttiva, {});
             contenuto.innerHTML = `<p style="color: #aaa;">Nessun personaggio presente al momento in questa stanza.</p>`;
             return;
         }
@@ -553,15 +638,19 @@ export function apriSchermataDiagnostica(database, stanzaId) {
         const vociPG = Object.entries(personaggi).filter(([, dati]) => dati && typeof dati === "object");
         if (vociPG.length === 0) {
             ultimiPersonaggiCache = {};
+            salvaPersonaggiCacheLS(stanzaIdAttiva, {});
             contenuto.innerHTML = `<p style="color: #aaa;">Nessun personaggio valido trovato in questa stanza.</p>`;
             return;
         }
 
         ultimiPersonaggiCache = Object.fromEntries(vociPG);
+        salvaPersonaggiCacheLS(stanzaIdAttiva, ultimiPersonaggiCache);
         aggiornaCardEsistenti(contenuto, vociPG);
     }, (error) => {
         console.error("Errore ascolto diagnostica personaggi:", error);
-        contenuto.innerHTML = `<p style="color: #ff7675;">Errore durante il recupero dei dati dei personaggi.</p>`;
+        if (Object.keys(ultimiPersonaggiCache).length === 0) {
+            contenuto.innerHTML = `<p style="color: #ff7675;">Errore durante il recupero dei dati dei personaggi.</p>`;
+        }
     });
 }
 
@@ -641,13 +730,18 @@ export async function esportaCampagnaJSON(database, stanzaId, btnEl) {
             datiCampagnaNormalizzati.catalogoOggettiCustom = catalogoOggettiCustom;
         }
 
+        const appuntiPGDaEsportare = {
+            ...caricaAppuntiPGLS(stanza),
+            ...appuntiPGLocali
+        };
+
         const payload = {
             versioneExport: 3,
             esportatoIl: new Date().toISOString(),
             stanzaId: stanza,
             datiCampagna: datiCampagnaNormalizzati,
             catalogoOggettiCustom,
-            appuntiMasterLocali: { ...appuntiPGLocali },
+            appuntiMasterLocali: appuntiPGDaEsportare,
             appuntiPersonaliLocali: appuntiPersonali
         };
 
@@ -714,6 +808,7 @@ export async function importaCampagnaJSON(database, file, onCaricata) {
         datiNormalizzati.catalogoOggettiCustom = listaOggettiCustom;
 
         await set(ref(database, `stanze/${stanzaId}`), datiNormalizzati);
+        salvaPersonaggiCacheLS(stanzaId, datiNormalizzati.personaggi || {});
 
         try {
             importaCatalogoPersonalizzatoMaster(listaOggettiCustom, { sostituisci: true });
@@ -721,10 +816,13 @@ export async function importaCampagnaJSON(database, file, onCaricata) {
             console.warn("Impossibile ripristinare gli oggetti custom del Master:", errOggetti);
         }
 
-        Object.keys(appuntiPGLocali).forEach(k => delete appuntiPGLocali[k]);
         if (parsed.appuntiMasterLocali && typeof parsed.appuntiMasterLocali === "object") {
-            Object.assign(appuntiPGLocali, parsed.appuntiMasterLocali);
+            sincronizzaAppuntiPGInMemoria(stanzaId, parsed.appuntiMasterLocali);
+            salvaAppuntiPGLS(stanzaId, appuntiPGLocali);
             ultimiPersonaggiCache = {};
+        } else {
+            sincronizzaAppuntiPGInMemoria(stanzaId, {});
+            salvaAppuntiPGLS(stanzaId, {});
         }
 
         const snapshotPersonali = parsed.appuntiPersonaliLocali || {
