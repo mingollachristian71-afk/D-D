@@ -1585,6 +1585,15 @@ const OGGETTI_INIZIALI = [
 
 const listenersCatalogo = new Set();
 
+function escapeHtml(valore) {
+    return String(valore ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 function slugifyId(testo) {
     return String(testo || "oggetto")
         .toLowerCase()
@@ -1870,19 +1879,21 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         const inputStanza = document.getElementById("input-stanza-master");
         if (inputStanza && inputStanza.value !== stanzaId) inputStanza.value = stanzaId;
         if (!boxPG) return;
+
+        const stanzaSafe = escapeHtml(stanzaId);
         if (!stanzaId) {
             boxPG.innerHTML = `<span style="color:#ff9999;font-size:13px;">Nessun ID stanza rilevato.</span>`;
             return;
         }
         if (giocatori.length === 0) {
-            boxPG.innerHTML = `<span style="color:#aaa;font-size:13px;">Nessun PG nella stanza <b>${stanzaId}</b>.</span>`;
+            boxPG.innerHTML = `<span style="color:#aaa;font-size:13px;">Nessun PG nella stanza <b>${stanzaSafe}</b>.</span>`;
             return;
         }
         boxPG.innerHTML = giocatori.map(g => `
-            <label style="display:inline-flex;align-items:center;gap:6px;background:#1e1e1e;border:1px solid #555;border-radius:5px;padding:6px 10px;cursor:pointer;font-size:13px;">
-                <input type="checkbox" class="chk-pg-destinatario" value="${g.chiaveFirebase}">
-                <span><b>${g.nomePG}</b>${g.classe ? ` (${g.classe})` : ""}</span>
-                <span style="color:#66ccff;font-size:11px;">[${g.pesoAttuale} kg]</span>
+            <label style="display:inline-flex;align-items:center;gap:6px;background:#1b1d24;border:1px solid #485066;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);">
+                <input type="checkbox" class="chk-pg-destinatario" value="${escapeHtml(g.chiaveFirebase)}">
+                <span><b>${escapeHtml(g.nomePG)}</b>${g.classe ? ` <span style="color:#c58af9;">(${escapeHtml(g.classe)})</span>` : ""}</span>
+                <span style="color:#66ccff;font-size:11px;background:#12202c;border:1px solid #2d5c78;border-radius:4px;padding:1px 6px;">${escapeHtml(g.pesoAttuale)} kg</span>
             </label>
         `).join("");
     };
@@ -1919,30 +1930,33 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             const isConsumabile = String(obj.tipo || "").toLowerCase() === "consumabile";
             const isCurativo = isConsumabile && obj.effettoTipo === "curativo";
             const caBadge = (parseInt(obj.ca, 10) || 0) > 0
-                ? `<span style="background:#2b233d;border:1px solid #c58af9;color:#e0c3fc;padding:3px 9px;border-radius:4px;font-size:12px;font-weight:bold;">CA: ${obj.tipo.toLowerCase().includes("scudo") ? "+" : ""}${obj.ca}</span>`
+                ? `<span style="background:#2b233d;border:1px solid #c58af9;color:#e0c3fc;padding:3px 9px;border-radius:4px;font-size:12px;font-weight:bold;">CA: ${obj.tipo.toLowerCase().includes("scudo") ? "+" : ""}${escapeHtml(obj.ca)}</span>`
                 : "";
             const tagsBadges = (Array.isArray(obj.tags) ? obj.tags : [])
-                .map(t => `<button type="button" class="chip-tag-inline" data-tag="${t}" style="background:#1c1c1c;border:1px solid #555;color:#bbb;border-radius:12px;padding:2px 8px;font-size:11px;cursor:pointer;">#${t}</button>`)
+                .map(t => {
+                    const tagSafe = escapeHtml(t);
+                    return `<button type="button" class="chip-tag-inline" data-tag="${tagSafe}" style="background:#171920;border:1px solid #475066;color:#cbd5e1;border-radius:12px;padding:2px 9px;font-size:11px;cursor:pointer;">#${tagSafe}</button>`;
+                })
                 .join(" ");
 
             return `
-                <div class="oggetto-item" data-obj-id="${obj.id}" style="background:#2a2a2a;border:1px solid #444;border-radius:8px;padding:14px;margin-bottom:14px;">
+                <div class="oggetto-item" data-obj-id="${escapeHtml(obj.id)}" style="background:linear-gradient(180deg,#2c2d35 0%,#23242b 100%);border:1px solid #454857;border-left:4px solid ${obj.custom ? "#ffcc00" : "#ff9900"};border-radius:8px;padding:14px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.28);">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                        <h3 style="color:#ff9900;margin:0;">${getIconaTipo(obj.tipo)} ${obj.nome}${obj.custom ? ' <span style="font-size:11px;background:#3a2e00;color:#ffcc00;padding:2px 6px;border-radius:4px;">CUSTOM</span>' : ''}</h3>
+                        <h3 style="color:#ff9900;margin:0;letter-spacing:0.2px;">${getIconaTipo(obj.tipo)} ${escapeHtml(obj.nome)}${obj.custom ? ' <span style="font-size:11px;background:#3a2e00;border:1px solid #ffcc00;color:#ffcc00;padding:2px 7px;border-radius:4px;vertical-align:middle;">CUSTOM</span>' : ''}</h3>
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                             ${caBadge}
-                            ${isCurativo ? `<span style="background:#173624;border:1px solid #7bed9f;color:#7bed9f;padding:3px 9px;border-radius:4px;font-size:13px;font-weight:bold;">💚 Curativo: +${obj.curaPF} PF</span>` : (isConsumabile ? `<span style="background:#2d2d2d;border:1px solid #777;color:#ccc;padding:3px 9px;border-radius:4px;font-size:12px;">Effetto: Altro</span>` : "")}
-                            <span style="background:#1b2a38;border:1px solid #66ccff;color:#66ccff;padding:3px 9px;border-radius:4px;font-size:13px;font-weight:bold;">Peso: ${obj.peso} kg</span>
-                            <button type="button" class="btn-elimina-oggetto" data-obj-id="${obj.id}" style="background:#8b2626;color:#fff;border:1px solid #d9534f;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:12px;font-weight:bold;">🗑️ Elimina</button>
+                            ${isCurativo ? `<span style="background:#173624;border:1px solid #7bed9f;color:#7bed9f;padding:3px 9px;border-radius:4px;font-size:13px;font-weight:bold;">💚 Curativo: +${escapeHtml(obj.curaPF)} PF</span>` : (isConsumabile ? `<span style="background:#262830;border:1px solid #666;color:#ccc;padding:3px 9px;border-radius:4px;font-size:12px;">Effetto: Altro</span>` : "")}
+                            <span style="background:#152533;border:1px solid #66ccff;color:#66ccff;padding:3px 9px;border-radius:4px;font-size:13px;font-weight:bold;">Peso: ${escapeHtml(obj.peso)} kg</span>
+                            <button type="button" class="btn-elimina-oggetto" data-obj-id="${escapeHtml(obj.id)}" style="background:#7a1f24;color:#fff;border:1px solid #e05a62;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:12px;font-weight:bold;">🗑️ Elimina</button>
                         </div>
                     </div>
-                    <p style="color:#ccc;font-size:13px;margin:6px 0;"><b>Tipo:</b> ${obj.tipo} &bull; <b>Costo:</b> <span style="color:#ffcc00;">${obj.costo || "-"}</span>${obj.vendita ? ` &bull; <b>Vendita:</b> ${obj.vendita}` : ""}</p>
-                    ${obj.requisito ? `<p style="color:#c58af9;font-size:12px;margin:4px 0;"><b>Requisito:</b> ${obj.requisito}</p>` : ""}
-                    <p style="color:#eee;font-size:13px;margin:6px 0 8px 0;">${obj.descrizione || ""}</p>
+                    <p style="color:#cfd3dc;font-size:13px;margin:7px 0;"><b>Tipo:</b> ${escapeHtml(obj.tipo)} &bull; <b>Costo:</b> <span style="color:#ffcc00;">${escapeHtml(obj.costo || "-")}</span>${obj.vendita ? ` &bull; <b>Vendita:</b> <span style="color:#7bed9f;">${escapeHtml(obj.vendita)}</span>` : ""}</p>
+                    ${obj.requisito ? `<p style="color:#d6b4fc;font-size:12px;margin:4px 0;background:#261e36;border-left:3px solid #c58af9;padding:4px 8px;border-radius:0 4px 4px 0;"><b>Requisito:</b> ${escapeHtml(obj.requisito)}</p>` : ""}
+                    <p style="color:#f1f3f5;font-size:13px;margin:6px 0 9px 0;line-height:1.45;">${escapeHtml(obj.descrizione || "")}</p>
                     <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">${tagsBadges}</div>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                        <label style="font-size:13px;color:#ddd;">Quantità: <input type="number" class="qta-oggetto-master" data-index="${idx}" min="1" value="1" style="width:65px;padding:5px;background:#181818;color:#fff;border:1px solid #666;border-radius:4px;"></label>
-                        <button type="button" class="btn-assegna-oggetto" data-obj-id="${obj.id}" style="background:#28a745;color:#fff;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;font-weight:bold;">Assegna ai PG selezionati</button>
+                        <label style="font-size:13px;color:#ddd;">Quantità: <input type="number" class="qta-oggetto-master" data-index="${idx}" min="1" value="1" style="width:65px;padding:5px;background:#15171d;color:#fff;border:1px solid #596075;border-radius:4px;"></label>
+                        <button type="button" class="btn-assegna-oggetto" data-obj-id="${escapeHtml(obj.id)}" style="background:linear-gradient(180deg,#2fb344 0%,#218838 100%);color:#fff;border:1px solid #5cd670;border-radius:4px;padding:6px 12px;cursor:pointer;font-weight:bold;">Assegna ai PG selezionati</button>
                     </div>
                 </div>
             `;
@@ -1962,11 +1976,17 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         });
 
         contenitore.querySelectorAll(".btn-elimina-oggetto").forEach(btn => {
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", async () => {
                 const idElim = btn.dataset.objId;
                 catalogo = catalogo.filter(o => o.id !== idElim);
                 customCatalogo = customCatalogo.filter(o => o.id !== idElim);
                 salvaCatalogoPersonalizzato(customCatalogo);
+
+                const stanzaAttiva = risolviStanzaId(stanzaId);
+                if (stanzaAttiva) {
+                    try { await sincronizzaCatalogoMasterConStanza(database, stanzaAttiva); } catch (_) {}
+                }
+
                 renderizzaCatalogo(
                     document.getElementById("input-ricerca-oggetti")?.value || "",
                     document.getElementById("input-ricerca-tag")?.value || ""
@@ -2013,31 +2033,31 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
     if (!modalOggetti) {
         modalOggetti = document.createElement("div");
         modalOggetti.id = "modal-oggetti-master";
-        modalOggetti.style.cssText = "position:fixed;top:5%;left:7%;width:86%;height:90%;background:#222;color:#fff;padding:20px;border-radius:10px;z-index:1000;overflow-y:auto;font-family:sans-serif;";
+        modalOggetti.style.cssText = "position:fixed;top:5%;left:7%;width:86%;height:90%;background:linear-gradient(180deg,#23242b 0%,#1b1c22 100%);color:#fff;padding:20px;border:1px solid #485066;border-radius:10px;z-index:1000;overflow-y:auto;font-family:sans-serif;box-shadow:0 12px 36px rgba(0,0,0,0.65);";
         modalOggetti.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #444;padding-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #454857;padding-bottom:10px;">
                 <h2 style="margin:0;color:#ffcc00;">Catalogo e Assegnazione Oggetti (Solo Master)</h2>
-                <button id="chiudi-oggetti-master" style="background:#d9534f;color:#fff;border:none;padding:6px 12px;cursor:pointer;border-radius:4px;font-weight:bold;">Chiudi</button>
+                <button id="chiudi-oggetti-master" style="background:linear-gradient(180deg,#d9534f 0%,#9b2926 100%);color:#fff;border:1px solid #e05a62;padding:6px 12px;cursor:pointer;border-radius:4px;font-weight:bold;">Chiudi</button>
             </div>
 
-            <div style="background:#2a2416;border:1.5px solid #ffcc00;border-radius:8px;padding:12px 14px;margin-top:14px;">
+            <div style="background:linear-gradient(180deg,#2d2617 0%,#231e13 100%);border:1.5px solid #ffcc00;border-radius:8px;padding:12px 14px;margin-top:14px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                    <div><b style="color:#ffcc00;">1. Seleziona PG:</b> Stanza: <input type="text" id="input-stanza-master" style="width:130px;padding:3px 6px;background:#181818;color:#fff;border:1px solid #666;border-radius:4px;"></div>
+                    <div><b style="color:#ffcc00;">1. Seleziona PG:</b> Stanza: <input type="text" id="input-stanza-master" style="width:130px;padding:3px 6px;background:#15171d;color:#fff;border:1px solid #596075;border-radius:4px;"></div>
                     <div style="display:flex;gap:6px;">
-                        <button type="button" id="btn-seleziona-tutti-pg">Tutti</button>
-                        <button type="button" id="btn-deseleziona-tutti-pg">Nessuno</button>
-                        <button type="button" id="btn-aggiorna-pg">Aggiorna PG</button>
+                        <button type="button" id="btn-seleziona-tutti-pg" style="background:#1b1d24;color:#eee;border:1px solid #485066;border-radius:4px;padding:4px 9px;cursor:pointer;font-size:12px;">Tutti</button>
+                        <button type="button" id="btn-deseleziona-tutti-pg" style="background:#1b1d24;color:#eee;border:1px solid #485066;border-radius:4px;padding:4px 9px;cursor:pointer;font-size:12px;">Nessuno</button>
+                        <button type="button" id="btn-aggiorna-pg" style="background:#152533;color:#66ccff;border:1px solid #2d5c78;border-radius:4px;padding:4px 9px;cursor:pointer;font-size:12px;font-weight:bold;">Aggiorna PG</button>
                     </div>
                 </div>
                 <div id="lista-pg-assegnazione" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
                 <div id="stato-assegnazione-master" style="margin-top:8px;font-size:13px;color:#7bed9f;"></div>
             </div>
 
-            <details style="background:#1c2530;border:1px solid #4a78a8;border-radius:8px;padding:12px 14px;margin-top:14px;">
+            <details style="background:linear-gradient(180deg,#1d2633 0%,#161d27 100%);border:1px solid #4a78a8;border-radius:8px;padding:12px 14px;margin-top:14px;">
                 <summary style="cursor:pointer;font-weight:bold;color:#8cc8ff;">➕ Crea nuovo oggetto personalizzato (incluso in Salva Campagna)</summary>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center;">
-                    <input type="text" id="crea-nome" placeholder="Nome (es. Excalibur)" style="flex:1;min-width:180px;padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;">
-                    <select id="crea-tipo" style="padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;">
+                    <input type="text" id="crea-nome" placeholder="Nome (es. Excalibur)" style="flex:1;min-width:180px;padding:8px;background:#111318;color:#fff;border:1px solid #485066;border-radius:4px;">
+                    <select id="crea-tipo" style="padding:8px;background:#111318;color:#fff;border:1px solid #485066;border-radius:4px;">
                         <option value="Arma Leggera">Arma Leggera</option>
                         <option value="Arma Media">Arma Media</option>
                         <option value="Arma Pesante">Arma Pesante</option>
@@ -2050,17 +2070,17 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                         <option value="Kit">Kit</option>
                         <option value="Oggetto">Oggetto</option>
                     </select>
-                    <input type="text" id="crea-costo" placeholder="Costo in oro (es. 500 MO)" style="width:150px;padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;">
-                    <input type="number" id="crea-peso" placeholder="Peso kg" step="0.1" min="0" value="1" style="width:90px;padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;">
+                    <input type="text" id="crea-costo" placeholder="Costo in oro (es. 500 MO)" style="width:150px;padding:8px;background:#111318;color:#fff;border:1px solid #485066;border-radius:4px;">
+                    <input type="number" id="crea-peso" placeholder="Peso kg" step="0.1" min="0" value="1" style="width:90px;padding:8px;background:#111318;color:#fff;border:1px solid #485066;border-radius:4px;">
 
                     <label id="box-crea-armatura" style="display:none;align-items:center;gap:6px;font-size:13px;color:#e0c3fc;">
                         CA aggiuntiva:
-                        <input type="number" id="crea-ca" min="0" value="2" style="width:70px;padding:7px;background:#111;color:#fff;border:1px solid #c58af9;border-radius:4px;">
+                        <input type="number" id="crea-ca" min="0" value="2" style="width:70px;padding:7px;background:#111318;color:#fff;border:1px solid #c58af9;border-radius:4px;">
                     </label>
 
                     <label id="box-crea-consumabile" style="display:none;align-items:center;gap:6px;font-size:13px;color:#7bed9f;">
                         Effetto:
-                        <select id="crea-effetto-consumabile" style="padding:7px;background:#111;color:#fff;border:1px solid #7bed9f;border-radius:4px;">
+                        <select id="crea-effetto-consumabile" style="padding:7px;background:#111318;color:#fff;border:1px solid #7bed9f;border-radius:4px;">
                             <option value="altro">altro</option>
                             <option value="curativo">curativo</option>
                         </select>
@@ -2068,22 +2088,22 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
 
                     <label id="box-crea-pf" style="display:none;align-items:center;gap:6px;font-size:13px;color:#7bed9f;">
                         PF curati:
-                        <input type="number" id="crea-cura-pf" min="1" value="10" style="width:80px;padding:7px;background:#111;color:#fff;border:1px solid #7bed9f;border-radius:4px;">
+                        <input type="number" id="crea-cura-pf" min="1" value="10" style="width:80px;padding:7px;background:#111318;color:#fff;border:1px solid #7bed9f;border-radius:4px;">
                     </label>
                 </div>
-                <textarea id="crea-descrizione" placeholder="Descrizione e proprietà..." rows="2" style="width:100%;margin-top:10px;padding:8px;background:#111;color:#fff;border:1px solid #555;border-radius:4px;box-sizing:border-box;"></textarea>
+                <textarea id="crea-descrizione" placeholder="Descrizione e proprietà..." rows="2" style="width:100%;margin-top:10px;padding:8px;background:#111318;color:#fff;border:1px solid #485066;border-radius:4px;box-sizing:border-box;"></textarea>
                 <div style="margin-top:10px;">
-                    <button type="button" id="btn-salva-nuovo-oggetto" style="background:#0d6efd;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-weight:bold;">Aggiungi al catalogo</button>
+                    <button type="button" id="btn-salva-nuovo-oggetto" style="background:linear-gradient(180deg,#1b76ff 0%,#0d5bd6 100%);color:#fff;border:1px solid #5ca0ff;padding:8px 16px;border-radius:4px;cursor:pointer;font-weight:bold;">Aggiungi al catalogo</button>
                 </div>
             </details>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px 0;">
-                <input type="text" id="input-ricerca-oggetti" placeholder="Cerca per nome o descrizione..." style="width:100%;padding:10px;font-size:14px;border-radius:5px;border:1px solid #555;background:#333;color:#fff;box-sizing:border-box;">
-                <input type="text" id="input-ricerca-tag" placeholder="Cerca per tag (es. scudo, armatura leggera, fuoco, reliquia)..." style="width:100%;padding:10px;font-size:14px;border-radius:5px;border:1px solid #8cc8ff;background:#252c36;color:#fff;box-sizing:border-box;">
+                <input type="text" id="input-ricerca-oggetti" placeholder="Cerca per nome o descrizione..." style="width:100%;padding:10px;font-size:14px;border-radius:5px;border:1px solid #485066;background:#1b1d24;color:#fff;box-sizing:border-box;">
+                <input type="text" id="input-ricerca-tag" placeholder="Cerca per tag (es. scudo, armatura leggera, fuoco, reliquia)..." style="width:100%;padding:10px;font-size:14px;border-radius:5px;border:1px solid #8cc8ff;background:#182230;color:#fff;box-sizing:border-box;">
             </div>
             <div id="barre-tag-rapidi" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
                 ${["", "armatura leggera", "armatura media", "armatura pesante", "scudo", "arma leggera", "arma media", "arma pesante", "amuleto", "consumabile", "reliquia", "artefatto", "bottino"].map(t =>
-                    `<button type="button" class="btn-tag-rapido" data-tag="${t}" style="background:#2d2d2d;border:1px solid #555;color:#eee;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer;">${t ? `#${t}` : "Tutti"}</button>`
+                    `<button type="button" class="btn-tag-rapido" data-tag="${t}" style="background:#1b1d24;border:1px solid #485066;color:#eee;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer;">${t ? `#${t}` : "Tutti"}</button>`
                 ).join("")}
             </div>
             <div id="contenitore-oggetti-master"></div>
@@ -2180,3 +2200,4 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         renderizzaListaPG();
     });
 }
+
