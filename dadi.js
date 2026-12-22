@@ -13,6 +13,14 @@ let statoConnessione = {
 let ultimiPartecipanti = {};
 let ultimiLanci = {};
 
+function escapeHTML(testo) {
+    return String(testo ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
 function estraiIdStanzaFallback() {
     const daUrl = new URLSearchParams(window.location.search).get("stanza");
     if (daUrl) return String(daUrl).trim();
@@ -66,10 +74,10 @@ function formattaDettaglioLancio(datiLancio) {
 
     const risultatiHtml = righe.length > 0
         ? righe.map(r => {
-            const lista = Array.isArray(r.tiri) ? r.tiri.join(", ") : "";
-            return `<div style="font-size: 12px; color: #ddd; margin-top: 2px;"><b>${r.qta}d${r.facce}:</b> [${lista}] <span style="color: #ffcc00;">(${r.somma})</span></div>`;
+            const lista = Array.isArray(r.tiri) ? r.tiri.map(t => escapeHTML(t)).join(", ") : "";
+            return `<div style="font-size: 12px; color: #ddd; margin-top: 2px;"><b>${escapeHTML(r.qta)}d${escapeHTML(r.facce)}:</b> [${lista}] <span style="color: #ffcc00;">(${escapeHTML(r.somma)})</span></div>`;
         }).join("")
-        : `<div style="font-size: 12px; color: #ddd;">${datiLancio.risultatiTesto || ""}</div>`;
+        : `<div style="font-size: 12px; color: #ddd;">${escapeHTML(datiLancio.risultatiTesto || "")}</div>`;
 
     const somma = typeof datiLancio.totale === "number" ? datiLancio.totale : null;
     const oraTesto = datiLancio.timestamp
@@ -78,10 +86,10 @@ function formattaDettaglioLancio(datiLancio) {
 
     return {
         haLanciato: true,
-        dadiTesto,
+        dadiTesto: escapeHTML(dadiTesto),
         risultatiHtml,
         somma,
-        oraTesto
+        oraTesto: escapeHTML(oraTesto)
     };
 }
 
@@ -143,17 +151,17 @@ function renderizzaPannelloLivePartecipanti() {
             : `<span style="background: #1b2f3d; color: #66ccff; border: 1px solid #66ccff; font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 4px;">GIOCATORE</span>`;
 
         return `
-            <div style="background: #272727; border: 1px solid ${isTu ? "#ffcc00" : "#444"}; border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px;">
+            <div style="background: #252525; border: 1px solid ${isTu ? "#ffcc00" : "#444"}; border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                        <span style="font-weight: bold; font-size: 15px; color: #fff;">${partecipante.nome}</span>
+                        <span style="font-weight: bold; font-size: 15px; color: #fff;">${escapeHTML(partecipante.nome)}</span>
                         ${badgeRuolo}
                         ${isTu ? `<span style="font-size: 11px; color: #7bed9f;">(Tu)</span>` : ""}
                     </div>
                     ${info.oraTesto ? `<span style="font-size: 11px; color: #999;">${info.oraTesto}</span>` : ""}
                 </div>
 
-                <div style="font-size: 12px; color: #ff9900;">
+                <div style="font-size: 12px; color: #ffcc00;">
                     <b>Dadi:</b> <span style="color: #eee; font-weight: normal;">${info.dadiTesto}</span>
                 </div>
 
@@ -162,7 +170,7 @@ function renderizzaPannelloLivePartecipanti() {
                 <div style="margin-top: 2px; padding-top: 6px; border-top: 1px dashed #3f3f3f; display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-size: 12px; color: #aaa;">Somma totale</span>
                     <span style="font-size: 15px; font-weight: bold; color: ${info.somma !== null ? "#7bed9f" : "#666"};">
-                        ${info.somma !== null ? info.somma : "-"}
+                        ${info.somma !== null ? escapeHTML(info.somma) : "-"}
                     </span>
                 </div>
             </div>
@@ -241,41 +249,41 @@ export function apriSchermataDadi(arg1, arg2, arg3) {
         modalDadi = document.createElement('div');
         modalDadi.id = 'modal-lancio-dadi';
         modalDadi.style.cssText = `
-            position: fixed; top: 6%; left: 6%; width: 88%; max-width: 1040px; height: 88vh;
-            background: #222; color: #fff; padding: 20px; border-radius: 10px;
-            border: 1px solid #4c4c4c; box-shadow: 0 0 28px rgba(0,0,0,0.85);
-            z-index: 2000; font-family: sans-serif; box-sizing: border-box;
+            position: fixed; top: 6%; left: 8%; width: 84%; max-width: 1080px; height: 88%;
+            background: #1e1e1e; color: #fff; padding: 20px; border-radius: 10px;
+            border: 1px solid #555; box-shadow: 0 0 28px rgba(0,0,0,0.85);
+            z-index: 1200; font-family: sans-serif; box-sizing: border-box;
             display: flex; flex-direction: column;
         `;
 
         modalDadi.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 12px; margin-bottom: 14px; gap: 12px;">
                 <div>
                     <h2 style="margin: 0; font-size: 20px; color: #ffcc00;">Lancio Dadi</h2>
-                    <div id="stato-connessione-dadi-live" style="font-size: 11px; color: #7bed9f; margin-top: 2px;">In attesa di connessione...</div>
+                    <div id="stato-connessione-dadi-live" style="font-size: 12px; color: #7bed9f; margin-top: 3px;">In attesa di connessione...</div>
                 </div>
-                <button id="chiudi-dadi" type="button" style="background: #d9534f; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
+                <button id="chiudi-dadi" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
             </div>
 
-            <div style="flex: 1; overflow-y: auto; margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start;">
+            <div style="flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; min-height: 0;">
                 <!-- Colonna Sinistra: Selezione e Tiro -->
-                <div style="background: #262626; border: 1px solid #3f3f3f; border-radius: 8px; padding: 14px;">
+                <div style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 14px; box-sizing: border-box;">
                     <p style="font-size: 13px; color: #bbb; margin: 0 0 12px 0;">Seleziona la quantità per ogni tipo di dado che desideri tirare:</p>
 
                     <div id="lista-selettori-dadi" style="display: flex; flex-direction: column; gap: 8px;"></div>
 
-                    <button id="btn-esegui-lancio" type="button" style="width: 100%; margin-top: 16px; background: #f0ad4e; color: #222; border: none; padding: 11px; font-weight: bold; font-size: 15px; border-radius: 5px; cursor: pointer;">Tira i Dadi!</button>
+                    <button id="btn-esegui-lancio" type="button" style="width: 100%; margin-top: 14px; background: #ffcc00; color: #1e1e1e; border: none; padding: 11px; font-weight: bold; font-size: 15px; border-radius: 5px; cursor: pointer;">Tira i Dadi!</button>
 
-                    <div id="risultato-dadi-container" style="margin-top: 16px; border-top: 1px solid #444; padding-top: 12px; display: none;">
-                        <h3 style="margin: 0 0 8px 0; font-size: 15px; color: #ff9900;">Ultimo Tuo Lancio:</h3>
-                        <div id="box-risultati" style="background: #141414; padding: 10px; border-radius: 5px; font-size: 14px; min-height: 36px; word-break: break-word;"></div>
+                    <div id="risultato-dadi-container" style="margin-top: 14px; border-top: 1px solid #444; padding-top: 12px; display: none;">
+                        <h3 style="margin: 0 0 8px 0; font-size: 14px; color: #ffcc00;">Ultimo Tuo Lancio:</h3>
+                        <div id="box-risultati" style="background: #181818; border: 1px solid #444; padding: 10px; border-radius: 6px; font-size: 14px; min-height: 36px; word-break: break-word;"></div>
                     </div>
                 </div>
 
                 <!-- Colonna Destra: Monitoraggio in tempo reale Master e Giocatori -->
-                <div style="background: #1b1b1b; border: 1.5px solid #555; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #383838; padding-bottom: 8px;">
-                        <h3 style="margin: 0; font-size: 16px; color: #ffcc00;">Lanci in Tempo Reale</h3>
+                <div style="background: #1a1a1a; border: 1px solid #555; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 8px;">
+                        <h3 style="margin: 0; font-size: 15px; color: #ffcc00;">Lanci in Tempo Reale</h3>
                         <span style="font-size: 11px; color: #aaa;">Master &amp; Giocatori</span>
                     </div>
 
@@ -301,14 +309,15 @@ export function apriSchermataDadi(arg1, arg2, arg3) {
             const riga = document.createElement('div');
             riga.style.cssText = `
                 display: flex; justify-content: space-between; align-items: center;
-                background: #2e2e2e; padding: 7px 12px; border-radius: 6px; border: 1px solid #444;
+                background: #1e1e1e; padding: 7px 12px; border-radius: 6px; border: 1px solid #444;
+                box-sizing: border-box;
             `;
             riga.innerHTML = `
                 <span style="font-weight: bold; font-size: 15px; color: #ffcc00;">d${facce}</span>
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <button type="button" class="btn-meno" data-facce="${facce}" style="background: #444; color: #fff; border: none; width: 28px; height: 28px; border-radius: 4px; font-weight: bold; cursor: pointer;">-</button>
+                    <button type="button" class="btn-meno" data-facce="${facce}" style="background: #3a3a3a; color: #fff; border: 1px solid #555; width: 28px; height: 28px; border-radius: 4px; font-weight: bold; cursor: pointer;">-</button>
                     <span id="qta-d${facce}" style="width: 24px; text-align: center; font-weight: bold; font-size: 15px;">0</span>
-                    <button type="button" class="btn-piu" data-facce="${facce}" style="background: #444; color: #fff; border: none; width: 28px; height: 28px; border-radius: 4px; font-weight: bold; cursor: pointer;">+</button>
+                    <button type="button" class="btn-piu" data-facce="${facce}" style="background: #3a3a3a; color: #fff; border: 1px solid #555; width: 28px; height: 28px; border-radius: 4px; font-weight: bold; cursor: pointer;">+</button>
                 </div>
             `;
             containerSelettori.appendChild(riga);
@@ -366,7 +375,7 @@ export function apriSchermataDadi(arg1, arg2, arg3) {
                 return;
             }
 
-            htmlRisultati += `<div style="margin-top: 10px; border-top: 1px dashed #555; padding-top: 6px; font-size: 16px; color: #5bc0de;"><b>Totale Complessivo: ${totaleGenerale}</b></div>`;
+            htmlRisultati += `<div style="margin-top: 10px; border-top: 1px dashed #555; padding-top: 6px; font-size: 16px; color: #7bed9f;"><b>Totale Complessivo: ${totaleGenerale}</b></div>`;
 
             boxRisultati.innerHTML = htmlRisultati;
             containerRisultati.style.display = 'block';
