@@ -45,7 +45,7 @@ const BESTIARIO_BASE = [
         gradoSfida: "GS 3",
         tipo: "Umanoide",
         taglia: "Media",
-        ca: 12 (15 con Armatura Magica),
+        ca: "12 (15 con Armatura Magica)",
         pf: 40,
         velocita: "9 m",
         attacchi: "Dardo Incantato / Palla di Fuoco (CD 14)",
