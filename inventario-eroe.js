@@ -5,6 +5,7 @@ import { calcolaPFMassimi, LIVELLO_MASSIMO } from "./scheda-eroe.js";
 
 const NUMERO_SLOT_ZAINO = 30;
 const KG_PER_PUNTO_FORZA = 7.5;
+const DEBOUNCE_RIORDINO_MS = 2000;
 
 const NOMI_SLOT_EQUIP = {
     armaPrimaria: "Arma primaria",
@@ -16,6 +17,23 @@ const NOMI_SLOT_EQUIP = {
 };
 
 let unsubscribeInventario = null;
+let timerRiordinoFirebase = null;
+let riordinoPendente = false;
+let listenerUscitaRegistrati = false;
+
+let contestoAttivo = {
+    database: null,
+    stanzaId: "",
+    mioNome: ""
+};
+
+let metaPGCache = {
+    livello: 1,
+    pfMax: null,
+    pfAttuali: null,
+    datiPG: null
+};
+
 let statoCorrente = {
     oro: 0,
     zaino: [],
@@ -30,6 +48,63 @@ let statoCorrente = {
     forzaTotale: 10,
     pesoTrasportabileCustom: null
 };
+
+function storageDisponibile() {
+    try {
+        const k = "__test_inv_ls__";
+        window.localStorage.setItem(k, "1");
+        window.localStorage.removeItem(k);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+const HAS_LS = typeof window !== "undefined" && storageDisponibile();
+
+function chiaveInventarioLS(stanzaId, mioNome) {
+    return `rpg_inv_eroe_${stanzaId || "default"}_${mioNome || "anon"}_v1`;
+}
+
+function leggiJSONLS(key, fallback) {
+    if (!HAS_LS) return fallback;
+    try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function scriviJSONLS(key, value) {
+    if (!HAS_LS) return;
+    try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+        // Quota piena o modalità privata: ignora senza bloccare il gioco
+    }
+}
+
+function salvaInventarioCacheLS(stanzaId, mioNome, stato, metaPG) {
+    if (!stanzaId || !mioNome) return;
+    scriviJSONLS(chiaveInventarioLS(stanzaId, mioNome), {
+        stato,
+        metaPG: metaPG ? {
+            livello: metaPG.livello,
+            pfMax: metaPG.pfMax,
+            pfAttuali: metaPG.pfAttuali,
+            datiPG: metaPG.datiPG
+        } : null,
+        ts: Date.now()
+    });
+}
+
+function caricaInventarioCacheLS(stanzaId, mioNome) {
+    if (!stanzaId || !mioNome) return null;
+    const raw = leggiJSONLS(chiaveInventarioLS(stanzaId, mioNome), null);
+    if (!raw || typeof raw !== "object" || !raw.stato) return null;
+    return raw;
+}
 
 function normalizzaTipoOggetto(tipoRaw) {
     const t = String(tipoRaw || "").toLowerCase().trim();
@@ -146,6 +221,40 @@ function calcolaPesoTotaleInventario(stato) {
         if (obj) totale += getPesoOggetto(obj);
     });
     return Math.round(totale * 100) / 100;
+}
+
+function flushRiordinoZaino() {
+    if (timerRiordinoFirebase) {
+        clearTimeout(timerRiordinoFirebase);
+        timerRiordinoFirebase = null;
+    }
+    if (!riordinoPendente) return;
+    riordinoPendente = false;
+    const { database, stanzaId, mioNome } = contestoAttivo;
+    salvaStatoSuFirebase(database, stanzaId, mioNome);
+}
+
+function pianificaRiordinoZaino(database, stanzaId, mioNome) {
+    contestoAttivo = { database, stanzaId, mioNome };
+    riordinoPendente = true;
+    salvaInventarioCacheLS(stanzaId, mioNome, statoCorrente, metaPGCache);
+
+    if (timerRiordinoFirebase) clearTimeout(timerRiordinoFirebase);
+    timerRiordinoFirebase = setTimeout(() => {
+        timerRiordinoFirebase = null;
+        if (!riordinoPendente) return;
+        riordinoPendente = false;
+        salvaStatoSuFirebase(database, stanzaId, mioNome);
+    }, DEBOUNCE_RIORDINO_MS);
+}
+
+function registraListenerUscita() {
+    if (listenerUscitaRegistrati || typeof window === "undefined") return;
+    listenerUscitaRegistrati = true;
+    window.addEventListener("pagehide", flushRiordinoZaino);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") flushRiordinoZaino();
+    });
 }
 
 function costruisciSVGPersonaggio() {
@@ -324,6 +433,7 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
         inputOro.addEventListener("change", () => {
             const nuovoOro = Math.max(0, parseInt(inputOro.value, 10) || 0);
             statoCorrente.oro = nuovoOro;
+            salvaInventarioCacheLS(stanzaId, mioNome, statoCorrente, metaPGCache);
             salvaStatoSuFirebase(database, stanzaId, mioNome);
         });
     }
@@ -388,6 +498,12 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
 
         statoCorrente.zaino = nuovoZaino;
         statoCorrente.equipaggiamento = nuovoEquip;
+        riordinoPendente = false;
+        if (timerRiordinoFirebase) {
+            clearTimeout(timerRiordinoFirebase);
+            timerRiordinoFirebase = null;
+        }
+        salvaInventarioCacheLS(stanzaId, mioNome, statoCorrente, metaPGCache);
         salvaStatoSuFirebase(database, stanzaId, mioNome);
         renderizzaUIInventario(modal, database, stanzaId, mioNome);
         return;
@@ -415,6 +531,12 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
 
         statoCorrente.equipaggiamento = nuovoEquip;
         statoCorrente.zaino = nuovoZaino;
+        riordinoPendente = false;
+        if (timerRiordinoFirebase) {
+            clearTimeout(timerRiordinoFirebase);
+            timerRiordinoFirebase = null;
+        }
+        salvaInventarioCacheLS(stanzaId, mioNome, statoCorrente, metaPGCache);
         salvaStatoSuFirebase(database, stanzaId, mioNome);
         renderizzaUIInventario(modal, database, stanzaId, mioNome);
         return;
@@ -445,6 +567,12 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         nuovoEquip[slotB] = oggettoOrigine;
 
         statoCorrente.equipaggiamento = nuovoEquip;
+        riordinoPendente = false;
+        if (timerRiordinoFirebase) {
+            clearTimeout(timerRiordinoFirebase);
+            timerRiordinoFirebase = null;
+        }
+        salvaInventarioCacheLS(stanzaId, mioNome, statoCorrente, metaPGCache);
         salvaStatoSuFirebase(database, stanzaId, mioNome);
         renderizzaUIInventario(modal, database, stanzaId, mioNome);
         return;
@@ -462,7 +590,7 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         nuovoZaino.splice(targetPos, 0, spostato);
 
         statoCorrente.zaino = nuovoZaino;
-        salvaStatoSuFirebase(database, stanzaId, mioNome);
+        pianificaRiordinoZaino(database, stanzaId, mioNome);
         renderizzaUIInventario(modal, database, stanzaId, mioNome);
     }
 }
@@ -698,38 +826,74 @@ async function usaConsumabileDaZaino(index, oggetto, database, stanzaId, mioNome
     const isCurativo = oggetto.effettoTipo === "curativo";
     const curaPF = isCurativo ? Math.max(0, parseInt(oggetto.curaPF, 10) || 0) : 0;
 
-    let messaggioCura = "";
-
-    if (isCurativo && curaPF > 0 && database && stanzaId && mioNome) {
-        const pgRef = ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`);
-        const snap = await get(child(ref(database), `stanze/${stanzaId}/personaggi/${mioNome}`));
-        const datiPG = snap.val() || {};
-
-        const livello = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(datiPG.livello, 10) || 1));
-        const pfMax = parseInt(datiPG.pfMax, 10) || calcolaPFMassimi(datiPG, livello).pfMax;
-        const pfAttuali = (datiPG.pfAttuali !== undefined && datiPG.pfAttuali !== null)
-            ? Math.max(0, parseInt(datiPG.pfAttuali, 10) || 0)
-            : pfMax;
-
-        const nuoviPF = Math.min(pfMax, pfAttuali + curaPF);
-        const curatiEffettivi = Math.max(0, nuoviPF - pfAttuali);
-
-        await update(pgRef, {
-            pfAttuali: nuoviPF,
-            pfMax
-        });
-
-        messaggioCura = ` — PF ricaricati: +${curatiEffettivi} (${pfAttuali} → ${nuoviPF}/${pfMax} PF)`;
-    }
-
     if (nuovoZaino[index].quantita > 1) {
         nuovoZaino[index] = { ...nuovoZaino[index], quantita: nuovoZaino[index].quantita - 1 };
     } else {
         nuovoZaino.splice(index, 1);
     }
 
+    const pesoAttuale = calcolaPesoTotaleInventario({
+        ...statoCorrente,
+        zaino: nuovoZaino
+    });
+
+    const payloadUpdate = {
+        oro: statoCorrente.oro,
+        inventarioZaino: nuovoZaino,
+        equipaggiamento: statoCorrente.equipaggiamento,
+        pesoAttuale
+    };
+
+    let messaggioCura = "";
+
+    if (isCurativo && curaPF > 0 && database && stanzaId && mioNome) {
+        let datiPG = metaPGCache.datiPG;
+        if (!datiPG) {
+            const snap = await get(child(ref(database), `stanze/${stanzaId}/personaggi/${mioNome}`));
+            datiPG = snap.val() || {};
+        }
+
+        const livello = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(datiPG.livello ?? metaPGCache.livello, 10) || 1));
+        const pfMax = parseInt(datiPG.pfMax ?? metaPGCache.pfMax, 10) || calcolaPFMassimi(datiPG, livello).pfMax;
+        const pfAttualiRaw = datiPG.pfAttuali !== undefined && datiPG.pfAttuali !== null
+            ? datiPG.pfAttuali
+            : metaPGCache.pfAttuali;
+        const pfAttuali = (pfAttualiRaw !== undefined && pfAttualiRaw !== null)
+            ? Math.max(0, parseInt(pfAttualiRaw, 10) || 0)
+            : pfMax;
+
+        const nuoviPF = Math.min(pfMax, pfAttuali + curaPF);
+        const curatiEffettivi = Math.max(0, nuoviPF - pfAttuali);
+
+        payloadUpdate.pfAttuali = nuoviPF;
+        payloadUpdate.pfMax = pfMax;
+
+        metaPGCache = {
+            livello,
+            pfMax,
+            pfAttuali: nuoviPF,
+            datiPG: { ...datiPG, pfAttuali: nuoviPF, pfMax }
+        };
+
+        messaggioCura = ` — PF ricaricati: +${curatiEffettivi} (${pfAttuali} → ${nuoviPF}/${pfMax} PF)`;
+    }
+
     statoCorrente.zaino = nuovoZaino;
-    salvaStatoSuFirebase(database, stanzaId, mioNome);
+    riordinoPendente = false;
+    if (timerRiordinoFirebase) {
+        clearTimeout(timerRiordinoFirebase);
+        timerRiordinoFirebase = null;
+    }
+    salvaInventarioCacheLS(stanzaId, mioNome, statoCorrente, metaPGCache);
+
+    if (database && stanzaId && mioNome) {
+        try {
+            await update(ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`), payloadUpdate);
+        } catch (err) {
+            console.error("Errore salvataggio consumabile/inventario:", err);
+        }
+    }
+
     renderizzaUIInventario(modal, database, stanzaId, mioNome);
     mostraEsitoUso(`Hai usato "${oggetto.nome}"${messaggioCura}.`);
 }
@@ -833,6 +997,12 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
         const nuovoZaino = [...statoCorrente.zaino];
         nuovoZaino.splice(index, 1);
         statoCorrente.zaino = nuovoZaino;
+        riordinoPendente = false;
+        if (timerRiordinoFirebase) {
+            clearTimeout(timerRiordinoFirebase);
+            timerRiordinoFirebase = null;
+        }
+        salvaInventarioCacheLS(stanzaId, mioNome, statoCorrente, metaPGCache);
         salvaStatoSuFirebase(database, stanzaId, mioNome);
         renderizzaUIInventario(modal, database, stanzaId, mioNome);
     });
@@ -876,6 +1046,8 @@ function mostraAzioniEquipaggiato(oggetto, slotKey, database, stanzaId, mioNome,
 }
 
 export function apriSchermataInventarioEroe(arg1, arg2, arg3) {
+    registraListenerUscita();
+
     let database = null;
     let stanzaId = null;
     let mioNome = "";
@@ -889,6 +1061,8 @@ export function apriSchermataInventarioEroe(arg1, arg2, arg3) {
         stanzaId = arg2 || new URLSearchParams(window.location.search).get("stanza");
         mioNome = arg3 || localStorage.getItem("mioNomeDnd") || "";
     }
+
+    contestoAttivo = { database, stanzaId: stanzaId || "", mioNome: mioNome || "" };
 
     let modalInventario = document.getElementById('modal-inventario-eroe');
 
@@ -915,6 +1089,7 @@ export function apriSchermataInventarioEroe(arg1, arg2, arg3) {
         document.body.appendChild(modalInventario);
 
         document.getElementById('chiudi-inventario-eroe').addEventListener('click', () => {
+            flushRiordinoZaino();
             modalInventario.style.display = 'none';
             if (unsubscribeInventario) {
                 unsubscribeInventario();
@@ -931,15 +1106,46 @@ export function apriSchermataInventarioEroe(arg1, arg2, arg3) {
         unsubscribeInventario = null;
     }
 
+    // Ripristina subito la cache localStorage prima di attendere Firebase
+    const cacheLS = caricaInventarioCacheLS(stanzaId, mioNome);
+    if (cacheLS && cacheLS.stato) {
+        statoCorrente = {
+            oro: Math.max(0, parseInt(cacheLS.stato.oro, 10) || 0),
+            zaino: normalizzaListaZaino(cacheLS.stato.zaino),
+            equipaggiamento: {
+                armaPrimaria: cacheLS.stato.equipaggiamento?.armaPrimaria || null,
+                armaSecondaria: cacheLS.stato.equipaggiamento?.armaSecondaria || null,
+                armatura: cacheLS.stato.equipaggiamento?.armatura || null,
+                amuleto1: cacheLS.stato.equipaggiamento?.amuleto1 || null,
+                amuleto2: cacheLS.stato.equipaggiamento?.amuleto2 || null,
+                amuleto3: cacheLS.stato.equipaggiamento?.amuleto3 || null
+            },
+            forzaTotale: Math.max(1, parseInt(cacheLS.stato.forzaTotale, 10) || 10),
+            pesoTrasportabileCustom: cacheLS.stato.pesoTrasportabileCustom ?? null
+        };
+        if (cacheLS.metaPG) {
+            metaPGCache = cacheLS.metaPG;
+        }
+        renderizzaUIInventario(modalInventario, database, stanzaId, mioNome);
+    }
+
     if (database && stanzaId && mioNome) {
         const pgRef = ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`);
         unsubscribeInventario = onValue(pgRef, (snapshot) => {
             const dati = snapshot.val() || {};
             const eqSalvato = dati.equipaggiamento || {};
 
-            statoCorrente = {
+            metaPGCache = {
+                livello: Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(dati.livello, 10) || 1)),
+                pfMax: dati.pfMax !== undefined ? Number(dati.pfMax) : null,
+                pfAttuali: dati.pfAttuali !== undefined ? Number(dati.pfAttuali) : null,
+                datiPG: dati
+            };
+
+            const zainoDB = normalizzaListaZaino(dati.inventarioZaino || dati.inventario);
+            const statoDB = {
                 oro: Math.max(0, parseInt(dati.oro, 10) || 0),
-                zaino: normalizzaListaZaino(dati.inventarioZaino || dati.inventario),
+                zaino: riordinoPendente ? statoCorrente.zaino : zainoDB,
                 equipaggiamento: {
                     armaPrimaria: eqSalvato.armaPrimaria || null,
                     armaSecondaria: eqSalvato.armaSecondaria || null,
@@ -952,6 +1158,8 @@ export function apriSchermataInventarioEroe(arg1, arg2, arg3) {
                 pesoTrasportabileCustom: dati.pesoTrasportabile !== undefined ? Number(dati.pesoTrasportabile) : null
             };
 
+            statoCorrente = statoDB;
+            salvaInventarioCacheLS(stanzaId, mioNome, statoCorrente, metaPGCache);
             renderizzaUIInventario(modalInventario, database, stanzaId, mioNome);
         });
     } else {
