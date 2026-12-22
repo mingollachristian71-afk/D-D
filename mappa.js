@@ -56,6 +56,14 @@ let layoutMappa = { left: 0, top: 0, width: 1, height: 1, natW: 1000, natH: 600 
 const puntatoriAttivi = new Map();
 let gestoCamera = null;
 
+function escapeHTML(testo) {
+    return String(testo ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
 function getMappaCorrente() {
     return CATALOGO_MAPPE.find(m => m.id === mappaAttivaId) || CATALOGO_MAPPE[0];
 }
@@ -259,13 +267,11 @@ function avviaAscoltoMappaLive(database, stanzaId, mappaId = mappaAttivaId) {
     const mappaRef = ref(database, percorsoFirebaseMappa(stanzaId, mappaAscoltataId));
 
     unsubscribeMappaLive = onValue(mappaRef, (snapshot) => {
-        // Se l'utente ha già cambiato mappa nel frattempo, ignora questo snapshot
         if (mappaAscoltataId !== mappaAttivaId) return;
 
         const dati = snapshot.val();
         if (!dati || typeof dati !== "object") return;
 
-        // Evita di sovrascrivere un eco immediato del proprio invio durante un drag attivo
         if (dragToken) return;
 
         const remoto = {
@@ -466,16 +472,16 @@ function renderizzaPannelloMappe(stanzaId) {
 
     panel.style.display = pannelloMappeAperto ? "block" : "none";
     if (btnMappe) {
-        btnMappe.style.background = pannelloMappeAperto ? "#ffcc00" : "#2d3a4b";
-        btnMappe.style.color = pannelloMappeAperto ? "#111" : "#fff";
-        btnMappe.style.borderColor = pannelloMappeAperto ? "#ffcc00" : "#66ccff";
+        btnMappe.style.background = pannelloMappeAperto ? "#ffcc00" : "#252525";
+        btnMappe.style.color = pannelloMappeAperto ? "#1e1e1e" : "#fff";
+        btnMappe.style.borderColor = "#ffcc00";
     }
     if (!pannelloMappeAperto) return;
 
     panel.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
             <span style="font-size: 13px; font-weight: bold; color: #ffcc00;">Seleziona una mappa (clicca l'anteprima per aprirla):</span>
-            <button type="button" id="btn-torna-mondo-rapido" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer; font-size: 12px;">
+            <button type="button" id="btn-torna-mondo-rapido" style="background: #ffcc00; color: #1e1e1e; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer; font-size: 12px;">
                 🌍 Mappa del Mondo
             </button>
         </div>
@@ -483,19 +489,19 @@ function renderizzaPannelloMappe(stanzaId) {
             ${CATALOGO_MAPPE.map(m => {
                 const attiva = m.id === mappaAttivaId;
                 return `
-                    <button type="button" class="card-anteprima-mappa" data-id="${m.id}"
-                            style="text-align: left; background: ${attiva ? "#2f2a17" : "#161616"};
+                    <button type="button" class="card-anteprima-mappa" data-id="${escapeHTML(m.id)}"
+                            style="text-align: left; background: ${attiva ? "#2f2a17" : "#181818"};
                                    border: 2px solid ${attiva ? "#ffcc00" : "#444"};
                                    border-radius: 6px; padding: 5px; cursor: pointer; color: #fff;
-                                   display: flex; flex-direction: column; gap: 4px;">
-                        <div style="width: 100%; aspect-ratio: 16 / 10; background: #26323f; border-radius: 4px; overflow: hidden;">
-                            <img src="${getUrlMappa(m)}" alt="${m.titolo}" loading="lazy" decoding="async"
+                                   display: flex; flex-direction: column; gap: 4px; box-sizing: border-box;">
+                        <div style="width: 100%; aspect-ratio: 16 / 10; background: #141414; border-radius: 4px; overflow: hidden;">
+                            <img src="${getUrlMappa(m)}" alt="${escapeHTML(m.titolo)}" loading="lazy" decoding="async"
                                  style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                         </div>
                         <div style="font-size: 11px; font-weight: bold; color: ${attiva ? "#ffcc00" : "#fff"}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                            ${m.titolo}
+                            ${escapeHTML(m.titolo)}
                         </div>
-                        <div style="font-size: 10px; color: #9ab;">${m.categoria}</div>
+                        <div style="font-size: 10px; color: #aaa;">${escapeHTML(m.categoria)}</div>
                     </button>
                 `;
             }).join("")}
@@ -540,12 +546,12 @@ function aggiornaStatoDockToken() {
     if (btnAlleato) {
         const on = attivoToken && fazioneTokenSelezionata === "alleato";
         btnAlleato.style.outline = on ? "2px solid #7bed9f" : "none";
-        btnAlleato.style.background = on ? "#1f3d2b" : "#181d22";
+        btnAlleato.style.background = on ? "#1f3d2b" : "#181818";
     }
     if (btnNemico) {
         const on = attivoToken && fazioneTokenSelezionata === "nemico";
         btnNemico.style.outline = on ? "2px solid #ff8787" : "none";
-        btnNemico.style.background = on ? "#431b1b" : "#181d22";
+        btnNemico.style.background = on ? "#431b1b" : "#181818";
     }
     if (statoTxt) {
         if (attivoToken) {
@@ -553,7 +559,7 @@ function aggiornaStatoDockToken() {
             statoTxt.style.color = fazioneTokenSelezionata === "nemico" ? "#ff8787" : "#7bed9f";
         } else {
             statoTxt.textContent = "Tieni premuto il tasto sinistro su una sagoma per spostarla (sincronizzata in tempo reale)";
-            statoTxt.style.color = "#b8c4d0";
+            statoTxt.style.color = "#bbb";
         }
     }
 }
@@ -566,11 +572,11 @@ function renderizzaDettaglioLuogo(stanzaId) {
     const luogo = statoMappa.luoghi.find(l => l.id === luogoSelezionatoId);
 
     const tokenHtml = tokenSel ? `
-        <div style="display: flex; align-items: center; gap: 8px; background: #1a1e24; border: 1px solid ${tokenSel.fazione === "nemico" ? "#ff6b6b" : "#51cf66"}; border-radius: 6px; padding: 4px 10px;">
+        <div style="display: flex; align-items: center; gap: 8px; background: #181818; border: 1px solid ${tokenSel.fazione === "nemico" ? "#ff6b6b" : "#51cf66"}; border-radius: 6px; padding: 4px 10px;">
             <span style="font-size: 12px; font-weight: bold; color: ${tokenSel.fazione === "nemico" ? "#ff8787" : "#7bed9f"};">
-                Sagoma ${tokenSel.fazione === "nemico" ? "Rossa" : "Verde"}: ${tokenSel.nome}
+                Sagoma ${tokenSel.fazione === "nemico" ? "Rossa" : "Verde"}: ${escapeHTML(tokenSel.nome)}
             </span>
-            <button type="button" id="btn-rinomina-token-sel" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 2px 7px; cursor: pointer; font-size: 11px;">Rinomina</button>
+            <button type="button" id="btn-rinomina-token-sel" style="background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 2px 7px; cursor: pointer; font-size: 11px;">Rinomina</button>
             <button type="button" id="btn-elimina-token-sel" style="background: #8b2626; color: #fff; border: 1px solid #d9534f; border-radius: 4px; padding: 2px 7px; cursor: pointer; font-size: 11px;">Rimuovi</button>
         </div>
     ` : "";
@@ -579,11 +585,11 @@ function renderizzaDettaglioLuogo(stanzaId) {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; width: 100%;">
             <div>
                 <div style="font-size: 15px; font-weight: bold; color: #ffcc00;">
-                    ${getIconaLuogo(luogo.tipo)} ${luogo.nome}
-                    <span style="font-size: 12px; background: #333; color: #66ccff; padding: 2px 8px; border-radius: 4px; margin-left: 6px;">${luogo.tipo}</span>
+                    ${getIconaLuogo(luogo.tipo)} ${escapeHTML(luogo.nome)}
+                    <span style="font-size: 12px; background: #333; color: #66ccff; padding: 2px 8px; border-radius: 4px; margin-left: 6px;">${escapeHTML(luogo.tipo)}</span>
                 </div>
                 <p style="margin: 4px 0 0 0; font-size: 12px; color: #e5e5e5;">
-                    ${luogo.descrizione || "Nessuna descrizione disponibile per questo luogo."}
+                    ${escapeHTML(luogo.descrizione || "Nessuna descrizione disponibile per questo luogo.")}
                 </p>
             </div>
             <button type="button" id="btn-elimina-luogo-mappa" style="background: #8b2626; color: #fff; border: 1px solid #d9534f; border-radius: 4px; padding: 4px 9px; cursor: pointer; font-size: 11px;">
@@ -648,18 +654,18 @@ function renderizzaMappaInterattiva(stanzaId) {
     const markersHtml = statoMappa.luoghi.map(luogo => {
         const selezionato = luogo.id === luogoSelezionatoId;
         return `
-            <button type="button" class="pin-luogo-mappa" data-id="${luogo.id}"
-                    title="${luogo.nome} (${luogo.tipo})"
+            <button type="button" class="pin-luogo-mappa" data-id="${escapeHTML(luogo.id)}"
+                    title="${escapeHTML(luogo.nome)} (${escapeHTML(luogo.tipo)})"
                     style="position: absolute; left: ${luogo.x}%; top: ${luogo.y}%; transform: translate(-50%, -50%);
-                           background: ${selezionato ? "#ffcc00" : "rgba(22, 22, 22, 0.9)"};
-                           color: ${selezionato ? "#111" : "#fff"};
+                           background: ${selezionato ? "#ffcc00" : "rgba(24, 24, 24, 0.92)"};
+                           color: ${selezionato ? "#1e1e1e" : "#fff"};
                            border: 2px solid ${selezionato ? "#fff" : "#ffcc00"};
                            border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: bold;
                            cursor: pointer; z-index: 5; box-shadow: 0 3px 10px rgba(0,0,0,0.65);
                            display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
                            transform-origin: center center;">
                 <span>${getIconaLuogo(luogo.tipo)}</span>
-                <span>${luogo.nome}</span>
+                <span>${escapeHTML(luogo.nome)}</span>
             </button>
         `;
     }).join("");
@@ -672,21 +678,21 @@ function renderizzaMappaInterattiva(stanzaId) {
         const badgeBorder = selezionato ? "#ffcc00" : "#ffffff";
 
         return `
-            <div class="token-sagoma-mappa" data-id="${tok.id}" data-full-name="${tok.nome.replace(/"/g, "&quot;")}"
-                 title="${tok.nome} (${isNemico ? "Nemico" : "Alleato"})"
+            <div class="token-sagoma-mappa" data-id="${escapeHTML(tok.id)}" data-full-name="${escapeHTML(tok.nome)}"
+                 title="${escapeHTML(tok.nome)} (${isNemico ? "Nemico" : "Alleato"})"
                  style="position: absolute; left: ${tok.x}%; top: ${tok.y}%; transform: translate(-50%, -50%);
                         transform-origin: center center; pointer-events: auto; cursor: grab; user-select: none;
                         touch-action: none; display: inline-flex; align-items: center; justify-content: center;
                         z-index: ${selezionato ? "12" : "9"}; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.75));">
                 ${getSagomaSvg(tok.fazione)}
                 <span class="etichetta-token-sagoma"
-                      data-iniziale="${iniziale}"
+                      data-iniziale="${escapeHTML(iniziale)}"
                       style="position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%);
                              background: ${badgeBg}; color: #fff; border: 1.5px solid ${badgeBorder};
                              border-radius: 999px; padding: 0 6px; min-width: 18px; height: 18px;
                              line-height: 15px; font-size: 11px; font-weight: bold; text-align: center;
                              white-space: nowrap; transition: all 0.12s ease;">
-                    ${iniziale}
+                    ${escapeHTML(iniziale)}
                 </span>
             </div>
         `;
@@ -697,9 +703,9 @@ function renderizzaMappaInterattiva(stanzaId) {
     stage.innerHTML = `
         <div id="viewport-mappa-mondo"
              style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform;">
-            <img id="img-mappa-mondo" src="${urlImg}" alt="${mappa.titolo}" decoding="async"
+            <img id="img-mappa-mondo" src="${urlImg}" alt="${escapeHTML(mappa.titolo)}" decoding="async"
                  style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
-                        image-rendering: ${renderingCss}; background: #4e6d8e; user-select: none; -webkit-user-drag: none; z-index: 1;" />
+                        image-rendering: ${renderingCss}; background: #181818; user-select: none; -webkit-user-drag: none; z-index: 1;" />
             ${costruisciLayerTrattiSVG()}
             <div id="layer-pin-mappa" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
                 ${markersHtml}
@@ -724,7 +730,7 @@ function renderizzaMappaInterattiva(stanzaId) {
     imgEl?.addEventListener("error", () => {
         if (avviso) {
             avviso.textContent = `Errore caricamento ${mappa.file} (v=${versioneMappa}) — controlla file su GitHub o F12 Network`;
-            avviso.style.color = "#ff9999";
+            avviso.style.color = "#ff7675";
         }
     });
 
@@ -870,39 +876,40 @@ export function apriMappa(arg1, arg2) {
         modalMappa = document.createElement("div");
         modalMappa.id = "modal-mappa-gioco";
         modalMappa.style.cssText = `
-            position: fixed; top: 5%; left: 6%; width: 88%; height: 90%; max-height: 90vh;
-            background: #1c1c1c; color: #fff; padding: 18px 20px; border-radius: 10px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.88); z-index: 2000; display: flex; flex-direction: column;
+            position: fixed; top: 6%; left: 8%; width: 84%; height: 88%; max-height: 90vh;
+            background: #1e1e1e; color: #fff; padding: 20px; border-radius: 10px;
+            border: 1px solid #555; box-shadow: 0 0 28px rgba(0,0,0,0.85);
+            z-index: 1200; display: flex; flex-direction: column;
             font-family: sans-serif; box-sizing: border-box; overflow: hidden;
         `;
 
         modalMappa.innerHTML = `
-            <div style="position: relative; z-index: 20; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #3c3c3c; padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+            <div style="position: relative; z-index: 20; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #444; padding-bottom: 12px; margin-bottom: 12px; flex-wrap: wrap;">
                 <div>
                     <h2 id="titolo-mappa-attiva" style="margin: 0; color: #ffcc00;">Mappa del Mondo</h2>
-                    <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f;">Caricamento mappa...</div>
+                    <div id="avviso-immagine-mappa" style="font-size: 12px; color: #7bed9f; margin-top: 2px;">Caricamento mappa...</div>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                    <button type="button" id="btn-modo-esplora" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Esplora</button>
-                    <button type="button" id="btn-galleria-mappe" style="background: #2d3a4b; color: #fff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">🖼️ Mappe</button>
-                    <button type="button" id="btn-modo-luogo" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+ Aggiungi Città / Luogo</button>
-                    <button type="button" id="btn-modo-disegna" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">✏️ Disegna sulla Mappa</button>
-                    <button type="button" id="btn-pulisci-tratti" style="background: #333; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Pulisci tratti</button>
-                    <button type="button" id="btn-reset-zoom" style="background: #333; color: #ffcc00; border: 1px solid #666; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Reset <span id="badge-zoom-mappa">100%</span></button>
-                    <button type="button" id="btn-toggle-nitidezza" style="background: #2f4f4f; color: #fff; border: 1px solid #7bed9f; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Nitido: On</button>
-                    <button type="button" id="btn-ricarica-img" style="background: #444; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Ricarica img</button>
-                    <button type="button" id="btn-scarica-fb" style="background: #2b4c7e; color: #fff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarica da FB</button>
+                    <button type="button" id="btn-modo-esplora" style="background: #ffcc00; color: #1e1e1e; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Esplora</button>
+                    <button type="button" id="btn-galleria-mappe" style="background: #252525; color: #fff; border: 1px solid #ffcc00; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">🖼️ Mappe</button>
+                    <button type="button" id="btn-modo-luogo" style="background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px 10px; cursor: pointer;">+ Aggiungi Città / Luogo</button>
+                    <button type="button" id="btn-modo-disegna" style="background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px 10px; cursor: pointer;">✏️ Disegna sulla Mappa</button>
+                    <button type="button" id="btn-pulisci-tratti" style="background: #333; color: #ff7675; border: 1px solid #8b2626; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Pulisci tratti</button>
+                    <button type="button" id="btn-reset-zoom" style="background: #333; color: #ffcc00; border: 1px solid #555; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Reset <span id="badge-zoom-mappa">100%</span></button>
+                    <button type="button" id="btn-toggle-nitidezza" style="background: #252525; color: #7bed9f; border: 1px solid #7bed9f; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Nitido: On</button>
+                    <button type="button" id="btn-ricarica-img" style="background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Ricarica img</button>
+                    <button type="button" id="btn-scarica-fb" style="background: #252525; color: #66ccff; border: 1px solid #66ccff; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarica da FB</button>
                     <button type="button" id="btn-salva-mappa-fb" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Salva su FB</button>
-                    <button type="button" id="chiudi-mappa-gioco" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Chiudi</button>
+                    <button type="button" id="chiudi-mappa-gioco" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; font-weight: bold; cursor: pointer;">Chiudi</button>
                 </div>
             </div>
 
-            <div id="pannello-galleria-mappe" style="flex-shrink: 0; display: none; background: #22262c; border: 1px solid #66ccff; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;"></div>
+            <div id="pannello-galleria-mappe" style="flex-shrink: 0; display: none; background: #252525; border: 1px solid #ffcc00; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; box-sizing: border-box;"></div>
 
-            <div id="barra-nuovo-luogo" style="flex-shrink: 0; display: none; background: #282419; border: 1px solid #ffcc00; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <div id="barra-nuovo-luogo" style="flex-shrink: 0; display: none; background: #252525; border: 1px solid #ffcc00; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; align-items: center; box-sizing: border-box;">
                 <span style="font-size: 13px; color: #ffcc00; font-weight: bold;">Clicca un punto della mappa per posizionarci:</span>
-                <input type="text" id="input-nuovo-luogo-nome" placeholder="Nome (es. Baia d'Argento)" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
-                <select id="select-nuovo-luogo-tipo" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
+                <input type="text" id="input-nuovo-luogo-nome" placeholder="Nome (es. Baia d'Argento)" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff; box-sizing: border-box; outline: none;">
+                <select id="select-nuovo-luogo-tipo" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff; box-sizing: border-box; outline: none;">
                     <option value="Regno">Regno</option>
                     <option value="Città">Città</option>
                     <option value="Pianura">Pianura</option>
@@ -910,38 +917,45 @@ export function apriMappa(arg1, arg2) {
                     <option value="Foresta">Foresta</option>
                     <option value="Oceano">Oceano</option>
                 </select>
-                <input type="text" id="input-nuovo-luogo-desc" placeholder="Breve nota sul luogo" style="flex: 1; min-width: 160px; padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #161616; color: #fff;">
+                <input type="text" id="input-nuovo-luogo-desc" placeholder="Breve nota sul luogo" style="flex: 1; min-width: 160px; padding: 6px 8px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff; box-sizing: border-box; outline: none;">
             </div>
 
-            <div style="flex: 1 1 auto; min-height: 0; position: relative; background: #4e6d8e; border: 2px solid #444; border-radius: 8px; overflow: hidden;">
+            <div style="flex: 1 1 auto; min-height: 0; position: relative; background: #181818; border: 1px solid #555; border-radius: 8px; overflow: hidden;">
                 <div id="stage-mappa-mondo" style="position: relative; width: 100%; height: 100%; touch-action: none;"></div>
             </div>
 
-            <div id="dock-token-mappa" style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #181a1f; border: 1px solid #3d4450; border-radius: 8px; padding: 7px 12px; margin-top: 10px;">
+            <div id="dock-token-mappa" style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #252525; border: 1px solid #444; border-radius: 8px; padding: 7px 12px; margin-top: 10px; box-sizing: border-box;">
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                     <button type="button" id="btn-token-alleato" title="Piazza sagoma verde (Alleato)"
-                            style="display: inline-flex; align-items: center; gap: 7px; background: #181d22; color: #d3f9d8; border: 1px solid #51cf66; border-radius: 999px; padding: 3px 11px 3px 4px; cursor: pointer; font-size: 12px; font-weight: bold;">
+                            style="display: inline-flex; align-items: center; gap: 7px; background: #181818; color: #d3f9d8; border: 1px solid #51cf66; border-radius: 999px; padding: 3px 11px 3px 4px; cursor: pointer; font-size: 12px; font-weight: bold;">
                         ${getSagomaSvg("alleato")}
                         <span>Alleato</span>
                     </button>
                     <button type="button" id="btn-token-nemico" title="Piazza sagoma rossa (Nemico)"
-                            style="display: inline-flex; align-items: center; gap: 7px; background: #181d22; color: #ffe3e3; border: 1px solid #ff6b6b; border-radius: 999px; padding: 3px 11px 3px 4px; cursor: pointer; font-size: 12px; font-weight: bold;">
+                            style="display: inline-flex; align-items: center; gap: 7px; background: #181818; color: #ffe3e3; border: 1px solid #ff6b6b; border-radius: 999px; padding: 3px 11px 3px 4px; cursor: pointer; font-size: 12px; font-weight: bold;">
                         ${getSagomaSvg("nemico")}
                         <span>Nemico</span>
                     </button>
                     <input type="text" id="input-nome-token" placeholder="Nome opzionale (es. Goblin)"
-                           style="padding: 5px 9px; border-radius: 4px; border: 1px solid #555; background: #121417; color: #fff; font-size: 12px; width: 170px;">
+                           style="padding: 5px 9px; border-radius: 4px; border: 1px solid #555; background: #181818; color: #fff; font-size: 12px; width: 170px; box-sizing: border-box; outline: none;">
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                    <span id="stato-modalita-token" style="font-size: 12px; color: #b8c4d0;">Tieni premuto il tasto sinistro su una sagoma per spostarla</span>
-                    <button type="button" id="btn-pulisci-token" style="background: #2b1d1d; color: #ff9999; border: 1px solid #8b2626; border-radius: 4px; padding: 4px 9px; cursor: pointer; font-size: 11px;">Rimuovi sagome</button>
+                    <span id="stato-modalita-token" style="font-size: 12px; color: #bbb;">Tieni premuto il tasto sinistro su una sagoma per spostarla</span>
+                    <button type="button" id="btn-pulisci-token" style="background: #2b1d1d; color: #ff7675; border: 1px solid #8b2626; border-radius: 4px; padding: 4px 9px; cursor: pointer; font-size: 11px;">Rimuovi sagome</button>
                 </div>
             </div>
 
-            <div id="dettaglio-luogo-mappa" style="flex-shrink: 0; max-height: 110px; overflow-y: auto; background: #252525; border: 1px solid #444; border-radius: 8px; padding: 10px 14px; margin-top: 8px;"></div>
+            <div id="dettaglio-luogo-mappa" style="flex-shrink: 0; max-height: 110px; overflow-y: auto; background: #252525; border: 1px solid #444; border-radius: 8px; padding: 10px 14px; margin-top: 8px; box-sizing: border-box;"></div>
         `;
 
         document.body.appendChild(modalMappa);
+
+        ["input-nuovo-luogo-nome", "select-nuovo-luogo-tipo", "input-nuovo-luogo-desc", "input-nome-token"].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener("focus", () => { el.style.borderColor = "#ffcc00"; });
+            el.addEventListener("blur", () => { el.style.borderColor = "#555"; });
+        });
 
         const aggiornaBottoniModalita = () => {
             const bEsplora = document.getElementById("btn-modo-esplora");
@@ -953,20 +967,21 @@ export function apriMappa(arg1, arg2) {
 
             if (bEsplora) {
                 bEsplora.style.background = modalitaEditor === "esplora" ? "#ffcc00" : "#333";
-                bEsplora.style.color = modalitaEditor === "esplora" ? "#111" : "#fff";
+                bEsplora.style.color = modalitaEditor === "esplora" ? "#1e1e1e" : "#fff";
             }
             if (bLuogo) {
                 bLuogo.style.background = modalitaEditor === "aggiungi_luogo" ? "#ffcc00" : "#333";
-                bLuogo.style.color = modalitaEditor === "aggiungi_luogo" ? "#111" : "#fff";
+                bLuogo.style.color = modalitaEditor === "aggiungi_luogo" ? "#1e1e1e" : "#fff";
             }
             if (bDisegna) {
                 bDisegna.style.background = modalitaEditor === "disegna" ? "#ffcc00" : "#333";
-                bDisegna.style.color = modalitaEditor === "disegna" ? "#111" : "#fff";
+                bDisegna.style.color = modalitaEditor === "disegna" ? "#1e1e1e" : "#fff";
             }
             if (bNitidezza) {
                 bNitidezza.textContent = nitidezzaAttiva ? "Nitido: On" : "Nitido: Off";
-                bNitidezza.style.background = nitidezzaAttiva ? "#2f4f4f" : "#333";
-                bNitidezza.style.borderColor = nitidezzaAttiva ? "#7bed9f" : "#666";
+                bNitidezza.style.background = nitidezzaAttiva ? "#252525" : "#333";
+                bNitidezza.style.color = nitidezzaAttiva ? "#7bed9f" : "#ccc";
+                bNitidezza.style.borderColor = nitidezzaAttiva ? "#7bed9f" : "#555";
             }
             if (barraLuogo) {
                 barraLuogo.style.display = modalitaEditor === "aggiungi_luogo" ? "flex" : "none";
