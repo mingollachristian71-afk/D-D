@@ -1,960 +1,339 @@
-// inventario-eroe.js - Inventario dell'eroe con Oro, Peso, Equipaggiamento, 30 slot zaino, Drag & Drop, uso consumabili con cura PF e Firebase
+// inventario.js - Gestisce inventario, peso trasportato, monete e sincronizzazione Firebase
 
-import { getDatabase, ref, get, child, onValue, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
-import { calcolaPFMassimi, LIVELLO_MASSIMO } from "./scheda-eroe.js";
+import { ref, get, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
-const NUMERO_SLOT_ZAINO = 30;
-const KG_PER_PUNTO_FORZA = 7.5;
+let inventariLocali = {};
+let moneteLocali = {};
+let timerSalvataggioInventario = null;
 
-const NOMI_SLOT_EQUIP = {
-    armaPrimaria: "Arma primaria",
-    armaSecondaria: "Arma secondaria / Scudo",
-    armatura: "Armatura",
-    amuleto1: "Amuleto 1",
-    amuleto2: "Amuleto 2",
-    amuleto3: "Amuleto 3"
-};
+const MONETE_DEFAULT = { mo: 0, ma: 0, mr: 0, mp: 0 };
 
-let unsubscribeInventario = null;
-let statoCorrente = {
-    oro: 0,
-    zaino: [],
-    equipaggiamento: {
-        armaPrimaria: null,
-        armaSecondaria: null,
-        armatura: null,
-        amuleto1: null,
-        amuleto2: null,
-        amuleto3: null
-    },
-    forzaTotale: 10,
-    pesoTrasportabileCustom: null
-};
-
-function normalizzaTipoOggetto(tipoRaw) {
-    const t = String(tipoRaw || "").toLowerCase().trim();
-    if (t.includes("armatura") || t.includes("corazza") || t.includes("veste")) return "armatura";
-    if (t.includes("scudo")) return "scudo";
-    if (t.includes("amuleto") || t.includes("anello") || t.includes("talismano") || t.includes("collana") || t.includes("gioiello")) return "amuleto";
-    if (t.includes("arma") || t.includes("spada") || t.includes("ascia") || t.includes("arco") || t.includes("pugnale") || t.includes("bastone") || t.includes("mazza") || t.includes("lancia") || t.includes("stocco") || t.includes("martello") || t.includes("balestra")) return "arma";
-    if (t.includes("pozione") || t.includes("consumabile") || t.includes("cibo") || t.includes("pergamena")) return "consumabile";
-    return "oggetto";
+function risolviChiavePG(mioNome, chiavePG = "") {
+    return chiavePG || mioNome || "eroe_default";
 }
 
-function puoAndareInSlotEquip(oggetto, slotDestinazione) {
-    if (!oggetto || !slotDestinazione) return { valido: false, motivo: "Destinazione non valida." };
+function normalizzaOggetto(raw, idx = 0) {
+    return {
+        id: String(raw?.id || `item-${idx}-${Date.now()}`),
+        nome: String(raw?.nome || "Oggetto senza nome"),
+        quantita: Math.max(1, Number(raw?.quantita) || 1),
+        peso: Math.max(0, Number(raw?.peso) || 0),
+        categoria: String(raw?.categoria || "Equipaggiamento"),
+        note: String(raw?.note || "")
+    };
+}
 
-    const tipo = normalizzaTipoOggetto(oggetto.tipo || oggetto.categoria);
-    const nomeSlot = NOMI_SLOT_EQUIP[slotDestinazione] || slotDestinazione;
+function leggiInventarioMemoria(chiavePG) {
+    if (!Array.isArray(inventariLocali[chiavePG])) {
+        inventariLocali[chiavePG] = [];
+    }
+    return inventariLocali[chiavePG];
+}
 
-    if (slotDestinazione === "armatura") {
-        if (tipo === "armatura") return { valido: true };
-        return { valido: false, motivo: `"${oggetto.nome}" (${oggetto.tipo || tipo}) non può essere indossato nello slot Armatura.` };
+function leggiMoneteMemoria(chiavePG) {
+    return { ...MONETE_DEFAULT, ...(moneteLocali[chiavePG] || {}) };
+}
+
+function calcolaPesoTotale(lista) {
+    return lista.reduce((acc, item) => acc + (Number(item.peso) || 0) * (Number(item.quantita) || 1), 0);
+}
+
+function aggiornaUIInventario(modal, chiavePG) {
+    const lista = leggiInventarioMemoria(chiavePG);
+    const monete = leggiMoneteMemoria(chiavePG);
+
+    const tbody = document.getElementById('corpo-inventario');
+    const pesoEl = document.getElementById('peso-totale-inventario');
+    const ricerca = (document.getElementById('ricerca-inventario')?.value || "").trim().toLowerCase();
+    const categoriaFiltro = document.getElementById('filtro-categoria-inventario')?.value || "tutte";
+
+    if (pesoEl) {
+        const totale = calcolaPesoTotale(lista);
+        pesoEl.textContent = `Peso totale: ${totale.toFixed(1).replace(/\.0$/, '')} kg`;
     }
 
-    if (slotDestinazione === "amuleto1" || slotDestinazione === "amuleto2" || slotDestinazione === "amuleto3") {
-        if (tipo === "amuleto") return { valido: true };
-        return { valido: false, motivo: `"${oggetto.nome}" (${oggetto.tipo || tipo}) non può essere messo in ${nomeSlot}.` };
-    }
-
-    if (slotDestinazione === "armaPrimaria") {
-        if (tipo === "arma" || tipo === "consumabile" || tipo === "oggetto") return { valido: true };
-        if (tipo === "scudo") return { valido: false, motivo: `Uno scudo va nella mano secondaria, non in Arma primaria.` };
-        if (tipo === "armatura") return { valido: false, motivo: `Un'armatura non può andare in Arma primaria.` };
-        return { valido: false, motivo: `"${oggetto.nome}" non può andare in Arma primaria.` };
-    }
-
-    if (slotDestinazione === "armaSecondaria") {
-        if (tipo === "arma" || tipo === "scudo" || tipo === "consumabile" || tipo === "oggetto") return { valido: true };
-        if (tipo === "armatura") return { valido: false, motivo: `Un'armatura non può andare in Arma secondaria / Scudo.` };
-        return { valido: false, motivo: `"${oggetto.nome}" non può andare in Arma secondaria / Scudo.` };
-    }
-
-    return { valido: false, motivo: `Slot "${nomeSlot}" non riconosciuto.` };
-}
-
-function getIconaOggetto(oggetto) {
-    if (!oggetto) return "";
-    if (oggetto.icona) return oggetto.icona;
-    const tipo = normalizzaTipoOggetto(oggetto.tipo || oggetto.categoria);
-    switch (tipo) {
-        case "arma": return "⚔️";
-        case "scudo": return "🛡️";
-        case "armatura": return "🦺";
-        case "amuleto": return "📿";
-        case "consumabile": return "🧪";
-        default: return "🎒";
-    }
-}
-
-function getPesoOggetto(oggetto) {
-    if (!oggetto) return 0;
-    const pesoUnitario = parseFloat(String(oggetto.peso ?? oggetto.pesoUnitario ?? 0).replace(",", "."));
-    const quantita = Math.max(1, parseInt(oggetto.quantita, 10) || 1);
-    if (isNaN(pesoUnitario) || pesoUnitario < 0) return 0;
-    return pesoUnitario * quantita;
-}
-
-function formattaPeso(valore) {
-    const num = Math.round((Number(valore) || 0) * 100) / 100;
-    return Number.isInteger(num) ? `${num} kg` : `${num.toFixed(1)} kg`;
-}
-
-function calcolaForzaTotale(datiPG) {
-    if (!datiPG || !datiPG.statistiche) return 10;
-    const base = parseInt(datiPG.statistiche.forza, 10) || 10;
-    const bonusRazza = (datiPG.bonusCaratteristicheRazza && parseInt(datiPG.bonusCaratteristicheRazza.forza, 10)) || 0;
-    const bonusASI = (datiPG.bonusASI && parseInt(datiPG.bonusASI.forza, 10)) || 0;
-    return Math.max(1, base + bonusRazza + bonusASI);
-}
-
-function normalizzaListaZaino(rawZaino) {
-    if (!rawZaino) return [];
-    const mapItem = (item, idFallback) => ({
-        id: item.id || idFallback,
-        nome: item.nome || "Oggetto",
-        tipo: item.tipo || item.categoria || "oggetto",
-        effettoTipo: item.effettoTipo === "curativo" ? "curativo" : "altro",
-        curaPF: Math.max(0, parseInt(item.curaPF, 10) || 0),
-        peso: parseFloat(String(item.peso ?? 0).replace(",", ".")) || 0,
-        quantita: Math.max(1, parseInt(item.quantita, 10) || 1),
-        costo: item.costo || "",
-        descrizione: item.descrizione || "",
-        danno: item.danno || "",
-        ca: item.ca || "",
-        bonus: item.bonus || ""
+    ["mo", "ma", "mr", "mp"].forEach((valuta) => {
+        const input = document.getElementById(`monete-${valuta}`);
+        if (input && document.activeElement !== input) {
+            input.value = monete[valuta] ?? 0;
+        }
     });
 
-    if (Array.isArray(rawZaino)) {
-        return rawZaino.filter(Boolean).map((item, idx) => mapItem(item, `item_${idx}_${Date.now()}`));
-    }
-    if (typeof rawZaino === "object") {
-        return Object.entries(rawZaino)
-            .filter(([, item]) => item && typeof item === "object")
-            .map(([key, item]) => mapItem(item, key));
-    }
-    return [];
-}
+    if (!tbody) return;
 
-function calcolaPesoTotaleInventario(stato) {
-    let totale = 0;
-    (stato.zaino || []).forEach(obj => {
-        totale += getPesoOggetto(obj);
+    const filtrati = lista.filter((item) => {
+        const matchCat = categoriaFiltro === "tutte" || item.categoria === categoriaFiltro;
+        const matchTesto = !ricerca || `${item.nome} ${item.note} ${item.categoria}`.toLowerCase().includes(ricerca);
+        return matchCat && matchTesto;
     });
-    const eq = stato.equipaggiamento || {};
-    Object.values(eq).forEach(obj => {
-        if (obj) totale += getPesoOggetto(obj);
-    });
-    return Math.round(totale * 100) / 100;
-}
 
-function costruisciSVGPersonaggio() {
-    return `
-        <svg viewBox="0 0 260 320" style="width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto;">
-            <line x1="15" y1="108" x2="62" y2="128" stroke="#ffcc00" stroke-width="2" stroke-dasharray="4 3" />
-            <circle cx="62" cy="128" r="3.5" fill="#ffcc00" />
-
-            <line x1="245" y1="58" x2="152" y2="95" stroke="#66ccff" stroke-width="2" stroke-dasharray="4 3" />
-            <circle cx="152" cy="95" r="3.5" fill="#66ccff" />
-
-            <line x1="245" y1="155" x2="198" y2="132" stroke="#ffcc00" stroke-width="2" stroke-dasharray="4 3" />
-            <circle cx="198" cy="132" r="3.5" fill="#ffcc00" />
-
-            <line x1="15" y1="220" x2="130" y2="84" stroke="#c58af9" stroke-width="1.8" stroke-dasharray="3 3" />
-            <circle cx="130" cy="84" r="3.5" fill="#c58af9" />
-
-            <g fill="#2c2c2c" stroke="#888" stroke-width="2.5" stroke-linejoin="round">
-                <circle cx="130" cy="42" r="21" />
-                <path d="M121 63 L121 74 L92 84 L56 124 L68 136 L98 106 L102 178 L92 292 L114 292 L127 195 L133 195 L146 292 L168 292 L158 178 L162 106 L192 136 L204 124 L168 84 L139 74 L139 63 Z" />
-            </g>
-        </svg>
-    `;
-}
-
-function renderizzaSlotEquipaggiamento(chiaveSlot, etichetta, iconaPlaceholder, oggetto) {
-    const pieno = Boolean(oggetto);
-    const bordoColore = pieno ? "#ffcc00" : "#555";
-    const bgColore = pieno ? "#2d281a" : "#1e1e1e";
-    const icona = pieno ? getIconaOggetto(oggetto) : iconaPlaceholder;
-    const peso = pieno ? formattaPeso(getPesoOggetto(oggetto)) : "";
-
-    return `
-        <div class="slot-equip-box drop-zone-inv" data-drop-type="equip" data-slot="${chiaveSlot}"
-             draggable="${pieno ? "true" : "false"}"
-             title="${pieno ? `${oggetto.nome} (${peso}) - Trascina o clicca per gestire` : `${etichetta} (Vuoto) - Trascina qui un oggetto compatibile`}"
-             style="background: ${bgColore}; border: 2px solid ${bordoColore}; border-radius: 8px; padding: 8px; cursor: ${pieno ? "grab" : "pointer"}; text-align: center; transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease; min-height: 74px; display: flex; flex-direction: column; justify-content: center; align-items: center; touch-action: none; user-select: none;">
-            <div style="font-size: 11px; color: #bbb; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;">${etichetta}</div>
-            <div style="font-size: 22px; line-height: 1.1; opacity: ${pieno ? "1" : "0.35"};">${icona}</div>
-            <div style="font-size: 12px; font-weight: bold; color: ${pieno ? "#ffcc00" : "#666"}; margin-top: 4px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                ${pieno ? oggetto.nome : "Vuoto"}
-            </div>
-            ${pieno ? `<div style="font-size: 10px; color: #aaa;">${peso}</div>` : ""}
-        </div>
-    `;
-}
-
-function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
-    const contenitore = document.getElementById("contenuto-inventario-eroe");
-    if (!contenitore) return;
-
-    const pesoAttuale = calcolaPesoTotaleInventario(statoCorrente);
-    const pesoTrasportabile = statoCorrente.pesoTrasportabileCustom !== null
-        ? statoCorrente.pesoTrasportabileCustom
-        : Math.round(statoCorrente.forzaTotale * KG_PER_PUNTO_FORZA * 10) / 10;
-
-    const sovraccarico = pesoAttuale > pesoTrasportabile;
-    const eq = statoCorrente.equipaggiamento || {};
-
-    let slotsZainoHtml = "";
-    for (let i = 0; i < NUMERO_SLOT_ZAINO; i++) {
-        const obj = statoCorrente.zaino[i] || null;
-        if (obj) {
-            const pesoTotObj = formattaPeso(getPesoOggetto(obj));
-            const badgeQta = obj.quantita > 1
-                ? `<span style="position: absolute; top: 3px; right: 5px; background: #ffcc00; color: #111; font-size: 10px; font-weight: bold; padding: 0 4px; border-radius: 3px;">x${obj.quantita}</span>`
-                : "";
-            const badgeCura = obj.effettoTipo === "curativo"
-                ? `<span style="position: absolute; top: 3px; left: 5px; background: #173624; color: #7bed9f; border: 1px solid #7bed9f; font-size: 9px; font-weight: bold; padding: 0 3px; border-radius: 3px;">+${obj.curaPF}</span>`
-                : "";
-            slotsZainoHtml += `
-                <div class="slot-zaino-box drop-zone-inv" data-drop-type="zaino" data-index="${i}" draggable="true"
-                     title="${obj.nome} (${pesoTotObj}) - Trascina o clicca per opzioni"
-                     style="position: relative; background: #2b2b2b; border: 1.5px solid #66ccff; border-radius: 6px; aspect-ratio: 1 / 1; min-height: 68px; padding: 6px; cursor: grab; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; touch-action: none; user-select: none;">
-                    ${badgeCura}
-                    ${badgeQta}
-                    <div style="font-size: 20px; line-height: 1.1;">${getIconaOggetto(obj)}</div>
-                    <div style="font-size: 11px; font-weight: bold; color: #fff; margin-top: 4px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                        ${obj.nome}
-                    </div>
-                    <div style="font-size: 10px; color: #aaa;">${pesoTotObj}</div>
-                </div>
-            `;
-        } else {
-            slotsZainoHtml += `
-                <div class="slot-zaino-box vuoto drop-zone-inv" data-drop-type="zaino" data-index="${i}" title="Slot zaino vuoto (${i + 1}/30) - Trascina qui per riporre"
-                     style="background: #1b1b1b; border: 1.5px dashed #444; border-radius: 6px; aspect-ratio: 1 / 1; min-height: 68px; display: flex; align-items: center; justify-content: center; color: #3a3a3a; font-size: 11px; box-sizing: border-box;">
-                    ${i + 1}
-                </div>
-            `;
-        }
-    }
-
-    contenitore.innerHTML = `
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 15px; margin-bottom: 18px;">
-            <div style="background: #2a2416; border: 2px solid #ffcc00; border-radius: 8px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; min-width: 200px;">
-                <span style="font-size: 22px;">🪙</span>
-                <div>
-                    <div style="font-size: 11px; color: #ffcc00; text-transform: uppercase; font-weight: bold;">Oro</div>
-                    <input type="number" id="input-oro-eroe" min="0" value="${statoCorrente.oro}"
-                           style="width: 110px; background: #181818; color: #ffcc00; font-weight: bold; font-size: 17px; border: 1px solid #66521a; border-radius: 4px; padding: 4px 8px; margin-top: 2px;">
-                </div>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                <div style="background: #252525; border: 2px solid #66ccff; border-radius: 8px; padding: 10px 16px; min-width: 170px;">
-                    <div style="font-size: 11px; color: #66ccff; text-transform: uppercase; font-weight: bold;">Peso trasportabile</div>
-                    <div style="font-size: 18px; font-weight: bold; color: #fff; margin-top: 3px;">${formattaPeso(pesoTrasportabile)}</div>
-                    <div style="font-size: 11px; color: #999;">Forza ${statoCorrente.forzaTotale} × ${KG_PER_PUNTO_FORZA} kg</div>
-                </div>
-
-                <div style="background: ${sovraccarico ? "#3b1c1c" : "#252525"}; border: 2px solid ${sovraccarico ? "#ff4d4d" : "#7bed9f"}; border-radius: 8px; padding: 10px 16px; min-width: 170px;">
-                    <div style="font-size: 11px; color: ${sovraccarico ? "#ff6b6b" : "#7bed9f"}; text-transform: uppercase; font-weight: bold;">Peso attuale</div>
-                    <div style="font-size: 18px; font-weight: bold; color: ${sovraccarico ? "#ff4d4d" : "#7bed9f"}; margin-top: 3px;">
-                        ${formattaPeso(pesoAttuale)}
-                    </div>
-                    <div style="font-size: 11px; color: ${sovraccarico ? "#ff9999" : "#999"};">
-                        ${sovraccarico ? "⚠️ Sovraccarico!" : `${Math.max(0, Math.round((pesoTrasportabile - pesoAttuale) * 10) / 10)} kg liberi`}
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="avviso-compatibilita-inv" style="display: none; background: #3b1c1c; border: 1.5px solid #ff6b6b; color: #ffb3b3; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px;"></div>
-        <div id="esito-uso-inv" style="display: none; background: #173624; border: 1.5px solid #7bed9f; color: #c8f7dc; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px;"></div>
-
-        <div style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 16px; margin-bottom: 18px;">
-            <div style="font-size: 13px; color: #ff9900; font-weight: bold; margin-bottom: 12px; text-transform: uppercase;">
-                Equipaggiamento Indossato
-            </div>
-
-            <div style="display: grid; grid-template-columns: minmax(135px, 1fr) minmax(180px, 240px) minmax(135px, 1fr); gap: 14px; align-items: center;">
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    ${renderizzaSlotEquipaggiamento("armaPrimaria", "Arma primaria", "⚔️", eq.armaPrimaria)}
-                    <div style="background: #1d1d1d; border: 1px solid #3c3c3c; border-radius: 8px; padding: 8px;">
-                        <div style="font-size: 11px; color: #c58af9; font-weight: bold; text-align: center; margin-bottom: 6px; text-transform: uppercase;">Amuleti</div>
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
-                            ${renderizzaSlotEquipaggiamento("amuleto1", "Amuleto 1", "📿", eq.amuleto1)}
-                            ${renderizzaSlotEquipaggiamento("amuleto2", "Amuleto 2", "📿", eq.amuleto2)}
-                            ${renderizzaSlotEquipaggiamento("amuleto3", "Amuleto 3", "📿", eq.amuleto3)}
-                        </div>
-                    </div>
-                </div>
-
-                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                    ${costruisciSVGPersonaggio()}
-                </div>
-
-                <div style="display: flex; flex-direction: column; gap: 18px;">
-                    ${renderizzaSlotEquipaggiamento("armatura", "Armatura", "🦺", eq.armatura)}
-                    ${renderizzaSlotEquipaggiamento("armaSecondaria", "Arma secondaria / Scudo", "🛡️", eq.armaSecondaria)}
-                </div>
-            </div>
-        </div>
-
-        <div id="pannello-azione-oggetto" style="display: none; background: #2c2618; border: 1.5px solid #ffcc00; border-radius: 8px; padding: 12px 15px; margin-bottom: 16px;"></div>
-
-        <div style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 16px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
-                <div style="font-size: 13px; color: #ff9900; font-weight: bold; text-transform: uppercase;">
-                    Zaino — Inventario Disponibile (${statoCorrente.zaino.length} / ${NUMERO_SLOT_ZAINO} slot occupati)
-                </div>
-                <div style="font-size: 12px; color: #aaa;">
-                    Trascina (mouse o dito) o clicca su un oggetto per equipaggiarlo o usarlo. Solo il Master aggiunge oggetti.
-                </div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px;">
-                ${slotsZainoHtml}
-            </div>
-        </div>
-    `;
-
-    const inputOro = document.getElementById("input-oro-eroe");
-    if (inputOro) {
-        inputOro.addEventListener("change", () => {
-            const nuovoOro = Math.max(0, parseInt(inputOro.value, 10) || 0);
-            statoCorrente.oro = nuovoOro;
-            salvaStatoSuFirebase(database, stanzaId, mioNome);
-        });
-    }
-
-    collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal);
-}
-
-function mostraAvvisoCompatibilita(messaggio) {
-    const box = document.getElementById("avviso-compatibilita-inv");
-    if (!box) return;
-    box.style.display = "block";
-    box.textContent = `⚠️ ${messaggio}`;
-}
-
-function nascondiAvvisoCompatibilita() {
-    const box = document.getElementById("avviso-compatibilita-inv");
-    if (!box) return;
-    box.style.display = "none";
-    box.textContent = "";
-}
-
-function mostraEsitoUso(messaggio) {
-    const box = document.getElementById("esito-uso-inv");
-    if (!box) return;
-    box.style.display = "block";
-    box.textContent = `✅ ${messaggio}`;
-}
-
-function getOggettoDaOrigine(origine) {
-    if (!origine) return null;
-    if (origine.from === "zaino") return statoCorrente.zaino[origine.index] || null;
-    if (origine.from === "equip") return statoCorrente.equipaggiamento[origine.slot] || null;
-    return null;
-}
-
-function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mioNome, modal) {
-    if (!origine || !destinazione) return;
-
-    const oggettoOrigine = getOggettoDaOrigine(origine);
-    if (!oggettoOrigine) return;
-
-    if (origine.from === "zaino" && destinazione.to === "equip") {
-        const idx = origine.index;
-        const slotDest = destinazione.slot;
-        const checkDest = puoAndareInSlotEquip(oggettoOrigine, slotDest);
-        if (!checkDest.valido) {
-            mostraAvvisoCompatibilita(checkDest.motivo);
-            return;
-        }
-
-        const precedente = statoCorrente.equipaggiamento[slotDest];
-        nascondiAvvisoCompatibilita();
-        const nuovoZaino = [...statoCorrente.zaino];
-        const nuovoEquip = { ...statoCorrente.equipaggiamento };
-
-        if (precedente) {
-            nuovoZaino.splice(idx, 1, precedente);
-        } else {
-            nuovoZaino.splice(idx, 1);
-        }
-        nuovoEquip[slotDest] = oggettoOrigine;
-
-        statoCorrente.zaino = nuovoZaino;
-        statoCorrente.equipaggiamento = nuovoEquip;
-        salvaStatoSuFirebase(database, stanzaId, mioNome);
-        renderizzaUIInventario(modal, database, stanzaId, mioNome);
+    tbody.innerHTML = "";
+    if (filtrati.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" style="padding:14px; color:#aaa; text-align:left;">Nessun oggetto nell'inventario.</td>
+            </tr>
+        `;
         return;
     }
 
-    if (origine.from === "equip" && destinazione.to === "zaino") {
-        const slotOrig = origine.slot;
-        if (statoCorrente.zaino.length >= NUMERO_SLOT_ZAINO) {
-            mostraAvvisoCompatibilita("Lo zaino è pieno (30/30 slot).");
-            return;
-        }
+    filtrati.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = "1px solid #333";
 
-        nascondiAvvisoCompatibilita();
-        const nuovoEquip = { ...statoCorrente.equipaggiamento, [slotOrig]: null };
-        const nuovoZaino = [...statoCorrente.zaino];
-        const idxDest = typeof destinazione.index === "number" ? destinazione.index : nuovoZaino.length;
+        tr.innerHTML = `
+            <td style="padding:8px; text-align:left;">
+                <div style="font-weight:bold;">${item.nome}</div>
+                ${item.note ? `<div style="font-size:12px; color:#aaa;">${item.note}</div>` : ""}
+            </td>
+            <td style="padding:8px; text-align:left; color:#ffcc00; font-size:13px;">${item.categoria}</td>
+            <td style="padding:8px; text-align:left; white-space:nowrap;">
+                <button type="button" data-azione="meno" data-id="${item.id}" style="background:#333; color:#fff; border:1px solid #555; border-radius:4px; padding:2px 7px; cursor:pointer;">-</button>
+                <span style="margin:0 8px;">${item.quantita}</span>
+                <button type="button" data-azione="piu" data-id="${item.id}" style="background:#333; color:#fff; border:1px solid #555; border-radius:4px; padding:2px 7px; cursor:pointer;">+</button>
+            </td>
+            <td style="padding:8px; text-align:left; white-space:nowrap;">${((item.peso || 0) * item.quantita).toFixed(1).replace(/\.0$/, '')} kg</td>
+            <td style="padding:8px; text-align:left;">
+                <button type="button" data-azione="rimuovi" data-id="${item.id}" style="background:#d9534f; color:#fff; border:none; border-radius:4px; padding:4px 8px; cursor:pointer; font-size:12px;">Rimuovi</button>
+            </td>
+        `;
 
-        if (nuovoZaino[idxDest]) {
-            const oggettoZaino = nuovoZaino[idxDest];
-            nuovoZaino[idxDest] = oggettoOrigine;
-            nuovoZaino.push(oggettoZaino);
-        } else {
-            nuovoZaino.push(oggettoOrigine);
-        }
+        tbody.appendChild(tr);
+    });
 
-        statoCorrente.equipaggiamento = nuovoEquip;
-        statoCorrente.zaino = nuovoZaino;
-        salvaStatoSuFirebase(database, stanzaId, mioNome);
-        renderizzaUIInventario(modal, database, stanzaId, mioNome);
-        return;
-    }
+    tbody.querySelectorAll('button[data-azione]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const azione = btn.dataset.azione;
+            const corrente = leggiInventarioMemoria(chiavePG);
 
-    if (origine.from === "equip" && destinazione.to === "equip") {
-        const slotA = origine.slot;
-        const slotB = destinazione.slot;
-        if (!slotA || !slotB || slotA === slotB) return;
-
-        const objB = statoCorrente.equipaggiamento[slotB] || null;
-        const checkAsuB = puoAndareInSlotEquip(oggettoOrigine, slotB);
-        if (!checkAsuB.valido) {
-            mostraAvvisoCompatibilita(checkAsuB.motivo);
-            return;
-        }
-        if (objB) {
-            const checkBsuA = puoAndareInSlotEquip(objB, slotA);
-            if (!checkBsuA.valido) {
-                mostraAvvisoCompatibilita(checkBsuA.motivo);
-                return;
+            if (azione === "piu") {
+                inventariLocali[chiavePG] = corrente.map((it) =>
+                    it.id === id ? { ...it, quantita: it.quantita + 1 } : it
+                );
+            } else if (azione === "meno") {
+                inventariLocali[chiavePG] = corrente
+                    .map((it) => (it.id === id ? { ...it, quantita: it.quantita - 1 } : it))
+                    .filter((it) => it.quantita > 0);
+            } else if (azione === "rimuovi") {
+                inventariLocali[chiavePG] = corrente.filter((it) => it.id !== id);
             }
+
+            aggiornaUIInventario(modal, chiavePG);
+            pianificaSalvataggioFirebase(modal._database, modal.dataset.stanzaId, chiavePG);
+        });
+    });
+}
+
+function pianificaSalvataggioFirebase(database, stanzaId, chiavePG) {
+    if (!database || !stanzaId || !chiavePG) return;
+    if (timerSalvataggioInventario) clearTimeout(timerSalvataggioInventario);
+    timerSalvataggioInventario = setTimeout(() => {
+        salvaInventarioSuDB(database, stanzaId, chiavePG).catch(() => {});
+    }, 400);
+}
+
+export async function sincronizzaInventarioDaDB(database, stanzaId, chiavePG = "") {
+    const targetPG = risolviChiavePG("", chiavePG);
+    if (!database || !stanzaId || !targetPG) return leggiInventarioMemoria(targetPG);
+
+    const snap = await get(ref(database, `stanze/${stanzaId}/personaggi/${targetPG}`));
+    if (snap.exists()) {
+        const val = snap.val() || {};
+        if (Array.isArray(val.inventario)) {
+            inventariLocali[targetPG] = val.inventario.map((it, idx) => normalizzaOggetto(it, idx));
+        } else if (val.inventario && typeof val.inventario === "object") {
+            inventariLocali[targetPG] = Object.values(val.inventario).map((it, idx) => normalizzaOggetto(it, idx));
         }
-
-        nascondiAvvisoCompatibilita();
-        const nuovoEquip = { ...statoCorrente.equipaggiamento };
-        nuovoEquip[slotA] = objB;
-        nuovoEquip[slotB] = oggettoOrigine;
-
-        statoCorrente.equipaggiamento = nuovoEquip;
-        salvaStatoSuFirebase(database, stanzaId, mioNome);
-        renderizzaUIInventario(modal, database, stanzaId, mioNome);
-        return;
+        if (val.monete && typeof val.monete === "object") {
+            moneteLocali[targetPG] = { ...MONETE_DEFAULT, ...val.monete };
+        }
     }
-
-    if (origine.from === "zaino" && destinazione.to === "zaino") {
-        const idxA = origine.index;
-        const idxB = destinazione.index;
-        if (typeof idxA !== "number" || typeof idxB !== "number" || idxA === idxB) return;
-
-        nascondiAvvisoCompatibilita();
-        const nuovoZaino = [...statoCorrente.zaino];
-        const [spostato] = nuovoZaino.splice(idxA, 1);
-        const targetPos = Math.min(nuovoZaino.length, idxB);
-        nuovoZaino.splice(targetPos, 0, spostato);
-
-        statoCorrente.zaino = nuovoZaino;
-        salvaStatoSuFirebase(database, stanzaId, mioNome);
-        renderizzaUIInventario(modal, database, stanzaId, mioNome);
-    }
+    return leggiInventarioMemoria(targetPG);
 }
 
-function valutaDestinazionePerOrigine(origine, zone) {
-    const obj = getOggettoDaOrigine(origine);
-    if (!obj || !zone) return true;
-    if (zone.dataset.dropType === "equip") {
-        return puoAndareInSlotEquip(obj, zone.dataset.slot).valido;
-    }
-    return true;
-}
+export function salvaInventarioSuDB(database, stanzaId, chiavePG = "") {
+    const targetPG = risolviChiavePG("", chiavePG);
+    if (!database || !stanzaId || !targetPG) return Promise.resolve();
 
-function evidenziaDropZone(el, attiva, consentita = true) {
-    if (!el) return;
-    if (attiva) {
-        const colore = consentita ? "#ffcc00" : "#ff4d4d";
-        el.style.boxShadow = `0 0 0 2.5px ${colore}`;
-        el.style.transform = "scale(1.03)";
-    } else {
-        el.style.boxShadow = "";
-        el.style.transform = "";
-    }
-}
-
-function collegaDragAndDrop(contenitore, database, stanzaId, mioNome, modal) {
-    let dragOrigine = null;
-    let ultimaDropEvidenziata = null;
-
-    contenitore.querySelectorAll('.slot-zaino-box:not(.vuoto)').forEach(el => {
-        el.addEventListener("dragstart", (e) => {
-            const index = parseInt(el.dataset.index, 10);
-            dragOrigine = { from: "zaino", index };
-            e.dataTransfer.effectAllowed = "move";
-            e.dataTransfer.setData("text/plain", JSON.stringify(dragOrigine));
-            el.style.opacity = "0.5";
-        });
-        el.addEventListener("dragend", () => {
-            el.style.opacity = "1";
-            if (ultimaDropEvidenziata) evidenziaDropZone(ultimaDropEvidenziata, false);
-            ultimaDropEvidenziata = null;
-        });
+    return update(ref(database, `stanze/${stanzaId}/personaggi/${targetPG}`), {
+        inventario: leggiInventarioMemoria(targetPG),
+        monete: leggiMoneteMemoria(targetPG)
     });
+}
 
-    contenitore.querySelectorAll('.slot-equip-box').forEach(el => {
-        const slotKey = el.dataset.slot;
-        if (!statoCorrente.equipaggiamento[slotKey]) return;
+export function apriSchermataInventario(database, stanzaId, mioNome = "", isMaster = false, chiavePG = "") {
+    const targetPG = risolviChiavePG(mioNome, chiavePG);
+    let modal = document.getElementById('modal-inventario');
 
-        el.addEventListener("dragstart", (e) => {
-            dragOrigine = { from: "equip", slot: slotKey };
-            e.dataTransfer.effectAllowed = "move";
-            e.dataTransfer.setData("text/plain", JSON.stringify(dragOrigine));
-            el.style.opacity = "0.5";
-        });
-        el.addEventListener("dragend", () => {
-            el.style.opacity = "1";
-            if (ultimaDropEvidenziata) evidenziaDropZone(ultimaDropEvidenziata, false);
-            ultimaDropEvidenziata = null;
-        });
-    });
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modal-inventario';
+        modal.style.cssText = `
+            position: fixed; top: 10%; left: 10%; width: 80%; height: 80%;
+            background: #222; color: #fff; padding: 20px; border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8); z-index: 1000; display: flex; flex-direction: column;
+            font-family: sans-serif; text-align: left; box-sizing: border-box;
+        `;
 
-    contenitore.querySelectorAll('.drop-zone-inv').forEach(zone => {
-        zone.addEventListener("dragover", (e) => {
-            e.preventDefault();
-            const consentita = valutaDestinazionePerOrigine(dragOrigine, zone);
-            e.dataTransfer.dropEffect = consentita ? "move" : "none";
-            if (ultimaDropEvidenziata && ultimaDropEvidenziata !== zone) {
-                evidenziaDropZone(ultimaDropEvidenziata, false);
+        modal.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px;">
+                <h2 id="titolo-inventario" style="margin: 0; text-align: left;">Inventario</h2>
+                <button id="chiudi-inventario" style="background: #d9534f; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">Chiudi</button>
+            </div>
+
+            <div style="margin: 14px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; flex: 1;">
+                    <span style="background: #333; color: #ffcc00; border: 1px solid #555; border-radius: 4px; padding: 2px 8px; font-size: 12px;">#zaino</span>
+                    <input id="ricerca-inventario" type="text" placeholder="Cerca oggetto o nota..." style="flex: 1; min-width: 180px; padding: 8px 10px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff; box-sizing: border-box;" />
+                    <select id="filtro-categoria-inventario" style="padding: 8px 10px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff;">
+                        <option value="tutte">Tutte le categorie</option>
+                        <option value="Armi">Armi</option>
+                        <option value="Armature">Armature</option>
+                        <option value="Consumabili">Consumabili</option>
+                        <option value="Equipaggiamento">Equipaggiamento</option>
+                        <option value="Oggetti chiave">Oggetti chiave</option>
+                    </select>
+                </div>
+                <div id="peso-totale-inventario" style="color: #ffcc00; font-weight: bold; font-size: 14px;">Peso totale: 0 kg</div>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; background: #2a2a2a; border: 1px solid #444; border-radius: 6px; padding: 10px; margin-bottom: 12px;">
+                <label style="font-size: 13px; color: #ccc;">MO <input id="monete-mo" type="number" min="0" value="0" style="width: 72px; margin-left: 4px; padding: 4px 6px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff;" /></label>
+                <label style="font-size: 13px; color: #ccc;">MA <input id="monete-ma" type="number" min="0" value="0" style="width: 72px; margin-left: 4px; padding: 4px 6px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff;" /></label>
+                <label style="font-size: 13px; color: #ccc;">MR <input id="monete-mr" type="number" min="0" value="0" style="width: 72px; margin-left: 4px; padding: 4px 6px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff;" /></label>
+                <label style="font-size: 13px; color: #ccc;">MP <input id="monete-mp" type="number" min="0" value="0" style="width: 72px; margin-left: 4px; padding: 4px 6px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff;" /></label>
+            </div>
+
+            <form id="form-aggiungi-oggetto" style="display: grid; grid-template-columns: 2fr 1fr 80px 90px 2fr auto; gap: 8px; margin-bottom: 12px;">
+                <input id="oggetto-nome" type="text" placeholder="Nome oggetto" required style="padding: 8px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff; box-sizing: border-box;" />
+                <select id="oggetto-categoria" style="padding: 8px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff;">
+                    <option value="Equipaggiamento">Equipaggiamento</option>
+                    <option value="Armi">Armi</option>
+                    <option value="Armature">Armature</option>
+                    <option value="Consumabili">Consumabili</option>
+                    <option value="Oggetti chiave">Oggetti chiave</option>
+                </select>
+                <input id="oggetto-qta" type="number" min="1" value="1" placeholder="Qtà" style="padding: 8px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff; box-sizing: border-box;" />
+                <input id="oggetto-peso" type="number" min="0" step="0.1" value="0" placeholder="Kg" style="padding: 8px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff; box-sizing: border-box;" />
+                <input id="oggetto-note" type="text" placeholder="Note rapide" style="padding: 8px; border-radius: 4px; border: 1px solid #555; background: #333; color: #fff; box-sizing: border-box;" />
+                <button type="submit" style="background: #333; color: #ffcc00; border: 1px solid #555; border-radius: 4px; padding: 8px 12px; cursor: pointer; white-space: nowrap;">Aggiungi</button>
+            </form>
+
+            <div style="flex: 1; overflow-y: auto; border: 1px solid #444; border-radius: 6px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                    <thead>
+                        <tr style="background: #2b2b2b; border-bottom: 1px solid #444; color: #ffcc00;">
+                            <th style="padding: 8px; text-align: left;">Oggetto</th>
+                            <th style="padding: 8px; text-align: left;">Categoria</th>
+                            <th style="padding: 8px; text-align: left;">Quantità</th>
+                            <th style="padding: 8px; text-align: left;">Peso</th>
+                            <th style="padding: 8px; text-align: left;">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-inventario"></tbody>
+                </table>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        document.getElementById('chiudi-inventario').addEventListener('click', () => {
+            if (timerSalvataggioInventario) {
+                clearTimeout(timerSalvataggioInventario);
+                timerSalvataggioInventario = null;
             }
-            ultimaDropEvidenziata = zone;
-            evidenziaDropZone(zone, true, consentita);
+            const db = modal._database;
+            const room = modal.dataset.stanzaId;
+            const pg = modal.dataset.chiavePG;
+            if (db && room && pg) {
+                salvaInventarioSuDB(db, room, pg).catch(() => {});
+            }
+            modal.style.display = 'none';
         });
 
-        zone.addEventListener("dragleave", () => {
-            evidenziaDropZone(zone, false);
+        document.getElementById('ricerca-inventario').addEventListener('input', () => {
+            aggiornaUIInventario(modal, modal.dataset.chiavePG);
         });
 
-        zone.addEventListener("drop", (e) => {
+        document.getElementById('filtro-categoria-inventario').addEventListener('change', () => {
+            aggiornaUIInventario(modal, modal.dataset.chiavePG);
+        });
+
+        ["mo", "ma", "mr", "mp"].forEach((valuta) => {
+            document.getElementById(`monete-${valuta}`).addEventListener('input', (e) => {
+                const pg = modal.dataset.chiavePG;
+                const corrente = leggiMoneteMemoria(pg);
+                corrente[valuta] = Math.max(0, Number(e.target.value) || 0);
+                moneteLocali[pg] = corrente;
+                aggiornaUIInventario(modal, pg);
+                pianificaSalvataggioFirebase(modal._database, modal.dataset.stanzaId, pg);
+            });
+        });
+
+        document.getElementById('form-aggiungi-oggetto').addEventListener('submit', (e) => {
             e.preventDefault();
-            evidenziaDropZone(zone, false);
+            const pg = modal.dataset.chiavePG;
+            const nome = document.getElementById('oggetto-nome').value.trim();
+            if (!nome) return;
 
-            let origine = dragOrigine;
-            if (!origine && e.dataTransfer) {
-                try {
-                    origine = JSON.parse(e.dataTransfer.getData("text/plain"));
-                } catch (_) {
-                    origine = null;
+            const nuovo = normalizzaOggetto({
+                id: `item-${Date.now()}`,
+                nome,
+                categoria: document.getElementById('oggetto-categoria').value,
+                quantita: document.getElementById('oggetto-qta').value,
+                peso: document.getElementById('oggetto-peso').value,
+                note: document.getElementById('oggetto-note').value.trim()
+            });
+
+            inventariLocali[pg] = [nuovo, ...leggiInventarioMemoria(pg)];
+            e.target.reset();
+            document.getElementById('oggetto-qta').value = 1;
+            document.getElementById('oggetto-peso').value = 0;
+
+            aggiornaUIInventario(modal, pg);
+            pianificaSalvataggioFirebase(modal._database, modal.dataset.stanzaId, pg);
+        });
+    }
+
+    modal._database = database || null;
+    modal.dataset.stanzaId = stanzaId || "";
+    modal.dataset.chiavePG = targetPG;
+    modal.style.display = 'flex';
+
+    const titolo = document.getElementById('titolo-inventario');
+    if (titolo) {
+        titolo.textContent = isMaster
+            ? `Inventario — ${mioNome || targetPG} (Master)`
+            : `Inventario di ${mioNome || targetPG}`;
+    }
+
+    aggiornaUIInventario(modal, targetPG);
+
+    if (database && stanzaId && targetPG) {
+        sincronizzaInventarioDaDB(database, stanzaId, targetPG)
+            .then(() => {
+                if (modal.style.display !== 'none' && modal.dataset.chiavePG === targetPG) {
+                    aggiornaUIInventario(modal, targetPG);
                 }
-            }
+            })
+            .catch(() => {});
+    }
+}
 
-            const dropType = zone.dataset.dropType;
-            const destinazione = dropType === "equip"
-                ? { to: "equip", slot: zone.dataset.slot }
-                : { to: "zaino", index: parseInt(zone.dataset.index, 10) };
-
-            dragOrigine = null;
-            eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mioNome, modal);
-        });
-    });
-
-    let ghostEl = null;
-    let touchState = null;
-
-    const rimuoviGhost = () => {
-        if (ghostEl && ghostEl.parentNode) {
-            ghostEl.parentNode.removeChild(ghostEl);
-        }
-        ghostEl = null;
-        if (ultimaDropEvidenziata) {
-            evidenziaDropZone(ultimaDropEvidenziata, false);
-            ultimaDropEvidenziata = null;
-        }
+export function esportaInventarioSnapshot() {
+    return {
+        inventari: JSON.parse(JSON.stringify(inventariLocali)),
+        monete: JSON.parse(JSON.stringify(moneteLocali))
     };
-
-    const avviaTouchDrag = (origine, oggetto, x, y, sourceEl) => {
-        touchState = { origine, startX: x, startY: y, moved: false, sourceEl };
-        ghostEl = document.createElement("div");
-        ghostEl.style.cssText = `
-            position: fixed; left: ${x - 28}px; top: ${y - 28}px; width: 56px; height: 56px;
-            background: rgba(45, 40, 26, 0.95); border: 2px solid #ffcc00; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center; font-size: 26px;
-            pointer-events: none; z-index: 2000; box-shadow: 0 6px 18px rgba(0,0,0,0.7);
-        `;
-        ghostEl.textContent = getIconaOggetto(oggetto);
-        document.body.appendChild(ghostEl);
-    };
-
-    const onPointerMoveTouch = (e) => {
-        if (!touchState) return;
-        const dx = Math.abs(e.clientX - touchState.startX);
-        const dy = Math.abs(e.clientY - touchState.startY);
-        if (dx > 6 || dy > 6) {
-            touchState.moved = true;
-        }
-        if (ghostEl) {
-            ghostEl.style.left = `${e.clientX - 28}px`;
-            ghostEl.style.top = `${e.clientY - 28}px`;
-        }
-
-        if (ghostEl) ghostEl.style.display = "none";
-        const target = document.elementFromPoint(e.clientX, e.clientY);
-        if (ghostEl) ghostEl.style.display = "flex";
-
-        const dropZone = target ? target.closest(".drop-zone-inv") : null;
-        if (ultimaDropEvidenziata && ultimaDropEvidenziata !== dropZone) {
-            evidenziaDropZone(ultimaDropEvidenziata, false);
-        }
-        ultimaDropEvidenziata = dropZone;
-        if (dropZone) {
-            const consentita = valutaDestinazionePerOrigine(touchState.origine, dropZone);
-            evidenziaDropZone(dropZone, true, consentita);
-        }
-    };
-
-    const onPointerUpTouch = (e) => {
-        if (!touchState) return;
-        window.removeEventListener("pointermove", onPointerMoveTouch);
-        window.removeEventListener("pointerup", onPointerUpTouch);
-        window.removeEventListener("pointercancel", onPointerUpTouch);
-
-        const state = touchState;
-        touchState = null;
-
-        if (!state.moved) {
-            rimuoviGhost();
-            if (state.origine.from === "zaino") {
-                const obj = statoCorrente.zaino[state.origine.index];
-                if (obj) mostraAzioniZaino(obj, state.origine.index, database, stanzaId, mioNome, modal);
-            } else if (state.origine.from === "equip") {
-                const obj = statoCorrente.equipaggiamento[state.origine.slot];
-                if (obj) mostraAzioniEquipaggiato(obj, state.origine.slot, database, stanzaId, mioNome, modal);
-            }
-            return;
-        }
-
-        if (ghostEl) ghostEl.style.display = "none";
-        const target = document.elementFromPoint(e.clientX, e.clientY);
-        const dropZone = target ? target.closest(".drop-zone-inv") : null;
-        rimuoviGhost();
-
-        if (dropZone) {
-            const dropType = dropZone.dataset.dropType;
-            const destinazione = dropType === "equip"
-                ? { to: "equip", slot: dropZone.dataset.slot }
-                : { to: "zaino", index: parseInt(dropZone.dataset.index, 10) };
-            eseguiSpostamentoOggetto(state.origine, destinazione, database, stanzaId, mioNome, modal);
-        }
-    };
-
-    contenitore.querySelectorAll('.slot-zaino-box:not(.vuoto)').forEach(el => {
-        el.addEventListener("pointerdown", (e) => {
-            if (e.pointerType === "mouse" && e.button !== 0) return;
-            const index = parseInt(el.dataset.index, 10);
-            const obj = statoCorrente.zaino[index];
-            if (!obj) return;
-            avviaTouchDrag({ from: "zaino", index }, obj, e.clientX, e.clientY, el);
-            window.addEventListener("pointermove", onPointerMoveTouch);
-            window.addEventListener("pointerup", onPointerUpTouch);
-            window.addEventListener("pointercancel", onPointerUpTouch);
-        });
-    });
-
-    contenitore.querySelectorAll('.slot-equip-box').forEach(el => {
-        const slotKey = el.dataset.slot;
-        const obj = statoCorrente.equipaggiamento[slotKey];
-        if (!obj) return;
-
-        el.addEventListener("pointerdown", (e) => {
-            if (e.pointerType === "mouse" && e.button !== 0) return;
-            avviaTouchDrag({ from: "equip", slot: slotKey }, obj, e.clientX, e.clientY, el);
-            window.addEventListener("pointermove", onPointerMoveTouch);
-            window.addEventListener("pointerup", onPointerUpTouch);
-            window.addEventListener("pointercancel", onPointerUpTouch);
-        });
-    });
 }
 
-function salvaStatoSuFirebase(database, stanzaId, mioNome) {
-    if (!database || !stanzaId || !mioNome) return;
-    const pesoAttuale = calcolaPesoTotaleInventario(statoCorrente);
-    update(ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`), {
-        oro: statoCorrente.oro,
-        inventarioZaino: statoCorrente.zaino,
-        equipaggiamento: statoCorrente.equipaggiamento,
-        pesoAttuale: pesoAttuale
-    }).catch(err => console.error("Errore salvataggio inventario:", err));
-}
-
-async function usaConsumabileDaZaino(index, oggetto, database, stanzaId, mioNome, modal) {
-    const nuovoZaino = [...statoCorrente.zaino];
-    if (!nuovoZaino[index]) return;
-
-    const isCurativo = oggetto.effettoTipo === "curativo";
-    const curaPF = isCurativo ? Math.max(0, parseInt(oggetto.curaPF, 10) || 0) : 0;
-
-    let messaggioCura = "";
-
-    if (isCurativo && curaPF > 0 && database && stanzaId && mioNome) {
-        const pgRef = ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`);
-        const snap = await get(child(ref(database), `stanze/${stanzaId}/personaggi/${mioNome}`));
-        const datiPG = snap.val() || {};
-
-        const livello = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(datiPG.livello, 10) || 1));
-        const pfMax = parseInt(datiPG.pfMax, 10) || calcolaPFMassimi(datiPG, livello).pfMax;
-        const pfAttuali = (datiPG.pfAttuali !== undefined && datiPG.pfAttuali !== null)
-            ? Math.max(0, parseInt(datiPG.pfAttuali, 10) || 0)
-            : pfMax;
-
-        const nuoviPF = Math.min(pfMax, pfAttuali + curaPF);
-        const curatiEffettivi = Math.max(0, nuoviPF - pfAttuali);
-
-        await update(pgRef, {
-            pfAttuali: nuoviPF,
-            pfMax
-        });
-
-        messaggioCura = ` — PF ricaricati: +${curatiEffettivi} (${pfAttuali} → ${nuoviPF}/${pfMax} PF)`;
+export function importaInventarioSnapshot(snapshot = {}) {
+    if (!snapshot || typeof snapshot !== "object") return;
+    if (snapshot.inventari && typeof snapshot.inventari === "object") {
+        inventariLocali = JSON.parse(JSON.stringify(snapshot.inventari));
     }
-
-    if (nuovoZaino[index].quantita > 1) {
-        nuovoZaino[index] = { ...nuovoZaino[index], quantita: nuovoZaino[index].quantita - 1 };
-    } else {
-        nuovoZaino.splice(index, 1);
-    }
-
-    statoCorrente.zaino = nuovoZaino;
-    salvaStatoSuFirebase(database, stanzaId, mioNome);
-    renderizzaUIInventario(modal, database, stanzaId, mioNome);
-    mostraEsitoUso(`Hai usato "${oggetto.nome}"${messaggioCura}.`);
-}
-
-function equipaggiaDaZaino(indexZaino, slotDestinazione, database, stanzaId, mioNome, modal) {
-    eseguiSpostamentoOggetto(
-        { from: "zaino", index: indexZaino },
-        { to: "equip", slot: slotDestinazione },
-        database, stanzaId, mioNome, modal
-    );
-}
-
-function disequipaggiaNelloZaino(slotOrigine, database, stanzaId, mioNome, modal) {
-    eseguiSpostamentoOggetto(
-        { from: "equip", slot: slotOrigine },
-        { to: "zaino", index: statoCorrente.zaino.length },
-        database, stanzaId, mioNome, modal
-    );
-}
-
-function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
-    const pannello = document.getElementById("pannello-azione-oggetto");
-    if (!pannello) return;
-
-    const tipo = normalizzaTipoOggetto(oggetto.tipo || oggetto.categoria);
-    const isConsumabile = tipo === "consumabile";
-    const isCurativo = oggetto.effettoTipo === "curativo";
-    const curaPF = Math.max(0, parseInt(oggetto.curaPF, 10) || 0);
-    const pesoUnit = formattaPeso(oggetto.peso || 0);
-    const pesoTot = formattaPeso(getPesoOggetto(oggetto));
-
-    let bottoniEquip = "";
-    if (tipo === "arma") {
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="armaPrimaria" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Equipaggia Arma Primaria</button>`;
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="armaSecondaria" style="background: #e0a800; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Equipaggia Arma Secondaria</button>`;
-    } else if (tipo === "scudo") {
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="armaSecondaria" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Equipaggia Scudo</button>`;
-    } else if (tipo === "armatura") {
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="armatura" style="background: #66ccff; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Indossa Armatura</button>`;
-    } else if (tipo === "amuleto") {
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="amuleto1" style="background: #c58af9; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Slot Amuleto 1</button>`;
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="amuleto2" style="background: #c58af9; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Slot Amuleto 2</button>`;
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="amuleto3" style="background: #c58af9; color: #111; border: none; border-radius: 4px; padding: 6px 10px; font-weight: bold; cursor: pointer;">Slot Amuleto 3</button>`;
-    } else if (!isConsumabile) {
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="armaPrimaria" style="background: #555; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Metti in Mano Primaria</button>`;
-        bottoniEquip += `<button type="button" class="btn-eq-azione" data-target="armaSecondaria" style="background: #555; color: #fff; border: 1px solid #888; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Metti in Mano Secondaria</button>`;
-    }
-
-    const labelUsa = isCurativo && curaPF > 0
-        ? `Usa (Cura +${curaPF} PF)`
-        : "Usa";
-
-    pannello.style.display = "block";
-    pannello.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
-            <div>
-                <div style="font-size: 16px; font-weight: bold; color: #ffcc00;">
-                    ${getIconaOggetto(oggetto)} ${oggetto.nome} ${oggetto.quantita > 1 ? `(x${oggetto.quantita})` : ""}
-                </div>
-                <div style="font-size: 12px; color: #ccc; margin-top: 3px;">
-                    Tipo: <b>${oggetto.tipo || "Oggetto"}</b>
-                    &bull; Effetto: <b>${isCurativo ? `Curativo (+${curaPF} PF)` : "Altro"}</b>
-                    &bull; Peso unitario: <b>${pesoUnit}</b> &bull; Peso totale: <b>${pesoTot}</b>
-                    ${oggetto.costo ? ` &bull; Costo: <b>${oggetto.costo}</b>` : ""}
-                    ${oggetto.danno ? ` &bull; Danno: <b>${oggetto.danno}</b>` : ""}
-                    ${oggetto.ca ? ` &bull; CA: <b>${oggetto.ca}</b>` : ""}
-                </div>
-                ${oggetto.descrizione ? `<div style="font-size: 13px; color: #eee; margin-top: 6px;">${oggetto.descrizione}</div>` : ""}
-            </div>
-            <button type="button" id="btn-chiudi-dettaglio-obj" style="background: transparent; color: #aaa; border: 1px solid #666; border-radius: 4px; padding: 3px 8px; cursor: pointer;">✕</button>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
-            ${isConsumabile ? `<button type="button" id="btn-usa-consumabile" style="background: #28a745; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">${labelUsa}</button>` : ""}
-            ${bottoniEquip}
-            <button type="button" id="btn-scarta-oggetto" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 6px 10px; cursor: pointer;">Scarta oggetto</button>
-        </div>
-    `;
-
-    document.getElementById("btn-chiudi-dettaglio-obj")?.addEventListener("click", () => {
-        pannello.style.display = "none";
-    });
-
-    document.getElementById("btn-usa-consumabile")?.addEventListener("click", async (e) => {
-        const btn = e.currentTarget;
-        btn.disabled = true;
-        try {
-            await usaConsumabileDaZaino(index, oggetto, database, stanzaId, mioNome, modal);
-        } finally {
-            if (btn) btn.disabled = false;
-        }
-    });
-
-    pannello.querySelectorAll(".btn-eq-azione").forEach(btn => {
-        btn.addEventListener("click", () => {
-            equipaggiaDaZaino(index, btn.dataset.target, database, stanzaId, mioNome, modal);
-        });
-    });
-
-    document.getElementById("btn-scarta-oggetto")?.addEventListener("click", () => {
-        if (!confirm(`Vuoi davvero scartare "${oggetto.nome}" dal tuo inventario?`)) return;
-        const nuovoZaino = [...statoCorrente.zaino];
-        nuovoZaino.splice(index, 1);
-        statoCorrente.zaino = nuovoZaino;
-        salvaStatoSuFirebase(database, stanzaId, mioNome);
-        renderizzaUIInventario(modal, database, stanzaId, mioNome);
-    });
-}
-
-function mostraAzioniEquipaggiato(oggetto, slotKey, database, stanzaId, mioNome, modal) {
-    const pannello = document.getElementById("pannello-azione-oggetto");
-    if (!pannello) return;
-
-    pannello.style.display = "block";
-    pannello.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
-            <div>
-                <div style="font-size: 16px; font-weight: bold; color: #ffcc00;">
-                    ${getIconaOggetto(oggetto)} ${oggetto.nome} <span style="font-size: 12px; color: #7bed9f;">(Equipaggiato)</span>
-                </div>
-                <div style="font-size: 12px; color: #ccc; margin-top: 3px;">
-                    Peso: <b>${formattaPeso(getPesoOggetto(oggetto))}</b>
-                    ${oggetto.costo ? ` &bull; Costo: <b>${oggetto.costo}</b>` : ""}
-                    ${oggetto.danno ? ` &bull; Danno: <b>${oggetto.danno}</b>` : ""}
-                    ${oggetto.ca ? ` &bull; CA: <b>${oggetto.ca}</b>` : ""}
-                </div>
-                ${oggetto.descrizione ? `<div style="font-size: 13px; color: #eee; margin-top: 6px;">${oggetto.descrizione}</div>` : ""}
-            </div>
-            <button type="button" id="btn-chiudi-dettaglio-obj" style="background: transparent; color: #aaa; border: 1px solid #666; border-radius: 4px; padding: 3px 8px; cursor: pointer;">✕</button>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
-            <button type="button" id="btn-disequipaggia-obj" style="background: #66ccff; color: #111; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">
-                Riponi nello Zaino
-            </button>
-        </div>
-    `;
-
-    document.getElementById("btn-chiudi-dettaglio-obj")?.addEventListener("click", () => {
-        pannello.style.display = "none";
-    });
-
-    document.getElementById("btn-disequipaggia-obj")?.addEventListener("click", () => {
-        disequipaggiaNelloZaino(slotKey, database, stanzaId, mioNome, modal);
-    });
-}
-
-export function apriSchermataInventarioEroe(arg1, arg2, arg3) {
-    let database = null;
-    let stanzaId = null;
-    let mioNome = "";
-
-    if (typeof arg1 === "string") {
-        mioNome = arg1;
-        database = getDatabase();
-        stanzaId = new URLSearchParams(window.location.search).get("stanza");
-    } else {
-        database = arg1 || getDatabase();
-        stanzaId = arg2 || new URLSearchParams(window.location.search).get("stanza");
-        mioNome = arg3 || localStorage.getItem("mioNomeDnd") || "";
-    }
-
-    let modalInventario = document.getElementById('modal-inventario-eroe');
-
-    if (!modalInventario) {
-        modalInventario = document.createElement('div');
-        modalInventario.id = 'modal-inventario-eroe';
-        modalInventario.style.cssText = `
-            position: fixed; top: 6%; left: 8%; width: 84%; height: 88%;
-            background: #1e1e1e; color: #fff; padding: 20px; border-radius: 10px;
-            box-shadow: 0 0 25px rgba(0,0,0,0.85); z-index: 1000; display: flex; flex-direction: column;
-            font-family: sans-serif; box-sizing: border-box;
-        `;
-
-        modalInventario.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px; margin-bottom: 15px;">
-                <h2 id="titolo-inventario-eroe" style="margin: 0; color: #ffcc00;">Inventario di Eroe</h2>
-                <button id="chiudi-inventario-eroe" style="background: #d9534f; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
-            </div>
-            <div id="contenuto-inventario-eroe" style="flex: 1; overflow-y: auto; padding-right: 4px;">
-                <p style="color: #aaa;">Caricamento inventario in corso...</p>
-            </div>
-        `;
-
-        document.body.appendChild(modalInventario);
-
-        document.getElementById('chiudi-inventario-eroe').addEventListener('click', () => {
-            modalInventario.style.display = 'none';
-            if (unsubscribeInventario) {
-                unsubscribeInventario();
-                unsubscribeInventario = null;
-            }
-        });
-    }
-
-    modalInventario.style.display = 'flex';
-    document.getElementById('titolo-inventario-eroe').textContent = 'Inventario Personale di ' + mioNome;
-
-    if (unsubscribeInventario) {
-        unsubscribeInventario();
-        unsubscribeInventario = null;
-    }
-
-    if (database && stanzaId && mioNome) {
-        const pgRef = ref(database, `stanze/${stanzaId}/personaggi/${mioNome}`);
-        unsubscribeInventario = onValue(pgRef, (snapshot) => {
-            const dati = snapshot.val() || {};
-            const eqSalvato = dati.equipaggiamento || {};
-
-            statoCorrente = {
-                oro: Math.max(0, parseInt(dati.oro, 10) || 0),
-                zaino: normalizzaListaZaino(dati.inventarioZaino || dati.inventario),
-                equipaggiamento: {
-                    armaPrimaria: eqSalvato.armaPrimaria || null,
-                    armaSecondaria: eqSalvato.armaSecondaria || null,
-                    armatura: eqSalvato.armatura || null,
-                    amuleto1: eqSalvato.amuleto1 || null,
-                    amuleto2: eqSalvato.amuleto2 || null,
-                    amuleto3: eqSalvato.amuleto3 || null
-                },
-                forzaTotale: calcolaForzaTotale(dati),
-                pesoTrasportabileCustom: dati.pesoTrasportabile !== undefined ? Number(dati.pesoTrasportabile) : null
-            };
-
-            renderizzaUIInventario(modalInventario, database, stanzaId, mioNome);
-        });
-    } else {
-        renderizzaUIInventario(modalInventario, database, stanzaId, mioNome);
+    if (snapshot.monete && typeof snapshot.monete === "object") {
+        moneteLocali = JSON.parse(JSON.stringify(snapshot.monete));
     }
 }
