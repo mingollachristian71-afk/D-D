@@ -61,38 +61,44 @@ h1, h2, h3, .abilita-header-bar h2, .classe-zone-topbar h4 {
     margin: 24px auto;
 }
 
-/* Barra strumenti in #gioco-screen: distanziata e compatta */
+/* Barra strumenti in #gioco-screen: 3 sezioni centrate una sotto l'altra */
 #gioco-screen {
-    padding: 16px 20px;
+    padding: 20px 24px;
 }
 
 #gioco-screen .toolbar-gioco {
     display: flex !important;
-    flex-wrap: nowrap !important;
+    flex-direction: column !important;
     align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 24px !important;
-    overflow-x: auto !important;
-    scrollbar-width: thin;
-    padding-bottom: 4px;
+    justify-content: center !important;
+    gap: 16px !important;
+    width: 100%;
+    overflow-x: visible !important;
 }
 
 #gioco-screen .toolbar-gruppo {
     display: flex !important;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
+    justify-content: center !important;
     gap: 14px !important;
-    flex-shrink: 0;
+    width: 100%;
+}
+
+#gioco-screen .toolbar-gruppo:not(:has(button:not([style*="display: none"]))) {
+    display: none !important;
 }
 
 #gioco-screen .toolbar-gruppo + .toolbar-gruppo {
-    padding-left: 24px;
-    border-left: 1px solid rgba(212, 175, 55, 0.25);
+    padding-left: 0 !important;
+    border-left: none !important;
+    padding-top: 16px;
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
 }
 
 #gioco-screen button {
     margin: 0 !important;
-    padding: 9px 14px;
+    padding: 9px 15px;
     font-size: 13.5px;
     white-space: nowrap;
     flex-shrink: 0;
