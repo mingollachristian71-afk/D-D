@@ -407,12 +407,17 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
                         [`personaggi/${chiavePG}/creato`]: true
                     });
 
-                    const snapStanza = await get(ref(database, `stanze/${stanzaId}`));
-                    const datiAgg = snapStanza.val();
-                    const pgMap = (datiAgg && datiAgg.personaggi && typeof datiAgg.personaggi === "object")
-                        ? datiAgg.personaggi
-                        : {};
-                    const elencoPG = Object.values(pgMap).filter(pg => pg && typeof pg === "object");
+                    const pgMapAggiornata = {
+                        ...ultimoPersonaggiStanza,
+                        [chiavePG]: {
+                            ...(ultimoPersonaggiStanza[chiavePG] || {}),
+                            giocatoreAssegnato: mioNome,
+                            creato: true
+                        }
+                    };
+                    ultimoPersonaggiStanza = pgMapAggiornata;
+
+                    const elencoPG = Object.values(pgMapAggiornata).filter(pg => pg && typeof pg === "object");
                     const tuttiAssegnati = elencoPG.length > 0 && elencoPG.every(pg => Boolean(pg.giocatoreAssegnato));
 
                     if (tuttiAssegnati) {
@@ -1163,7 +1168,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da monaco dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Destrezza</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Atletica, Furtività, Intimidire, Intuizione, Religione, Storia</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Atletica, Furtività, Intimidazione, Intuizione, Religione, Storia</p>
         <p><b>Competenze nelle Armi e Armature:</b> Nessuna armatura, nessun scudo; armi semplici e spade corte</p>
         <p><b>Strumenti:</b> Un tipo di strumenti da artigiano o uno strumento musicale a tua scelta</p>
     `,
