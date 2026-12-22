@@ -1021,15 +1021,15 @@ function escapeHTML(testo) {
 
 function renderizzaCreatura(creatura) {
     return `
-        <div class="bestiario-item" style="margin-bottom: 25px; border-bottom: 1px solid #444; padding-bottom: 15px;">
-            <h3 style="color: #ff9900; margin-bottom: 5px;">${escapeHTML(creatura.nome)}</h3>
-            <p style="color: #ccc; font-size: 14px;"><b>Chi è e cosa fa:</b> ${escapeHTML(creatura.descrizione)}</p>
-            <p style="margin: 5px 0;"><b>GS:</b> ${escapeHTML(creatura.gs)} | <b>Soggiogamento:</b> ${escapeHTML(creatura.soggiogamento)} | <b>Vita (HP):</b> ${escapeHTML(creatura.pf)} | <b>Classe Armatura (CA):</b> ${escapeHTML(creatura.ca)}</p>
-            <p style="margin: 5px 0;"><b>Velocità:</b> ${escapeHTML(creatura.velocita)} | <b>Sensi:</b> ${escapeHTML(creatura.sensi)}</p>
-            <p style="margin: 5px 0;"><b>Difese:</b> ${escapeHTML(creatura.difese)}</p>
-            <p style="margin: 5px 0;"><b>Abilità / Tratti:</b> ${escapeHTML(creatura.abilita)}</p>
-            <p style="margin: 5px 0;"><b>Dadi di Danno:</b> ${escapeHTML(creatura.danni)}</p>
-            <p style="margin: 5px 0; color: #ffd966;"><b>Bottino:</b> ${escapeHTML(creatura.bottino)}</p>
+        <div class="bestiario-item" style="background: #252525; border: 1px solid #444; border-radius: 8px; padding: 14px; margin-bottom: 12px; box-sizing: border-box;">
+            <h3 style="color: #ffcc00; margin: 0 0 6px 0; font-size: 17px;">${escapeHTML(creatura.nome)}</h3>
+            <p style="color: #ccc; font-size: 13px; margin: 0 0 8px 0; line-height: 1.45;"><b>Chi è e cosa fa:</b> ${escapeHTML(creatura.descrizione)}</p>
+            <p style="margin: 4px 0; font-size: 13px; color: #eee;"><b>GS:</b> ${escapeHTML(creatura.gs)} | <b>Soggiogamento:</b> ${escapeHTML(creatura.soggiogamento)} | <b>Vita (HP):</b> ${escapeHTML(creatura.pf)} | <b>Classe Armatura (CA):</b> ${escapeHTML(creatura.ca)}</p>
+            <p style="margin: 4px 0; font-size: 13px; color: #eee;"><b>Velocità:</b> ${escapeHTML(creatura.velocita)} | <b>Sensi:</b> ${escapeHTML(creatura.sensi)}</p>
+            <p style="margin: 4px 0; font-size: 13px; color: #eee;"><b>Difese:</b> ${escapeHTML(creatura.difese)}</p>
+            <p style="margin: 4px 0; font-size: 13px; color: #eee;"><b>Abilità / Tratti:</b> ${escapeHTML(creatura.abilita)}</p>
+            <p style="margin: 4px 0; font-size: 13px; color: #eee;"><b>Dadi di Danno:</b> ${escapeHTML(creatura.danni)}</p>
+            <p style="margin: 6px 0 0 0; font-size: 13px; color: #ffd966;"><b>Bottino:</b> ${escapeHTML(creatura.bottino)}</p>
         </div>
     `;
 }
@@ -1041,26 +1041,33 @@ export function apriSchermataBestiario() {
         modalBestiario = document.createElement('div');
         modalBestiario.id = 'modal-bestiario';
         modalBestiario.style.cssText = `
-            position: fixed; top: 10%; left: 10%; width: 80%; height: 80%;
-            background: #222; color: #fff; padding: 20px; border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto;
-            font-family: sans-serif;
+            position: fixed; top: 6%; left: 8%; width: 84%; height: 88%;
+            background: #1e1e1e; color: #fff; padding: 20px; border-radius: 10px;
+            border: 1px solid #555; box-shadow: 0 0 28px rgba(0,0,0,0.85);
+            z-index: 1200; display: flex; flex-direction: column;
+            font-family: sans-serif; box-sizing: border-box;
         `;
 
         modalBestiario.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px;">
-                <h2>Bestiario delle Creature</h2>
-                <button id="chiudi-bestiario" style="background: #d9534f; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">Chiudi</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 12px; margin-bottom: 14px; gap: 12px;">
+                <div>
+                    <h2 style="margin: 0; color: #ffcc00;">Bestiario delle Creature</h2>
+                    <div id="conteggio-bestiario" style="font-size: 12px; color: #aaa; margin-top: 3px;">${CREATURE_BESTIARIO.length} creature disponibili</div>
+                </div>
+                <button id="chiudi-bestiario" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
             </div>
 
             <!-- Barra di ricerca -->
-            <div style="margin: 15px 0;">
-                <input type="text" id="input-ricerca-bestiario" placeholder="Cerca una bestia (es. Ratto, Goblin, Solis...)" style="width: 100%; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; box-sizing: border-box;">
+            <div style="margin-bottom: 12px;">
+                <input type="text" id="input-ricerca-bestiario" placeholder="Cerca una bestia (es. Ratto, Goblin, Solis...)" style="width: 100%; padding: 10px 12px; font-size: 15px; border-radius: 6px; border: 1px solid #555; background: #181818; color: #fff; box-sizing: border-box; outline: none;">
             </div>
 
             <!-- Contenitore delle voci del bestiario -->
-            <div id="contenitore-testo-bestiario">
+            <div id="contenitore-testo-bestiario" style="flex: 1; overflow-y: auto; padding-right: 4px; min-height: 0;">
                 ${CREATURE_BESTIARIO.map(renderizzaCreatura).join("")}
+                <div id="nessun-risultato-bestiario" style="display: none; text-align: center; color: #aaa; padding: 28px 12px; background: #252525; border: 1px solid #444; border-radius: 8px;">
+                    Nessuna creatura corrisponde alla ricerca.
+                </div>
             </div>
         `;
 
@@ -1073,16 +1080,37 @@ export function apriSchermataBestiario() {
 
         // Evento per la ricerca in tempo reale
         const inputRicerca = document.getElementById('input-ricerca-bestiario');
+        const conteggioEl = document.getElementById('conteggio-bestiario');
+        const nessunRisultatoEl = document.getElementById('nessun-risultato-bestiario');
+
+        inputRicerca.addEventListener('focus', () => {
+            inputRicerca.style.borderColor = '#ffcc00';
+        });
+        inputRicerca.addEventListener('blur', () => {
+            inputRicerca.style.borderColor = '#555';
+        });
         inputRicerca.addEventListener('input', (e) => {
-            const testoCercato = e.target.value.toLowerCase();
+            const testoCercato = e.target.value.trim().toLowerCase();
             const elementiVoce = modalBestiario.querySelectorAll('.bestiario-item');
+            let visibili = 0;
 
             elementiVoce.forEach(item => {
                 const testoVoce = item.textContent.toLowerCase();
-                item.style.display = testoVoce.includes(testoCercato) ? 'block' : 'none';
+                const match = !testoCercato || testoVoce.includes(testoCercato);
+                item.style.display = match ? 'block' : 'none';
+                if (match) visibili++;
             });
+
+            if (conteggioEl) {
+                conteggioEl.textContent = testoCercato
+                    ? `${visibili} su ${CREATURE_BESTIARIO.length} creature trovate`
+                    : `${CREATURE_BESTIARIO.length} creature disponibili`;
+            }
+            if (nessunRisultatoEl) {
+                nessunRisultatoEl.style.display = visibili === 0 ? 'block' : 'none';
+            }
         });
     } else {
-        modalBestiario.style.display = 'block';
+        modalBestiario.style.display = 'flex';
     }
 }
