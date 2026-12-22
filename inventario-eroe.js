@@ -337,3 +337,6 @@ export function importaInventarioSnapshot(snapshot = {}) {
         moneteLocali = JSON.parse(JSON.stringify(snapshot.monete));
     }
 }
+
+// Compatibilità con l'import esistente in script.js
+export { apriSchermataInventario as apriSchermataInventarioEroe };
