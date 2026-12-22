@@ -3,6 +3,7 @@
 import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
 const STORAGE_KEY_CATALOGO_CUSTOM = "dnd_catalogo_oggetti_custom_v1";
+const TTL_CACHE_PG_MS = 45000;
 
 const OGGETTI_INIZIALI = [
     {
@@ -1771,29 +1772,67 @@ function risolviStanzaId(stanzaPassata) {
     return estraiIdStanzaDaLink(storageVal) || storageVal.trim() || "";
 }
 
-async function caricaGiocatoriStanza(database, stanzaId) {
+function chiaveCachePGStanza(stanzaId) {
+    return `dnd_oggetti_pg_cache_${stanzaId}_v1`;
+}
+
+function caricaCachePGStanza(stanzaId, { ignoraScadenza = false } = {}) {
+    if (!stanzaId || typeof localStorage === "undefined") return null;
+    try {
+        const raw = localStorage.getItem(chiaveCachePGStanza(stanzaId));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.lista)) return null;
+        if (!ignoraScadenza && (Date.now() - (parsed.ts || 0)) > TTL_CACHE_PG_MS) return null;
+        return parsed.lista;
+    } catch (_) {
+        return null;
+    }
+}
+
+function salvaCachePGStanza(stanzaId, lista) {
+    if (!stanzaId || typeof localStorage === "undefined") return;
+    try {
+        localStorage.setItem(chiaveCachePGStanza(stanzaId), JSON.stringify({
+            ts: Date.now(),
+            lista: Array.isArray(lista) ? lista : []
+        }));
+    } catch (_) {}
+}
+
+async function caricaGiocatoriStanza(database, stanzaId, { forzaRete = false } = {}) {
     if (!database || !stanzaId) return [];
-    const snap = await get(child(ref(database), `stanze/${stanzaId}`));
-    const stanza = snap.val();
-    if (!stanza) return [];
-    const mappaPG = new Map();
-    if (stanza.personaggi && typeof stanza.personaggi === "object") {
-        Object.entries(stanza.personaggi).forEach(([chiave, pg]) => {
-            if (!chiave || chiave === "Master") return;
-            const dati = (pg && typeof pg === "object") ? pg : {};
-            mappaPG.set(chiave, { chiaveFirebase: chiave, nomePG: dati.nomePG || chiave, classe: dati.classe || "", pesoAttuale: calcolaPesoTotalePG(dati) });
-        });
+    if (!forzaRete) {
+        const cached = caricaCachePGStanza(stanzaId);
+        if (cached) return cached;
     }
-    if (stanza.giocatori && typeof stanza.giocatori === "object") {
-        Object.entries(stanza.giocatori).forEach(([nome, ruolo]) => {
-            if (!nome || nome === "Master" || ruolo === "Master") return;
-            if (!mappaPG.has(nome)) {
-                const dati = (stanza.personaggi && stanza.personaggi[nome]) || {};
-                mappaPG.set(nome, { chiaveFirebase: nome, nomePG: dati.nomePG || nome, classe: dati.classe || "", pesoAttuale: calcolaPesoTotalePG(dati) });
-            }
-        });
+    try {
+        const snap = await get(child(ref(database), `stanze/${stanzaId}`));
+        const stanza = snap.val();
+        if (!stanza) return caricaCachePGStanza(stanzaId, { ignoraScadenza: true }) || [];
+        const mappaPG = new Map();
+        if (stanza.personaggi && typeof stanza.personaggi === "object") {
+            Object.entries(stanza.personaggi).forEach(([chiave, pg]) => {
+                if (!chiave || chiave === "Master") return;
+                const dati = (pg && typeof pg === "object") ? pg : {};
+                mappaPG.set(chiave, { chiaveFirebase: chiave, nomePG: dati.nomePG || chiave, classe: dati.classe || "", pesoAttuale: calcolaPesoTotalePG(dati) });
+            });
+        }
+        if (stanza.giocatori && typeof stanza.giocatori === "object") {
+            Object.entries(stanza.giocatori).forEach(([nome, ruolo]) => {
+                if (!nome || nome === "Master" || ruolo === "Master") return;
+                if (!mappaPG.has(nome)) {
+                    const dati = (stanza.personaggi && stanza.personaggi[nome]) || {};
+                    mappaPG.set(nome, { chiaveFirebase: nome, nomePG: dati.nomePG || nome, classe: dati.classe || "", pesoAttuale: calcolaPesoTotalePG(dati) });
+                }
+            });
+        }
+        const lista = Array.from(mappaPG.values());
+        salvaCachePGStanza(stanzaId, lista);
+        return lista;
+    } catch (_) {
+        return caricaCachePGStanza(stanzaId, { ignoraScadenza: true }) || [];
     }
-    return Array.from(mappaPG.values());
 }
 
 async function assegnaOggettoAPG(database, stanzaId, elencoChiaviPG, oggettoBase, quantita) {
@@ -2005,7 +2044,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
                 btn.disabled = true;
                 try {
                     await assegnaOggettoAPG(database, stanzaAttiva, selezionati, obj, qta);
-                    giocatori = await caricaGiocatoriStanza(database, stanzaAttiva);
+                    giocatori = await caricaGiocatoriStanza(database, stanzaAttiva, { forzaRete: true });
                     renderizzaListaPG();
                     const statoBox = document.getElementById("stato-assegnazione-master");
                     if (statoBox) {
@@ -2116,7 +2155,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         document.getElementById("btn-aggiorna-pg").addEventListener("click", async () => {
             const val = document.getElementById("input-stanza-master")?.value.trim();
             if (val) stanzaId = estraiIdStanzaDaLink(val) || val;
-            giocatori = await caricaGiocatoriStanza(database, stanzaId);
+            giocatori = await caricaGiocatoriStanza(database, stanzaId, { forzaRete: true });
             renderizzaListaPG();
         });
 
@@ -2195,9 +2234,13 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         document.getElementById("input-ricerca-oggetti")?.value || "",
         document.getElementById("input-ricerca-tag")?.value || ""
     );
-    caricaGiocatoriStanza(database, stanzaId).then(lista => {
+    const cachedPG = caricaCachePGStanza(stanzaId);
+    if (cachedPG) {
+        giocatori = cachedPG;
+        renderizzaListaPG();
+    }
+    caricaGiocatoriStanza(database, stanzaId, { forzaRete: !cachedPG }).then(lista => {
         giocatori = lista;
         renderizzaListaPG();
     });
 }
-
