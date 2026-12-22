@@ -389,7 +389,7 @@ Oracolo: Costituzione, Forza`
 - Attacco Poderoso: potenzia gli attacchi pesanti in mischia; serve in combattimento e aumenta il danno dell'arma colpendo.
 - Fonte d'Ispirazione: concede Punti Ferita Temporanei agli alleati durante un riposo; serve per dare supporto al gruppo; non fa danni.
 - Dragonide:
-- Adepto Elementale: supera le resistenze a un tipo di danno elementale e migliora i dadi bassi di quel tipo; serve con danni elementali.
+- Adepto Elementale: supera le resistenze a un tipo di danno elementale e migliora i dadi di danno bassi di quel tipo; serve con danni elementali.
 - Robustezza: aumenta i Punti Ferita massimi di +2 per ogni livello; serve per aumentare la tenuta fisica; non fa danni.
 - Resiliente: aggiunge Competenza nei Tiri Salvezza di una caratteristica scelta; serve per difendersi nei TS; non fa danni.
 - Tiefling:
@@ -452,12 +452,12 @@ function formattaTestoAllineatoSinistra(testo) {
 
 function renderizzaRegoleHtml(sezioni) {
     return sezioni.map(sez => `
-        <div class="regola-item" data-tag="${escapaHTML(sez.tag.toLowerCase())}" style="margin-bottom: 18px; padding-bottom: 12px; margin-left: 0; padding-left: 0; text-align: left; border-bottom: 1px solid #333;">
+        <div class="regola-item" data-tag="${escapaHTML(sez.tag.toLowerCase())}" style="background: linear-gradient(180deg, #2c2d35 0%, #23242b 100%); border: 1px solid #454857; border-left: 4px solid #ffcc00; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; margin-left: 0; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.28);">
             <div style="display: flex; align-items: center; justify-content: flex-start; gap: 10px; flex-wrap: wrap;">
-                <h3 style="margin: 0; text-align: left;">${escapaHTML(sez.titolo)}</h3>
-                <span style="background: #333; color: #ffcc00; border: 1px solid #555; border-radius: 4px; padding: 2px 8px; font-size: 12px;">#${escapaHTML(sez.tag)}</span>
+                <h3 style="margin: 0; color: #ff9900; text-align: left; letter-spacing: 0.2px;">${escapaHTML(sez.titolo)}</h3>
+                <span style="background: #332a14; color: #ffcc00; border: 1px solid #a67c00; border-radius: 4px; padding: 2px 8px; font-size: 12px; font-weight: bold;">#${escapaHTML(sez.tag)}</span>
             </div>
-            <p style="white-space: pre-line; margin: 8px 0 0 0; padding: 0; text-align: left; line-height: 1.45;">${escapaHTML(formattaTestoAllineatoSinistra(sez.testo))}</p>
+            <p style="white-space: pre-line; margin: 9px 0 0 0; padding: 0; color: #f1f3f5; text-align: left; line-height: 1.48; font-size: 14px;">${escapaHTML(formattaTestoAllineatoSinistra(sez.testo))}</p>
         </div>
     `).join("");
 }
@@ -469,22 +469,30 @@ export function apriSchermataRegole() {
         modalRegole = document.createElement('div');
         modalRegole.id = 'modal-regole';
         modalRegole.style.cssText = `
-            position: fixed; top: 10%; left: 10%; width: 80%; height: 80%;
-            background: #222; color: #fff; padding: 20px; border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto;
+            position: fixed; top: 8%; left: 9%; width: 82%; height: 84%;
+            background: linear-gradient(180deg, #23242b 0%, #1b1c22 100%); color: #fff; padding: 20px;
+            border: 1px solid #485066; border-radius: 10px;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.65); z-index: 1000; overflow-y: auto;
             font-family: sans-serif; text-align: left;
         `;
 
         modalRegole.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px;">
-                <h2 style="margin: 0; text-align: left;">Manuale delle Regole</h2>
-                <button id="chiudi-regole" style="background: #d9534f; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">Chiudi</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #454857; padding-bottom: 10px;">
+                <h2 style="margin: 0; color: #ffcc00; text-align: left;">Manuale delle Regole</h2>
+                <button id="chiudi-regole" style="background: linear-gradient(180deg, #d9534f 0%, #9b2926 100%); color: #fff; border: 1px solid #e05a62; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
             </div>
 
             <!-- Barre di ricerca: testo e tag -->
-            <div style="margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px;">
-                <input type="text" id="input-ricerca-regole" placeholder="Cerca regola (es. iniziativa, copertura, furtività...)" style="flex: 2; min-width: 220px; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; text-align: left;">
-                <input type="text" id="input-ricerca-tag" placeholder="Filtra per tag (es. combattimento, esplorazione, incantesimi, generali, trucchetti, talenti, abilita)" style="flex: 1; min-width: 180px; padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; text-align: left;">
+            <div style="margin: 14px 0 10px 0; display: flex; flex-wrap: wrap; gap: 10px;">
+                <input type="text" id="input-ricerca-regole" placeholder="Cerca regola (es. iniziativa, copertura, furtività...)" style="flex: 2; min-width: 220px; padding: 10px; font-size: 15px; border-radius: 5px; border: 1px solid #485066; background: #1b1d24; color: #fff; text-align: left; box-sizing: border-box;">
+                <input type="text" id="input-ricerca-tag" placeholder="Filtra per tag (es. combattimento, esplorazione, incantesimi, generali, trucchetti, talenti, abilita)" style="flex: 1; min-width: 180px; padding: 10px; font-size: 15px; border-radius: 5px; border: 1px solid #8cc8ff; background: #182230; color: #fff; text-align: left; box-sizing: border-box;">
+            </div>
+
+            <!-- Filtri rapidi per tag -->
+            <div id="barre-tag-regole" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;">
+                ${["", "combattimento", "boss-finale", "esplorazione", "incantesimi", "generali", "trucchetti", "talenti", "abilita"].map(t =>
+                    `<button type="button" class="btn-tag-regola" data-tag="${t}" style="background: #1b1d24; border: 1px solid #485066; color: #eee; border-radius: 14px; padding: 3px 10px; font-size: 12px; cursor: pointer;">${t ? `#${t}` : "Tutti"}</button>`
+                ).join("")}
             </div>
 
             <!-- Contenuto delle regole -->
@@ -520,6 +528,13 @@ export function apriSchermataRegole() {
 
         inputRicerca.addEventListener('input', filtraRegole);
         inputTag.addEventListener('input', filtraRegole);
+
+        modalRegole.querySelectorAll('.btn-tag-regola').forEach(btn => {
+            btn.addEventListener('click', () => {
+                inputTag.value = btn.dataset.tag || "";
+                filtraRegole();
+            });
+        });
     } else {
         modalRegole.style.display = 'block';
     }
