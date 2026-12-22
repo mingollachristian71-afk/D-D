@@ -3,6 +3,7 @@
 import { getDatabase, ref, get, child, update, onValue } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
 let versioneMappa = "20261219-10";
+const DEBOUNCE_DISEGNO_MS = 2000;
 
 const CATALOGO_MAPPE = [
     { id: "mondo", titolo: "Mappa del Mondo", file: "./mappa.png", categoria: "Mondo" },
@@ -32,6 +33,10 @@ let databaseAttivo = null;
 let stanzaIdAttiva = "locale";
 let unsubscribeMappaLive = null;
 let ultimoInvioLocaleTs = 0;
+
+let timerDisegnoFirebase = null;
+let disegnoPendente = false;
+let listenerUscitaRegistrati = false;
 
 let statoMappa = {
     luoghi: [],
@@ -93,6 +98,31 @@ function chiaveStorageMappa(stanzaId, mappaId = mappaAttivaId) {
     const stanza = stanzaId || "locale";
     if (mappaId === "mondo") return `mappa_mondo_${stanza}`;
     return `mappa_mondo_${stanza}__${mappaId}`;
+}
+
+function chiavePrefsMappa(stanzaId) {
+    return `rpg_mappa_prefs_${stanzaId || "locale"}_v1`;
+}
+
+function salvaPrefsMappa(stanzaId) {
+    try {
+        localStorage.setItem(chiavePrefsMappa(stanzaId), JSON.stringify({
+            mappaAttivaId,
+            nitidezzaAttiva,
+            ts: Date.now()
+        }));
+    } catch (_) {}
+}
+
+function caricaPrefsMappa(stanzaId) {
+    try {
+        const raw = localStorage.getItem(chiavePrefsMappa(stanzaId));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === "object") ? parsed : null;
+    } catch (_) {
+        return null;
+    }
 }
 
 function percorsoFirebaseMappa(stanzaId, mappaId = mappaAttivaId) {
@@ -191,7 +221,12 @@ function normalizzaToken(raw) {
 
 function salvaInLocale(stanzaId, mappaId = mappaAttivaId) {
     try {
-        localStorage.setItem(chiaveStorageMappa(stanzaId, mappaId), JSON.stringify(statoMappa));
+        localStorage.setItem(chiaveStorageMappa(stanzaId, mappaId), JSON.stringify({
+            luoghi: statoMappa.luoghi,
+            tratti: statoMappa.tratti,
+            token: statoMappa.token,
+            ts: Date.now()
+        }));
     } catch (_) {}
 }
 
@@ -208,6 +243,38 @@ function caricaDaLocale(stanzaId, mappaId = mappaAttivaId) {
     } catch (_) {
         return null;
     }
+}
+
+function flushDisegnoFirebase() {
+    if (timerDisegnoFirebase) {
+        clearTimeout(timerDisegnoFirebase);
+        timerDisegnoFirebase = null;
+    }
+    if (!disegnoPendente) return;
+    disegnoPendente = false;
+    inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
+}
+
+function pianificaSyncDisegno(database = databaseAttivo, stanzaId = stanzaIdAttiva, mappaId = mappaAttivaId) {
+    salvaInLocale(stanzaId, mappaId);
+    disegnoPendente = true;
+
+    if (timerDisegnoFirebase) clearTimeout(timerDisegnoFirebase);
+    timerDisegnoFirebase = setTimeout(() => {
+        timerDisegnoFirebase = null;
+        if (!disegnoPendente) return;
+        disegnoPendente = false;
+        inviaStatoMappaLiveSuFirebase(database, stanzaId, mappaId);
+    }, DEBOUNCE_DISEGNO_MS);
+}
+
+function registraListenerUscita() {
+    if (listenerUscitaRegistrati || typeof window === "undefined") return;
+    listenerUscitaRegistrati = true;
+    window.addEventListener("pagehide", flushDisegnoFirebase);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") flushDisegnoFirebase();
+    });
 }
 
 async function caricaUnaVoltaDaFirebase(database, stanzaId, mappaId = mappaAttivaId) {
@@ -229,6 +296,7 @@ async function caricaUnaVoltaDaFirebase(database, stanzaId, mappaId = mappaAttiv
 
 async function inviaStatoMappaLiveSuFirebase(database = databaseAttivo, stanzaId = stanzaIdAttiva, mappaId = mappaAttivaId, { mostraAvviso = false } = {}) {
     salvaInLocale(stanzaId, mappaId);
+    salvaPrefsMappa(stanzaId);
 
     if (!database || !stanzaId || stanzaId === "locale") {
         if (mostraAvviso) {
@@ -272,13 +340,16 @@ function avviaAscoltoMappaLive(database, stanzaId, mappaId = mappaAttivaId) {
         const dati = snapshot.val();
         if (!dati || typeof dati !== "object") return;
 
-        if (dragToken) return;
+        if (dragToken || staDisegnando) return;
 
         const remoto = {
             luoghi: normalizzaLuoghi(dati.luoghi),
             tratti: normalizzaTratti(dati.tratti),
             token: normalizzaToken(dati.token)
         };
+
+        // Se ci sono tratti disegnati in locale non ancora inviati, evita di sovrascriverli col vecchio snapshot
+        if (disegnoPendente) return;
 
         const jsonLocale = JSON.stringify(statoMappa);
         const jsonRemoto = JSON.stringify(remoto);
@@ -521,9 +592,11 @@ function renderizzaPannelloMappe(stanzaId) {
 
 function selezionaMappa(nuovoId, stanzaId) {
     if (!CATALOGO_MAPPE.some(m => m.id === nuovoId)) return;
+    flushDisegnoFirebase();
     mappaAttivaId = nuovoId;
     stanzaIdAttiva = stanzaId || stanzaIdAttiva;
     pannelloMappeAperto = false;
+    salvaPrefsMappa(stanzaIdAttiva);
     caricaStatoMappaAttiva(stanzaIdAttiva);
     aggiornaIntestazioneMappa();
     renderizzaPannelloMappe(stanzaIdAttiva);
@@ -856,6 +929,8 @@ function avviaPinchSePossibile(stage) {
 }
 
 export function apriMappa(arg1, arg2) {
+    registraListenerUscita();
+
     let database = null;
     let stanzaId = "";
 
@@ -869,6 +944,16 @@ export function apriMappa(arg1, arg2) {
 
     databaseAttivo = database;
     stanzaIdAttiva = stanzaId;
+
+    const prefs = caricaPrefsMappa(stanzaIdAttiva);
+    if (prefs) {
+        if (typeof prefs.mappaAttivaId === "string" && CATALOGO_MAPPE.some(m => m.id === prefs.mappaAttivaId)) {
+            mappaAttivaId = prefs.mappaAttivaId;
+        }
+        if (typeof prefs.nitidezzaAttiva === "boolean") {
+            nitidezzaAttiva = prefs.nitidezzaAttiva;
+        }
+    }
 
     let modalMappa = document.getElementById("modal-mappa-gioco");
 
@@ -1050,6 +1135,7 @@ export function apriMappa(arg1, arg2) {
 
         document.getElementById("btn-toggle-nitidezza").addEventListener("click", () => {
             nitidezzaAttiva = !nitidezzaAttiva;
+            salvaPrefsMappa(stanzaIdAttiva);
             aggiornaBottoniModalita();
             renderizzaMappaInterattiva(stanzaIdAttiva);
         });
@@ -1083,10 +1169,12 @@ export function apriMappa(arg1, arg2) {
         });
 
         document.getElementById("btn-salva-mappa-fb").addEventListener("click", () => {
+            flushDisegnoFirebase();
             inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId, { mostraAvviso: true });
         });
 
         document.getElementById("chiudi-mappa-gioco").addEventListener("click", () => {
+            flushDisegnoFirebase();
             modalMappa.style.display = "none";
             fermaAscoltoMappaLive();
         });
@@ -1283,7 +1371,7 @@ export function apriMappa(arg1, arg2) {
                 staDisegnando = false;
                 if (trattoCorrente.length > 1) {
                     statoMappa.tratti = [...statoMappa.tratti, trattoCorrente];
-                    inviaStatoMappaLiveSuFirebase(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
+                    pianificaSyncDisegno(databaseAttivo, stanzaIdAttiva, mappaAttivaId);
                     renderizzaMappaInterattiva(stanzaIdAttiva);
                 }
                 trattoCorrente = [];
