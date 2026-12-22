@@ -1,8 +1,9 @@
 // dadi.js - Gestisce la modale di selezione, tiro dei dadi e monitoraggio in tempo reale via Firebase
 
-import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
 
 const TIPI_DADI = [4, 6, 8, 10, 12, 20, 100];
+const TTL_PARTECIPANTI_MS = 10 * 60 * 1000; // 10 minuti di cache localStorage per i giocatori
 
 let unsubscribeLanci = null;
 let statoConnessione = {
@@ -19,6 +20,70 @@ function escapeHTML(testo) {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+}
+
+function storageDisponibile() {
+    try {
+        const k = "__test_dadi_ls__";
+        window.localStorage.setItem(k, "1");
+        window.localStorage.removeItem(k);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+const HAS_LS = typeof window !== "undefined" && storageDisponibile();
+
+function leggiJSON(key, fallback) {
+    if (!HAS_LS) return fallback;
+    try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function scriviJSON(key, value) {
+    if (!HAS_LS) return;
+    try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+        // Quota piena o modalità privata: ignora senza bloccare il gioco
+    }
+}
+
+function chiavePartecipantiLS(stanzaId) {
+    return `rpg_dadi_partecipanti_${stanzaId || "default"}_v1`;
+}
+
+function chiaveLanciLS(stanzaId) {
+    return `rpg_dadi_lanci_${stanzaId || "default"}_v1`;
+}
+
+function caricaPartecipantiCache(stanzaId) {
+    const entry = leggiJSON(chiavePartecipantiLS(stanzaId), null);
+    if (!entry || typeof entry !== "object") return { dati: {}, fresco: false };
+    const dati = (entry.dati && typeof entry.dati === "object") ? entry.dati : {};
+    const ts = Number(entry.ts) || 0;
+    return { dati, fresco: (Date.now() - ts) < TTL_PARTECIPANTI_MS };
+}
+
+function salvaPartecipantiCache(stanzaId, dati) {
+    scriviJSON(chiavePartecipantiLS(stanzaId), {
+        dati: (dati && typeof dati === "object") ? dati : {},
+        ts: Date.now()
+    });
+}
+
+function caricaLanciCache(stanzaId) {
+    const dati = leggiJSON(chiaveLanciLS(stanzaId), null);
+    return (dati && typeof dati === "object") ? dati : {};
+}
+
+function salvaLanciCache(stanzaId, dati) {
+    scriviJSON(chiaveLanciLS(stanzaId), (dati && typeof dati === "object") ? dati : {});
 }
 
 function estraiIdStanzaFallback() {
@@ -99,7 +164,7 @@ function renderizzaPannelloLivePartecipanti() {
 
     const partecipantiMap = new Map();
 
-    // Aggiunge tutti i giocatori e il Master registrati nella stanza
+    // Aggiunge tutti i giocatori e il Master dalla cache locale / DB
     if (ultimiPartecipanti && typeof ultimiPartecipanti === "object") {
         Object.entries(ultimiPartecipanti).forEach(([nome, ruolo]) => {
             if (!nome) return;
@@ -178,6 +243,30 @@ function renderizzaPannelloLivePartecipanti() {
     }).join("");
 }
 
+async function sincronizzaPartecipantiSeNecessario(forza = false) {
+    const { database, stanzaId } = statoConnessione;
+    if (!database || !stanzaId) return;
+
+    const cache = caricaPartecipantiCache(stanzaId);
+    ultimiPartecipanti = cache.dati;
+
+    if (!forza && cache.fresco && Object.keys(cache.dati).length > 0) {
+        renderizzaPannelloLivePartecipanti();
+        return;
+    }
+
+    try {
+        const snap = await get(ref(database, `stanze/${stanzaId}/giocatori`));
+        const datiDB = (snap.exists() && typeof snap.val() === "object") ? snap.val() : {};
+        ultimiPartecipanti = datiDB;
+        salvaPartecipantiCache(stanzaId, datiDB);
+        renderizzaPannelloLivePartecipanti();
+    } catch (error) {
+        console.error("Errore caricamento partecipanti da Firebase:", error);
+        renderizzaPannelloLivePartecipanti();
+    }
+}
+
 function avviaAscoltoTempoReale() {
     if (typeof unsubscribeLanci === "function") {
         unsubscribeLanci();
@@ -187,36 +276,47 @@ function avviaAscoltoTempoReale() {
     const statoLiveEl = document.getElementById("stato-connessione-dadi-live");
     const { database, stanzaId } = statoConnessione;
 
+    // Mostra subito la cache locale (partecipanti + ultimi lanci) senza attendere Firebase
+    const cachePartecipanti = caricaPartecipantiCache(stanzaId);
+    ultimiPartecipanti = cachePartecipanti.dati;
+    ultimiLanci = caricaLanciCache(stanzaId);
+    renderizzaPannelloLivePartecipanti();
+
     if (!database || !stanzaId) {
         if (statoLiveEl) {
             statoLiveEl.style.color = "#ff7675";
-            statoLiveEl.textContent = "Stanza non rilevata: impossibile sincronizzare i lanci in tempo reale.";
+            statoLiveEl.textContent = "Stanza non rilevata: uso solo cache locale.";
         }
-        renderizzaPannelloLivePartecipanti();
         return;
     }
 
     if (statoLiveEl) {
         statoLiveEl.style.color = "#7bed9f";
-        statoLiveEl.textContent = `Live attivo • Stanza ${stanzaId}`;
+        statoLiveEl.textContent = `Live lanci attivo • Stanza ${stanzaId} (partecipanti in localStorage)`;
     }
 
-    const stanzaRef = ref(database, `stanze/${stanzaId}`);
-    unsubscribeLanci = onValue(stanzaRef, (snapshot) => {
-        const datiStanza = snapshot.val() || {};
-        ultimiPartecipanti = (datiStanza.giocatori && typeof datiStanza.giocatori === "object")
-            ? datiStanza.giocatori
-            : {};
-        ultimiLanci = (datiStanza.lanciDadi && typeof datiStanza.lanciDadi === "object")
-            ? datiStanza.lanciDadi
+    // Carica giocatori solo se manca la cache o è scaduta
+    sincronizzaPartecipantiSeNecessario(false);
+
+    // Ascolta SOLO i lanci in tempo reale, non l'intera stanza
+    const lanciRef = ref(database, `stanze/${stanzaId}/lanciDadi`);
+    unsubscribeLanci = onValue(lanciRef, (snapshot) => {
+        const datiLanci = (snapshot.exists() && typeof snapshot.val() === "object")
+            ? snapshot.val()
             : {};
 
+        // Unisce eventuali lanci locali solo se il DB non ha ancora una voce presente in cache
+        ultimiLanci = {
+            ...caricaLanciCache(stanzaId),
+            ...datiLanci
+        };
+        salvaLanciCache(stanzaId, ultimiLanci);
         renderizzaPannelloLivePartecipanti();
     }, (error) => {
         console.error("Errore ascolto lanci dadi in tempo reale:", error);
         if (statoLiveEl) {
             statoLiveEl.style.color = "#ff7675";
-            statoLiveEl.textContent = "Errore di connessione live con Firebase.";
+            statoLiveEl.textContent = "Errore di connessione live: mostro cache localStorage.";
         }
     });
 }
@@ -262,7 +362,10 @@ export function apriSchermataDadi(arg1, arg2, arg3) {
                     <h2 style="margin: 0; font-size: 20px; color: #ffcc00;">Lancio Dadi</h2>
                     <div id="stato-connessione-dadi-live" style="font-size: 12px; color: #7bed9f; margin-top: 3px;">In attesa di connessione...</div>
                 </div>
-                <button id="chiudi-dadi" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
+                <div style="display: flex; gap: 8px;">
+                    <button id="aggiorna-partecipanti-dadi" type="button" style="background: #3a3a3a; color: #fff; border: 1px solid #666; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">Aggiorna giocatori</button>
+                    <button id="chiudi-dadi" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
+                </div>
             </div>
 
             <div style="flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; min-height: 0;">
@@ -295,6 +398,10 @@ export function apriSchermataDadi(arg1, arg2, arg3) {
         `;
 
         document.body.appendChild(modalDadi);
+
+        document.getElementById('aggiorna-partecipanti-dadi').addEventListener('click', () => {
+            sincronizzaPartecipantiSeNecessario(true);
+        });
 
         document.getElementById('chiudi-dadi').addEventListener('click', () => {
             modalDadi.style.display = 'none';
@@ -380,7 +487,7 @@ export function apriSchermataDadi(arg1, arg2, arg3) {
             boxRisultati.innerHTML = htmlRisultati;
             containerRisultati.style.display = 'block';
 
-            // Aggiorna subito il riquadro locale e sincronizza su Firebase per tutti gli altri
+            // Aggiorna subito localStorage, UI locale e sincronizza su Firebase senza ritardi
             if (statoConnessione.mioNome) {
                 ultimiLanci = {
                     ...ultimiLanci,
@@ -392,6 +499,9 @@ export function apriSchermataDadi(arg1, arg2, arg3) {
                         timestamp: Date.now()
                     }
                 };
+                if (statoConnessione.stanzaId) {
+                    salvaLanciCache(statoConnessione.stanzaId, ultimiLanci);
+                }
                 renderizzaPannelloLivePartecipanti();
             }
 
