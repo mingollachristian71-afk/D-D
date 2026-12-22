@@ -108,7 +108,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
         const raw = stats[car];
         if (raw === undefined || raw === "") {
             return `
-                <div style="display: flex; justify-content: space-between; align-items: center; background: #1c1c1c; border: 1px solid #3d3d3d; border-radius: 5px; padding: 6px 10px; font-size: 13px; color: #888;">
+                <div style="display: flex; justify-content: space-between; align-items: center; background: #181818; border: 1px solid #3c3c3c; border-radius: 5px; padding: 6px 10px; font-size: 13px; color: #888; box-sizing: border-box;">
                     <span><b>${car.toUpperCase()}:</b> -</span>
                     <span>(-)</span>
                 </div>
@@ -130,7 +130,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
             : "";
 
         return `
-            <div style="display: flex; justify-content: space-between; align-items: center; background: #1c1c1c; border: 1px solid #484848; border-radius: 5px; padding: 6px 10px; font-size: 13px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #181818; border: 1px solid #444; border-radius: 5px; padding: 6px 10px; font-size: 13px; box-sizing: border-box;">
                 <div>
                     <b>${car.toUpperCase()}:</b> ${baseNum}${tagRazza}${tagASI}
                     <span style="color: #aaa; font-size: 11px;">(tot ${totale})</span>
@@ -145,7 +145,7 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
     const colorePF = pfAttuali === 0 ? "#ff7675" : (pfAttuali <= pfMaxCalcolati / 2 ? "#ffcc00" : "#7bed9f");
 
     return `
-        <div class="card-diagnostica-pg" data-pg-key="${chiaveCodificata}" style="flex: 1 1 320px; max-width: 440px; background: #2b2b2b; border: 1px solid #555; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">
+        <div class="card-diagnostica-pg" data-pg-key="${chiaveCodificata}" style="flex: 1 1 320px; max-width: 440px; background: #252525; border: 1px solid #555; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.45); box-sizing: border-box;">
             <div style="border-bottom: 1px solid #444; padding-bottom: 8px;">
                 <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #aaa;">Nome PG (${escapeHTML(chiaveGiocatore)})</div>
                 <div style="font-size: 20px; font-weight: bold; color: #ffcc00; margin-top: 2px;">${escapeHTML(nomePG)}</div>
@@ -153,8 +153,8 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
             </div>
 
             <div style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px;">
-                <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px;">
-                    <div style="font-size: 12px; color: #ff9900; font-weight: bold; margin-bottom: 4px;">Punti Vita:</div>
+                <div style="background: #1e1e1e; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; box-sizing: border-box;">
+                    <div style="font-size: 12px; color: #ffcc00; font-weight: bold; margin-bottom: 4px;">Punti Vita:</div>
                     <div class="valore-pf-pg" style="font-size: 19px; font-weight: bold; color: ${colorePF};">
                         ${pfAttuali} / ${pfMaxCalcolati} PF
                     </div>
@@ -163,14 +163,14 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                     </div>
 
                     <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px;">
-                        <input type="number" class="input-hp-delta" min="1" step="1" placeholder="Val." aria-label="Modifica PF per ${escapeHTML(nomePG)}" style="width: 68px; background: #151515; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 12px;">
+                        <input type="number" class="input-hp-delta" min="1" step="1" placeholder="Val." aria-label="Modifica PF per ${escapeHTML(nomePG)}" style="width: 68px; background: #181818; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 5px 7px; font-size: 12px; box-sizing: border-box; outline: none;">
                         <button type="button" class="btn-hp-sub" title="Sottrai PF (danni)" style="background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 5px 10px; font-size: 13px; font-weight: bold; cursor: pointer;">&minus;</button>
                         <button type="button" class="btn-hp-add" title="Aumenta PF (cura)" style="background: #2ecc71; color: #111; border: none; border-radius: 4px; padding: 5px 10px; font-size: 13px; font-weight: bold; cursor: pointer;">+</button>
                     </div>
                     <div class="esito-hp-pg" style="font-size: 11px; color: #ccc; margin-top: 5px; min-height: 14px;"></div>
                 </div>
 
-                <div style="background: #222; border: 1px solid #ffcc00; border-radius: 6px; padding: 10px 12px;">
+                <div style="background: #1e1e1e; border: 1px solid #ffcc00; border-radius: 6px; padding: 10px 12px; box-sizing: border-box;">
                     <div style="font-size: 12px; color: #ffcc00; font-weight: bold; margin-bottom: 4px;">Classe Armatura:</div>
                     <div style="font-size: 20px; font-weight: bold; color: #fff;">
                         CA ${infoCA.ca}
@@ -181,21 +181,21 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                 </div>
             </div>
 
-            <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px;">
-                <div style="font-size: 12px; color: #ff9900; font-weight: bold; margin-bottom: 8px;">Caratteristiche e Modificatori:</div>
+            <div style="background: #1e1e1e; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; box-sizing: border-box;">
+                <div style="font-size: 12px; color: #ffcc00; font-weight: bold; margin-bottom: 8px;">Caratteristiche e Modificatori:</div>
                 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;">
                     ${righeCaratteristiche}
                 </div>
             </div>
 
-            <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px;">
+            <div style="background: #1e1e1e; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; box-sizing: border-box;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px;">
                     <span><b>Livello:</b> <span style="color: #ffcc00; font-weight: bold;">${livelloAttuale}</span>/${LIVELLO_MASSIMO}</span>
                     <span style="color: #66ccff; font-weight: bold;">
                         ${isLivelloMax ? "MAX (0 XP)" : `${xpAttuali} / ${sogliaAttuale.toLocaleString("it-IT")} XP`}
                     </span>
                 </div>
-                <div style="width: 100%; background: #151515; border: 1px solid #555; border-radius: 6px; height: 13px; overflow: hidden; margin-bottom: 10px;">
+                <div style="width: 100%; background: #141414; border: 1px solid #555; border-radius: 6px; height: 13px; overflow: hidden; margin-bottom: 10px; box-sizing: border-box;">
                     <div style="width: ${percentualeXP}%; height: 100%; background: ${isLivelloMax ? "#7bed9f" : "#ffcc00"}; transition: width 0.2s ease;"></div>
                 </div>
 
@@ -205,19 +205,19 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                     </div>
                 ` : `
                     <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
-                        <input type="number" class="input-xp-pg" min="1" step="1" placeholder="XP" aria-label="XP da assegnare a ${escapeHTML(nomePG)}" style="width: 76px; background: #151515; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 12px;">
-                        <button type="button" class="btn-assegna-xp-pg" style="background: #ffcc00; color: #111; border: none; border-radius: 4px; padding: 5px 10px; font-size: 12px; font-weight: bold; cursor: pointer;">Assegna XP</button>
-                        <button type="button" class="btn-quick-xp-pg" data-xp="25" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 11px; cursor: pointer;">+25</button>
-                        <button type="button" class="btn-quick-xp-pg" data-xp="50" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 11px; cursor: pointer;">+50</button>
-                        <button type="button" class="btn-quick-xp-pg" data-xp="100" style="background: #333; color: #fff; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; font-size: 11px; cursor: pointer;">+100</button>
+                        <input type="number" class="input-xp-pg" min="1" step="1" placeholder="XP" aria-label="XP da assegnare a ${escapeHTML(nomePG)}" style="width: 76px; background: #181818; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 5px 7px; font-size: 12px; box-sizing: border-box; outline: none;">
+                        <button type="button" class="btn-assegna-xp-pg" style="background: #ffcc00; color: #1e1e1e; border: none; border-radius: 4px; padding: 5px 10px; font-size: 12px; font-weight: bold; cursor: pointer;">Assegna XP</button>
+                        <button type="button" class="btn-quick-xp-pg" data-xp="25" style="background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 5px 7px; font-size: 11px; cursor: pointer;">+25</button>
+                        <button type="button" class="btn-quick-xp-pg" data-xp="50" style="background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 5px 7px; font-size: 11px; cursor: pointer;">+50</button>
+                        <button type="button" class="btn-quick-xp-pg" data-xp="100" style="background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 5px 7px; font-size: 11px; cursor: pointer;">+100</button>
                     </div>
                 `}
                 <div class="esito-xp-pg" style="font-size: 11px; color: #ccc; margin-top: 6px; min-height: 14px;"></div>
             </div>
 
-            <div style="background: #222; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-top: auto;">
-                <label style="display: block; font-size: 12px; color: #ff9900; font-weight: bold; margin-bottom: 6px;">Appunti su ${escapeHTML(nomePG)}:</label>
-                <textarea class="textarea-appunti-pg" rows="3" placeholder="Scrivi qui..." style="width: 100%; box-sizing: border-box; resize: none; background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 8px; font-size: 12px; font-family: inherit;">${escapeHTML(appuntiPG)}</textarea>
+            <div style="background: #1e1e1e; border: 1px solid #444; border-radius: 6px; padding: 10px 12px; margin-top: auto; box-sizing: border-box;">
+                <label style="display: block; font-size: 12px; color: #ffcc00; font-weight: bold; margin-bottom: 6px;">Appunti su ${escapeHTML(nomePG)}:</label>
+                <textarea class="textarea-appunti-pg" rows="3" placeholder="Scrivi qui..." style="width: 100%; box-sizing: border-box; resize: none; background: #181818; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 8px; font-size: 12px; font-family: inherit; outline: none;">${escapeHTML(appuntiPG)}</textarea>
             </div>
         </div>
     `;
@@ -372,6 +372,18 @@ function collegaEventiCard(contenutoEl) {
         const btnHPAdd = cardEl.querySelector(".btn-hp-add");
         const btnHPSub = cardEl.querySelector(".btn-hp-sub");
 
+        if (inputHP) {
+            inputHP.addEventListener("focus", () => { inputHP.style.borderColor = "#ffcc00"; });
+            inputHP.addEventListener("blur", () => { inputHP.style.borderColor = "#555"; });
+            inputHP.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    modificaPFPersonaggio(chiaveGiocatore, inputHP.value, "add", cardEl);
+                    inputHP.value = "";
+                }
+            });
+        }
+
         if (btnHPAdd && inputHP) {
             btnHPAdd.addEventListener("click", () => {
                 modificaPFPersonaggio(chiaveGiocatore, inputHP.value, "add", cardEl);
@@ -386,31 +398,25 @@ function collegaEventiCard(contenutoEl) {
             });
         }
 
-        if (inputHP) {
-            inputHP.addEventListener("keydown", (e) => {
-                if (e.key === "Enter") {
-                    e.preventDefault();
-                    modificaPFPersonaggio(chiaveGiocatore, inputHP.value, "add", cardEl);
-                    inputHP.value = "";
-                }
-            });
-        }
-
         const inputEl = cardEl.querySelector(".input-xp-pg");
         const btnAssegna = cardEl.querySelector(".btn-assegna-xp-pg");
 
-        if (btnAssegna && inputEl) {
-            btnAssegna.addEventListener("click", () => {
-                assegnaXPAPersonaggio(chiaveGiocatore, inputEl.value, cardEl);
-                inputEl.value = "";
-            });
-
+        if (inputEl) {
+            inputEl.addEventListener("focus", () => { inputEl.style.borderColor = "#ffcc00"; });
+            inputEl.addEventListener("blur", () => { inputEl.style.borderColor = "#555"; });
             inputEl.addEventListener("keydown", (e) => {
                 if (e.key === "Enter") {
                     e.preventDefault();
                     assegnaXPAPersonaggio(chiaveGiocatore, inputEl.value, cardEl);
                     inputEl.value = "";
                 }
+            });
+        }
+
+        if (btnAssegna && inputEl) {
+            btnAssegna.addEventListener("click", () => {
+                assegnaXPAPersonaggio(chiaveGiocatore, inputEl.value, cardEl);
+                inputEl.value = "";
             });
         }
 
@@ -424,6 +430,8 @@ function collegaEventiCard(contenutoEl) {
         const textareaAppunti = cardEl.querySelector(".textarea-appunti-pg");
         if (textareaAppunti) {
             textareaAppunti.value = appuntiPGLocali[chiaveGiocatore] || "";
+            textareaAppunti.addEventListener("focus", () => { textareaAppunti.style.borderColor = "#ffcc00"; });
+            textareaAppunti.addEventListener("blur", () => { textareaAppunti.style.borderColor = "#555"; });
             textareaAppunti.addEventListener("input", (e) => {
                 appuntiPGLocali[chiaveGiocatore] = e.target.value;
             });
@@ -482,22 +490,22 @@ export function apriSchermataDiagnostica(database, stanzaId) {
         modalDiagnostica = document.createElement("div");
         modalDiagnostica.id = "modal-diagnostica-master";
         modalDiagnostica.style.cssText = `
-            position: fixed; top: 6%; left: 6%; width: 88%; height: 88%;
+            position: fixed; top: 6%; left: 8%; width: 84%; height: 88%;
             background: #1e1e1e; color: #fff; padding: 20px; border-radius: 10px;
             border: 1px solid #555; box-shadow: 0 0 28px rgba(0,0,0,0.85);
             z-index: 1200; overflow-y: auto; font-family: sans-serif;
-            display: flex; flex-direction: column;
+            display: flex; flex-direction: column; box-sizing: border-box;
         `;
 
         modalDiagnostica.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 12px; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 12px; margin-bottom: 14px; gap: 12px;">
                 <div>
                     <h2 style="margin: 0; color: #ffcc00;">Diagnostica Personaggi (Master)</h2>
-                    <div id="sottotitolo-diagnostica" style="font-size: 12px; color: #aaa; margin-top: 2px;">Monitoraggio in tempo reale &bull; Soglie XP per livello (Lv.1: ${getSogliaXPPerLivello(1)} XP) &bull; Max Liv. ${LIVELLO_MASSIMO}</div>
+                    <div id="sottotitolo-diagnostica" style="font-size: 12px; color: #aaa; margin-top: 3px;">Monitoraggio in tempo reale &bull; Soglie XP per livello (Lv.1: ${getSogliaXPPerLivello(1)} XP) &bull; Max Liv. ${LIVELLO_MASSIMO}</div>
                 </div>
                 <button id="chiudi-diagnostica-master" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
             </div>
-            <div id="contenuto-diagnostica-master" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch;">
+            <div id="contenuto-diagnostica-master" style="flex: 1; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; min-height: 0;">
                 <p style="color: #ccc;">Caricamento dati diagnostici...</p>
             </div>
         `;
