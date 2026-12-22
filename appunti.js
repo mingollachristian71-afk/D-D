@@ -22,13 +22,6 @@ function leggiEroeDaMemoria(mioNome, chiavePG) {
     return "";
 }
 
-function aggiornaStatoAppunti(testo, colore = "#aaa") {
-    const statoEl = document.getElementById("stato-appunti-sync");
-    if (!statoEl) return;
-    statoEl.textContent = testo;
-    statoEl.style.color = colore;
-}
-
 export function apriSchermataAppunti(database, stanzaId, mioNome, isMaster, chiavePG = "") {
     let modalAppunti = document.getElementById('modal-appunti');
     const targetPG = risolviChiaveEroe(mioNome, chiavePG);
@@ -37,27 +30,27 @@ export function apriSchermataAppunti(database, stanzaId, mioNome, isMaster, chia
         modalAppunti = document.createElement('div');
         modalAppunti.id = 'modal-appunti';
         modalAppunti.style.cssText = `
-            position: fixed; top: 6%; left: 8%; width: 84%; height: 88%;
-            background: #1e1e1e; color: #fff; padding: 20px; border-radius: 10px;
-            border: 1px solid #555; box-shadow: 0 0 28px rgba(0,0,0,0.85);
-            z-index: 1200; display: flex; flex-direction: column;
-            font-family: sans-serif; box-sizing: border-box;
+            position: fixed; top: 10%; left: 10%; width: 80%; height: 80%;
+            background: #222; color: #fff; padding: 20px; border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8); z-index: 1000; display: flex; flex-direction: column;
+            font-family: sans-serif; text-align: left; box-sizing: border-box;
         `;
 
         modalAppunti.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 12px; margin-bottom: 14px; gap: 12px;">
-                <div>
-                    <h2 id="titolo-appunti" style="margin: 0; color: #ffcc00;">Appunti</h2>
-                    <div id="stato-appunti-sync" style="font-size: 12px; color: #aaa; margin-top: 3px;">Pronto</div>
-                </div>
-                <button id="chiudi-appunti" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px;">
+                <h2 id="titolo-appunti" style="margin: 0; text-align: left;">Appunti</h2>
+                <button id="chiudi-appunti" style="background: #d9534f; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">Chiudi</button>
             </div>
 
-            <div style="flex: 1; display: flex; flex-direction: column; background: #252525; border: 1px solid #444; border-radius: 8px; padding: 14px; min-height: 0;">
-                <p style="color: #bbb; font-size: 13px; margin: 0 0 10px 0; line-height: 1.45;">
+            <div style="margin: 15px 0; display: flex; align-items: center; justify-content: flex-start; gap: 10px; flex-wrap: wrap;">
+                <span style="background: #333; color: #ffcc00; border: 1px solid #555; border-radius: 4px; padding: 2px 8px; font-size: 12px;">#appunti</span>
+                <span id="stato-sincro-appunti" style="color: #aaa; font-size: 14px; text-align: left;">
                     Scrivi qui i tuoi promemoria. Gli appunti dei giocatori vengono sincronizzati su Firebase così il Master può includerli nel salvataggio della campagna.
-                </p>
-                <textarea id="testo-appunti-personali" placeholder="Scrivi qui..." style="width: 100%; flex: 1; padding: 14px; font-size: 15px; line-height: 1.5; border-radius: 6px; border: 1px solid #555; background: #181818; color: #fff; resize: none; box-sizing: border-box; font-family: inherit; outline: none;"></textarea>
+                </span>
+            </div>
+
+            <div style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+                <textarea id="testo-appunti-personali" placeholder="Scrivi qui..." style="width: 100%; flex: 1; padding: 14px; font-size: 16px; border-radius: 5px; border: 1px solid #555; background: #333; color: white; resize: none; box-sizing: border-box; text-align: left; line-height: 1.45;"></textarea>
             </div>
         `;
 
@@ -84,12 +77,6 @@ export function apriSchermataAppunti(database, stanzaId, mioNome, isMaster, chia
 
         // Memorizza in locale e sincronizza su Firebase con debounce (500ms)
         const textarea = document.getElementById('testo-appunti-personali');
-        textarea.addEventListener('focus', () => {
-            textarea.style.borderColor = '#ffcc00';
-        });
-        textarea.addEventListener('blur', () => {
-            textarea.style.borderColor = '#555';
-        });
         textarea.addEventListener('input', (e) => {
             const testo = e.target.value;
             const ruoloCorrente = modalAppunti.dataset.isMaster === "true";
@@ -100,22 +87,16 @@ export function apriSchermataAppunti(database, stanzaId, mioNome, isMaster, chia
 
             if (ruoloCorrente) {
                 appuntiMasterLocali = testo;
-                aggiornaStatoAppunti("Salvato in locale (Master)", "#7bed9f");
                 return;
             }
 
             salvaEroeInMemoria(nomeCorrente, chiaveCorrente, testo);
 
             if (dbCorrente && stanzaCorrente) {
-                aggiornaStatoAppunti("Sincronizzazione in corso...", "#ffcc00");
                 if (timerSalvataggioFirebase) clearTimeout(timerSalvataggioFirebase);
                 timerSalvataggioFirebase = setTimeout(() => {
-                    raccogliESalvaAppunti(dbCorrente, stanzaCorrente, false, nomeCorrente, chiaveCorrente)
-                        .then(() => aggiornaStatoAppunti("Sincronizzato su Firebase", "#7bed9f"))
-                        .catch(() => aggiornaStatoAppunti("Errore sincronizzazione Firebase", "#ff7675"));
+                    raccogliESalvaAppunti(dbCorrente, stanzaCorrente, false, nomeCorrente, chiaveCorrente).catch(() => {});
                 }, 500);
-            } else {
-                aggiornaStatoAppunti("Salvato solo in locale", "#bbb");
             }
         });
     }
@@ -138,10 +119,7 @@ export function apriSchermataAppunti(database, stanzaId, mioNome, isMaster, chia
         textarea.value = isMaster ? appuntiMasterLocali : leggiEroeDaMemoria(mioNome, targetPG);
     }
 
-    if (isMaster) {
-        aggiornaStatoAppunti("Memoria locale Master attiva", "#7bed9f");
-    } else if (database && stanzaId && targetPG) {
-        aggiornaStatoAppunti(`Caricamento da Firebase • Stanza ${stanzaId}`, "#ffcc00");
+    if (!isMaster && database && stanzaId && targetPG) {
         sincronizzaAppuntiEroeDaDB(database, stanzaId, mioNome, targetPG).then((testoDB) => {
             const mod = document.getElementById('modal-appunti');
             const ta = document.getElementById('testo-appunti-personali');
@@ -157,12 +135,7 @@ export function apriSchermataAppunti(database, stanzaId, mioNome, isMaster, chia
             ) {
                 ta.value = testoDB;
             }
-            aggiornaStatoAppunti(`Sincronizzato • Stanza ${stanzaId}`, "#7bed9f");
-        }).catch(() => {
-            aggiornaStatoAppunti("Impossibile leggere da Firebase", "#ff7675");
-        });
-    } else {
-        aggiornaStatoAppunti("Modalità locale (stanza non connessa)", "#bbb");
+        }).catch(() => {});
     }
 }
 
@@ -222,7 +195,7 @@ export function importaAppuntiPersonaliSnapshot(snapshot = {}) {
     if (modalAppunti && textarea && modalAppunti.style.display !== 'none') {
         const isMaster = modalAppunti.dataset.isMaster === "true";
         const nome = modalAppunti.dataset.mioNome || "";
-        const chiavePG = modalAppunti.dataset.chiavePG || "";
-        textarea.value = isMaster ? appuntiMasterLocali : leggiEroeDaMemoria(nome, chiavePG);
+        const chiave = modalAppunti.dataset.chiavePG || "";
+        textarea.value = isMaster ? appuntiMasterLocali : leggiEroeDaMemoria(nome, chiave);
     }
 }
