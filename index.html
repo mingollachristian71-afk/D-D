@@ -12,14 +12,14 @@
     <div id="disclaimer-screen" class="screen">
         <h1>Benvenuti giocatori!</h1>
         <p>Il sito non supporta chat audio quindi bisogna usufruire di canali come Discord e WhatsApp.</p>
-        <p>Questo gioco è un tributo al famoso gioco di ruolo D&D, ma per renderlo più originale durante lo sviluppo ho aggiunto classi, regole, abilità e creature da affrontare.</p>
-        <button id="btnChiudiDisclaimer">OK, ho capito</button>
+        <p>Questo gioco è un tributo al famoso gioco di ruolo D&amp;D, ma per renderlo più originale durante lo sviluppo ho aggiunto classi, regole, abilità e creature da affrontare.</p>
+        <button id="btnChiudiDisclaimer" type="button">OK, ho capito</button>
     </div>
 
     <div id="login-giocatore-screen" class="screen" style="display: none;">
         <h2>Unisciti alla partita</h2>
         <input type="text" id="inputNomeGiocatore" placeholder="Inserisci il tuo nome">
-        <button id="btnEntraStanza">Entra in stanza</button>
+        <button id="btnEntraStanza" type="button">Entra in stanza</button>
     </div>
 
     <div id="home-screen" class="screen" style="display: none;">
@@ -29,7 +29,7 @@
             <input type="text" id="nuovaAvventuraNome" placeholder="Nome avventura">
             <input type="number" id="numeroGiocatori" placeholder="Numero giocatori" min="2">
             <br>
-            <button id="btnCreaAvventura">Inizia avventura</button>
+            <button id="btnCreaAvventura" type="button">Inizia avventura</button>
         </div>
 
         <div class="menu-section">
@@ -116,31 +116,40 @@
             </div>
         </div>
         <br>
-        <button id="btnSalvaPG">Salva Personaggio</button>
+        <button id="btnSalvaPG" type="button">Salva Personaggio</button>
     </div>
 
     <!-- Schermata Principale di Gioco -->
     <div id="gioco-screen" class="screen screen-wide" style="display: none;">
-        <button id="btn-regole">Manuale delle Regole</button>
-        <button id="btn-abilita">Abilità</button>
-        <button id="btn-enciclopedia">Enciclopedia</button>
-        <button id="btn-bestiario">Bestiario</button>
-        <button id="btn-appunti">Appunti Personali</button>
-        <button id="btn-oggetti-master" style="display: none;">Oggetti (Master)</button>
-        <button id="btn-diagnostica" style="display: none;">Diagnostica</button>
-        <button id="btn-salva-campagna" style="display: none;">Salva Campagna</button>
-        <button id="btn-inventario-eroe" style="display: none;">Inventario (Eroe)</button>
-        <button id="btn-scheda-eroe" style="display: none;">La mia Scheda</button>
-        <button id="btn-apri-mappa">Mappa di Gioco</button>
-        <button id="btn-dadi">Lancia Dadi</button>
-    </div>
+        <div class="toolbar-gioco" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box;">
+            <div class="toolbar-gruppo" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <button id="btn-regole" type="button">Manuale delle Regole</button>
+                <button id="btn-abilita" type="button">Abilità</button>
+                <button id="btn-enciclopedia" type="button">Enciclopedia</button>
+                <button id="btn-bestiario" type="button">Bestiario</button>
+            </div>
 
+            <div class="toolbar-gruppo" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <button id="btn-appunti" type="button">Appunti Personali</button>
+                <button id="btn-apri-mappa" type="button">Mappa di Gioco</button>
+                <button id="btn-dadi" type="button">Lancia Dadi</button>
+            </div>
+
+            <div class="toolbar-gruppo" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <button id="btn-inventario-eroe" type="button" style="display: none;">Inventario (Eroe)</button>
+                <button id="btn-scheda-eroe" type="button" style="display: none;">La mia Scheda</button>
+                <button id="btn-oggetti-master" type="button" style="display: none;">Oggetti (Master)</button>
+                <button id="btn-diagnostica" type="button" style="display: none;">Diagnostica</button>
+                <button id="btn-salva-campagna" type="button" style="display: none;">Salva Campagna</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Schermata Abilità, Incantesimi e Progressioni -->
     <div id="abilita-screen" class="screen screen-wide" style="display: none;">
         <div class="abilita-header-bar">
             <h2>Abilità, Incantesimi e Progressione</h2>
-            <button type="button" id="btnChiudiAbilita" class="btn-secondario" onclick="document.getElementById('abilita-screen').style.display='none';">Chiudi</button>
+            <button type="button" id="btnChiudiAbilita" class="btn-secondario">Chiudi</button>
         </div>
 
         <div class="abilita-filtri">
