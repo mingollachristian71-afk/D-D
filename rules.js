@@ -62,6 +62,32 @@ Evocatore: Intelligenza, Saggezza
 Oracolo: Costituzione, Forza`
     },
     {
+        titolo: "Allineamento (Legale, Neutrale, Caotico — Buono, Neutrale, Malvagio)",
+        tag: "ruolo",
+        testo: `L'allineamento descrive in modo sintetico l'etica morale e l'attitudine verso l'ordine o la libertà di un personaggio o di una creatura. Non è una gabbia rigida: le azioni contano più dell'etichetta e il Master può far evolvere l'allineamento in base alle scelte in gioco.
+
+Asse dell'ordine (leggi, tradizioni, gerarchie):
+- Legale (L): rispetta codici, giuramenti, contratti o una struttura rigorosa (statale, militare, religiosa o personale).
+- Neutrale (N): cerca un equilibrio pratico tra regole e libertà, adattandosi al contesto senza fanatismi.
+- Caotico (C): privilegia autonomia, impulso e cambiamento, diffidando delle autorità imposte.
+
+Asse morale (altruismo, interesse personale, crudeltà):
+- Buono (B): protegge gli innocenti, riduce la sofferenza e antepone il bene comune al guadagno.
+- Neutrale (N): bada soprattutto a sé, ai propri cari o all'equilibrio, senza cercare gratuitamente il male.
+- Malvagio (M): persegue potere, profitto o dominio a spese degli altri, con scarso o nullo rimorso.
+
+Le 9 combinazioni:
+- Legale Buono: paladini della legge, giudici giusti, guardiani dell'onore.
+- Neutrale Buono: benefattori pragmatici che fanno il bene anche aggirando regole ingiuste.
+- Caotico Buono: ribelli altruisti, avventurieri dal cuore d'oro, spiriti liberi.
+- Legale Neutrale: burocrati, soldati disciplinati, custodi di equilibri e patti.
+- Neutrale Puro: osservatori, druidi o mercenari che scelgono caso per caso.
+- Caotico Neutrale: imprevedibili, giocatori d'azzardo, anime libere legate solo a sé stesse.
+- Legale Malvagio: tiranni, inquisitori spietati, sindacati che rispettano il codice interno.
+- Neutrale Malvagio: opportunisti senza scrupoli, assassini a contratto, egoisti puri.
+- Caotico Malvagio: distruttori, signori della guerra, creature guidate da furia o sadismo.`
+    },
+    {
         titolo: "Copertura",
         tag: "combattimento",
         testo: `Quando un ostacolo si frappone tra te e un attaccante (o l'origine di un effetto), ottieni un bonus difensivo alla CA e ai Tiri Salvezza su Destrezza. Se ci sono più ostacoli, i bonus non si sommano: si applica sempre e solo la copertura più alta.
