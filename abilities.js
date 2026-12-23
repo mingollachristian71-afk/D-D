@@ -3250,6 +3250,23 @@ export function apriSchermataAbilita(isMaster = false) {
         modale.style.display = "block";
         modale.dataset.isMaster = String(Boolean(isMaster));
     }
+    
 
     initAbilitaScreen();
 }
+document.addEventListener("click", (e) => {
+    const btn = e.target.closest("#btnChiudiAbilita");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const modale =
+        document.getElementById("modal-abilita") ||
+        document.getElementById("abilita-screen") ||
+        document.getElementById("screen-abilita");
+    const gioco = document.getElementById("gioco-screen");
+
+    if (modale) modale.style.setProperty("display", "none", "important");
+    if (gioco) gioco.style.setProperty("display", "block", "important");
+}, true);
+
