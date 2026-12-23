@@ -3225,7 +3225,21 @@ export function initAbilitaScreen() {
 
     renderAbilita();
 }
+function chiudiSchermataAbilita() {
+    const modale =
+        document.getElementById("modal-abilita") ||
+        document.getElementById("abilita-screen") ||
+        document.getElementById("screen-abilita");
 
+    if (modale) {
+        modale.style.display = "none";
+    }
+
+    const gioco = document.getElementById("gioco-screen");
+    if (gioco) {
+        gioco.style.display = "block";
+    }
+}
 export function apriSchermataAbilita(isMaster = false) {
     const modale =
         document.getElementById("modal-abilita") ||
