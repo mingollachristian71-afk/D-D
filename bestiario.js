@@ -142,7 +142,119 @@ export const CREATURE_BESTIARIO = [
         bottino: "1d8 MO, Spada Lunga, Balestra Leggera con 10 dardi, Razioni."
     },
     {
-        nome: "11. Fungo Allucinogeno Camminante",
+        nome: "11. Guardia Cittadina (Rondista)",
+        descrizione: "Miliziano di pattuglia nei villaggi e nei borghi fortificati, abituato a controllare porte, mercati e strade secondarie.",
+        gs: "GS 1/8 (25 PE)",
+        soggiogamento: "1",
+        pf: "11",
+        ca: "15 (Cotta di maglia, scudo)",
+        velocita: "9m",
+        sensi: "Standard",
+        difese: "Nessuna",
+        abilita: "Lancia (+3, portata 1,5m o lancio 6/18m) oppure Balestra Leggera (+2, raggio 24/96m). Fischietto d'Allarme (Reazione): richiama 1d4-1 rinforzi entro 60m in 1d4 round.",
+        danni: "Lancia: 1d6 + 1 Perforante | Balestra Leggera: 1d8 Perforante.",
+        bottino: "1d6 MO, Lancia, Balestra Leggera con 10 dardi, Mantello del villaggio."
+    },
+    {
+        nome: "12. Sentinella della Torre",
+        descrizione: "Guardia di vedetta su mura, campanili o posti di blocco lungo i confini delle zone sicure.",
+        gs: "GS 1/4 (50 PE)",
+        soggiogamento: "1",
+        pf: "16",
+        ca: "14 (Cuoio borchiato)",
+        velocita: "9m",
+        sensi: "Percezione Acuta (+3 a Percezione su distanze)",
+        difese: "Nessuna",
+        abilita: "Arco Lungo (+4, raggio 45/180m) oppure Spada Corta (+3, portata 1,5m). Colpo di Avvertimento: se colpisce a distanza, il bersaglio ha Svantaggio al prossimo attacco contro la torre.",
+        danni: "Arco Lungo: 1d8 + 2 Perforante | Spada Corta: 1d6 + 1 Perforante.",
+        bottino: "2d6 MO, Arco Lungo con 15 frecce, Cannocchiale graffiato (10 MO)."
+    },
+    {
+        nome: "13. Esattore / Guardia Doganale",
+        descrizione: "Uomo d'arme incaricato di dazi, perquisizioni e scorte ai convogli commerciali.",
+        gs: "GS 1/4 (50 PE)",
+        soggiogamento: "1",
+        pf: "22",
+        ca: "16 (Corazza a scaglie)",
+        velocita: "9m",
+        sensi: "Standard",
+        difese: "Nessuna",
+        abilita: "Mazzafrusto (+4, portata 1,5m) o Rete da Cattura (CD 10 Destrezza per liberarsi). Controllo Disciplinato: Vantaggio contro Spaventato finché ha un alleato entro 4,5m.",
+        danni: "Mazzafrusto: 1d8 + 2 Contundente.",
+        bottino: "3d6 MO, Libro dei dazi, Chiave di ferro del casello."
+    },
+    {
+        nome: "14. Alabardiere di Presidio",
+        descrizione: "Fante pesante schierato a difesa di cancelli, ponti e piazze durante le incursioni.",
+        gs: "GS 1/2 (100 PE)",
+        soggiogamento: "1",
+        pf: "27",
+        ca: "16 (Cotta di maglia)",
+        velocita: "9m",
+        sensi: "Standard",
+        difese: "Nessuna",
+        abilita: "Alabarda (+4, portata 3m). Muro di Aste (Reazione): se un nemico entra nella portata di 3m, può effettuare un attacco d'opportunità con l'alabarda.",
+        danni: "Alabarda: 1d10 + 2 Tagliente.",
+        bottino: "2d8 MO, Alabarda, Elmo a cresta."
+    },
+    {
+        nome: "15. Ranger / Battipista di Confine",
+        descrizione: "Esploratore locale che conosce sentieri, grotte e trappole naturali attorno al villaggio.",
+        gs: "GS 1/2 (100 PE)",
+        soggiogamento: "2",
+        pf: "24",
+        ca: "14 (Armatura di cuoio)",
+        velocita: "9m, Terreno Difficile ignorato in boschi/colline",
+        sensi: "Standard",
+        difese: "Nessuna",
+        abilita: "Multiattacco: 2 attacchi con Arco Corto (+5, raggio 24/96m) oppure 1 Pugnale (+5, 1,5m). Imboscata: +1d6 danni al primo colpo contro bersagli sorpresi.",
+        danni: "Arco Corto: 1d6 + 3 Perforante | Pugnale: 1d4 + 3 Perforante.",
+        bottino: "1d10 MO, Razioni da viaggio, Trappola a ceppo arrugginita."
+    },
+    {
+        nome: "16. Cane da Guardia Addestrato",
+        descrizione: "Mastino o cane da pastore addestrato a fiutare contrabbandieri e trattenere intrusi.",
+        gs: "GS 1/4 (50 PE)",
+        soggiogamento: "1",
+        pf: "13",
+        ca: "13",
+        velocita: "12m",
+        sensi: "Olfatto Acuto (Vantaggio a Percezione basata sull'olfatto)",
+        difese: "Nessuna",
+        abilita: "Morso (+4, portata 1,5m); se il bersaglio è Taglia Media o inferiore, TS Forza (CD 11) o cade Prono.",
+        danni: "Morso: 2d4 + 2 Perforante.",
+        bottino: "Collare borchiato (2 MO), Carne secca."
+    },
+    {
+        nome: "17. Chierico di Villaggio / Guaritore Civico",
+        descrizione: "Sacerdote locale (spesso legato a culti di guarigione o focolare) che segue le ronde per curare feriti e benedire le mura.",
+        gs: "GS 1 (200 PE)",
+        soggiogamento: "2",
+        pf: "27",
+        ca: "14 (Vesti rinforzate, scudo)",
+        velocita: "9m",
+        sensi: "Standard",
+        difese: "Nessuna",
+        abilita: "Mazza (+3, 1,5m). Incantesimi (2/giorno): Cura Ferite (1d8 + 3 PF a un alleato entro 1,5m) o Fiamma Sacra (TS Destrezza CD 12).",
+        danni: "Mazza: 1d6 + 1 Contundente | Fiamma Sacra: 1d8 Radioso.",
+        bottino: "3d6 MO, Simbolo sacro in legno/ottone, 1x Unguento lenitivo."
+    },
+    {
+        nome: "18. Capitano della Guardia (Veterano Locale)",
+        descrizione: "Comandante della guarnigione cittadina, capace di tenere insieme una linea di difesa anche contro predoni esperti.",
+        gs: "GS 3 (700 PE)",
+        soggiogamento: "3",
+        pf: "58",
+        ca: "17 (Mezza armatura)",
+        velocita: "9m",
+        sensi: "Standard",
+        difese: "Nessuna",
+        abilita: "Multiattacco: 2 attacchi con Spada Lunga (+5, 1,5m) oppure 1 Giavellotto (+5, 9/36m). Grido d'Ordine (Ricarica 5-6): fino a 3 guardie alleate entro 9m ottengono 5 PF temporanei e +1 al prossimo tiro per colpire.",
+        danni: "Spada Lunga: 1d8 + 3 Tagliente (1d10 + 3 a due mani) | Giavellotto: 1d6 + 3 Perforante.",
+        bottino: "15 MO, Spada Lunga ben bilanciata, Sigillo del capitano."
+    },
+    {
+        nome: "19. Fungo Allucinogeno Camminante",
         descrizione: "Vegetale mutato che rilascia spore letali e confuse se minacciato o calpestato.",
         gs: "GS 1/2 (100 PE)",
         soggiogamento: "2",
@@ -156,7 +268,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "2x Spore Allucinogene intatte (utilizzabili per pozioni o veleni)."
     },
     {
-        nome: "12. Ghoul Mangia-Carogne",
+        nome: "20. Ghoul Mangia-Carogne",
         descrizione: "Umani contaminati da una maledizione che divorano sia i vivi che i morti.",
         gs: "GS 2 (450 PE)",
         soggiogamento: "3",
@@ -170,7 +282,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1d6 MO, Anelli strappati alle vittime (10 MO)."
     },
     {
-        nome: "13. Serpente delle Rocce",
+        nome: "21. Serpente delle Rocce",
         descrizione: "Grosso rettile corazzato con scaglie di pietra in grado di mimetizzarsi perfettamente nell'ambiente.",
         gs: "GS 1 (200 PE)",
         soggiogamento: "2",
@@ -184,7 +296,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "Pelle di Serpente Roccioso (15 MO)."
     },
     {
-        nome: "14. Sciame di Coleotteri Fiammeggianti",
+        nome: "22. Sciame di Coleotteri Fiammeggianti",
         descrizione: "Migliaia di piccoli insetti la cui corazza sfregando genera scintille e vampate.",
         gs: "GS 1/2 (100 PE)",
         soggiogamento: "2",
@@ -198,7 +310,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Boccetta di Polvere Pirofagica (usabile per bomba alchemica)."
     },
     {
-        nome: "15. Elementale Minore della Cenere",
+        nome: "23. Elementale Minore della Cenere",
         descrizione: "Un piccolo vortice di cenere e lapilli rimasto attivo dopo i grandi incantesimi della guerra.",
         gs: "GS 1 (200 PE)",
         soggiogamento: "2",
@@ -212,7 +324,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Essenza di Cenere Calda (12 MO)."
     },
     {
-        nome: "16. Gargoyle Guardiano Corrotto",
+        nome: "24. Gargoyle Guardiano Corrotto",
         descrizione: "Statua di pietra animata posizionata a protezione di antichi santuari o rovine arcaiche.",
         gs: "GS 2 (450 PE)",
         soggiogamento: "3",
@@ -226,7 +338,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Cuore di Pietra Magica (25 MO)."
     },
     {
-        nome: "17. Abominio Strisciante",
+        nome: "25. Abominio Strisciante",
         descrizione: "Amalgama di cadaveri di soldati fusi insieme dalla contaminazione.",
         gs: "GS 3 (700 PE)",
         soggiogamento: "4",
@@ -240,7 +352,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "20 MO tra i resti, 1x Nucleo di Carne Maledetta (40 MO)."
     },
     {
-        nome: "18. Fabbro di Carne (Cultista Corrotto)",
+        nome: "26. Fabbro di Carne (Cultista Corrotto)",
         descrizione: "Uno stregone sfigurato che usa chirurgia alchemica e magia di basso livello per assemblare mostri.",
         gs: "GS 2 (450 PE)",
         soggiogamento: "3",
@@ -254,7 +366,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "Attrezzi da Cerusico, Note Alchemiche (25 MO), Appunti sui mostri."
     },
     {
-        nome: "19. Lupo d'Acciaio Rianimato",
+        nome: "27. Lupo d'Acciaio Rianimato",
         descrizione: "Un automa da guerra in metallo e ingranaggi, danneggiato ma ancora in grado di eseguire protocolli d'attacco.",
         gs: "GS 3 (700 PE)",
         soggiogamento: "4",
@@ -268,7 +380,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "3x Ingranaggi d'Acciaio Armonico (15 MO ciascuno), 1x Batteria di Luce Fusa (30 MO)."
     },
     {
-        nome: "20. Mimic delle Macerie",
+        nome: "28. Mimic delle Macerie",
         descrizione: "Un predatore mutaforma che assume le sembianze di casse di provviste o bauli abbandonati nelle rovine.",
         gs: "GS 2 (450 PE)",
         soggiogamento: "3",
@@ -282,7 +394,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "3d8 MO, 1x Secrezione Adesiva (usabile come colla/trappola)."
     },
     {
-        nome: "21. Folletto della Brina Astrale",
+        nome: "29. Folletto della Brina Astrale",
         descrizione: "Piccola creatura alata fatta di ghiaccio cristallizzato, nata dove il freddo mortale di Aisu e le spaccature magiche si sovrappongono.",
         gs: "GS 1/2 (100 PE)",
         soggiogamento: "1",
@@ -296,7 +408,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "2x Schegge di Ghiaccio Eterno (5 MO ciascuna, reagenti alchemici)."
     },
     {
-        nome: "22. Scarabeo Elettrico di Vespera",
+        nome: "30. Scarabeo Elettrico di Vespera",
         descrizione: "Un insetto corazzato grande come un cane il cui guscio accumula carica dagli attacchi nemici.",
         gs: "GS 1/2 (100 PE)",
         soggiogamento: "1",
@@ -310,7 +422,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Guscio di Magnesio Magnetico (8 MO)."
     },
     {
-        nome: "23. Melma Acida delle Fosse",
+        nome: "31. Melma Acida delle Fosse",
         descrizione: "Una pozza semiliquida di acido vivo che striscia nei condotti e nei sotterranei, sciogliendo materia organica.",
         gs: "GS 1/2 (100 PE)",
         soggiogamento: "1",
@@ -324,7 +436,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Boccetta di Acido Concentrato (10 MO)."
     },
     {
-        nome: "24. Spirito Risonante di Fion",
+        nome: "32. Spirito Risonante di Fion",
         descrizione: "Una manifestazione sonora incorporea che vaga emettendo lamenti acuti e vibrazioni che destabilizzano l'equilibrio.",
         gs: "GS 1/2 (100 PE)",
         soggiogamento: "1",
@@ -338,7 +450,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Cristallo di Risonanza Vocale (12 MO)."
     },
     {
-        nome: "25. Serpente delle Ombre di Selia",
+        nome: "33. Serpente delle Ombre di Selia",
         descrizione: "Un rettile ricoperto di scaglie nerissime che sembra fondersi letteralmente con il buio, cacciando di sorpresa.",
         gs: "GS 1/2 (100 PE)",
         soggiogamento: "1",
@@ -352,7 +464,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "Pelle di Serpente d'Ombra (7 MO)."
     },
     {
-        nome: "26. Elementale Minore del Gelato (Brina)",
+        nome: "34. Elementale Minore del Gelato (Brina)",
         descrizione: "Un piccolo agglomerato di neve dura, stalattiti e aria gelida che si muove fluttuando e congelando l'ambiente intorno a sé.",
         gs: "GS 1 (200 PE)",
         soggiogamento: "2",
@@ -366,7 +478,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Cuore di Ghiaccio Astrale (15 MO)."
     },
     {
-        nome: "27. Elementale Minore del Fulmine (Scintilla)",
+        nome: "35. Elementale Minore del Fulmine (Scintilla)",
         descrizione: "Una sfera di energia elettrica che sfreccia sul campo di battaglia rimbalzando tra i bersagli.",
         gs: "GS 1 (200 PE)",
         soggiogamento: "2",
@@ -380,7 +492,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Scintilla Condensata in Boccetta (15 MO)."
     },
     {
-        nome: "28. Elementale Minore della Morte (Miasma)",
+        nome: "36. Elementale Minore della Morte (Miasma)",
         descrizione: "Una nube gassosa e senziente di colore verde malaticcio che emana l'odore della decomposizione.",
         gs: "GS 1 (200 PE)",
         soggiogamento: "2",
@@ -394,7 +506,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Essenza di Miasma Puro (15 MO)."
     },
     {
-        nome: "29. Golem piccolo di Magma",
+        nome: "37. Golem piccolo di Magma",
         descrizione: "Un piccolo costrutto di roccia vulcanica colata, alto meno di un metro ma estremamente pesante e rovente.",
         gs: "GS 1 (200 PE)",
         soggiogamento: "2",
@@ -408,7 +520,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "2x Frammenti di Magma Solidificato (10 MO ciascuno)."
     },
     {
-        nome: "30. Golem piccolo di Fango",
+        nome: "38. Golem piccolo di Fango",
         descrizione: "Piccolo costrutto di melma densa ed escrementi assemblato per difendere i laboratori.",
         gs: "GS 1 (200 PE)",
         soggiogamento: "2",
@@ -422,7 +534,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Nucleo di Fango Alchemico (12 MO)."
     },
     {
-        nome: "31. Spettro del Comandante Infranto",
+        nome: "39. Spettro del Comandante Infranto",
         descrizione: "L'anima incorporea di un generale della Grande Guerra, legata a un'armatura spettrale che guida ancora le legioni dei caduti.",
         gs: "GS 4 (1.100 PE)",
         soggiogamento: "3",
@@ -436,7 +548,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Polvere di Etere Astrale (40 MO), Medaglia Militare Consacrata (30 MO)."
     },
     {
-        nome: "32. Colosso delle Scorie (Elementale di Terra e Magma)",
+        nome: "40. Colosso delle Scorie (Elementale di Terra e Magma)",
         descrizione: "Una gigantesca mole di roccia fusa e ferro fuso nata dalle cicatrici della guerra, che emana un calore insopportabile.",
         gs: "GS 5 (1.800 PE)",
         soggiogamento: "4",
@@ -450,7 +562,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "2x Lingotti di Ferro Astrale Fuso (50 MO ciascuno), 1x Cuore di Magma Intatto (80 MO)."
     },
     {
-        nome: "33. Arpia della Tempesta di Vespera",
+        nome: "41. Arpia della Tempesta di Vespera",
         descrizione: "Mutaforma alato dalle piume d'acciaio increspate di scariche elettriche continue.",
         gs: "GS 4 (1.100 PE)",
         soggiogamento: "3",
@@ -464,7 +576,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "3x Piume Conduttive di Vespera (25 MO ciascuna), 1x Ghiandola Elettrica (50 MO)."
     },
     {
-        nome: "34. Basilisco della Corruzione",
+        nome: "42. Basilisco della Corruzione",
         descrizione: "Rettile a sei zampe le cui piastre dorsali trasudano acido concentrato e il cui sguardo puzza di morte.",
         gs: "GS 5 (1.800 PE)",
         soggiogamento: "4",
@@ -478,7 +590,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Occhio di Basilisco integro (75 MO), 2x Boccette di Acido Corrosivo Naturale (30 MO ciascuna)."
     },
     {
-        nome: "35. Incubo del Gelo di Aisu",
+        nome: "43. Incubo del Gelo di Aisu",
         descrizione: "Un costrutto spettrale a forma di leone fatto di ghiaccio nero e vapore congelante.",
         gs: "GS 6 (2.300 PE)",
         soggiogamento: "4",
@@ -492,7 +604,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Cristal-Cuore di Aisu (120 MO), 2x Zanne di Ghiaccio Eterno (40 MO ciascuna)."
     },
     {
-        nome: "36. Maledizione Strisciante di Echidna",
+        nome: "44. Maledizione Strisciante di Echidna",
         descrizione: "Un'abominevole crasi tra un serpente gigante e una creatura marina, nata dalla rabbia della Dea dei Mostri.",
         gs: "GS 6 (2.300 PE)",
         soggiogamento: "4",
@@ -506,7 +618,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "4x Piastre di Chitina Abissale (40 MO ciascuna), 1x Veleno di Echidna Concentrato (90 MO)."
     },
     {
-        nome: "37. Costrutto Balistico della Legione",
+        nome: "45. Costrutto Balistico della Legione",
         descrizione: "Un automa da assedio su ruote di ferro dotato di balestre a ripetizione e magli di bronzo.",
         gs: "GS 5 (1.800 PE)",
         soggiogamento: "3",
@@ -520,7 +632,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "50x Dardi Pesanti perfetti, 2x Ingranaggi in Bronzo Armonico (40 MO ciascuno), 1x Caldaia Alchemica (60 MO)."
     },
     {
-        nome: "38. Ululatore delle Ombre di Selia",
+        nome: "46. Ululatore delle Ombre di Selia",
         descrizione: "Un predatore spettrale simile a una pantera fatta di oscurità vivente che si sposta tra i piani divini e umani.",
         gs: "GS 4 (1.100 PE)",
         soggiogamento: "3",
@@ -534,7 +646,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Pelle di Ombra Vivente (60 MO), 1x Essenza di Notte Liquida (35 MO)."
     },
     {
-        nome: "39. Arconte della Fucina Corrotta",
+        nome: "47. Arconte della Fucina Corrotta",
         descrizione: "Un tempo servitore celeste della fucina, ora impazzito e fuso con il metallo incandescente che forgiava.",
         gs: "GS 7 (2.900 PE)",
         soggiogamento: "5",
@@ -548,7 +660,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Martello da Guerra Consacrato a Sven (150 MO), 1x Nucleo di Fuoco Celeste (100 MO)."
     },
     {
-        nome: "40. Infiltratore di Piombo della Frattura",
+        nome: "48. Infiltratore di Piombo della Frattura",
         descrizione: "Una creatura dal sangue di mercurio che tramuta la carne delle sue prede in minerale morto.",
         gs: "GS 6 (2.300 PE)",
         soggiogamento: "4",
@@ -562,7 +674,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Nucleo di Mercurio Liquido (100 MO), 2x Zanne di Piombo fuso (30 MO ciascuna)."
     },
     {
-        nome: "41. Treant Corrotto dalle Miasme",
+        nome: "49. Treant Corrotto dalle Miasme",
         descrizione: "Un antico spirito degli alberi contaminato dagli acidi e dalle radiazioni magiche della guerra.",
         gs: "GS 7 (2.900 PE)",
         soggiogamento: "5",
@@ -576,7 +688,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "3x Cuori di Legno Astrale (50 MO ciascuno), 2x Linfa Acida Purificabile (40 MO ciascuna)."
     },
     {
-        nome: "42. Devastatore Psionico di Sheridan",
+        nome: "50. Devastatore Psionico di Sheridan",
         descrizione: "Abominio fluttuante provvisto di tentacoli e un grande occhio centrale, nato dagli eccessi della magia del Creatore.",
         gs: "GS 8 (3.900 PE)",
         soggiogamento: "5",
@@ -590,7 +702,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Occhio Psionico Intatto (200 MO), 1x Cervello Astrale Cristallizzato (150 MO)."
     },
     {
-        nome: "43. Cavaliere della Piaga di Ishtar",
+        nome: "51. Cavaliere della Piaga di Ishtar",
         descrizione: "Un tempo paladino della dea della guarigione, ora un guscio corrotto che propaga malattie e veleni incurabili.",
         gs: "GS 6 (2.300 PE)",
         soggiogamento: "4",
@@ -604,7 +716,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "Armatura a Piastre Usurata, 1x Simbolo Sacro Corrotto di Ishtar (80 MO), Spada Lunga d'Acciaio Solido."
     },
     {
-        nome: "44. Piaga Policefala delle Lande",
+        nome: "52. Piaga Policefala delle Lande",
         descrizione: "Grosso rettile mutato a 4 teste che si nutre dei residui bellici e rigenera le sue teste a velocità prodigiosa.",
         gs: "GS 8 (3.900 PE)",
         soggiogamento: "5",
@@ -618,7 +730,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "4x Zanne di Piaga (30 MO ciascuna), 1x Cuore Rigenerativo (250 MO per speziali)."
     },
     {
-        nome: "45. Manticora della Cenere",
+        nome: "53. Manticora della Cenere",
         descrizione: "Bestia alata con volto umanoide, corpo di leone e coda ricoperta di aculei di pietra fusa.",
         gs: "GS 5 (1.800 PE)",
         soggiogamento: "4",
@@ -632,7 +744,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "6x Aculei Incandescenti (10 MO ciascuno), Pelle di Manticora (60 MO)."
     },
     {
-        nome: "46. Spettro Risonante del Vuoto (Fion)",
+        nome: "54. Spettro Risonante del Vuoto (Fion)",
         descrizione: "Entità incorporea che vibra a frequenze stridenti, capace di frantumare vetri e corazze.",
         gs: "GS 6 (2.300 PE)",
         soggiogamento: "4",
@@ -646,7 +758,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Diapason d'Argento Astrale (90 MO), 1x Essenza di Suono Cristallizzato (60 MO)."
     },
     {
-        nome: "47. Elementale Maggiore della Tempesta (Vespera)",
+        nome: "55. Elementale Maggiore della Tempesta (Vespera)",
         descrizione: "Un vortice colossale di nuvole nere, fulmini e venti a forza di uragano.",
         gs: "GS 8 (3.900 PE)",
         soggiogamento: "5",
@@ -660,7 +772,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Cuore della Tempesta (200 MO), 2x Cristalli Voltani Puri (80 MO ciascuno)."
     },
     {
-        nome: "48. Cacciatore Infernale di Byron",
+        nome: "56. Cacciatore Infernale di Byron",
         descrizione: "Un demone guerriero in armatura d'ebano forgiato nel sangue dei campi di battaglia dal Dio della Guerra.",
         gs: "GS 7 (2.900 PE)",
         soggiogamento: "5",
@@ -674,7 +786,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "Spadone dell'Infernale (120 MO), 1x Piastra di Sangue di Byron (90 MO)."
     },
     {
-        nome: "49. Serpente Abissale delle Nebbie",
+        nome: "57. Serpente Abissale delle Nebbie",
         descrizione: "Gigantesco rettile che si muove dentro le nebbie tossiche, stritolando e dissolvendo le prede.",
         gs: "GS 7 (2.900 PE)",
         soggiogamento: "5",
@@ -688,7 +800,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "Pelle di Serpente delle Nebbie (110 MO), 1x Ghiandola Miasmatica Integrata (80 MO)."
     },
     {
-        nome: "50. Trinità Elementale del Conflitto",
+        nome: "58. Trinità Elementale del Conflitto",
         descrizione: "Manifestazione primordiale a tre entità fuse insieme (Fuoco, Acido, Fulmine) condensatasi nel punto in cui Sheridan ed Equinox si scontrarono direttamente.",
         gs: "GS 8 (3.900 PE)",
         soggiogamento: "5",
@@ -702,7 +814,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "3x Cuori Elementali Puri (100 MO ciascuno), 1x Nucleo Triplo del Conflitto (300 MO)."
     },
     {
-        nome: "51. Gigante della Voragine Cosmica",
+        nome: "59. Gigante della Voragine Cosmica",
         descrizione: "Un colosso di massa stellare condensata e roccia lunare, emerso dalle spaccature più profonde del confine tra le due divinità.",
         gs: "GS 9 (5.000 PE)",
         soggiogamento: "5",
@@ -716,7 +828,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Cristallo di Gravità Pura (400 MO), 2x Frammenti di Roccia Astrale (150 MO ciascuno)."
     },
     {
-        nome: "52. Arconte Supremo della Fucina",
+        nome: "60. Arconte Supremo della Fucina",
         descrizione: "L'incarnazione vivente della forgia divina: un colosso d'acciaio sacro la cui armatura arde a temperature tali da fondere le armi prima del contatto.",
         gs: "GS 10 (5.900 PE)",
         soggiogamento: "5",
@@ -730,7 +842,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Incudine tascabile di Sven (Artefatto per forgiare armi +2), 500 MO in piastre celesti."
     },
     {
-        nome: "53. Spettro del Titano del Sangue",
+        nome: "61. Spettro del Titano del Sangue",
         descrizione: "La fusione spettrale delle anime di migliaia di soldati morti nello stesso istante durante il primo grande scontro tra Sheridan ed Equinox.",
         gs: "GS 11 (7.200 PE)",
         soggiogamento: "5",
@@ -744,7 +856,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Gemma delle Anime Infrante (600 MO), 1x Mantello della Carneficina Spettrale."
     },
     {
-        nome: "54. Re della Tundra Eterna",
+        nome: "62. Re della Tundra Eterna",
         descrizione: "Un gigantesco colosso di ghiaccio nero e ossidiana alto 15 metri, le cui sole orme congelano il terreno e l'aria circostante.",
         gs: "GS 12 (8.400 PE)",
         soggiogamento: "5",
@@ -758,7 +870,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Cuore del Gelo Assoluto (800 MO), 3x Zanne d'Ossidiana Glaciale (200 MO ciascuna)."
     },
     {
-        nome: "55. Arconte del Sospiratore",
+        nome: "63. Arconte del Sospiratore",
         descrizione: "Uno dei bracci destri del Dio della Morte. Si presenta come una figura incorporea vestita di rovine, armata di una falce astrale che miete le anime prima dei corpi.",
         gs: "GS 14 (11.500 PE)",
         soggiogamento: "Impossibile",
@@ -772,7 +884,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Essenza Incorrotta del Confine (1.500 MO), 1x Frammento di Falce Astrale (Catalizzatore Divino)."
     },
     {
-        nome: "56. Colosso di Luce Primordiale",
+        nome: "64. Colosso di Luce Primordiale",
         descrizione: "Una maestosa ed echeggiante entità fatta di pura energia della creazione, mandata a purificare le Zone Inabitabili radendo al suolo ogni cosa.",
         gs: "GS 15 (13.000 PE)",
         soggiogamento: "Impossibile",
@@ -786,7 +898,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Scintilla del Creatore (Artefatto in grado di riportare in vita un personaggio), 2.000 MO in materiali divini."
     },
     {
-        nome: "57. L'Abominevole Madre delle Spaccature",
+        nome: "65. L'Abominevole Madre delle Spaccature",
         descrizione: "L'entità suprema delle contaminazioni. Una montagna di carne, occhi, bocche e piastre di metallo fuso che genera continuamente nuovi mostri.",
         gs: "GS 16 (15.000 PE)",
         soggiogamento: "Impossibile",
@@ -800,7 +912,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "1x Nucleo Genetico della Spaccatura (Artefatto alchemico dal valore inestimabile), 3.000 MO in gemme e reagenti rari."
     },
     {
-        nome: "58. Avatar del Conflitto Infranto (Boss Finale di Campagna - Forma I)",
+        nome: "66. Avatar del Conflitto Infranto (Boss Finale di Campagna - Forma I)",
         descrizione: "Un'aberrazione cosmica nata dalla collisione diretta tra la volontà di Sheridan e il dominio di Equinox. Questo essere incarna il caos puro del mondo post-bellico.",
         gs: "GS 18 (20.000 PE)",
         soggiogamento: "Impossibile",
@@ -814,7 +926,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "Pietra dell'Equilibrio Cosmico (sigilla una Zona Inabitabile o plasma una nuova terra incontaminata) e l'Eredità Divina Suprema."
     },
     {
-        nome: "59. Solis, l'Araldo della Creazione (Drago di Sheridan)",
+        nome: "67. Solis, l'Araldo della Creazione (Drago di Sheridan)",
         descrizione: "Un imponente drago ricoperto di scaglie d'oro puro e luce primordiale che risplende come un secondo sole.",
         gs: "GS 18",
         soggiogamento: "Impossibile",
@@ -828,7 +940,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "60. Thanatos, il Velo del Ricetto (Drago di Equinox)",
+        nome: "68. Thanatos, il Velo del Ricetto (Drago di Equinox)",
         descrizione: "Un drago serpente il cui corpo è fatto di fumo nero e ossa astrali, completamente silenzioso mentre fende l'aria.",
         gs: "GS 18",
         soggiogamento: "Impossibile",
@@ -842,7 +954,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "61. Pyroth, il Cacciatore del Sangue (Drago di Byron)",
+        nome: "69. Pyroth, il Cacciatore del Sangue (Drago di Byron)",
         descrizione: "Dio della forza fisica, della strategia militare e del conflitto. Un drago con scaglie di ferro arrugginito e ruggine incandescente.",
         gs: "GS 13",
         soggiogamento: "5",
@@ -856,7 +968,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "62. Umbrax, il Velo della Notte (Drago di Selia)",
+        nome: "70. Umbrax, il Velo della Notte (Drago di Selia)",
         descrizione: "Dea della luce lunare, dei segreti e della magia arcana. Un drago affusolato con piume e scaglie di oscurità.",
         gs: "GS 12",
         soggiogamento: "5",
@@ -870,7 +982,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "63. Aeglas, il Rinato di Smeraldo (Drago di Ishtar)",
+        nome: "71. Aeglas, il Rinato di Smeraldo (Drago di Ishtar)",
         descrizione: "Dea della fertilità, della guarigione e della vita. Una creatura con scaglie simili a corteccia antica e muschio dorato.",
         gs: "GS 12",
         soggiogamento: "5",
@@ -884,7 +996,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "64. Leviathan, l'Abisso urlante (Drago di Echidna)",
+        nome: "72. Leviathan, l'Abisso urlante (Drago di Echidna)",
         descrizione: "Madre dei mostri e delle profondità, legata ai luoghi selvaggi e ai mari oscuri. Un drago anfibio con scaglie chitino-corrosive.",
         gs: "GS 14",
         soggiogamento: "5",
@@ -898,7 +1010,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "65. Helios, la Corona Ardente (Drago di Solenis)",
+        nome: "73. Helios, la Corona Ardente (Drago di Solenis)",
         descrizione: "Dea del sole, del fuoco purificatore e della passione. Un drago dalle piume incandescenti che irradia un calore purificante.",
         gs: "GS 14",
         soggiogamento: "5",
@@ -912,7 +1024,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "66. Fulgur, l'Uragano Stellare (Drago di Vespera)",
+        nome: "74. Fulgur, l'Uragano Stellare (Drago di Vespera)",
         descrizione: "Dea delle tempeste, dei venti impetuosi e dei fulmini. Un drago alato le cui ali sono fatte di puro arco elettrico.",
         gs: "GS 13",
         soggiogamento: "5",
@@ -926,7 +1038,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "67. Boreas, il Soffio della Tundra (Drago di Aisu)",
+        nome: "75. Boreas, il Soffio della Tundra (Drago di Aisu)",
         descrizione: "Custode del ghiaccio, delle nevi perenni e della conservazione. Un drago serpente snello ricoperto di stalattiti di ghiaccio assoluto.",
         gs: "GS 13",
         soggiogamento: "5",
@@ -940,7 +1052,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "68. Harmonia, la Risonanza Celeste (Drago di Fion)",
+        nome: "76. Harmonia, la Risonanza Celeste (Drago di Fion)",
         descrizione: "Il bardo celeste, dio dell'arte, della musica e della poesia. Un drago slanciato con scaglie cristalline vibranti.",
         gs: "GS 12",
         soggiogamento: "5",
@@ -954,7 +1066,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "69. Viatrix, la Guida dei Sentieri (Drago di Itoria)",
+        nome: "77. Viatrix, la Guida dei Sentieri (Drago di Itoria)",
         descrizione: "Signora dei sentieri, dei mercanti e delle carovane sicure. Un drago agile dalle scaglie color sabbia e oro, con ali simili a mappe stellari.",
         gs: "GS 12",
         soggiogamento: "5",
@@ -968,7 +1080,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "70. Sylvan, il Custode dei Boschi (Drago di Linden)",
+        nome: "78. Sylvan, il Custode dei Boschi (Drago di Linden)",
         descrizione: "Spirito dei boschi antichi e della natura incontaminata. Un drago massiccio con scaglie di legno vivente e palchi di corna arboree.",
         gs: "GS 13",
         soggiogamento: "5",
@@ -982,7 +1094,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "71. Vulkan, il Cuore d'Incudine (Drago di Sven)",
+        nome: "79. Vulkan, il Cuore d'Incudine (Drago di Sven)",
         descrizione: "Il fabbro delle stelle, dio dell'artigianato e della metallurgia. Un drago massiccio con corpo di bronzo e rugiada magmatica.",
         gs: "GS 14",
         soggiogamento: "5",
@@ -996,7 +1108,7 @@ export const CREATURE_BESTIARIO = [
         bottino: "A discrezione del Master."
     },
     {
-        nome: "72. Hestia, la Fiamma del Focolare (Drago di Vestal)",
+        nome: "80. Hestia, la Fiamma del Focolare (Drago di Vestal)",
         descrizione: "Custode del focolare e della famiglia, protettrice della casa e dell'ospitalità. Un drago maestoso dalle scaglie rosee e dorate.",
         gs: "GS 12",
         soggiogamento: "5",
@@ -1008,6 +1120,48 @@ export const CREATURE_BESTIARIO = [
         abilita: "Soffio del Bastione Caldo (Ricarica 3 turni): cono 18m; conferisce +2 CA per 1 min agli alleati nell'area.",
         danni: "Soffio del Bastione Caldo: 8d8 PF Temporanei agli alleati.",
         bottino: "A discrezione del Master."
+    },
+    {
+        nome: "81. Malakor, l'Esecutore di Cenere (Mini-Boss)",
+        descrizione: "Generale decaduto delle terre bruciate, avvolto in un'armatura nera incrostata di brace e legato a un patto di sangue.",
+        gs: "GS 11 (7.200 PE)",
+        soggiogamento: "5",
+        pf: "190",
+        ca: "19 (Armatura a piastre carbonizzata)",
+        velocita: "9m",
+        sensi: "Scurovisione 18m",
+        difese: "Immunità: Fuoco, Spaventato | Resistenze: Danni fisici non magiche",
+        abilita: "Multiattacco: 2 colpi di Falcione di Cenere (+10, 3m) + 1 Catena Incandescente (+9, 6m, Trattenuto CD 16). Scudo di Brace (Reazione): +3 CA contro un attacco e infligge 1d8 Fuoco all'attaccante.",
+        danni: "Falcione: 2d10 + 6 Tagliente + 1d8 Fuoco | Catena: 1d8 + 5 Fuoco.",
+        bottino: "Falcione di Cenere (250 MO), 1x Sigillo del Patto Infranto, 300 MO."
+    },
+    {
+        nome: "82. Vesperia, l'Oracolo delle Fratture (Mini-Boss)",
+        descrizione: "Arcimaga eretica che canalizza le crepe dimensionali in prismi instabili per riscrivere il campo di battaglia.",
+        gs: "GS 13 (10.000 PE)",
+        soggiogamento: "5",
+        pf: "165",
+        ca: "17 (Barriera astrale)",
+        velocita: "9m, Volo 12m (Lievitazione)",
+        sensi: "Visione Vera 18m",
+        difese: "Resistenze: Forza, Psichico, Necrotico",
+        abilita: "Multiattacco: 2 Schegge Dimensionali (+10, 24m). Implosione di Faglia (Ricarica 5-6): raggio 9m, TS Intelligenza (CD 17) o teletrasportato di 6m e Stordito 1 turno. Controincantesimo (1/turno).",
+        danni: "Schegge: 3d6 + 5 Forza | Implosione: 7d8 Forza/Psichico (metà se riuscito).",
+        bottino: "Bastone Prisma-Faglia (400 MO), 2x Cristalli di Risonanza (150 MO ciascuno)."
+    },
+    {
+        nome: "83. Avatar del Conflitto Infranto - Forma II (Boss Finale)",
+        descrizione: "Quando la Forma I viene spezzata, la materia astrale collassa in una corona di eclissi vivente: non resta più traccia di equilibrio.",
+        gs: "GS 20 (25.000 PE)",
+        soggiogamento: "Impossibile",
+        pf: "520",
+        ca: "21",
+        velocita: "18m, Volo 24m (Lievitazione)",
+        sensi: "Visione Vera 36m",
+        difese: "Immunità: Fuoco, Freddo, Fulmine, Radioso, Necrotico, Veleno, Psichico | Resistenze: Danni da armi fisiche anche magiche",
+        abilita: "Multiattacco Eclissi: 2 Lame del Creatore (+15, 4,5m) + 1 Falce del Ricetto (+15, 4,5m). Collasso Singolare (Ricarica 5-6): raggio 24m, TS Costituzione (CD 20); chi fallisce subisce danni pieni e non può usare Reazioni. Azioni Leggendarie (3/turno): Passo di Faglia (1), Onda di Reiezione (2), Sentenza dell'Eclissi (3).",
+        danni: "Lame: 3d10 + 9 Forza + 3d8 Radioso | Falce: 3d10 + 9 Necrotico + 2d8 Psichico | Collasso: 16d8 Forza/Necrotico.",
+        bottino: "Cuore dell'Eclissi (Artefatto supremo di campagna), Eredità Divina Completa."
     }
 ];
 
