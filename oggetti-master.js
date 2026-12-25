@@ -2531,3 +2531,4 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         renderizzaListaPG();
     });
 }
+
