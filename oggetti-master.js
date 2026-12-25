@@ -2241,7 +2241,7 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
             const dannoBadge = obj.danno
                 ? `<span style="background:#3a1d22;border:1px solid #ff7b72;color:#ffb4ad;padding:3px 9px;border-radius:4px;font-size:12px;font-weight:bold;">🎲 Danno: ${escapeHtml(obj.danno)}</span>`
                 : "";
-            const tagsVisibili = filtraTagAmmessi(obj.tags, obj.tipo, { includiCustom: Boolean(o.custom), nome: obj.nome, descrizione: obj.descrizione });
+            const tagsVisibili = filtraTagAmmessi(obj.tags, obj.tipo, { includiCustom: Boolean(obj.custom), nome: obj.nome, descrizione: obj.descrizione });
             const tagsBadges = tagsVisibili
                 .map(t => {
                     const tagSafe = escapeHtml(t);
@@ -2531,4 +2531,3 @@ export function apriSchermataOggettiMaster(arg1, arg2) {
         renderizzaListaPG();
     });
 }
-
