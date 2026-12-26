@@ -5,14 +5,13 @@ import { apriSchermataRegole } from './rules.js';
 import { apriSchermataAbilita } from './abilities.js';
 import { apriSchermataEnciclopedia } from './encyclopedia.js';
 import { apriSchermataBestiario } from './bestiario.js';
-import { apriSchermataAppunti, raccogliESalvaAppunti, sincronizzaAppuntiEroeDaDB } from './appunti.js';
+import { apriSchermataAppunti, raccogliESalvaAppunti } from './appunti.js';
 import { apriSchermataOggettiMaster } from './oggetti-master.js';
 import { apriSchermataInventarioEroe } from './inventario-eroe.js';
 import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
-import { apriSchermataDiagnostica, esportaCampagnaJSON, importaCampagnaJSON } from './diagnostica.js';
-
+import { apriSchermataDiagnostica } from './diagnostica.js';
 
 function estraiIdStanzaDaLink(link = window.location.href) {
     try {
@@ -36,82 +35,6 @@ function ottieniIdStanzaAttivo(fallbackStanzaId = "") {
         localStorage.getItem('idStanzaPredefinita') ||
         ""
     );
-}
-
-function risolviChiavePGAttivo(datiStanza = null, nomeGiocatore = mioNome) {
-    const salvata = localStorage.getItem('chiavePGAttivo') || "";
-    const personaggi = datiStanza && datiStanza.personaggi && typeof datiStanza.personaggi === "object"
-        ? datiStanza.personaggi
-        : ultimoPersonaggiStanza;
-
-    if (salvata && personaggi && personaggi[salvata]) {
-        return salvata;
-    }
-
-    if (personaggi && nomeGiocatore) {
-        if (personaggi[nomeGiocatore]) return nomeGiocatore;
-        const match = Object.entries(personaggi).find(([, pg]) => pg && pg.giocatoreAssegnato === nomeGiocatore);
-        if (match) {
-            localStorage.setItem('chiavePGAttivo', match[0]);
-            return match[0];
-        }
-    }
-
-    return salvata || nomeGiocatore;
-}
-
-function escapeHTML(testo) {
-    return String(testo ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-}
-
-function assicuraSelettorePGLogin(personaggi = {}) {
-    const loginScr = document.getElementById('login-giocatore-screen');
-    const btnEntra = document.getElementById('btnEntraStanza');
-    if (!loginScr || !btnEntra) return;
-
-    let wrapper = document.getElementById('wrapper-selezione-pg-login');
-    if (!wrapper) {
-        wrapper = document.createElement('div');
-        wrapper.id = 'wrapper-selezione-pg-login';
-        wrapper.style.margin = '10px 0';
-        wrapper.innerHTML = `
-            <label for="selectPGDisponibile" style="display:block; margin-bottom:4px;">Personaggio esistente (opzionale):</label>
-            <select id="selectPGDisponibile">
-                <option value="">-- Crea nuovo personaggio --</option>
-            </select>
-        `;
-        btnEntra.parentNode.insertBefore(wrapper, btnEntra);
-    }
-
-    const select = document.getElementById('selectPGDisponibile');
-    if (!select) return;
-
-    const valorePrecedente = select.value || localStorage.getItem('chiavePGAttivo') || "";
-    const voci = Object.entries(personaggi || {}).filter(([, pg]) => pg && typeof pg === "object");
-
-    select.innerHTML = `<option value="">-- Crea nuovo personaggio --</option>`;
-    for (const [chiave, pg] of voci) {
-        const nomeMostrato = pg.nomePG || chiave;
-        const assegnatoA = pg.giocatoreAssegnato;
-        const occupatoDaAltro = Boolean(assegnatoA && assegnatoA !== mioNome);
-        const opt = document.createElement('option');
-        opt.value = chiave;
-        opt.textContent = occupatoDaAltro
-            ? `${nomeMostrato} (in uso da ${assegnatoA})`
-            : `${nomeMostrato} (${chiave})`;
-        opt.disabled = occupatoDaAltro;
-        select.appendChild(opt);
-    }
-
-    if (valorePrecedente && Array.from(select.options).some(o => o.value === valorePrecedente && !o.disabled)) {
-        select.value = valorePrecedente;
-    }
-
-    wrapper.style.display = voci.length > 0 ? 'block' : 'none';
 }
 
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
@@ -151,8 +74,7 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     if (btnAppunti) {
         btnAppunti.onclick = () => {
             const isMaster = (mioNome === "Master");
-            const chiavePGAttivo = isMaster ? "" : risolviChiavePGAttivo(null, mioNome);
-            apriSchermataAppunti(database, idStanzaCorrente, mioNome, isMaster, chiavePGAttivo);
+            apriSchermataAppunti(database, idStanzaCorrente, mioNome, isMaster);
         };
     }
 
@@ -184,10 +106,9 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         console.warn("Pulsante mappa non trovato nel DOM");
     }
 
-    // --- PULSANTI OGGETTI / INVENTARIO / SCHEDA / DIAGNOSTICA / SALVA CAMPAGNA ---
+    // --- PULSANTI OGGETTI / INVENTARIO / SCHEDA / DIAGNOSTICA ---
     const btnOggettiMaster = document.getElementById('btn-oggetti-master');
     const btnDiagnostica = document.getElementById('btn-diagnostica');
-    const btnSalvaCampagna = document.getElementById('btn-salva-campagna');
     const btnInventarioEroe = document.getElementById('btn-inventario-eroe');
     const btnSchedaEroe = document.getElementById('btn-scheda-eroe');
 
@@ -203,13 +124,6 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
                 apriSchermataDiagnostica(database, idStanzaAttiva);
             };
         }
-        if (btnSalvaCampagna) {
-            btnSalvaCampagna.style.display = 'inline-block';
-            btnSalvaCampagna.onclick = (e) => {
-                const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
-                esportaCampagnaJSON(database, idStanzaAttiva, e.currentTarget);
-            };
-        }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'none';
         }
@@ -217,25 +131,19 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
             btnSchedaEroe.style.display = 'none';
         }
     } else {
-        const chiavePGAttivo = risolviChiavePGAttivo(null, mioNome);
-        sincronizzaAppuntiEroeDaDB(database, idStanzaCorrente, mioNome, chiavePGAttivo).catch(() => {});
-
         if (btnOggettiMaster) {
             btnOggettiMaster.style.display = 'none';
         }
         if (btnDiagnostica) {
             btnDiagnostica.style.display = 'none';
         }
-        if (btnSalvaCampagna) {
-            btnSalvaCampagna.style.display = 'none';
-        }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'inline-block';
-            btnInventarioEroe.onclick = () => apriSchermataInventarioEroe(chiavePGAttivo);
+            btnInventarioEroe.onclick = () => apriSchermataInventarioEroe(mioNome);
         }
         if (btnSchedaEroe) {
             btnSchedaEroe.style.display = 'inline-block';
-            btnSchedaEroe.onclick = () => apriSchermataSchedaEroe(database, idStanzaCorrente, chiavePGAttivo);
+            btnSchedaEroe.onclick = () => apriSchermataSchedaEroe(database, idStanzaCorrente, mioNome);
         }
     }
 }
@@ -257,7 +165,6 @@ const analytics = getAnalytics(app);
 
 let isListening = false;
 let mioNome = localStorage.getItem('mioNomeDnd') || "";
-let ultimoPersonaggiStanza = {};
 const params = new URLSearchParams(window.location.search);
 const stanzaIdDaUrl = params.get('stanza');
 
@@ -272,7 +179,7 @@ function nascondiTutteSchermate() {
 // Gestione del pulsante del disclaimer
 const btnChiudi = document.getElementById('btnChiudiDisclaimer');
 if (btnChiudi) {
-    btnChiudi.addEventListener('click', async () => {
+    btnChiudi.addEventListener('click', () => {
         nascondiTutteSchermate();
 
         if (stanzaIdDaUrl) {
@@ -292,13 +199,6 @@ if (btnChiudi) {
             } else {
                 const loginScr = document.getElementById('login-giocatore-screen');
                 if (loginScr) loginScr.style.display = 'block';
-                try {
-                    const snapPG = await get(ref(database, `stanze/${stanzaIdDaUrl}/personaggi`));
-                    ultimoPersonaggiStanza = snapPG.exists() ? (snapPG.val() || {}) : {};
-                } catch (_) {
-                    ultimoPersonaggiStanza = {};
-                }
-                assicuraSelettorePGLogin(ultimoPersonaggiStanza);
             }
         } else {
             const homeScr = document.getElementById('home-screen');
@@ -320,123 +220,10 @@ if (mioNome === "Master" && stanzaIdDaUrl) {
 function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
     if (!dati || !dati.giocatori) return;
 
-    ultimoPersonaggiStanza = dati.personaggi && typeof dati.personaggi === "object"
-        ? dati.personaggi
-        : {};
-
     const isMaster = (mioNome === "Master");
     nascondiTutteSchermate();
 
-    if (dati.stato === 'attesa_pg') {
-        const homeScr = document.getElementById('home-screen');
-        homeScr.style.display = 'block';
-
-        const vociPG = Object.entries(ultimoPersonaggiStanza).filter(([, pg]) => pg && typeof pg === "object");
-        const assegnatiCount = vociPG.filter(([, pg]) => Boolean(pg.giocatoreAssegnato)).length;
-        const totalePG = vociPG.length;
-        const mioPGAssegnato = vociPG.find(([, pg]) => pg.giocatoreAssegnato === mioNome);
-
-        const cardsHTML = vociPG.length > 0
-            ? vociPG.map(([chiave, pg]) => {
-                const nomePG = pg.nomePG || chiave;
-                const classe = pg.classe || "Classe N/D";
-                const razza = pg.razza || "Razza N/D";
-                const livello = pg.livello || 1;
-                const assegnatoA = pg.giocatoreAssegnato || "";
-                const presoDaMe = assegnatoA === mioNome;
-                const occupatoDaAltro = Boolean(assegnatoA && !presoDaMe);
-
-                let azioneHTML = "";
-                if (!isMaster) {
-                    if (presoDaMe) {
-                        azioneHTML = `<span style="color:#7bed9f;font-weight:bold;">✅ È il tuo PG</span>`;
-                    } else if (occupatoDaAltro) {
-                        azioneHTML = `<span style="color:#ff7675;">In uso da ${escapeHTML(assegnatoA)}</span>`;
-                    } else if (!mioPGAssegnato) {
-                        azioneHTML = `<button type="button" class="btn-prendi-pg" data-chiave-pg="${encodeURIComponent(chiave)}">Prendi questo PG</button>`;
-                    } else {
-                        azioneHTML = `<span style="color:#aaa;">Hai già preso ${escapeHTML(mioPGAssegnato[1].nomePG || mioPGAssegnato[0])}</span>`;
-                    }
-                } else {
-                    azioneHTML = assegnatoA
-                        ? `<span style="color:#7bed9f;">Assegnato a: <b>${escapeHTML(assegnatoA)}</b></span>`
-                        : `<span style="color:#ffcc00;">Libero</span>`;
-                }
-
-                return `
-                    <div style="border:1px solid #555;border-radius:8px;padding:12px;margin:8px 0;background:#252525;">
-                        <div style="font-size:18px;font-weight:bold;color:#ffcc00;">${escapeHTML(nomePG)}</div>
-                        <div style="font-size:13px;color:#ccc;">${escapeHTML(razza)} • ${escapeHTML(classe)} • Liv. ${escapeHTML(livello)}</div>
-                        <div style="margin-top:8px;">${azioneHTML}</div>
-                    </div>
-                `;
-            }).join('')
-            : `<p>Nessun personaggio presente nella campagna importata.</p>`;
-
-        const btnForzaAvvio = isMaster
-            ? `<button type="button" id="btnForzaAvvioGioco" style="margin-top:12px;">Avvia subito la sessione</button>`
-            : "";
-
-        homeScr.innerHTML = `
-            <h1>${escapeHTML(dati.nome || stanzaId)}</h1>
-            ${linkStanza ? `<p>Link d'invito: <b>${escapeHTML(linkStanza)}</b></p>` : ""}
-            <p>Personaggi assegnati: <b>${assegnatiCount} / ${totalePG}</b></p>
-            <div>${cardsHTML}</div>
-            ${btnForzaAvvio}
-        `;
-
-        homeScr.querySelectorAll('.btn-prendi-pg').forEach(btn => {
-            btn.addEventListener('click', async () => {
-                const chiavePG = decodeURIComponent(btn.getAttribute('data-chiave-pg') || "");
-                if (!chiavePG || !mioNome) return;
-
-                btn.disabled = true;
-                try {
-                    const snapAssegnato = await get(ref(database, `stanze/${stanzaId}/personaggi/${chiavePG}/giocatoreAssegnato`));
-                    const giaAssegnatoA = snapAssegnato.exists() ? snapAssegnato.val() : "";
-                    if (giaAssegnatoA && giaAssegnatoA !== mioNome) {
-                        alert(`Questo personaggio è già stato preso da ${giaAssegnatoA}.`);
-                        return;
-                    }
-
-                    localStorage.setItem('chiavePGAttivo', chiavePG);
-
-                    await update(ref(database, `stanze/${stanzaId}`), {
-                        [`giocatori/${mioNome}`]: "Giocatore",
-                        [`personaggi/${chiavePG}/giocatoreAssegnato`]: mioNome,
-                        [`personaggi/${chiavePG}/creato`]: true
-                    });
-
-                    const pgMapAggiornata = {
-                        ...ultimoPersonaggiStanza,
-                        [chiavePG]: {
-                            ...(ultimoPersonaggiStanza[chiavePG] || {}),
-                            giocatoreAssegnato: mioNome,
-                            creato: true
-                        }
-                    };
-                    ultimoPersonaggiStanza = pgMapAggiornata;
-
-                    const elencoPG = Object.values(pgMapAggiornata).filter(pg => pg && typeof pg === "object");
-                    const tuttiAssegnati = elencoPG.length > 0 && elencoPG.every(pg => Boolean(pg.giocatoreAssegnato));
-
-                    if (tuttiAssegnati) {
-                        await update(ref(database, `stanze/${stanzaId}`), { stato: 'gioco_attivo' });
-                    }
-                } finally {
-                    btn.disabled = false;
-                }
-            });
-        });
-
-        const btnForza = document.getElementById('btnForzaAvvioGioco');
-        if (btnForza) {
-            btnForza.addEventListener('click', () => {
-                update(ref(database, `stanze/${stanzaId}`), { stato: 'gioco_attivo' });
-            });
-        }
-    }
-    else if (dati.stato === 'attesa') {
+    if (dati.stato === 'attesa') {
         document.getElementById('home-screen').style.display = 'block';
         const lista = Object.entries(dati.giocatori).map(([nome, ruolo]) => {
             return `<li>${ruolo === "Master" ? "Master" : nome}</li>`;
@@ -464,9 +251,7 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         if (isMaster) {
             document.getElementById('home-screen').style.display = 'block';
             const lista = Object.entries(dati.giocatori).map(([nome, ruolo]) => {
-                const chiavePG = risolviChiavePGAttivo(dati, nome);
-                const pgCreato = dati.personaggi && dati.personaggi[chiavePG] && (dati.personaggi[chiavePG].creato || dati.personaggi[chiavePG].classe);
-                return `<li>${ruolo === "Master" ? "Master" : nome} - ${pgCreato ? "✅ PG Creato" : "⏳ In creazione..."}</li>`;
+                return `<li>${ruolo === "Master" ? "Master" : nome} - ${dati.personaggi && dati.personaggi[nome] && dati.personaggi[nome].creato ? "✅ PG Creato" : "⏳ In creazione..."}</li>`;
             }).join('');
 
             document.getElementById('home-screen').innerHTML = `
@@ -485,13 +270,11 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
                 });
             }
         } else {
-            const chiavePG = risolviChiavePGAttivo(dati, mioNome);
-            const pgRecord = dati.personaggi && dati.personaggi[chiavePG];
-            const haCreatoPG = Boolean(pgRecord && (pgRecord.creato || pgRecord.classe));
+            const haCreatoPG = dati.personaggi && dati.personaggi[mioNome] && dati.personaggi[mioNome].creato;
 
             if (haCreatoPG) {
                 document.getElementById('home-screen').style.display = 'block';
-                document.getElementById('home-screen').innerHTML = `<h2>Personaggio collegato (${pgRecord.nomePG || chiavePG})!</h2><p>In attesa che il Master avvii la sessione di gioco...</p>`;
+                document.getElementById('home-screen').innerHTML = `<h2>Personaggio salvato!</h2><p>In attesa che il Master avvii la sessione di gioco...</p>`;
             } else {
                 document.getElementById('creazione-personaggio-screen').style.display = 'block';
             }
@@ -541,114 +324,16 @@ document.getElementById('btnCreaAvventura').addEventListener('click', () => {
     });
 });
 
-const inputCaricaCampagna = document.getElementById('inputCaricaCampagna');
-const btnCaricaCampagna = document.getElementById('btnCaricaCampagna');
-
-if (btnCaricaCampagna && inputCaricaCampagna) {
-    btnCaricaCampagna.addEventListener('click', async () => {
-        const file = inputCaricaCampagna.files && inputCaricaCampagna.files[0];
-        const testoOriginale = btnCaricaCampagna.textContent;
-        btnCaricaCampagna.disabled = true;
-        btnCaricaCampagna.textContent = "Caricamento...";
-
-        try {
-            await importaCampagnaJSON(database, file, (stanzaId, datiNormalizzati) => {
-                mioNome = "Master";
-                localStorage.setItem('mioNomeDnd', mioNome);
-                localStorage.setItem('idStanzaPredefinita', stanzaId);
-
-                const baseUrl = `${window.location.origin}${window.location.pathname}`;
-                const linkInvito = `${baseUrl}?stanza=${encodeURIComponent(stanzaId)}`;
-                window.history.replaceState({}, "", linkInvito);
-
-                const datiStanza = {
-                    nome: datiNormalizzati.nome || `Campagna ${stanzaId}`,
-                    giocatori: datiNormalizzati.giocatori || { "Master": "Master" },
-                    stato: 'attesa_pg',
-                    personaggi: datiNormalizzati.personaggi || {}
-                };
-
-                nascondiTutteSchermate();
-                const homeScr = document.getElementById('home-screen');
-                if (homeScr) {
-                    homeScr.style.display = 'block';
-                    homeScr.innerHTML = `
-                        <h1>Campagna caricata!</h1>
-                        <p>Stanza: <b>${escapeHTML(stanzaId)}</b></p>
-                        <p>Invia questo link ai giocatori:</p>
-                        <input type="text" id="inputLinkInvitoCampagna" value="${escapeHTML(linkInvito)}" readonly style="width: 100%; max-width: 520px; padding: 8px;">
-                        <br><br>
-                        <button type="button" id="btnCopiaLinkInvito">Copia link</button>
-                        <button type="button" id="btnApriStanzaCaricata">Vai alla sala d'attesa PG</button>
-                    `;
-
-                    const btnCopia = document.getElementById('btnCopiaLinkInvito');
-                    const inputLink = document.getElementById('inputLinkInvitoCampagna');
-                    if (btnCopia && inputLink) {
-                        btnCopia.addEventListener('click', async () => {
-                            try {
-                                await navigator.clipboard.writeText(inputLink.value);
-                                btnCopia.textContent = "Copiato!";
-                            } catch (_) {
-                                inputLink.select();
-                                document.execCommand("copy");
-                                btnCopia.textContent = "Copiato!";
-                            }
-                        });
-                    }
-
-                    const btnApri = document.getElementById('btnApriStanzaCaricata');
-                    if (btnApri) {
-                        btnApri.addEventListener('click', async () => {
-                            await update(ref(database, `stanze/${stanzaId}`), { stato: 'attesa_pg' });
-                            aggiornaUIStanza(datiStanza, stanzaId, linkInvito);
-                        });
-                    }
-                }
-
-                if (!isListening) {
-                    isListening = true;
-                    onValue(ref(database, 'stanze/' + stanzaId), (snapshot) => {
-                        const datiAggiornati = snapshot.val();
-                        if (datiAggiornati && datiAggiornati.giocatori && document.getElementById('btnApriStanzaCaricata') === null) {
-                            aggiornaUIStanza(datiAggiornati, stanzaId, linkInvito);
-                        }
-                    });
-                }
-
-                inputCaricaCampagna.value = "";
-            });
-        } finally {
-            btnCaricaCampagna.disabled = false;
-            btnCaricaCampagna.textContent = testoOriginale;
-        }
-    });
-}
-
 document.getElementById('btnEntraStanza').addEventListener('click', () => {
-    const nomeInserito = document.getElementById('inputNomeGiocatore').value.trim();
-    if (!nomeInserito) return alert("Inserisci un nome!");
+    mioNome = document.getElementById('inputNomeGiocatore').value;
+    if (mioNome.trim() === "") return alert("Inserisci un nome!");
 
-    const selectPG = document.getElementById('selectPGDisponibile');
-    const chiavePGScelta = selectPG ? selectPG.value : "";
-    const chiaveFinale = chiavePGScelta || nomeInserito;
-
-    mioNome = nomeInserito;
     localStorage.setItem('mioNomeDnd', mioNome);
-    localStorage.setItem('chiavePGAttivo', chiaveFinale);
 
     document.getElementById('login-giocatore-screen').style.display = 'none';
     document.getElementById('home-screen').style.display = 'block';
 
-    const updates = {
-        [`giocatori/${mioNome}`]: "Giocatore"
-    };
-    if (chiavePGScelta) {
-        updates[`personaggi/${chiavePGScelta}/giocatoreAssegnato`] = mioNome;
-        updates[`personaggi/${chiavePGScelta}/creato`] = true;
-    }
-
-    update(ref(database, 'stanze/' + stanzaIdDaUrl), updates);
+    update(ref(database, 'stanze/' + stanzaIdDaUrl + '/giocatori'), { [mioNome]: "Giocatore" });
 
     if (!isListening) {
         isListening = true;
@@ -670,8 +355,6 @@ document.querySelectorAll('#caratteristiche-container .stat').forEach(select => 
     });
 });
 
-
-
 const TUTTE_LE_ABILITA = [
     "Acrobazia", "Addestramento Animali", "Arcano", "Atletica",
     "Falsificare", "Furtività", "Indagare", "Inganno",
@@ -688,7 +371,6 @@ const NOMI_CARATTERISTICHE = {
     saggezza: "Saggezza",
     carisma: "Carisma"
 };
-
 
 const TUTTE_LE_CARATTERISTICHE = Object.keys(NOMI_CARATTERISTICHE);
 
@@ -1168,7 +850,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da monaco dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Destrezza</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Atletica, Furtività, Intimidazione, Intuizione, Religione, Storia</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Acrobazia, Atletica, Furtività, Intimidire, Intuizione, Religione, Storia</p>
         <p><b>Competenze nelle Armi e Armature:</b> Nessuna armatura, nessun scudo; armi semplici e spade corte</p>
         <p><b>Strumenti:</b> Un tipo di strumenti da artigiano o uno strumento musicale a tua scelta</p>
     `,
@@ -1195,7 +877,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 10 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +6 per ogni livello da ranger dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Forza e Destrezza</p>
-        <p><b>3 Competenze nelle Abilità tra:</b> Addestrare Animali, Atletica, Furtività, Indagare, Intuizione, Natura, Percezione, Sopravvivenza</p>
+        <p><b>3 Competenze nelle Abilità tra:</b> Addestramento Animali, Atletica, Furtività, Indagare, Intuizione, Natura, Percezione, Sopravvivenza</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi; armi semplici e armi da guerra</p>
     `,
     "Stregone": `
@@ -1221,7 +903,7 @@ const descrizioniRazze = {
         <h4>Umano</h4>
         <p>L'Umano è la razza più versatile di D&D, priva di punti di forza specializzati ma capace di adattarsi a qualsiasi ruolo grazie alla spinta sui punteggi di caratteristica o ai talenti. Esistono due opzioni ufficiali tra cui scegliere:</p>
         <p><b>Opzione A: Umano Standard</b></p>
-        <p><b>Aumento dei Punteggi di Caratteristica:</b> +1 a tutti e sei i punteggi di caratteristica (Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma). È eccellente per classi che dipendono da molte caratteristiche (come il Monaco o il Paladino).</p>
+        <p><b>Aumento dei Punteggi di Caratteristica:</b> +1 a tutte e sei le caratteristiche (Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma). È eccellente per classi che dipendono da molte caratteristiche (come il Monaco o il Paladino).</p>
         <p><b>Linguaggi:</b> Sai parlare, leggere e scrivere il Comune e un altro linguaggio a tua scelta.</p>
         <p><b>Abilità:</b> Ottieni la competenza in 1 abilità a tua scelta tra quelle disponibili nella lista generale del gioco.</p>
         <p><b>Opzione B: Umano Variante</b></p>
@@ -1577,6 +1259,7 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
     const nomePG = document.getElementById('nomePG').value;
     const descrizionePG = document.getElementById('descrizionePG').value;
     const obiettivoPG = document.getElementById('obiettivoPG').value;
+    const backstoryPG = document.getElementById('backstoryPG')?.value || "";
     const classePG = document.getElementById('classePG').value;
     const razzaPG = document.getElementById('razzaPG').value;
     const varianteRazzaPG = document.getElementById('varianteRazzaPG').value;
@@ -1601,12 +1284,14 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
     const abilitaRazzaSelezionate = Array.from(document.querySelectorAll('.chk-abilita-razza:checked')).map(c => c.value);
     const abilitaRazzaFisse = (abilitaRazze[razzaPG] && abilitaRazze[razzaPG].fisse) ? abilitaRazze[razzaPG].fisse : [];
 
-    const pgRef = ref(database, 'stanze/' + stanzaIdDaUrl + '/personaggi/' + mioNome);
+    const stanzaAttiva = ottieniIdStanzaAttivo(stanzaIdDaUrl);
+    const pgRef = ref(database, 'stanze/' + stanzaAttiva + '/personaggi/' + mioNome);
 
     set(pgRef, {
         nomePG: nomePG,
         descrizione: descrizionePG,
         obiettivo: obiettivoPG,
+        backstory: backstoryPG,
         classe: classePG,
         razza: razzaPG,
         varianteRazza: varianteRazzaPG,
