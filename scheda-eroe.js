@@ -395,6 +395,7 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
     const varianteRazza = dati.varianteRazza ? ` - ${dati.varianteRazza}` : "";
     const descrizione = dati.descrizione || "Nessuna descrizione.";
     const obiettivo = dati.obiettivo || "Nessun obiettivo.";
+    const backstory = dati.backstory || "Nessuna backstory.";
     const stats = dati.statistiche || {};
 
     const livelloAttuale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(dati.livello, 10) || 1));
@@ -478,7 +479,8 @@ function renderizzaContenutoScheda(contenuto, database, stanzaId, mioNome, dati)
                     <span style="background: #1b1d24; border: 1px solid #485066; color: #cfd4e0; border-radius: 14px; padding: 3px 10px; font-size: 12px;">${escapaHTML(razza + varianteRazza)} • ${escapaHTML(classe)}</span>
                 </div>
                 <p style="margin: 10px 0 6px 0; color: #f1f3f5; font-size: 14px;"><b>Descrizione:</b> ${escapaHTML(descrizione)}</p>
-                <p style="margin: 0; color: #f1f3f5; font-size: 14px;"><b>Obiettivo:</b> ${escapaHTML(obiettivo)}</p>
+                <p style="margin: 0 0 6px 0; color: #f1f3f5; font-size: 14px;"><b>Obiettivo:</b> ${escapaHTML(obiettivo)}</p>
+                <p style="margin: 0; color: #f1f3f5; font-size: 14px;"><b>Backstory:</b> ${escapaHTML(backstory)}</p>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch;">
