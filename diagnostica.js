@@ -157,6 +157,9 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
     const classe = dati.classe || "Non specificata";
     const razza = dati.razza || "Non specificata";
     const varianteRazza = dati.varianteRazza ? ` - ${dati.varianteRazza}` : "";
+    const descrizione = dati.descrizione || "Nessuna descrizione.";
+    const obiettivo = dati.obiettivo || "Nessun obiettivo.";
+    const backstory = dati.backstory || "Nessuna backstory.";
     const stats = dati.statistiche || {};
 
     const livelloAttuale = Math.min(LIVELLO_MASSIMO, Math.max(1, parseInt(dati.livello, 10) || 1));
@@ -220,6 +223,12 @@ function renderizzaCardPersonaggio(chiaveGiocatore, datiPG) {
                 <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #aaa;">Nome PG (${escapeHTML(chiaveGiocatore)})</div>
                 <div style="font-size: 20px; font-weight: bold; color: #ffcc00; margin-top: 2px;">${escapeHTML(nomePG)}</div>
                 <div style="font-size: 12px; color: #bbb; margin-top: 2px;">${escapeHTML(razza)}${escapeHTML(varianteRazza)} &bull; ${escapeHTML(classe)}</div>
+            </div>
+
+            <div style="background: #1e1e1e; border: 1px solid #444; border-radius: 6px; padding: 9px 12px; font-size: 12px; color: #e2e5ec; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px;">
+                <div><b style="color: #ffcc00;">Descrizione:</b> ${escapeHTML(descrizione)}</div>
+                <div><b style="color: #ffcc00;">Obiettivo:</b> ${escapeHTML(obiettivo)}</div>
+                <div><b style="color: #ffcc00;">Backstory:</b> ${escapeHTML(backstory)}</div>
             </div>
 
             <div style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px;">
