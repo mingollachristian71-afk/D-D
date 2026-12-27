@@ -42,6 +42,18 @@ function costruisciLinkStanza(stanzaId) {
     return `${window.location.origin}${window.location.pathname}?stanza=${encodeURIComponent(stanzaId)}`;
 }
 
+function resetStatoLocaleStanza(mostraHome = true) {
+    stanzaCampagnaCaricataId = "";
+    staCreandoNuovoPGCampagna = false;
+    haSceltoPGCampagnaCaricata = false;
+    localStorage.removeItem('idStanzaPredefinita');
+    nascondiTutteSchermate();
+    if (mostraHome) {
+        const homeScr = document.getElementById('home-screen');
+        if (homeScr) homeScr.style.display = 'block';
+    }
+}
+
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
 function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     const idStanzaCorrente = ottieniIdStanzaAttivo(stanzaIdAttiva);
@@ -293,12 +305,16 @@ if (btnChiudi) {
                 isListening = true;
                 onValue(ref(database, 'stanze/' + stanzaIdDaUrl), (snapshot) => {
                     const val = snapshot.val();
+                    if (!val) {
+                        resetStatoLocaleStanza(true);
+                        return;
+                    }
                     const linkStanza = costruisciLinkStanza(stanzaIdDaUrl);
-                    if (val && val.campagnaCaricata && mioNome !== "Master" && !haSceltoPGCampagnaCaricata && !staCreandoNuovoPGCampagna) {
+                    if (val.campagnaCaricata && mioNome !== "Master" && !haSceltoPGCampagnaCaricata && !staCreandoNuovoPGCampagna) {
                         mostraSchermataSceltaPGCampagna(val, stanzaIdDaUrl, linkStanza);
                         return;
                     }
-                    if (val && val.giocatori) {
+                    if (val.giocatori) {
                         aggiornaUIStanza(val, stanzaIdDaUrl, linkStanza);
                     } else if (mioNome === "" || mioNome === "Master") {
                         const homeScr = document.getElementById('home-screen');
@@ -310,8 +326,7 @@ if (btnChiudi) {
                 });
             }
         } else {
-            const homeScr = document.getElementById('home-screen');
-            if (homeScr) homeScr.style.display = 'block';
+            resetStatoLocaleStanza(true);
         }
     });
 }
@@ -320,7 +335,10 @@ if (stanzaIdDaUrl && !isListening) {
     isListening = true;
     onValue(ref(database, 'stanze/' + stanzaIdDaUrl), (snapshot) => {
         const val = snapshot.val();
-        if (!val) return;
+        if (!val) {
+            resetStatoLocaleStanza(true);
+            return;
+        }
         const linkStanza = costruisciLinkStanza(stanzaIdDaUrl);
         if (val.campagnaCaricata && mioNome !== "Master" && !haSceltoPGCampagnaCaricata && !staCreandoNuovoPGCampagna) {
             mostraSchermataSceltaPGCampagna(val, stanzaIdDaUrl, linkStanza);
@@ -333,7 +351,10 @@ if (stanzaIdDaUrl && !isListening) {
 }
 
 function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
-    if (!dati || !dati.giocatori) return;
+    if (!dati || !dati.giocatori) {
+        resetStatoLocaleStanza(true);
+        return;
+    }
 
     const isMaster = (mioNome === "Master");
     const linkEffettivo = linkStanza || costruisciLinkStanza(stanzaId);
@@ -427,10 +448,6 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         }
     }
     else if (dati.stato === 'gioco_attivo') {
-        if (staCreandoNuovoPGCampagna && !isMaster) {
-            document.getElementById('creazione-personaggio-screen').style.display = 'block';
-            return;
-        }
         nascondiTutteSchermate();
         const giocoScreen = document.getElementById('gioco-screen');
         if (giocoScreen) {
@@ -457,7 +474,6 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
                 ...(datiStanza.giocatori && typeof datiStanza.giocatori === 'object' ? datiStanza.giocatori : {}),
                 "Master": "Master"
             };
-            // Riporta sempre la stanza in 'attesa' quando viene caricata dal Master, così può condividere il link d'invito
             const statoIniziale = 'attesa';
 
             await update(ref(database, `stanze/${stanzaId}`), {
@@ -480,9 +496,11 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
 
             onValue(stanzaRef, (snapshot) => {
                 const datiAggiornati = snapshot.val();
-                if (datiAggiornati) {
-                    aggiornaUIStanza(datiAggiornati, stanzaId, linkStanza);
+                if (!datiAggiornati) {
+                    resetStatoLocaleStanza(true);
+                    return;
                 }
+                aggiornaUIStanza(datiAggiornati, stanzaId, linkStanza);
             });
         });
     });
@@ -518,9 +536,11 @@ document.getElementById('btnCreaAvventura').addEventListener('click', () => {
 
         onValue(stanzaRef, (snapshot) => {
             const datiAggiornati = snapshot.val();
-            if (datiAggiornati) {
-                aggiornaUIStanza(datiAggiornati, idStanzaCorrente, linkStanza);
+            if (!datiAggiornati) {
+                resetStatoLocaleStanza(true);
+                return;
             }
+            aggiornaUIStanza(datiAggiornati, idStanzaCorrente, linkStanza);
         });
     });
 });
@@ -541,7 +561,12 @@ document.getElementById('btnEntraStanza').addEventListener('click', () => {
     if (!isListening) {
         isListening = true;
         onValue(ref(database, 'stanze/' + stanzaIdDaUrl), (snapshot) => {
-            aggiornaUIStanza(snapshot.val(), stanzaIdDaUrl);
+            const val = snapshot.val();
+            if (!val) {
+                resetStatoLocaleStanza(true);
+                return;
+            }
+            aggiornaUIStanza(val, stanzaIdDaUrl);
         });
     }
 });
@@ -578,135 +603,34 @@ const NOMI_CARATTERISTICHE = {
 const TUTTE_LE_CARATTERISTICHE = Object.keys(NOMI_CARATTERISTICHE);
 
 const abilitaClassi = {
-    "Artefice": {
-        scelte: 2,
-        lista: [
-            "Arcano", "Storia", "Indagare", "Medicina",
-            "Percezione", "Furtività", "Rapidità di Mano"
-        ]
-    },
-    "Barbaro": {
-        scelte: 2,
-        lista: [
-            "Addestramento Animali", "Atletica", "Intimidazione",
-            "Natura", "Percezione", "Sopravvivenza"
-        ]
-    },
-    "Bardo": {
-        scelte: 3,
-        lista: [...TUTTE_LE_ABILITA]
-    },
-    "Chierico": {
-        scelte: 2,
-        lista: [
-            "Storia", "Intuizione", "Medicina", "Persuasione", "Religione"
-        ]
-    },
-    "Druido": {
-        scelte: 2,
-        lista: [
-            "Arcano", "Addestramento Animali", "Intuizione", "Medicina",
-            "Natura", "Percezione", "Religione", "Sopravvivenza"
-        ]
-    },
-    "Evocatore": {
-        scelte: 2,
-        lista: [
-            "Addestramento Animali", "Arcano", "Intimidazione",
-            "Intuizione", "Natura", "Percezione", "Sopravvivenza"
-        ]
-    },
-    "Guerriero": {
-        scelte: 2,
-        lista: [
-            "Acrobazia", "Addestramento Animali", "Atletica", "Intimidazione",
-            "Intuizione", "Percezione", "Sopravvivenza", "Storia"
-        ]
-    },
-    "Ladro": {
-        scelte: 4,
-        lista: [
-            "Acrobazia", "Atletica", "Furtività", "Indagare",
-            "Intrattenere", "Intuizione", "Percezione", "Persuasione",
-            "Rapidità di Mano", "Inganno", "Falsificare"
-        ]
-    },
-    "Mago": {
-        scelte: 2,
-        lista: [
-            "Arcano", "Storia", "Indagare", "Intuizione", "Medicina", "Religione"
-        ]
-    },
-    "Monaco": {
-        scelte: 2,
-        lista: [
-            "Acrobazia", "Atletica", "Furtività", "Intimidazione",
-            "Intuizione", "Religione", "Storia"
-        ]
-    },
-    "Oracolo": {
-        scelte: 2,
-        lista: [
-            "Religione", "Arcano", "Intuizione",
-            "Persuasione", "Storia", "Percezione"
-        ]
-    },
-    "Paladino": {
-        scelte: 2,
-        lista: [
-            "Atletica", "Intimidazione", "Intuizione",
-            "Medicina", "Religione", "Persuasione"
-        ]
-    },
-    "Ranger": {
-        scelte: 3,
-        lista: [
-            "Addestramento Animali", "Atletica", "Furtività", "Indagare",
-            "Intuizione", "Natura", "Percezione", "Sopravvivenza"
-        ]
-    },
-    "Stregone": {
-        scelte: 2,
-        lista: [
-            "Arcano", "Inganno", "Intimidazione",
-            "Intuizione", "Persuasione", "Religione"
-        ]
-    },
-    "Warlock": {
-        scelte: 2,
-        lista: [
-            "Arcano", "Storia", "Indagare", "Intimidazione",
-            "Natura", "Religione", "Inganno"
-        ]
-    }
+    "Artefice": { scelte: 2, lista: ["Arcano", "Storia", "Indagare", "Medicina", "Percezione", "Furtività", "Rapidità di Mano"] },
+    "Barbaro": { scelte: 2, lista: ["Addestramento Animali", "Atletica", "Intimidazione", "Natura", "Percezione", "Sopravvivenza"] },
+    "Bardo": { scelte: 3, lista: [...TUTTE_LE_ABILITA] },
+    "Chierico": { scelte: 2, lista: ["Storia", "Intuizione", "Medicina", "Persuasione", "Religione"] },
+    "Druido": { scelte: 2, lista: ["Arcano", "Addestramento Animali", "Intuizione", "Medicina", "Natura", "Percezione", "Religione", "Sopravvivenza"] },
+    "Evocatore": { scelte: 2, lista: ["Addestramento Animali", "Arcano", "Intimidazione", "Intuizione", "Natura", "Percezione", "Sopravvivenza"] },
+    "Guerriero": { scelte: 2, lista: ["Acrobazia", "Addestramento Animali", "Atletica", "Intimidazione", "Intuizione", "Percezione", "Sopravvivenza", "Storia"] },
+    "Ladro": { scelte: 4, lista: ["Acrobazia", "Atletica", "Furtività", "Indagare", "Intrattenere", "Intuizione", "Percezione", "Persuasione", "Rapidità di Mano", "Inganno", "Falsificare"] },
+    "Mago": { scelte: 2, lista: ["Arcano", "Storia", "Indagare", "Intuizione", "Medicina", "Religione"] },
+    "Monaco": { scelte: 2, lista: ["Acrobazia", "Atletica", "Furtività", "Intimidazione", "Intuizione", "Religione", "Storia"] },
+    "Oracolo": { scelte: 2, lista: ["Religione", "Arcano", "Intuizione", "Persuasione", "Storia", "Percezione"] },
+    "Paladino": { scelte: 2, lista: ["Atletica", "Intimidazione", "Intuizione", "Medicina", "Religione", "Persuasione"] },
+    "Ranger": { scelte: 3, lista: ["Addestramento Animali", "Atletica", "Furtività", "Indagare", "Intuizione", "Natura", "Percezione", "Sopravvivenza"] },
+    "Stregone": { scelte: 2, lista: ["Arcano", "Inganno", "Intimidazione", "Intuizione", "Persuasione", "Religione"] },
+    "Warlock": { scelte: 2, lista: ["Arcano", "Storia", "Indagare", "Intimidazione", "Natura", "Religione", "Inganno"] }
 };
 
-// Configurazione abilità fisse o selezionabili per ciascuna razza
 const abilitaRazze = {
-    "Umano": {
-        scelte: 1,
-        lista: [...TUTTE_LE_ABILITA]
-    },
-    "Elfo": {
-        fisse: ["Percezione"]
-    },
-    "Mezzelfo": {
-        scelte: 2,
-        lista: [...TUTTE_LE_ABILITA]
-    },
-    "Mezzorco": {
-        fisse: ["Intimidazione"]
-    }
+    "Umano": { scelte: 1, lista: [...TUTTE_LE_ABILITA] },
+    "Elfo": { fisse: ["Percezione"] },
+    "Mezzelfo": { scelte: 2, lista: [...TUTTE_LE_ABILITA] },
+    "Mezzorco": { fisse: ["Intimidazione"] }
 };
 
-// Configurazione boost fissi e boost a scelta per razza e variante
 const regoleBoostRazze = {
     "Umano": {
         varianti: {
-            "Umano Standard": {
-                fissi: { forza: 1, costituzione: 1, destrezza: 1, intelligenza: 1, saggezza: 1, carisma: 1 },
-                scelte: []
-            },
+            "Umano Standard": { fissi: { forza: 1, costituzione: 1, destrezza: 1, intelligenza: 1, saggezza: 1, carisma: 1 }, scelte: [] },
             "Umano Variante": {
                 fissi: {},
                 scelte: [
@@ -759,9 +683,7 @@ const regoleBoostRazze = {
     },
     "Mezzorco": {
         fissi: { forza: 2, costituzione: 1 },
-        varianti: {
-            "Mezzorco Standard": { fissi: {}, scelte: [] }
-        }
+        varianti: { "Mezzorco Standard": { fissi: {}, scelte: [] } }
     },
     "Tiefling": {
         varianti: {
