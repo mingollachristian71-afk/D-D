@@ -272,9 +272,12 @@ function mostraSchermataSceltaPGCampagna(dati, stanzaId, linkStanza = "") {
             localStorage.setItem('mioNomeDnd', mioNome);
             localStorage.setItem('idStanzaPredefinita', stanzaId);
 
+            set(ref(database, `stanze/${stanzaId}/inAttesaCreazionePG/${mioNome}`), true);
             update(ref(database, `stanze/${stanzaId}/giocatori`), { [mioNome]: "Giocatore" });
+
             nascondiTutteSchermate();
-            document.getElementById('creazione-personaggio-screen').style.display = 'block';
+            homeEl.style.display = 'block';
+            homeEl.innerHTML = `<h2>Richiesta inviata per ${mioNome}</h2><p>In attesa che il Master prema "Avanzare alla creazione PG" per sbloccare la creazione del personaggio...</p>`;
         });
     }
 }
@@ -334,8 +337,10 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
 
     const isMaster = (mioNome === "Master");
     const linkEffettivo = linkStanza || costruisciLinkStanza(stanzaId);
+    const isCampagnaCaricata = Boolean(dati.campagnaCaricata);
+    const inAttesaCreazione = Boolean(dati.inAttesaCreazionePG && dati.inAttesaCreazionePG[mioNome]);
 
-    if (dati.campagnaCaricata && !isMaster && !haSceltoPGCampagnaCaricata && !staCreandoNuovoPGCampagna) {
+    if (isCampagnaCaricata && !isMaster && !haSceltoPGCampagnaCaricata && !staCreandoNuovoPGCampagna) {
         mostraSchermataSceltaPGCampagna(dati, stanzaId, linkEffettivo);
         return;
     }
@@ -343,7 +348,13 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
     nascondiTutteSchermate();
 
     if (dati.stato === 'attesa') {
-        if (staCreandoNuovoPGCampagna && !isMaster) {
+        if (staCreandoNuovoPGCampagna && !isMaster && !dati.sbloccaCreazionePG && inAttesaCreazione) {
+            document.getElementById('home-screen').style.display = 'block';
+            document.getElementById('home-screen').innerHTML = `<h2>In attesa del Master...</h2><p>Potrai creare il tuo personaggio solo dopo che il Master avrà premuto "Avanzare alla creazione PG".</p>`;
+            return;
+        }
+
+        if (staCreandoNuovoPGCampagna && !isMaster && (!isCampagnaCaricata || dati.sbloccaCreazionePG)) {
             document.getElementById('creazione-personaggio-screen').style.display = 'block';
             return;
         }
@@ -353,11 +364,16 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
             return `<li>${ruolo === "Master" ? "Master" : nome}</li>`;
         }).join('');
 
+        const avvisoCampagna = isCampagnaCaricata
+            ? `<p style="font-size: 13px; color: #ccc; max-width: 560px; margin: 8px auto 14px;">aspetta che i pg selezionino i loro pg e poi premi su avanzare alla creazione per permettere a chi non ha il pg di crearselo e i pg che scelgono di crearlo solo dopo che il master preme avanzare i pg possono creare il loro personaggio</p>`
+            : "";
+
         const btnAvanzare = isMaster ? `<button id="btnAvanzaGioco">AVANZARE ALLA CREAZIONE PG</button>` : "";
 
         document.getElementById('home-screen').innerHTML = `
             <h1>${dati.nome}</h1>
             ${linkEffettivo ? `<p>Link d'invito: <b>${linkEffettivo}</b></p>` : ""}
+            ${avvisoCampagna}
             <h3>Giocatori presenti:</h3>
             <ul>${lista}</ul>
             <p>Stato in attesa dei giocatori...</p>
@@ -367,7 +383,10 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         const btnAvanza = document.getElementById('btnAvanzaGioco');
         if (btnAvanza) {
             btnAvanza.addEventListener('click', () => {
-                update(ref(database, 'stanze/' + stanzaId), { stato: 'creazione' });
+                update(ref(database, 'stanze/' + stanzaId), {
+                    stato: 'creazione',
+                    sbloccaCreazionePG: true
+                });
             });
         }
     }
@@ -399,6 +418,9 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
             if (haCreatoPG && !staCreandoNuovoPGCampagna) {
                 document.getElementById('home-screen').style.display = 'block';
                 document.getElementById('home-screen').innerHTML = `<h2>Personaggio salvato!</h2><p>In attesa che il Master avvii la sessione di gioco...</p>`;
+            } else if (isCampagnaCaricata && staCreandoNuovoPGCampagna && !dati.sbloccaCreazionePG && inAttesaCreazione) {
+                document.getElementById('home-screen').style.display = 'block';
+                document.getElementById('home-screen').innerHTML = `<h2>In attesa del Master...</h2><p>Potrai creare il tuo personaggio solo dopo che il Master avrà premuto "Avanzare alla creazione PG".</p>`;
             } else {
                 document.getElementById('creazione-personaggio-screen').style.display = 'block';
             }
