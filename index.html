@@ -37,6 +37,13 @@
             <input type="file" id="inputCaricaCampagna" accept=".json,application/json">
             <br>
             <button id="btnCaricaCampagna" type="button">Carica campagna</button>
+
+            <div id="carica-campagna-pg-box" style="display: none; margin-top: 14px; padding: 12px; border: 1px solid #485066; border-radius: 8px; background: #1e2028;">
+                <h4 style="margin: 0 0 8px 0; color: #ffcc00;">Scegli personaggio o aggiungine uno nuovo</h4>
+                <input type="text" id="inputNomeNuovoPGCampagna" placeholder="Nome nuovo giocatore (se aggiungi PG)" style="margin-bottom: 8px;">
+                <div id="lista-pg-campagna-caricata" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;"></div>
+                <button id="btnNuovoPGCampagnaCaricata" type="button">+ Crea nuovo personaggio per questa campagna</button>
+            </div>
         </div>
     </div>
 
@@ -47,7 +54,6 @@
         <textarea id="descrizionePG" placeholder="Descrizione Fisica"></textarea>
         <input type="text" id="obiettivoPG" placeholder="Obiettivo">
         <input type="text" id="backstoryPG" placeholder="Backstory del personaggio...">
-
 
         <div>
             Classe:
@@ -193,3 +199,4 @@
     <script type="module" src="script.js"></script>
 </body>
 </html>
+```[cite: 8]
