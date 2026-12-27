@@ -1406,4 +1406,3 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         alert("Errore durante il salvataggio: " + error.message);
     });
 });
-```[cite: 10]
