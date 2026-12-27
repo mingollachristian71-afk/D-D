@@ -928,7 +928,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "67. Solis, l'Araldo della Creazione (Drago di Sheridan)",
         descrizione: "Un imponente drago ricoperto di scaglie d'oro puro e luce primordiale che risplende come un secondo sole.",
-        gs: "GS 18",
+        gs: "GS 18 (20.000 PE)",
         soggiogamento: "Impossibile",
         pf: "350",
         ca: "22",
@@ -942,7 +942,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "68. Thanatos, il Velo del Ricetto (Drago di Equinox)",
         descrizione: "Un drago serpente il cui corpo è fatto di fumo nero e ossa astrali, completamente silenzioso mentre fende l'aria.",
-        gs: "GS 18",
+        gs: "GS 18 (20.000 PE)",
         soggiogamento: "Impossibile",
         pf: "330",
         ca: "21",
@@ -956,7 +956,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "69. Pyroth, il Cacciatore del Sangue (Drago di Byron)",
         descrizione: "Dio della forza fisica, della strategia militare e del conflitto. Un drago con scaglie di ferro arrugginito e ruggine incandescente.",
-        gs: "GS 13",
+        gs: "GS 13 (10.000 PE)",
         soggiogamento: "5",
         pf: "300",
         ca: "19",
@@ -970,7 +970,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "70. Umbrax, il Velo della Notte (Drago di Selia)",
         descrizione: "Dea della luce lunare, dei segreti e della magia arcana. Un drago affusolato con piume e scaglie di oscurità.",
-        gs: "GS 12",
+        gs: "GS 12 (8.400 PE)",
         soggiogamento: "5",
         pf: "300",
         ca: "17",
@@ -984,7 +984,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "71. Aeglas, il Rinato di Smeraldo (Drago di Ishtar)",
         descrizione: "Dea della fertilità, della guarigione e della vita. Una creatura con scaglie simili a corteccia antica e muschio dorato.",
-        gs: "GS 12",
+        gs: "GS 12 (8.400 PE)",
         soggiogamento: "5",
         pf: "300",
         ca: "18",
@@ -998,7 +998,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "72. Leviathan, l'Abisso urlante (Drago di Echidna)",
         descrizione: "Madre dei mostri e delle profondità, legata ai luoghi selvaggi e ai mari oscuri. Un drago anfibio con scaglie chitino-corrosive.",
-        gs: "GS 14",
+        gs: "GS 14 (11.500 PE)",
         soggiogamento: "5",
         pf: "300",
         ca: "20",
@@ -1012,7 +1012,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "73. Helios, la Corona Ardente (Drago di Solenis)",
         descrizione: "Dea del sole, del fuoco purificatore e della passione. Un drago dalle piume incandescenti che irradia un calore purificante.",
-        gs: "GS 14",
+        gs: "GS 14 (11.500 PE)",
         soggiogamento: "5",
         pf: "300",
         ca: "19",
@@ -1026,7 +1026,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "74. Fulgur, l'Uragano Stellare (Drago di Vespera)",
         descrizione: "Dea delle tempeste, dei venti impetuosi e dei fulmini. Un drago alato le cui ali sono fatte di puro arco elettrico.",
-        gs: "GS 13",
+        gs: "GS 13 (10.000 PE)",
         soggiogamento: "5",
         pf: "300",
         ca: "18",
@@ -1040,7 +1040,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "75. Boreas, il Soffio della Tundra (Drago di Aisu)",
         descrizione: "Custode del ghiaccio, delle nevi perenni e della conservazione. Un drago serpente snello ricoperto di stalattiti di ghiaccio assoluto.",
-        gs: "GS 13",
+        gs: "GS 13 (10.000 PE)",
         soggiogamento: "5",
         pf: "200",
         ca: "19",
@@ -1054,7 +1054,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "76. Harmonia, la Risonanza Celeste (Drago di Fion)",
         descrizione: "Il bardo celeste, dio dell'arte, della musica e della poesia. Un drago slanciato con scaglie cristalline vibranti.",
-        gs: "GS 12",
+        gs: "GS 12 (8.400 PE)",
         soggiogamento: "5",
         pf: "200",
         ca: "17",
@@ -1068,7 +1068,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "77. Viatrix, la Guida dei Sentieri (Drago di Itoria)",
         descrizione: "Signora dei sentieri, dei mercanti e delle carovane sicure. Un drago agile dalle scaglie color sabbia e oro, con ali simili a mappe stellari.",
-        gs: "GS 12",
+        gs: "GS 12 (8.400 PE)",
         soggiogamento: "5",
         pf: "200",
         ca: "18",
@@ -1082,7 +1082,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "78. Sylvan, il Custode dei Boschi (Drago di Linden)",
         descrizione: "Spirito dei boschi antichi e della natura incontaminata. Un drago massiccio con scaglie di legno vivente e palchi di corna arboree.",
-        gs: "GS 13",
+        gs: "GS 13 (10.000 PE)",
         soggiogamento: "5",
         pf: "200",
         ca: "19",
@@ -1096,7 +1096,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "79. Vulkan, il Cuore d'Incudine (Drago di Sven)",
         descrizione: "Il fabbro delle stelle, dio dell'artigianato e della metallurgia. Un drago massiccio con corpo di bronzo e rugiada magmatica.",
-        gs: "GS 14",
+        gs: "GS 14 (11.500 PE)",
         soggiogamento: "5",
         pf: "200",
         ca: "21",
@@ -1110,7 +1110,7 @@ export const CREATURE_BESTIARIO = [
     {
         nome: "80. Hestia, la Fiamma del Focolare (Drago di Vestal)",
         descrizione: "Custode del focolare e della famiglia, protettrice della casa e dell'ospitalità. Un drago maestoso dalle scaglie rosee e dorate.",
-        gs: "GS 12",
+        gs: "GS 12 (8.400 PE)",
         soggiogamento: "5",
         pf: "200",
         ca: "20 (Scudo Sacro)",
