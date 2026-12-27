@@ -586,7 +586,10 @@ export function apriSchermataDiagnostica(database, stanzaId) {
                     <h2 style="margin: 0; color: #ffcc00;">Diagnostica Personaggi (Master)</h2>
                     <div id="sottotitolo-diagnostica" style="font-size: 12px; color: #aaa; margin-top: 3px;">Monitoraggio in tempo reale &bull; Soglie XP per livello (Lv.1: ${getSogliaXPPerLivello(1)} XP) &bull; Max Liv. ${LIVELLO_MASSIMO}</div>
                 </div>
-                <button id="chiudi-diagnostica-master" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <button id="salva-campagna-diagnostica-master" type="button" style="background: #ffcc00; color: #1e1e1e; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Salva Campagna</button>
+                    <button id="chiudi-diagnostica-master" type="button" style="background: #d9534f; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; font-weight: bold;">Chiudi</button>
+                </div>
             </div>
             <div id="contenuto-diagnostica-master" style="flex: 1; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; min-height: 0;">
                 <p style="color: #ccc;">Caricamento dati diagnostici...</p>
@@ -594,6 +597,10 @@ export function apriSchermataDiagnostica(database, stanzaId) {
         `;
 
         document.body.appendChild(modalDiagnostica);
+
+        document.getElementById("salva-campagna-diagnostica-master").addEventListener("click", (e) => {
+            esportaCampagnaJSON(databaseAttivo, stanzaIdAttiva, e.currentTarget);
+        });
 
         document.getElementById("chiudi-diagnostica-master").addEventListener("click", () => {
             modalDiagnostica.style.display = "none";
@@ -867,3 +874,4 @@ export async function importaCampagnaJSON(database, file, onCaricata) {
         alert("Impossibile leggere o importare il file JSON.");
     }
 }
+
