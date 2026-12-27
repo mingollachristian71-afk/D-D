@@ -435,7 +435,8 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
                 ...(datiStanza.giocatori && typeof datiStanza.giocatori === 'object' ? datiStanza.giocatori : {}),
                 "Master": "Master"
             };
-            const statoIniziale = datiStanza.stato || 'attesa';
+            // Riporta sempre la stanza in 'attesa' quando viene caricata dal Master, così può condividere il link d'invito
+            const statoIniziale = 'attesa';
 
             await update(ref(database, `stanze/${stanzaId}`), {
                 campagnaCaricata: true,
