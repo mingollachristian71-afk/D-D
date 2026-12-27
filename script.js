@@ -11,7 +11,7 @@ import { apriSchermataInventarioEroe } from './inventario-eroe.js';
 import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
-import { apriSchermataDiagnostica, importaCampagnaJSON } from './diagnostica.js';
+import { apriSchermataDiagnostica, importaCampagnaJSON, esportaCampagnaJSON } from './diagnostica.js';
 
 function estraiIdStanzaDaLink(link = window.location.href) {
     try {
@@ -108,9 +108,10 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         console.warn("Pulsante mappa non trovato nel DOM");
     }
 
-    // --- PULSANTI OGGETTI / INVENTARIO / SCHEDA / DIAGNOSTICA ---
+    // --- PULSANTI OGGETTI / INVENTARIO / SCHEDA / DIAGNOSTICA / SALVA CAMPAGNA ---
     const btnOggettiMaster = document.getElementById('btn-oggetti-master');
     const btnDiagnostica = document.getElementById('btn-diagnostica');
+    const btnSalvaCampagnaToolbar = document.getElementById('btn-salva-campagna');
     const btnInventarioEroe = document.getElementById('btn-inventario-eroe');
     const btnSchedaEroe = document.getElementById('btn-scheda-eroe');
 
@@ -126,6 +127,13 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
                 apriSchermataDiagnostica(database, idStanzaAttiva);
             };
         }
+        if (btnSalvaCampagnaToolbar) {
+            btnSalvaCampagnaToolbar.style.display = 'inline-block';
+            btnSalvaCampagnaToolbar.onclick = () => {
+                const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
+                esportaCampagnaJSON(database, idStanzaAttiva, btnSalvaCampagnaToolbar);
+            };
+        }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'none';
         }
@@ -138,6 +146,9 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         }
         if (btnDiagnostica) {
             btnDiagnostica.style.display = 'none';
+        }
+        if (btnSalvaCampagnaToolbar) {
+            btnSalvaCampagnaToolbar.style.display = 'none';
         }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'inline-block';
@@ -1406,3 +1417,4 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         alert("Errore durante il salvataggio: " + error.message);
     });
 });
+
