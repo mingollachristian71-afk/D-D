@@ -11,7 +11,7 @@ import { apriSchermataInventarioEroe } from './inventario-eroe.js';
 import { apriSchermataSchedaEroe } from './scheda-eroe.js';
 import { apriMappa } from './mappa.js';
 import { apriSchermataDadi } from './dadi.js';
-import { apriSchermataDiagnostica, importaCampagnaJSON } from './diagnostica.js';
+import { apriSchermataDiagnostica } from './diagnostica.js';
 
 function estraiIdStanzaDaLink(link = window.location.href) {
     try {
@@ -30,7 +30,6 @@ function estraiIdStanzaDaLink(link = window.location.href) {
 function ottieniIdStanzaAttivo(fallbackStanzaId = "") {
     return (
         fallbackStanzaId ||
-        stanzaCampagnaCaricataId ||
         estraiIdStanzaDaLink(window.location.href) ||
         stanzaIdDaUrl ||
         localStorage.getItem('idStanzaPredefinita') ||
@@ -93,7 +92,6 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         document.getElementById('btn-mappa') ||
         document.getElementById('btnMappa') ||
         document.getElementById('btn-mappa-master') ||
-        document.getElementById('btn-apri-mappa') ||
         Array.from(document.querySelectorAll('button')).find(b =>
             b.textContent.trim().toLowerCase().includes('mappa')
         );
@@ -167,8 +165,6 @@ const analytics = getAnalytics(app);
 
 let isListening = false;
 let mioNome = localStorage.getItem('mioNomeDnd') || "";
-let stanzaCampagnaCaricataId = "";
-let staCreandoNuovoPGCampagna = false;
 const params = new URLSearchParams(window.location.search);
 const stanzaIdDaUrl = params.get('stanza');
 
@@ -228,11 +224,6 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
     nascondiTutteSchermate();
 
     if (dati.stato === 'attesa') {
-        if (staCreandoNuovoPGCampagna && !isMaster) {
-            document.getElementById('creazione-personaggio-screen').style.display = 'block';
-            return;
-        }
-
         document.getElementById('home-screen').style.display = 'block';
         const lista = Object.entries(dati.giocatori).map(([nome, ruolo]) => {
             return `<li>${ruolo === "Master" ? "Master" : nome}</li>`;
@@ -281,7 +272,7 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         } else {
             const haCreatoPG = dati.personaggi && dati.personaggi[mioNome] && dati.personaggi[mioNome].creato;
 
-            if (haCreatoPG && !staCreandoNuovoPGCampagna) {
+            if (haCreatoPG) {
                 document.getElementById('home-screen').style.display = 'block';
                 document.getElementById('home-screen').innerHTML = `<h2>Personaggio salvato!</h2><p>In attesa che il Master avvii la sessione di gioco...</p>`;
             } else {
@@ -290,10 +281,6 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         }
     }
     else if (dati.stato === 'gioco_attivo') {
-        if (staCreandoNuovoPGCampagna && !isMaster) {
-            document.getElementById('creazione-personaggio-screen').style.display = 'block';
-            return;
-        }
         nascondiTutteSchermate();
         const giocoScreen = document.getElementById('gioco-screen');
         if (giocoScreen) {
@@ -303,98 +290,16 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
     }
 }
 
-function apriCreazioneNuovoPGPerCampagna(stanzaId) {
-    const nomeInput = document.getElementById('inputNomeNuovoPGCampagna')?.value?.trim();
-    const nomeNuovo = nomeInput || (prompt("Inserisci il nome del nuovo giocatore:") || "").trim();
-    if (!nomeNuovo) return alert("Inserisci un nome per creare il nuovo personaggio.");
-
-    mioNome = nomeNuovo;
-    staCreandoNuovoPGCampagna = true;
-    stanzaCampagnaCaricataId = stanzaId;
-    localStorage.setItem('mioNomeDnd', mioNome);
-    localStorage.setItem('idStanzaPredefinita', stanzaId);
-
-    update(ref(database, `stanze/${stanzaId}/giocatori`), { [mioNome]: "Giocatore" });
-
-    nascondiTutteSchermate();
-    document.getElementById('creazione-personaggio-screen').style.display = 'block';
-
-    if (!isListening) {
-        isListening = true;
-        onValue(ref(database, `stanze/${stanzaId}`), (snap) => {
-            const val = snap.val();
-            if (val && val.stato === 'gioco_attivo' && !staCreandoNuovoPGCampagna) {
-                aggiornaUIStanza(val, stanzaId);
-            }
-        });
-    }
-}
-
-function mostraSelettorePGCampagna(stanzaId, datiStanza) {
-    stanzaCampagnaCaricataId = stanzaId;
-    localStorage.setItem('idStanzaPredefinita', stanzaId);
-
-    const box = document.getElementById('carica-campagna-pg-box');
-    const listaEl = document.getElementById('lista-pg-campagna-caricata');
-    const btnNuovo = document.getElementById('btnNuovoPGCampagnaCaricata');
-    if (!box || !listaEl) return;
-
-    const personaggi = (datiStanza && datiStanza.personaggi) || {};
-    const voci = Object.entries(personaggi).filter(([k, v]) => v && typeof v === 'object' && k !== "Master");
-
-    listaEl.innerHTML = voci.length
-        ? voci.map(([chiave, pg]) => {
-            const label = pg.nomePG ? `${pg.nomePG} (${chiave})` : chiave;
-            return `<button type="button" class="btn-scegli-pg-caricato" data-pg-key="${encodeURIComponent(chiave)}">${label}</button>`;
-        }).join("")
-        : `<span style="color: #aaa; font-size: 13px;">Nessun PG già presente nella campagna.</span>`;
-
-    listaEl.querySelectorAll('.btn-scegli-pg-caricato').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const chiavePG = decodeURIComponent(btn.dataset.pgKey || "");
-            mioNome = chiavePG;
-            staCreandoNuovoPGCampagna = false;
-            localStorage.setItem('mioNomeDnd', mioNome);
-            update(ref(database, `stanze/${stanzaId}/giocatori`), { [mioNome]: "Giocatore" });
-
-            isListening = true;
-            onValue(ref(database, `stanze/${stanzaId}`), (snap) => {
-                const val = snap.val();
-                if (val) aggiornaUIStanza(val, stanzaId);
-            });
-        });
-    });
-
-    if (btnNuovo) {
-        btnNuovo.onclick = () => apriCreazioneNuovoPGPerCampagna(stanzaId);
-    }
-
-    box.style.display = 'block';
-}
-
-const btnCaricaCampagna = document.getElementById('btnCaricaCampagna');
-const inputCaricaCampagna = document.getElementById('inputCaricaCampagna');
-if (btnCaricaCampagna && inputCaricaCampagna) {
-    btnCaricaCampagna.addEventListener('click', async () => {
-        const file = inputCaricaCampagna.files?.[0];
-        await importaCampagnaJSON(database, file, (stanzaId, datiStanza) => {
-            mostraSelettorePGCampagna(stanzaId, datiStanza);
-        });
-    });
-}
-
 document.getElementById('btnCreaAvventura').addEventListener('click', () => {
     const nomeAvventura = document.getElementById('nuovaAvventuraNome').value;
     const numGiocatori = document.getElementById('numeroGiocatori').value;
     if (nomeAvventura.trim() === "" || numGiocatori < 2) return alert("Inserisci dati validi!");
 
     mioNome = "Master";
-    staCreandoNuovoPGCampagna = false;
     localStorage.setItem('mioNomeDnd', mioNome);
 
     const stanzaIdGrezzo = Date.now().toString();
     const idStanzaCorrente = estraiIdStanzaDaLink(`?stanza=${stanzaIdGrezzo}`);
-    stanzaCampagnaCaricataId = idStanzaCorrente;
     localStorage.setItem('idStanzaPredefinita', idStanzaCorrente);
 
     const stanzaRef = ref(database, 'stanze/' + idStanzaCorrente);
@@ -423,7 +328,6 @@ document.getElementById('btnEntraStanza').addEventListener('click', () => {
     mioNome = document.getElementById('inputNomeGiocatore').value;
     if (mioNome.trim() === "") return alert("Inserisci un nome!");
 
-    staCreandoNuovoPGCampagna = false;
     localStorage.setItem('mioNomeDnd', mioNome);
 
     document.getElementById('login-giocatore-screen').style.display = 'none';
@@ -901,7 +805,7 @@ const descrizioniClassi = {
         <p><b>Punti Ferita al 1° Livello:</b> 8 + il tuo modificatore di Costituzione</p>
         <p><b>Punti Ferita ai Livelli Successivi:</b> +5 per ogni livello da druido dopo il 1°</p>
         <p><b>Competenze nei Tiri Salvezza:</b> Intelligenza e Saggezza</p>
-        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Addestramento Animali, Intuizione, Medicina, Natura, Percezione, Religione, Sopravvivenza</p>
+        <p><b>2 Competenze nelle Abilità tra:</b> Arcana, Addestrare Animali, Intuizione, Medicina, Natura, Percezione, Religione, Sopravvivenza</p>
         <p><b>Competenze nelle Armi e Armature:</b> Armature leggere, armature medie, scudi (i druidi non indossano armature o scudi fatti di metallo); bastoni ferrati, pugnali, dardi, giavellotti, lance, mazze, falcetti, fionde, cimitarre</p>
         <p><b>Strumenti:</b> Borsa da Erborista</p>
         <p><b>Linguaggi:</b> Druidico (linguaggio segreto dei druidi)</p>
@@ -1397,7 +1301,6 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         statistiche: caratteristiche,
         creato: true
     }).then(() => {
-        staCreandoNuovoPGCampagna = false;
         alert("Personaggio salvato con successo!");
         document.getElementById('creazione-personaggio-screen').style.display = 'none';
         document.getElementById('home-screen').style.display = 'block';
@@ -1406,4 +1309,3 @@ document.getElementById('btnSalvaPG').addEventListener('click', () => {
         alert("Errore durante il salvataggio: " + error.message);
     });
 });
-
