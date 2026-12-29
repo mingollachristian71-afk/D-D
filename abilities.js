@@ -2998,11 +2998,33 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Incantatore preparato con <b>Libro degli Incantesimi</b>, <b>Recupero Arcano</b> (1/RL) e <b>Tradizioni Arcane</b> (scuole di magia).</p>
             </div>`
         },
-               {
+        {
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
             html: `<div style="font-size:12px; color:#ccc; line-height:1.45;">
-                <p style="margin:0 0 8px 0;">Conosci <b>3 trucchetti</b> al 1° liv. (4 al 4° liv., 5 al 10° liv.) basati su <b>Intelligenza</b>. Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.</p>
+                <p style="margin:0 0 8px 0;">
+                    <b style="color:#ff9900;">Trucchetti Conosciuti:</b> <b>3</b> al 1° liv. → <b>4</b> al 4° liv. → <b>5</b> al 10° liv. (restano 5 fino al 20° liv.). Puoi sostituire 1 trucchetto conosciuto ogni volta che sali di livello da Mago.
+                </p>
+                <table style="width:100%; border-collapse:collapse; font-size:11.5px; color:#ddd; margin:0 0 8px 0;">
+                    <thead>
+                        <tr style="background:#262626; color:#ff9900; text-align:left;">
+                            <th style="padding:4px 6px; border:1px solid #444;">Liv. Mago</th>
+                            <th style="padding:4px 6px; border:1px solid #444;">Trucchetti Conosciuti</th>
+                            <th style="padding:4px 6px; border:1px solid #444;">Scala Danni / Dadi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding:4px 6px; border:1px solid #333;">1°–3°</td><td style="padding:4px 6px; border:1px solid #333;">3</td><td style="padding:4px 6px; border:1px solid #333;">1 dado</td></tr>
+                        <tr><td style="padding:4px 6px; border:1px solid #333;">4°</td><td style="padding:4px 6px; border:1px solid #333;">4</td><td style="padding:4px 6px; border:1px solid #333;">1 dado</td></tr>
+                        <tr><td style="padding:4px 6px; border:1px solid #333;">5°–9°</td><td style="padding:4px 6px; border:1px solid #333;">4</td><td style="padding:4px 6px; border:1px solid #333;">2 dadi</td></tr>
+                        <tr><td style="padding:4px 6px; border:1px solid #333;">10°</td><td style="padding:4px 6px; border:1px solid #333;">5</td><td style="padding:4px 6px; border:1px solid #333;">2 dadi</td></tr>
+                        <tr><td style="padding:4px 6px; border:1px solid #333;">11°–16°</td><td style="padding:4px 6px; border:1px solid #333;">5</td><td style="padding:4px 6px; border:1px solid #333;">3 dadi</td></tr>
+                        <tr><td style="padding:4px 6px; border:1px solid #333;">17°–20°</td><td style="padding:4px 6px; border:1px solid #333;">5</td><td style="padding:4px 6px; border:1px solid #333;">4 dadi</td></tr>
+                    </tbody>
+                </table>
+                <p style="margin:0 0 8px 0;">
+                    Caratteristica: <b>Intelligenza</b>. Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.
+                </p>
                 <p style="margin: 0 0 8px 0; color: #ddd;">
                     <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
                 </p>
