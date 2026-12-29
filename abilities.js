@@ -2255,65 +2255,767 @@ const zonaProgressioneDettagliataHtml = (classe, datiProgressione, etichettaRiso
 
 const SEZIONI_CLASSE_CUSTOM = {
     "Artefice": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliArteficeHtml },
-        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiArteficeHtml },
-        { id: "incantesimi", titolo: "Incantesimi (1°–5° Liv.)", html: zonaIncantesimiArteficeHtml },
-        { id: "vantaggi", titolo: "Specializzazioni & Vantaggi", html: zonaSottoclassiEVantaggiArteficeHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Artefice", progressioneArteficeCompleta, "Slot Incantesimo") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Intelligenza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Incantesimi / Infusione:</b> 8 + Bonus di Competenza + Mod. Intelligenza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere e medie, scudi; armi semplici e armi da fuoco (se previste); TS in Costituzione e Intelligenza; Strumenti da ladro, strumenti di Armaiolo o Tinkering + 1 kit artigianale.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Incantatore preparato basato su Intelligenza con <b>Infusioni degli Oggetti</b> (potenziamenti temporanei a armi, armature e focus) e <b>Flash of Genius</b> (reazione per aggiungere Mod. Intelligenza a prove/TS).</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<p style="margin:0; font-size:12px; color:#ccc;">L'Artefice conosce trucchetti di utilità e attacco basati su Intelligenza (es. <i>Riparare</i>, <i>Fiamma Sacra</i> / <i>Dardo di Fuoco</i>, <i>Prestidigitazione</i>, <i>Guida</i>) e può sostituirne uno a ogni passaggio di livello.</p>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi (1°–5° Liv.)",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Preparazione:</b> Mod. Intelligenza + metà del livello dell'Artefice (arrotondato per difetto), cambiabili dopo un Riposo Lungo.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Slot (Mezzo Incantatore):</b> Progressione fino al 5° livello di incantesimo (1°–2° liv. nei primi livelli, 3° al 9°, 4° al 13°, 5° al 17°).</p>
+                <p style="margin:0;"><b style="color:#ff7675;">Focus Arcano:</b> Richiede strumenti da ladro o strumenti artigianali con cui hai competenza per lanciare gli incantesimi della classe.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Specializzazioni & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Alchimista (Supporto / Pozioni):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Elixirs sperimentali a Riposo Lungo e competenza in Strumenti da Alchimista.</li>
+                        <li><b>Liv. 5:</b> +Mod. Intelligenza alle cure e ai danni da fuoco/acido/veleno/necrotico tramite focus.</li>
+                        <li><b>Liv. 9:</b> PF temporanei automatici e rimozione condizioni con gli elisir.</li>
+                        <li><b>Liv. 15:</b> Resistenza a acido, necrotico, veleno e veleno/cura potenziata.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Armaiolo (Armatura / Tank):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Armatura Arcana (ignora requisiti di Forza) con modelli <i>Guardiano</i> o <i>Infiltratore</i>.</li>
+                        <li><b>Liv. 5:</b> Attacco Extra e campi difensivi (PF temp. o svantaggio/vantaggio tattico).</li>
+                        <li><b>Liv. 9:</b> Potenziamento parti dell'armatura e infusioni extra.</li>
+                        <li><b>Liv. 15:</b> Effetti di controllo/attrazione e protezione migliorata in reazione.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Artigliere & Fabbro di Battaglia:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Artigliere (Liv. 3+):</b> Cannone Eldritch (lanciafiamme, balista o protettore) scalabile con i livelli.</li>
+                        <li><b>Fabbro di Battaglia (Liv. 3+):</b> Difensore d'Acciaio compagno + attacchi con armi basati su Intelligenza.</li>
+                        <li><b>Liv. 5 / 9:</b> Attacco Extra (Fabbro) o dadi esplosivi aggiuntivi (Artigliere) e bonus ai danni.</li>
+                        <li><b>Liv. 15:</b> Copertura/resilienza superiore per il costrutto o doppia raffica del cannone.</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Slot Incantesimo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Incantesimi, Recupero Magico</td><td style="padding:5px; border:1px solid #333;">2 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Infusione degli Oggetti</td><td style="padding:5px; border:1px solid #333;">2 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Specializzazione dell'Artefice</td><td style="padding:5px; border:1px solid #333;">3 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">3 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Specializzazione</td><td style="padding:5px; border:1px solid #333;">4 (1°), 2 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Competenza Strumenti</td><td style="padding:5px; border:1px solid #333;">4 (1°), 2 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Flash of Genius</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Specializzazione</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 2 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Maestro delle Infusioni</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 2 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Oggetto Immagazzinato</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 1 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Creazione Magica</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 1 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Specializzazione</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 2 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 2 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 1 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Anima dell'Artificio</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 1 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Maestro degli Oggetti Magici</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°)</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
     "Barbaro": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliBarbaroHtml },
-        { id: "vantaggi", titolo: "Cammini & Vantaggi", html: zonaSottoclassiEVantaggiBarbaroHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Barbaro", progressioneBarbaroCompleta, "Ira") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d12 per livello (12 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Forza (con Costituzione e Destrezza).</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Manovre / Ira:</b> 8 + Bonus di Competenza + Mod. Forza (ove applicabile).</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere e medie, scudi; armi semplici e da guerra; TS in Forza e Costituzione; Difesa Senza Armatura (CA = 10 + Des + Cos).</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Ira</b> (Azione Bonus: vantaggio su prove/TS di Forza, bonus danni in mischia, resistenza ai danni contundenti, perforanti e taglienti non magici; non puoi lanciare o mantenere concentrazione su incantesimi).</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Cammini & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Cammino del Berserker:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Frenesia (attacco in mischia con Azione Bonus durante l'Ira, con gestione fatica/rischio).</li>
+                        <li><b>Liv. 6:</b> Mente Indomita (immunità ad Affascinato e Spaventato in Ira).</li>
+                        <li><b>Liv. 10:</b> Presenza Intimidatoria (azione per spaventare/controllare un bersaglio).</li>
+                        <li><b>Liv. 14:</b> Ritorsione (attacco in reazione contro chi ti danneggia entro 1,5 m).</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Cammino del Totem / Cuore Selvaggio:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Totem (Orso per resistenza quasi totale, Aquila per movimento/reazioni, Lupo per vantaggio agli alleati).</li>
+                        <li><b>Liv. 6:</b> Aspetto della Bestia (benefici fuori dal combattimento e trasporto).</li>
+                        <li><b>Liv. 10:</b> Cammino Spirituale (comunione/rituale).</li>
+                        <li><b>Liv. 14:</b> Attunement Totemico (controllo area, volo breve o atterramento).</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Cammino dello Zelota:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Furia Divina (danni extra radianti o necrotici 1 volta/turno in Ira).</li>
+                        <li><b>Liv. 6:</b> Fanatico della Fede (ripetizione TS falliti).</li>
+                        <li><b>Liv. 10:</b> Presenza Zelota (ispirazione o intimidazione di massa).</li>
+                        <li><b>Liv. 14:</b> Ira Oltre la Morte (resti in piedi a 0 PF finché dura l'Ira).</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Ira</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Ira, Difesa Senza Armatura</td><td style="padding:5px; border:1px solid #333;">2/RL (+2)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Attacco Irruento, Senso del Pericolo</td><td style="padding:5px; border:1px solid #333;">2/RL (+2)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Cammino Primordiale</td><td style="padding:5px; border:1px solid #333;">3/RL (+2)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">3/RL (+2)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Attacco Extra, Movimento Veloce</td><td style="padding:5px; border:1px solid #333;">3/RL (+2)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Cammino</td><td style="padding:5px; border:1px solid #333;">4/RL (+2)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Istinto Ferale</td><td style="padding:5px; border:1px solid #333;">4/RL (+2)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4/RL (+2)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Critico Brutale (1 dado)</td><td style="padding:5px; border:1px solid #333;">4/RL (+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Cammino</td><td style="padding:5px; border:1px solid #333;">4/RL (+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Furia Implacabile</td><td style="padding:5px; border:1px solid #333;">4/RL (+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">5/RL (+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Critico Brutale (2 dadi)</td><td style="padding:5px; border:1px solid #333;">5/RL (+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Cammino</td><td style="padding:5px; border:1px solid #333;">5/RL (+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Ira Persistente</td><td style="padding:5px; border:1px solid #333;">5/RL (+3)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">5/RL (+4)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Critico Brutale (3 dadi)</td><td style="padding:5px; border:1px solid #333;">6/RL (+4)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Forza Indomita</td><td style="padding:5px; border:1px solid #333;">6/RL (+4)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">6/RL (+4)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Campione Primordiale (+4 For & Cos)</td><td style="padding:5px; border:1px solid #333;">Illimitate (+4)</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
     "Bardo": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliBardoHtml },
-        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiBardoHtml },
-        { id: "incantesimi", titolo: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiBardoHtml },
-        { id: "vantaggi", titolo: "Collegi & Vantaggi", html: zonaSottoclassiEVantaggiBardoHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Bardo", progressioneBardoCompleta, "Slot Incantesimo") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Carisma.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Incantesimi:</b> 8 + Bonus di Competenza + Mod. Carisma.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere; armi semplici, balestre a mano, spade lunghe, spade corte, stocchi; TS in Destrezza e Carisma; 3 abilità qualsiasi + 3 strumenti musicali.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Ispirazione Bardica</b> (dado bonus per prove, tiri per colpire o TS degli alleati), <b>Jack of All Trades</b>, <b>Canzone di Riposo</b> e <b>Segreti Magici</b>.</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<p style="margin:0; font-size:12px; color:#ccc;">Trucchetti basati su Carisma (es. <i>Beffa Crudele</i>, <i>Illusione Minore</i>, <i>Prestidigitazione</i>, <i>Mano Magica</i>), scalabili con il livello totale del personaggio.</p>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi (1°–9° Liv.)",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Incantesimi Conosciuti:</b> Lista ampia di controllo, buff, debuff e cure; sostituzione di 1 incantesimo a ogni passaggio di livello.</p>
+                <p style="margin:0;"><b style="color:#66ccff;">Slot (Incantatore Pieno):</b> Progressione completa fino al 9° livello, con accesso a incantesimi di altre classi tramite Segreti Magici.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Collegi & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Collegio della Sapienza:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> 3 abilità extra e Parole di Taglio (reazione con Ispirazione per ridurre tiro/danno nemico).</li>
+                        <li><b>Liv. 6:</b> Segreti Magici aggiuntivi (2 incantesimi da qualsiasi lista).</li>
+                        <li><b>Liv. 14:</b> Competenza di Pairia / Mastery aggiuntiva sul lancio.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Collegio del Valore / delle Spade:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Armature medie, scudi (Valore) o stili/fioriture con Ispirazione (Spade).</li>
+                        <li><b>Liv. 6:</b> Attacco Extra.</li>
+                        <li><b>Liv. 14:</b> Battaglia Magica (attacco con arma in Azione Bonus dopo un incantesimo).</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Collegio dell'Eloquenza:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Argento sulla Lingua (minimo 10 su Persuasione e Inganno) e Parole Inquietanti.</li>
+                        <li><b>Liv. 6:</b> Infezione di Ispirazione (rimbalzo su un alleato se il dado non basta).</li>
+                        <li><b>Liv. 14:</b> Contagio Ispirazionale.</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Slot Incantesimo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Incantesimi, Ispirazione Bardica (d6)</td><td style="padding:5px; border:1px solid #333;">2 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Jack of All Trades, Canzone di Riposo (d6)</td><td style="padding:5px; border:1px solid #333;">3 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Collegio Bardico, Maestria</td><td style="padding:5px; border:1px solid #333;">4 (1°), 2 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Ispirazione (d8), Fonte di Ispirazione</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 2 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Controfascino, Privilegio Collegio</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 1 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 2 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Canzone di Riposo (d8)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 1 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Ispirazione (d10), Maestria, Segreti Magici</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Canzone di Riposo (d10)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Segreti Magici, Privilegio Collegio</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Ispirazione (d12)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Canzone di Riposo (d12)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Segreti Magici</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 1 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 2 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Ispirazione Superiore</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 2 (6°), 2 (7°), 1 (8°), 1 (9°)</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
     "Chierico": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliChiericoHtml },
-        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiChiericoHtml },
-        { id: "incantesimi", titolo: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiChiericoHtml },
-        { id: "vantaggi", titolo: "Domini & Vantaggi", html: zonaSottoclassiEVantaggiChiericoHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Chierico", progressioneChiericoCompleta, "Slot Incantesimo") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Saggezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Incantesimi:</b> 8 + Bonus di Competenza + Mod. Saggezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere e medie, scudi (pesanti secondo Dominio); armi semplici; TS in Saggezza e Carisma; 2 abilità tra Intuizione, Medicina, Persuasione, Religione e Storia.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Canalizzare Divinità</b> (Scacciare Non Morti o poteri di Dominio), <b>Intervento Divino</b> e incantesimi di Dominio sempre preparati.</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<p style="margin:0; font-size:12px; color:#ccc;">Trucchetti divini basati su Saggezza (es. <i>Fiamma Sacra</i>, <i>Guida</i>, <i>Resistenza</i>, <i>Taumaturgia</i>, <i>Rintocco dei Morti</i>).</p>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi (1°–9° Liv.)",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Preparazione:</b> Mod. Saggezza + livello del Chierico, modificabile a ogni Riposo Lungo.</p>
+                <p style="margin:0;"><b style="color:#66ccff;">Slot (Incantatore Pieno):</b> Progressione fino al 9° livello, con forte presenza di cure, rimozioni, protezione e danno radiante.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Domini & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Dominio della Vita:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> Armature pesanti e Discepolo della Vita (+2 + liv. incantesimo alle cure).</li>
+                        <li><b>Liv. 6:</b> Guaritore Benedetto (ti curi quando curi un alleato).</li>
+                        <li><b>Liv. 8 / 17:</b> Colpo Divino (radiante) e Guarigione Suprema.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Dominio della Luce / Tempesta:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> Bagliore Protettivo (Luce) o Ira della Tempesta (Tempesta).</li>
+                        <li><b>Liv. 6:</b> Canalizzare Divinità dedicato (Radianza dell'Alba o Colpo di Fulmine).</li>
+                        <li><b>Liv. 8 / 17:</b> Potenza Incantesimi o Colpo Divino e aree massimizzate.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Dominio della Guerra / Pace:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> Sacerdote della Guerra (attacco bonus) o Legame Protettivo (Pace).</li>
+                        <li><b>Liv. 6:</b> Canalizzare Divinità (Colpo Mirato o Movimento Protettivo).</li>
+                        <li><b>Liv. 8 / 17:</b> Colpo Divino o Potenza Incantesimi e protezione ampliata.</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Slot Incantesimo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Incantesimi, Dominio Divino</td><td style="padding:5px; border:1px solid #333;">2 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Canalizzare Divinità (1/RB)</td><td style="padding:5px; border:1px solid #333;">3 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 2 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Distruggere Non Morti (GS 1/2)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 2 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Canalizzare Divinità (2/RB), Dominio</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 1 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">ASI / Talento, Dominio, GS 1</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 2 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 1 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Intervento Divino</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Distruggere Non Morti (GS 2)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Distruggere Non Morti (GS 3)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Dominio, GS 4</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Canalizzare Divinità (3/RB)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 1 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 2 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Intervento Divino Automatico</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 2 (6°), 2 (7°), 1 (8°), 1 (9°)</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
     "Druido": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliDruidoHtml },
-        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiDruidoHtml },
-        { id: "incantesimi", titolo: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiDruidoHtml },
-        { id: "vantaggi", titolo: "Circoli & Vantaggi", html: zonaSottoclassiEVantaggiDruidoHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Druido", progressioneDruidoCompleta, "Slot Incantesimo") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Saggezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Incantesimi:</b> 8 + Bonus di Competenza + Mod. Saggezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere e medie non metalliche, scudi non metallici; armi naturali/semplici da lista; TS in Intelligenza e Saggezza; Druidico.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Forma Selvatica</b> (trasformazione in bestie con GS e movimenti dedicati), controllo del territorio, concentrazione e <b>Corpo Senza Tempo</b>.</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<p style="margin:0; font-size:12px; color:#ccc;">Trucchetti naturali (es. <i>Druidismo</i>, <i>Frusta di Spine</i>, <i>Guida</i>, <i>Fiamma</i>).</p>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi (1°–9° Liv.)",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Preparazione:</b> Mod. Saggezza + livello del Druido a ogni Riposo Lungo.</p>
+                <p style="margin:0;"><b style="color:#66ccff;">Slot (Incantatore Pieno):</b> Accesso completo fino al 9° livello con focus su evocazioni, terreno difficile e cure.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Circoli & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Circolo della Luna:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 2:</b> Forma Selvatica da combattimento (Azione Bonus + spesa slot per curarti).</li>
+                        <li><b>Liv. 6:</b> Colpi magici in forma animale e GS superiore.</li>
+                        <li><b>Liv. 10 / 14:</b> Forma elementale e mille forme.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Circolo della Terra:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 2:</b> Trucchetto extra e Recupero Naturale a Riposo Breve.</li>
+                        <li><b>Liv. 3 / 5 / 7 / 9:</b> Incantesimi di circolo sempre preparati.</li>
+                        <li><b>Liv. 10 / 14:</b> Immunità a malattie/veleno e Santuario della Natura.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Circolo delle Stelle / Spore:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Stelle:</b> Costellazioni (Arciere, Calice, Drago) con usi legati al bonus competenza.</li>
+                        <li><b>Spore:</b> Entità Simbiotica (PF temp. e aure necrotiche/veleno).</li>
+                        <li><b>Liv. 10 / 14:</b> Scalatura dadi e forme potenziate.</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Slot Incantesimo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Druidico, Incantesimi</td><td style="padding:5px; border:1px solid #333;">2 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Forma Selvatica, Circolo Druidico</td><td style="padding:5px; border:1px solid #333;">3 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 2 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento, GS 1/2</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 2 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Circolo</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 1 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">ASI / Talento, GS 1 (no volo/nuoto)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 2 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 1 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Circolo</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Circolo</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Corpo Senza Tempo, Lancio in Forma</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 1 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 2 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Arcidruido (Forma Selvatica illimitata)</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 2 (6°), 2 (7°), 1 (8°), 1 (9°)</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
     "Evocatore": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliEvocatoreHtml },
-        { id: "vantaggi", titolo: "Sottoclassi & Vantaggi", html: zonaSottoclassiEVantaggiEvocatoreHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Evocatore", progressioneEvocatoreCompleta, "Liv. Evoc. & Comp.") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Carisma o Intelligenza (secondo build).</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Evocazioni:</b> 8 + Bonus di Competenza + Mod. Caratteristica Chiave.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere, armi semplici, TS in Saggezza e Carisma (o Intelligenza).</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Gestione di costrutti, spiriti o creature evocate con ordini in Azione Bonus/Reazione, legame vitale e scalatura del GS/Livello di Evocazione.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Sottoclassi & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Patto dell'Avanguardia:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Evocazioni resistenti in prima linea con provocazione.</li>
+                        <li><b>Liv. 6 / 10:</b> Scudo condiviso e riposizionamento in reazione.</li>
+                        <li><b>Liv. 14:</b> Colosso legato con danni ridotti.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Sciame / Legione:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Più unità minori coordinate per controllo area e fiancheggiamento.</li>
+                        <li><b>Liv. 6 / 10:</b> Attacchi sincronizzati e recupero rapido.</li>
+                        <li><b>Liv. 14:</b> Battaglione persistente.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Evocatore Astrale:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Entità planari con attacchi a distanza e teletrasporto tattico.</li>
+                        <li><b>Liv. 6 / 10:</b> Danni di forza/radianti e scambio di posizione.</li>
+                        <li><b>Liv. 14:</b> Avatar planare.</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Liv. Evoc. & Comp.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Legame di Evocazione, Evocazione Minore</td><td style="padding:5px; border:1px solid #333;">1 evoc. (1/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Ordini Tattici (Azione Bonus)</td><td style="padding:5px; border:1px solid #333;">1 evoc. (2/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Sottoclasse Evocatore</td><td style="padding:5px; border:1px solid #333;">2 evoc. (2/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">2 evoc. (2/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Sintonia Superiore, Attacco Coordinato</td><td style="padding:5px; border:1px solid #333;">2 evoc. (3/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Sottoclasse</td><td style="padding:5px; border:1px solid #333;">2 evoc. (3/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Trasferimento Vitale</td><td style="padding:5px; border:1px solid #333;">2 evoc. (3/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">2 evoc. (3/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Evocazione Maggiore</td><td style="padding:5px; border:1px solid #333;">3 evoc. (3/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Sottoclasse</td><td style="padding:5px; border:1px solid #333;">3 evoc. (4/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Risonanza del Branco</td><td style="padding:5px; border:1px solid #333;">3 evoc. (4/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">3 evoc. (4/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Ancora Planare</td><td style="padding:5px; border:1px solid #333;">3 evoc. (4/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Sottoclasse</td><td style="padding:5px; border:1px solid #333;">3 evoc. (5/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Ricarica del Patto (1/RB)</td><td style="padding:5px; border:1px solid #333;">4 evoc. (5/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 evoc. (5/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Evocazione Suprema</td><td style="padding:5px; border:1px solid #333;">4 evoc. (5/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Simbiosi Assoluta</td><td style="padding:5px; border:1px solid #333;">4 evoc. (6/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 evoc. (6/RL)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Signore delle Schiere</td><td style="padding:5px; border:1px solid #333;">Illimitate (2 attive)</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
     "Guerriero": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliGuerrieroHtml },
-        { id: "vantaggi", titolo: "Archetipi & Vantaggi", html: zonaSottoclassiEVantaggiGuerrieroHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Guerriero", progressioneGuerrieroCompleta, "Risorsa / Traguardo") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d10 per livello (10 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Forza o Destrezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Manovre:</b> 8 + Bonus di Competenza + Mod. Forza o Destrezza (ove applicabile).</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Tutte le armature, scudi, armi semplici e da guerra; TS in Forza e Costituzione.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Stile di Combattimento</b>, <b>Second Wind</b> (recupero PF in Azione Bonus), <b>Action Surge</b> (azione extra) e fino a 4 attacchi per azione al 20° liv.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Archetipi & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Maestro di Battaglia:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Dadi di Superiorità per manovre tattiche (parata, sbilanciamento, disarmo, precisione).</li>
+                        <li><b>Liv. 7 / 10:</b> Conoscere il nemico e dadi scalabili (d8 → d10 → d12).</li>
+                        <li><b>Liv. 15 / 18:</b> Colpo implacabile e recupero dadi a iniziativa.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Campione:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Critico migliorato (19–20).</li>
+                        <li><b>Liv. 7 / 10:</b> Atleta notevole e secondo Stile di Combattimento.</li>
+                        <li><b>Liv. 15 / 18:</b> Critico superiore (18–20) e rigenerazione passiva.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Cavaliere Mistico / Arcano:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Vincolo dell'arma e incantesimi di abiurazione/invocazione.</li>
+                        <li><b>Liv. 7 / 10:</b> Magia di guerra e colpo arcano.</li>
+                        <li><b>Liv. 15 / 18:</b> Teletrasporto arcano e carica magica.</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Risorsa / Traguardo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Stile di Combattimento, Secondo Fiato</td><td style="padding:5px; border:1px solid #333;">1 attacco · 1/RB</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Azione Impetuosa (1/RB)</td><td style="padding:5px; border:1px solid #333;">1 azione extra</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Archetipo Marziale</td><td style="padding:5px; border:1px solid #333;">Sottoclasse</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">ASI #1</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Attacco Extra</td><td style="padding:5px; border:1px solid #333;">2 attacchi</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">ASI #2</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo</td><td style="padding:5px; border:1px solid #333;">Sottoclasse</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">ASI #3</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Indomabile (1/RL)</td><td style="padding:5px; border:1px solid #333;">TS extra</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo</td><td style="padding:5px; border:1px solid #333;">Sottoclasse</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Attacco Extra (2)</td><td style="padding:5px; border:1px solid #333;">3 attacchi</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">ASI #4</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Indomabile (2/RL)</td><td style="padding:5px; border:1px solid #333;">TS extra</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">ASI #5</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo</td><td style="padding:5px; border:1px solid #333;">Sottoclasse</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">ASI #6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Azione Impetuosa (2/RB), Indomabile (3/RL)</td><td style="padding:5px; border:1px solid #333;">2 azioni extra</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo</td><td style="padding:5px; border:1px solid #333;">Sottoclasse</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">ASI #7</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Attacco Extra (3)</td><td style="padding:5px; border:1px solid #333;">4 attacchi</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
     "Ladro": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliLadroHtml },
-        { id: "vantaggi", titolo: "Archetipi & Vantaggi", html: zonaSottoclassiEVantaggiLadroHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Ladro", progressioneLadroCompleta, "Furtivo & Risorsa") }
-    ],
-    "Mago": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliMagoHtml },
-        { id: "trucchetti", titolo: "Trucchetti (0 Slot)", html: zonaTrucchettiMagoHtml },
-        { id: "incantesimi", titolo: "Incantesimi (1°–9° Liv.)", html: zonaIncantesimiMagoHtml },
-        { id: "vantaggi", titolo: "Tradizioni & Vantaggi", html: zonaSottoclassiEVantaggiMagoHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Mago", progressioneMagoCompleta, "Slot & Trucchetti") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Destrezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Capacità:</b> 8 + Bonus di Competenza + Mod. Destrezza (o Intelligenza per sottoclassi arcane).</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere, armi semplici, balestre a mano, spade lunghe, spade corte, stocchi; TS in Destrezza e Intelligenza; strumenti da ladro; Gergo Ladresco.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Attacco Furtivo</b> (dadi extra 1 volta/turno), <b>Azione Astuta</b> (Nascondersi, Disimpegnarsi, Scattare come Azione Bonus), <b>Schivata Prodigiosa</b> e <b>Elusione</b>.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Archetipi & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Furfante:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Lavoro di Mano Rapido e Seconda Storia (arrampicata).</li>
+                        <li><b>Liv. 9:</b> Furtività Suprema.</li>
+                        <li><b>Liv. 13 / 17:</b> Uso Oggetti Magici e Riflessi del Furfante.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Assassino:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Assassinio (vantaggio e critici automatici su sorpresi).</li>
+                        <li><b>Liv. 9:</b> Infiltrazione.</li>
+                        <li><b>Liv. 13 / 17:</b> Impostore e Colpo Letale.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Mistificatore Arcano:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Incantesimi e Mano Magica Ladresca.</li>
+                        <li><b>Liv. 9:</b> Imboscata Magica.</li>
+                        <li><b>Liv. 13 / 17:</b> Inganno Verso e Ladro di Magia.</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Furtivo & Risorsa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Maestria, Attacco Furtivo, Gergo Ladresco</td><td style="padding:5px; border:1px solid #333;">1d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Azione Astuta</td><td style="padding:5px; border:1px solid #333;">1d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Archetipo Ladresco</td><td style="padding:5px; border:1px solid #333;">2d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">2d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Schivata Prodigiosa</td><td style="padding:5px; border:1px solid #333;">3d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Maestria</td><td style="padding:5px; border:1px solid #333;">3d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Elusione</td><td style="padding:5px; border:1px solid #333;">4d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo</td><td style="padding:5px; border:1px solid #333;">5d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">5d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Talento Affidabile</td><td style="padding:5px; border:1px solid #333;">6d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">6d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo</td><td style="padding:5px; border:1px solid #333;">7d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Sensi Ciechi</td><td style="padding:5px; border:1px solid #333;">7d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Mente Sfuggente</td><td style="padding:5px; border:1px solid #333;">8d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">8d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Privilegio Archetipo</td><td style="padding:5px; border:1px solid #333;">9d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Elusività</td><td style="padding:5px; border:1px solid #333;">9d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">10d6</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Colpo di Fortuna</td><td style="padding:5px; border:1px solid #333;">10d6</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
     "Monaco": [
-        { id: "generali", titolo: "Regole Generali", html: zonaRegoleGeneraliMonacoHtml },
-        { id: "vantaggi", titolo: "Tradizioni & Vantaggi", html: zonaSottoclassiEVantaggiMonacoHtml },
-        { id: "progressione", titolo: "Progressione Liv. 1–20", html: zonaProgressioneDettagliataHtml("Monaco", progressioneMonacoCompleta, "Ki & Traguardi") }
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Destrezza e Saggezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Ki:</b> 8 + Bonus di Competenza + Mod. Saggezza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armi semplici, spade corte; TS in Forza e Destrezza; Difesa Senza Armatura (CA = 10 + Des + Sag).</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Arti Marziali</b> (dadi scalabili e Destrezza per colpire/danni), <b>Punti Ki</b> (Raffiche di Colpi, Difesa Paziente, Passo del Vento, Colpo Stordente), <b>Deviare Proiettili</b> e <b>Corpo Vuoto</b>.</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Tradizioni & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Mano Aperta:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Tecnica della Mano Aperta (atterramento, spinta, niente reazioni).</li>
+                        <li><b>Liv. 6:</b> Integrità del Corpo.</li>
+                        <li><b>Liv. 11 / 17:</b> Tranquillità e Palmo Vibrante.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Ombra:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Arti dell'Ombra (incantesimi di oscurità/passaggio con Ki).</li>
+                        <li><b>Liv. 6:</b> Passo nell'Ombra (teletrasporto in luce fioca/buio).</li>
+                        <li><b>Liv. 11 / 17:</b> Mantello delle Ombre e Assassino d'Ombra.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Misericordia:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Mano della Guarigione e Mano del Danno.</li>
+                        <li><b>Liv. 6 / 11:</b> Guarigione del Medico e Rianimazione.</li>
+                        <li><b>Liv. 17:</b> Mano dell'Ultimo Respiro.</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Ki & Traguardi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Difesa Senza Armatura, Arti Marziali (1d4)</td><td style="padding:5px; border:1px solid #333;">— · +0 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Ki, Movimento Senza Armatura</td><td style="padding:5px; border:1px solid #333;">2 Ki · +3 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Tradizione Monastica, Deviare Proiettili</td><td style="padding:5px; border:1px solid #333;">3 Ki · +3 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">ASI / Talento, Caduta Lenta</td><td style="padding:5px; border:1px solid #333;">4 Ki · +3 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Attacco Extra, Colpo Stordente (1d6)</td><td style="padding:5px; border:1px solid #333;">5 Ki · +4,5 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Colpi Ki, Privilegio Tradizione</td><td style="padding:5px; border:1px solid #333;">6 Ki · +4,5 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Elusione, Tranquillità della Mente</td><td style="padding:5px; border:1px solid #333;">7 Ki · +4,5 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">8 Ki · +4,5 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Movimento su Superfici</td><td style="padding:5px; border:1px solid #333;">9 Ki · +6 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Purezza del Corpo</td><td style="padding:5px; border:1px solid #333;">10 Ki · +6 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Tradizione (1d8)</td><td style="padding:5px; border:1px solid #333;">11 Ki · +6 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">12 Ki · +6 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Lingua del Sole e della Luna</td><td style="padding:5px; border:1px solid #333;">13 Ki · +7,5 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Anima Diamante</td><td style="padding:5px; border:1px solid #333;">14 Ki · +7,5 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Corpo Senza Tempo</td><td style="padding:5px; border:1px solid #333;">15 Ki · +7,5 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">16 Ki · +7,5 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Privilegio Tradizione (1d10)</td><td style="padding:5px; border:1px solid #333;">17 Ki · +9 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Corpo Vuoto</td><td style="padding:5px; border:1px solid #333;">18 Ki · +9 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">19 Ki · +9 m</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Perfetto Sé (ripristina Ki a iniziativa)</td><td style="padding:5px; border:1px solid #333;">20 Ki · +9 m</td></tr>
+                </tbody>
+            </table>`
+        }
     ],
+
     "Oracolo": [
         {
             id: "generali",
