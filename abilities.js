@@ -2998,20 +2998,166 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Incantatore preparato con <b>Libro degli Incantesimi</b>, <b>Recupero Arcano</b> (1/RL) e <b>Tradizioni Arcane</b> (scuole di magia).</p>
             </div>`
         },
-        {
+               {
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
-            html: `<p style="margin:0; font-size:12px; color:#ccc;">Conosci <b>3 trucchetti</b> al 1° liv. (4 al 4° liv., 5 al 10° liv.) basati su Intelligenza (es. <i>Dardo di Fuoco</i>, <i>Raggio di Gelo</i>, <i>Prestidigitazione</i>, <i>Mano Magica</i>, <i>Riparare</i>).</p>`
+            html: `<div style="font-size:12px; color:#ccc; line-height:1.45;">
+                <p style="margin:0 0 8px 0;">Conosci <b>3 trucchetti</b> al 1° liv. (4 al 4° liv., 5 al 10° liv.) basati su <b>Intelligenza</b>. Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.</p>
+                <p style="margin: 0 0 8px 0; color: #ddd;">
+                    <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
+                </p>
+                <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; color: #ddd;">
+                    <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da fuoco</b> (scala a 2d10/3d10/4d10) e infiamma oggetti infiammabili non indossati/trasportati.</li>
+                    <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
+                    <li><b>Tocco Gelido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto / 18 m</b> | Effetto: tiro per colpire con incantesimo; <b>1d8 danni necrotici</b> (scala a 2d8/3d8/4d8) e il bersaglio non può recuperare PF fino all'inizio del tuo prossimo turno.</li>
+                    <li><b>Lame di Rombo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Effetto: <b>1d6 danni sonori</b> (scala con i livelli); se il bersaglio si muove volontariamente nel suo turno subisce <b>+1d8 danni sonori extra</b> (scalando con i livelli).</li>
+                    <li><b>Spruzzo Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> (1 o 2 creature entro 1,5 m) | Effetto: <b>1d6 danni da acido</b> (scala a 2d6/3d6/4d6) su TS Destrezza fallito.</li>
+                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; con 1 Azione sposta/manipola oggetti fino a 5 kg (10 kg se indicato dal tavolo), apre porte non bloccate o svuota fiale.</li>
+                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se tenuto da creatura ostile).</li>
+                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare 0,03 m³, accendere/spegnere fiamme, suoni/odori/piccole illusioni).</li>
+                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
+                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
+                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto toccato.</li>
+                    <li><b>Protezione dalle Armi:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 round (fino a fine prossimo turno)</b> | Effetto: Resistenza a contundenti, perforanti e taglienti da attacchi con armi.</li>
+                </ul>
+            </div>`
         },
-        {
+
+                {
             id: "incantesimi",
             titolo: "Incantesimi (1°–9° Liv.)",
             html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
                 <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Preparazione:</b> Mod. Intelligenza + livello del Mago (min. 1), scelti dal Libro degli Incantesimi dopo un Riposo Lungo.</p>
                 <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Rituali:</b> Puoi lanciare come Rituale (+10 min, 0 slot) qualsiasi incantesimo con tag Rituale presente nel tuo libro, anche se non preparato.</p>
-                <p style="margin:0;"><b style="color:#ff7675;">Recupero Arcano:</b> A Riposo Breve recuperi slot incantesimo per una somma di livelli fino a metà livello del Mago (arrotondato per eccesso, max 5° liv.; 1/RL).</p>
+                <p style="margin:0 0 10px 0;"><b style="color:#ff7675;">Recupero Arcano:</b> A Riposo Breve recuperi slot incantesimo per una somma di livelli fino a metà livello del Mago (arrotondato per eccesso, max 5° liv.; 1/RL). Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.</p>
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.45;">
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">1° Livello (Consuma 1 slot di 1° livello o superiore)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Scudo Magico [Reazione]:</b> Tempo: <b>Reazione</b> | Slot: <b>1° liv.</b> | Effetto: quando vieni colpito da un attacco o bersagliato da Dardo Incantato, <b>+5 alla CA</b> fino all'inizio del tuo prossimo turno (incluso contro l'attacco scatenante) e immunità ai danni di Dardo Incantato.</li>
+                            <li><b>Dardo Incantato:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>36 m</b> | Effetto: 3 dardi di energia magica (colpiscono automaticamente senza tiro per colpire): ciascuno infligge <b>1d4 + 1 danni da forza</b>.</li>
+                            <li><b>Armatura Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>8 ore</b> | Effetto: creatura non corazzata ottiene CA base <b>13 + Mod. Destrezza</b> (termina se indossa un'armatura).</li>
+                            <li><b>Onda d'Urto:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Cono di 4,5 m</b> | Effetto: TS Costituzione fallito = <b>2d8 danni sonori</b> + spinta di <b>3 m</b> (metà danni e nessuna spinta se supera il TS).</li>
+                            <li><b>Mani Brucianti:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Cono di 4,5 m</b> | Effetto: TS Destrezza fallito = <b>3d6 danni da fuoco</b> (metà danni se supera il TS).</li>
+                            <li><b>Unto:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Area 3 m x 3 m</b> | Durata: <b>1 minuto</b> | Effetto: terreno difficile; chi entra o termina il turno fa TS Destrezza o cade <b>A Terra</b>.</li>
+                            <li><b>Foschia Nebbiosa:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>Sfera raggio 6 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: area <b>pesantemente oscurata</b>.</li>
+                            <li><b>Caduta Morbida [Reazione]:</b> Tempo: <b>Reazione</b> | Slot: <b>1° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (o fino all'atterraggio)</b> | Effetto: fino a 5 creature che cadono scendono a 18 m/round e <b>non subiscono danni da caduta</b>.</li>
+                            <li><b>Raggio di Indebolimento:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: attacco a distanza con incantesimo; su colpo il bersaglio infligge <b>metà danni</b> con attacchi basati su Forza (ripete TS Costituzione a fine turno per terminare).</li>
+                            <li><b>Risata Incontenibile:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = cade <b>A Terra</b> ed è <b>Incapacitato</b> (ripete TS a fine turno e quando subisce danni).</li>
+                            <li><b>Identificare [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Gittata: <b>Contatto</b> | Effetto: rivela proprietà magiche, incantesimi attivi/sintonia e cariche residue.</li>
+                            <li><b>Allarme [Rituale]:</b> Tempo: <b>1 minuto / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Gittata: <b>Perimetro 6 m</b> | Durata: <b>8 ore (fino a 24h con rituale)</b> | Effetto: allarme mentale o udibile se una creatura Piccola o più grande entra senza parola d'ordine.</li>
+                            <li><b>Comprendere Linguaggi [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Durata: <b>1 ora</b> | Effetto: comprendi qualsiasi lingua parlata e leggi qualsiasi scrittura comprensibile.</li>
+                            <li><b>Disco Fluttuante [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Gittata: <b>Entro 6 m</b> | Durata: <b>1 ora</b> | Effetto: disco di forza (diametro 0,9 m, spessore 2,5 cm) che ti segue e trasporta fino a <b>250 kg</b>.</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">2° Livello (Consuma 1 slot di 2° livello o superiore)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Passo Misto [Azione Bonus]:</b> Tempo: <b>Azione Bonus</b> | Slot: <b>2° liv.</b> | Effetto: teletrasporto fino a <b>9 m o 18 m</b> (a seconda della regola del tavolo; qui segnato 18 m) in uno spazio libero visibile.</li>
+                            <li><b>Sfera Infuocata:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>1,5 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: chi termina il turno entro 1,5 m fa TS Destrezza (<b>2d6 danni da fuoco</b>, metà se riesce); con Azione Bonus sposti la sfera fino a 9 m e colpisci chi vi è adiacente.</li>
+                            <li><b>Invisibilità:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: bersaglio <b>Invisibile</b>; termina prima se attacca o lancia un incantesimo.</li>
+                            <li><b>Immagine Speculare:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Durata: <b>1 minuto (Concentrazione o senza concentrazione secondo edizione)</b> | Effetto: 3 duplicati illusori; quando vieni attaccato, tiri un dado per vedere se il colpo colpisce un duplicato (distruggendolo e annullando il danno).</li>
+                            <li><b>Oscurità:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>Sfera raggio 4,5 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: area <b>pesantemente oscurata</b> (la Scurovisione normale non vede attraverso).</li>
+                            <li><b>Sfocatura:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: chiunque tiri per colpire contro di te ha <b>Svantaggio</b> (non se non puoi vedere l'attaccante o sei Incapacitato).</li>
+                            <li><b>Raggio Rovente:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>18 m</b> | Effetto: 3 raggi di fuoco (attacco a distanza con incantesimo ciascuno); ciascun colpo infligge <b>2d6 danni da fuoco</b>.</li>
+                            <li><b>Suggestione:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>9 m</b> | Durata: <b>8 ore (Concentrazione)</b> | Effetto: su TS Saggezza fallito esegue 1-2 frasi ragionevoli e non palesemente autolesioniste.</li>
+                            <li><b>Blocca Persona:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>18 m (Umanoide)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = <b>Paralizzato</b> (ripete TS a fine turno).</li>
+                            <li><b>Frantumare:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>18 m (sfera raggio 3 m)</b> | Effetto: TS Costituzione fallito = <b>3d8 danni sonori</b> (metà se riesce); oggetti non magici non indossati/trasportati subiscono danno pieno.</li>
+                            <li><b>Levitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: su TS Costituzione fallito (se ostile), sale/fluttua fino a <b>6 m</b> (spostamento verticale con un'azione).</li>
+                            <li><b>Vedere Invisibilità:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Durata: <b>1 ora</b> | Effetto: vedi creature/oggetti <b>Invisibili</b> e guardi nel Piano Etereo.</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">3° Livello (Consuma 1 slot di 3° livello o superiore)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Palla di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>45 m (sfera raggio 6 m)</b> | Effetto: TS Destrezza fallito = <b>8d6 danni da fuoco</b> (metà se riesce).</li>
+                            <li><b>Fulmine:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>30 m (linea 30 m x 1,5 m)</b> | Effetto: TS Destrezza fallito = <b>8d6 danni da fulmine</b> (metà se riesce).</li>
+                            <li><b>Controincantesimo [Reazione]:</b> Tempo: <b>Reazione</b> | Slot: <b>3° liv.</b> | Gittata: <b>18 m</b> | Effetto: incantesimo bersaglio di 3° liv. o inferiore fallisce senza effetto; se di 4° liv. o superiore, prova di <b>Intelligenza (CD 10 + livello incantesimo)</b>.</li>
+                            <li><b>Dissolvi Magie:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>36 m</b> | Effetto: termina incantesimi di 3° liv. o inferiore; per 4° liv. o superiore, prova di <b>Intelligenza (CD 10 + livello incantesimo)</b> per ciascuno.</li>
+                            <li><b>Velocità:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>9 m (alleato consenziente)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: velocità raddoppiata, <b>+2 CA</b>, Vantaggio ai TS Destrezza e 1 azione extra per turno (Attacco 1 colpo arma, Scatto, Disimpegna, Nascondi o Usa un Oggetto); al termine il bersaglio è <b>Incapacitato</b> e non può muoversi fino a fine prossimo turno.</li>
+                            <li><b>Lentezza:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>12 m (fino a 6 creature)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = velocità dimezzata, <b>-2 CA e TS Destrezza</b>, niente Reazioni, solo azione o azione bonus (non entrambi) e 1 solo attacco per turno (ripete TS a fine turno).</li>
+                            <li><b>Volare:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: velocità di volo <b>18 m</b>.</li>
+                            <li><b>Forma Gassosa:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: nube nebbiosa con volo 3 m, Resistenza a danni fisici non magici, Vantaggio ai TS FOR/DES/COS e passaggio in spazi stretti senza comprimersi (niente attacchi/incantesimi).</li>
+                            <li><b>Muro di Vento:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: barriera 15 m x 4,5 m x 0,3 m che blocca/devia attacchi a distanza e spinge/rallenta secondo l'effetto.</li>
+                            <li><b>Immagine Maggiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Gittata: <b>Cubo di 6 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: illusione visiva, sonora, olfattiva e termica realistica (spostabile con un'azione; TS/prova Intelligenza [Indagare] per scoprirla).</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">4° Livello (Consuma 1 slot di 4° livello o superiore)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Metamorfosi:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: trasforma 1 creatura in una Bestia con GS ≤ suo livello (o GS bersaglio; TS Saggezza se ostile); ottiene PF della Bestia e torna ai PF normali a 0 PF o fine incantesimo.</li>
+                            <li><b>Porta Dimensionale:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>Fino a 150 m</b> | Effetto: ti teletrasporti in una destinazione visibile/descritta portando 1 creatura consenziente entro 1,5 m.</li>
+                            <li><b>Muro di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: barriera 18 m x 6 m x 0,3 m o anello raggio 6 m; chi entra o termina il turno fa TS Destrezza (<b>5d8 danni da fuoco</b>, metà se riesce).</li>
+                            <li><b>Sfera Invisibile di Otiluke:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>Sfera raggio 3 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: su TS Destrezza fallito il bersaglio è intrappolato dentro la sfera indistruttibile.</li>
+                            <li><b>Tempesta di Ghiaccio:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>90 m (cilindro raggio 6 m, alto 12 m)</b> | Effetto: TS Destrezza fallito = <b>2d8 danni contundenti + 4d6 danni da freddo</b> (metà se riesce) e area terreno difficile fino a fine prossimo turno.</li>
+                            <li><b>Pelle di Pietra:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: Resistenza a danni contundenti, perforanti e taglienti non magici (richiede polvere di diamante da 100 mo consumata).</li>
+                            <li><b>Invisibilità Superiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: bersaglio <b>Invisibile</b> e <b>non si interrompe</b> se attacca o lancia incantesimi.</li>
+                            <li><b>Terreno Allucinatorio:</b> Tempo: <b>10 minuti</b> | Slot: <b>4° liv.</b> | Durata: <b>24 ore</b> | Effetto: altera aspetto visivo e tattile di terreno naturale fino a 45 m x 45 m (o 90 m come da testo).</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">5° Livello (Consuma 1 slot di 5° livello o superiore)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Muro di Forza:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: barriera invisibile e indistruttibile (10 pannelli da 3 m x 3 m o cupola/parete; rimossa solo da Disintegrazione o Campo Anti-Magia).</li>
+                            <li><b>Cono di Freddo:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Gittata: <b>Cono di 18 m</b> | Effetto: TS Costituzione fallito = <b>8d8 danni da freddo</b> (metà se riesce); uccisi diventano statue di ghiaccio.</li>
+                            <li><b>Telecinesi:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: muovi 1 creatura/oggetto fino a 500 kg; con 1 Azione sposti fino a 9 m (creatura fa TS/prova Forza contro la tua CD).</li>
+                            <li><b>Dominare Persone:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Gittata: <b>18 m (Umanoide)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = <b>Affascinato</b> e segue comandi mentali (ripete TS quando subisce danni).</li>
+                            <li><b>Modellare Pietra:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Gittata: <b>9 m</b> | Effetto: modifica una sezione di pietra fino a 1,5 m cubi (aperture, scale, rampe o blocchi mantenendo l'integrità strutturale).</li>
+                            <li><b>Creazione:</b> Tempo: <b>1 minuto</b> | Slot: <b>5° liv.</b> | Gittata: <b>9 m</b> | Effetto: crea 1 oggetto inanimato vegetale, minerale o metallico non magico (1,5 m cubi; 1 min adamantio, 1h metallo prezioso, 24h pietra/legno/vetro).</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">6° Livello (Consuma 1 slot di 6° livello o superiore)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Disintegrazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>18 m</b> | Effetto: TS Destrezza fallito = <b>10d6 + 40 danni da forza</b> (0 danni se supera il TS); se riduce a 0 PF, il bersaglio (e l'equipaggiamento non magico) è <b>polverizzato in cenere</b>.</li>
+                            <li><b>Catena di Fulmini:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>45 m</b> | Effetto: 1 bersaglio fa TS Destrezza (<b>10d8 danni da fulmine</b>, metà se riesce) e si dirama fino ad altre 3 creature entro 9 m (TS Destrezza per <b>10d8 danni da fulmine</b> ciascuna, metà se riesce).</li>
+                            <li><b>Sfera Congelante:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>90 m (raggio 18 m o 6 m)</b> | Effetto: TS Costituzione fallito = <b>10d6 danni da freddo</b> (metà se riesce) e congela l'acqua nell'area.</li>
+                            <li><b>Sguardo Pietrificante:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Costituzione; fallimento = <b>Intralciato</b> (3 TS falliti = <b>Pietrificato</b>; 3 TS riusciti = termina; richiede 1 Azione a turno per mantenere).</li>
+                            <li><b>Muro di Ghiaccio:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: muro 30 m x 3 m x 0,3 m, blocca visuale, 30 PF per sezione da 3 m (vulnerabile al fuoco); chi passa fa TS Destrezza (<b>10d6 danni da freddo</b>, metà se riesce).</li>
+                            <li><b>Suggestione di Massa:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Gittata: <b>18 m (fino a 12 creature)</b> | Durata: <b>24 ore (Concentrazione)</b> | Effetto: TS Saggezza fallito = segue un comando/suggestione comune non palesemente autolesionistico.</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">7° Livello (Consuma 1 slot di 7° livello o superiore)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Palla di Fuoco Ritardata:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: <b>12d6 danni da fuoco</b> (TS Destrezza dimezza) e <b>+1d6 danni</b> alla fine di ogni turno di Concentrazione (fino a +10d6 extra / 22d6 totali, o come da regola del tavolo).</li>
+                            <li><b>Teletrasporto:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Gittata: <b>3 m</b> | Effetto: teletrasporta te e fino a 8 creature consenzienti verso una destinazione conosciuta.</li>
+                            <li><b>Inversione di Gravità:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Gittata: <b>18 m (cilindro raggio 15 m, alto 30 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: gravità verso l'alto; creature senza appoggio cadono verso l'alto e subiscono danno da caduta in cima (poi ricadono alla fine).</li>
+                            <li><b>Spada Arcana:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: con Azione Bonus attacco con incantesimo in mischia per <b>3d10 danni da forza</b> e spostamento fino a 6 m.</li>
+                            <li><b>Gabbia di Forza:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Durata: <b>1 ora (senza Concentrazione)</b> | Effetto: cubo indistruttibile (3 m o 6 m di lato) che intrappola creature senza TS (sbarre o pareti solide).</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">8° Livello (Consuma 1 slot di 8° livello o superiore)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Campo Anti-Magia:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Gittata: <b>Sfera raggio 3 m centrata su di te</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: nessun incantesimo lanciabile all'interno, effetti e oggetti magici soppressi (salvo esclusioni), creature evocate non possono entrarvi/esistervi.</li>
+                            <li><b>Labirinto:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: spedisce il bersaglio in un labirinto extradimensionale <b>senza TS</b>; fuga con 1 Azione e prova <b>Intelligenza CD 20</b> (o scadenza durata).</li>
+                            <li><b>Dominare Mostri:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Gittata: <b>18 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: come Dominare Persone ma su <b>qualsiasi tipo di creatura</b> (ripete TS Saggezza quando subisce danni).</li>
+                            <li><b>Esplosione Solare:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Gittata: <b>45 m (raggio 18 m)</b> | Effetto: TS Costituzione fallito = <b>12d6 danni radianti</b> + <b>Accecato per 1 minuto</b> (metà danni e niente Cecità se riesce).</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333;">
+                        <b style="color: #66ccff; font-size: 13px;">9° Livello (Consuma 1 slot di 9° livello)</b>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            <li><b>Desiderio (Wish):</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Effetto: 1) duplica qualsiasi incantesimo di 8° liv. o inferiore senza componenti; 2) effetto equivalente (cure complete, resistenza permanente a 1 danno, oggetti/ricchezze nei limiti); 3) effetto più ampio a discrezione del DM (con rischio di perdere Desiderio e contraccolpo).</li>
+                            <li><b>Sciame Meteorico:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Gittata: <b>Entro 1,6 km (4 meteore, esplosione raggio 12 m ciascuna)</b> | Effetto: TS Destrezza fallito = <b>20d6 danni da fuoco + 20d6 danni contundenti</b> (40d6 totali per meteora; metà danni se riesce).</li>
+                            <li><b>Arresto Temporale:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Effetto: <b>1d4 + 1 turni consecutivi</b> con tempo fermo per le altre creature (termina subito se agisci in modo che influenzi direttamente un'altra creatura o ti allontani oltre 300 m).</li>
+                            <li><b>Metamorfosi Suprema:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Durata: <b>Fino a 1 ora (Concentrazione)</b> | Effetto: trasforma 1 creatura o oggetto non magico in un'altra creatura o oggetto (TS Saggezza se ostile).</li>
+                            <li><b>Parola del Potere: Uccidere:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Gittata: <b>18 m</b> | Effetto: 1 creatura visibile con <b>100 PF o meno</b> muore all'istante senza TS; con <b>101 PF o più</b> non subisce alcun effetto.</li>
+                        </ul>
+                    </div>
+                </div>
             </div>`
         },
+
         {
             id: "vantaggi",
             titolo: "Tradizioni Arcane & Vantaggi",
