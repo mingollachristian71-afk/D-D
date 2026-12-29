@@ -130,12 +130,14 @@ export const databaseAbilita = [
     { nome: "Elusività", tipo: "Ladro", categoria: "classe", livello: 18, descrizione: "Nessun tiro per colpire ha vantaggio contro di te finché non sei incapacitato." },
     { nome: "Colpo di Fortuna", tipo: "Ladro", categoria: "classe", livello: 20, descrizione: "Se manchi un bersaglio con un attacco, puoi trasformare il tiro in un colpo a segno; oppure, se fallisci una prova di caratteristica, puoi trattare il d20 come un 20 (1 volta per Riposo Breve o Lungo)." },
 
-    // --- MAGO ---
-    { nome: "Incantesimi da Mago & Libro degli Incantesimi", tipo: "Mago", categoria: "classe", livello: 1, descrizione: "Caratteristica da incantatore: Intelligenza (CD TS = 8 + Bonus di Competenza + Mod. INT; attacco = Bonus di Competenza + Mod. INT). Inizi con 3 trucchetti (4 al Lv.4, 5 al Lv.10; 1d Lv.1, 2d Lv.5, 3d Lv.11, 4d Lv.17) e 6 incantesimi di 1° livello nel Libro (+2 per livello da Mago). Prepari Mod. INT + livello Mago (min. 1) incantesimi a Riposo Lungo e puoi lanciare come Rituale (+10 min, 0 slot) incantesimi con tag Rituale presenti nel libro anche senza averli preparati." },
-    { nome: "Recupero Arcano", tipo: "Mago", categoria: "classe", livello: 1, descrizione: "1 volta al giorno, a fine Riposo Breve, recuperi slot incantesimo spesi con somma livelli ≤ metà livello da Mago (arrotondato per eccesso; nessuno di 6° livello o superiore)." },
-    { nome: "Tradizione Arcana & Sapienza della Scuola", tipo: "Mago", categoria: "classe", livello: 2, descrizione: "Scegli 1 Tradizione Arcana al Lv.2 (privilegi ai livelli 2, 6, 10 e 14); costo in mo e tempo per trascrivere nel libro incantesimi della scuola scelta dimezzati." },
-    { nome: "Maestria negli Incantesimi", tipo: "Mago", categoria: "classe", livello: 18, descrizione: "Scegli 1 incantesimo di 1° liv. e 1 di 2° liv. dal libro: li lanci al livello base (1° e 2°) senza spendere slot finché li hai preparati (cambiabili dopo 8h di studio a Riposo Lungo)." },
-    { nome: "Incantesimi Firma", tipo: "Mago", categoria: "classe", livello: 20, descrizione: "Scegli 2 incantesimi di 3° liv. dal libro: sempre preparati fuori dal limite giornaliero, ciascuno lanciabile 1 volta al 3° liv. senza slot e ricaricabile a Riposo Breve o Lungo." },
+       // --- MAGO ---
+    { nome: "Incantesimi", tipo: "Mago", categoria: "classe", livello: 1, descrizione: "Caratteristica da incantatore: Intelligenza (CD TS = 8 + Bonus di Competenza + Mod. INT; tiro per colpire = Bonus di Competenza + Mod. INT). Prepari Mod. INT + livello incantesimi giornalieri dal Libro degli Incantesimi; slot fino al 9° livello." },
+    { nome: "Recupero Arcano", tipo: "Mago", categoria: "classe", livello: 1, descrizione: "1 volta per Riposo Lungo, durante un Riposo Breve recuperi slot incantesimo spesi per una somma di livelli fino a metà del livello da Mago (arrotondato per eccesso, max 5° liv.)." },
+    { nome: "Tradizione Arcana", tipo: "Mago", categoria: "classe", livello: 2, descrizione: "Scegli la tua Scuola di Magia (es. Invocazione, Abiurazione, Divinazione, Illusione, Necromanzia, Trasmutazione), ottenendo privilegi ai livelli 2, 6, 10 e 14." },
+    { nome: "Aumento Punteggi / Talento", tipo: "Mago", categoria: "classe", livello: 4, descrizione: "Aumenta una caratteristica di +2 o due di +1 (fino a 20), oppure ottieni un Talento (si ripete ai livelli 4, 8, 12, 16 e 19)." },
+    { nome: "Privilegio Tradizione Arcana", tipo: "Mago", categoria: "classe", livello: 6, descrizione: "Ottieni il privilegio di 6° livello della tua Tradizione Arcana (ulteriori privilegi ai livelli 10 e 14)." },
+    { nome: "Padronanza degli Incantesimi", tipo: "Mago", categoria: "classe", livello: 18, descrizione: "Scegli un incantesimo di 1° livello e uno di 2° livello del Mago che hai preparato: puoi lanciarli al livello base senza spendere slot (puoi cambiare la scelta dopo 8 ore di studio)." },
+    { nome: "Firma Magica", tipo: "Mago", categoria: "classe", livello: 20, descrizione: "Scegli due incantesimi di 3° livello del Mago che hai preparato: hai sempre 1 slot extra di 3° livello dedicato a ciascuno, recuperato a Riposo Breve o Lungo." },
 
     // --- MONACO ---
     { nome: "Difesa Senza Armatura", tipo: "Monaco", categoria: "classe", livello: 1, descrizione: "Finché non indossi armature né scudi, la tua CA è pari a 10 + Mod. Destrezza + Mod. Saggezza." },
@@ -2985,6 +2987,96 @@ const SEZIONI_CLASSE_CUSTOM = {
             </table>`
         }
     ],
+        "Mago": [
+        {
+            id: "generali",
+            titolo: "Regole Generali",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d6 per livello (6 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Intelligenza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD / Tiro Incantesimi:</b> CD TS = 8 + Bonus di Competenza + Mod. Intelligenza | Tiro per colpire = Bonus di Competenza + Mod. Intelligenza.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Pugnali, dardi, fionde, bastoni ferrati, balestre leggere; TS in Intelligenza e Saggezza.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Incantatore preparato con <b>Libro degli Incantesimi</b>, <b>Recupero Arcano</b> (1/RL) e <b>Tradizioni Arcane</b> (scuole di magia).</p>
+            </div>`
+        },
+        {
+            id: "trucchetti",
+            titolo: "Trucchetti (0 Slot)",
+            html: `<p style="margin:0; font-size:12px; color:#ccc;">Conosci <b>3 trucchetti</b> al 1° liv. (4 al 4° liv., 5 al 10° liv.) basati su Intelligenza (es. <i>Dardo di Fuoco</i>, <i>Raggio di Gelo</i>, <i>Prestidigitazione</i>, <i>Mano Magica</i>, <i>Riparare</i>).</p>`
+        },
+        {
+            id: "incantesimi",
+            titolo: "Incantesimi (1°–9° Liv.)",
+            html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Preparazione:</b> Mod. Intelligenza + livello del Mago (min. 1), scelti dal Libro degli Incantesimi dopo un Riposo Lungo.</p>
+                <p style="margin:0 0 6px 0;"><b style="color:#66ccff;">Rituali:</b> Puoi lanciare come Rituale (+10 min, 0 slot) qualsiasi incantesimo con tag Rituale presente nel tuo libro, anche se non preparato.</p>
+                <p style="margin:0;"><b style="color:#ff7675;">Recupero Arcano:</b> A Riposo Breve recuperi slot incantesimo per una somma di livelli fino a metà livello del Mago (arrotondato per eccesso, max 5° liv.; 1/RL).</p>
+            </div>`
+        },
+        {
+            id: "vantaggi",
+            titolo: "Tradizioni Arcane & Vantaggi",
+            html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">1. Invocazione / Abiurazione (Danno ad Area / Controllo):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Invocazione:</b> Proteggi gli alleati dalle aree (<i>Sculpt Spells</i>) e aggiungi Mod. INT ai danni dei trucchetti/incantesimi di Invocazione.</li>
+                        <li><b>Abiurazione:</b> Riserva Arcana (PF temporanei/scudo assorbi-danni) e resistenza/protezione contro la magia.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">2. Divinazione / Illusione (Controllo & Utilità):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Divinazione:</b> <i>Portento</i> (d20 pre-tirati giornalieri per sostituire tiri in campo).</li>
+                        <li><b>Illusione:</b> Malleabilità delle illusioni e realtà parziale ai livelli alti.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">3. Trasmutazione / Necromanzia / Ammaliamento:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 2 / 6 / 10 / 14:</b> Privilegi dedicati a trasmutazione di materia, controllo non morti o manipolazione mentale.</li>
+                        <li><b>Liv. 18 &amp; 20:</b> <i>Padronanza degli Incantesimi</i> (1° e 2° liv. a volontà) e <i>Firma Magica</i> (due 3° liv. extra, 1/RB).</li>
+                    </ul>
+                </div>
+            </div>`
+        },
+        {
+            id: "progressione",
+            titolo: "Progressione Liv. 1–20",
+            html: `<table style="width:100%; border-collapse:collapse; font-size:12px; color:#ddd;">
+                <thead>
+                    <tr style="background:#262626; color:#ff9900; text-align:left;">
+                        <th style="padding:6px; border:1px solid #444;">Liv.</th>
+                        <th style="padding:6px; border:1px solid #444;">Comp.</th>
+                        <th style="padding:6px; border:1px solid #444;">Privilegi</th>
+                        <th style="padding:6px; border:1px solid #444;">Slot Incantesimo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:5px; border:1px solid #333;">1°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Incantesimi, Recupero Arcano</td><td style="padding:5px; border:1px solid #333;">2 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">2°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Tradizione Arcana</td><td style="padding:5px; border:1px solid #333;">3 (1°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">3°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 2 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">4°</td><td style="padding:5px; border:1px solid #333;">+2</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">5°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 2 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">6°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Privilegio Tradizione Arcana</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">7°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 1 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">8°</td><td style="padding:5px; border:1px solid #333;">+3</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 2 (4°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">9°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 1 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">10°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Privilegio Tradizione Arcana</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">11°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">12°</td><td style="padding:5px; border:1px solid #333;">+4</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">13°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">14°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Privilegio Tradizione Arcana</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">15°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">16°</td><td style="padding:5px; border:1px solid #333;">+5</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">17°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">—</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 2 (5°), 1 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">18°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Padronanza degli Incantesimi</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 1 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">19°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Aumento Punteggi / Talento</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 2 (6°), 1 (7°), 1 (8°), 1 (9°)</td></tr>
+                    <tr><td style="padding:5px; border:1px solid #333;">20°</td><td style="padding:5px; border:1px solid #333;">+6</td><td style="padding:5px; border:1px solid #333;">Firma Magica</td><td style="padding:5px; border:1px solid #333;">4 (1°), 3 (2°), 3 (3°), 3 (4°), 3 (5°), 2 (6°), 2 (7°), 1 (8°), 1 (9°)</td></tr>
+                </tbody>
+            </table>`
+        }
+    ],
+
     "Monaco": [
         {
             id: "generali",
