@@ -2320,7 +2320,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                     <ul style="margin:0; padding-left:16px;">
                         <li><b>Come si fa:</b> richiede un <b>Riposo Breve</b> concentrandosi sull'oggetto.</li>
                         <li><b>Limite base:</b> massimo <b>3 oggetti sintonizzati</b> contemporaneamente (aumentabili con i privilegi dell'Artefice ai liv. 14 e 18).</li>
-                        <li><b>Quando si rompe:</b> se ti allontani dall'oggetto per più di 24 ore, muori, ti sintonizzi a un nuovo oggetto oltre il limite o l'oggetto viene distrutto.</li>
+                        <li><b>Quando si rompe:</b> se ti allontani dall'oggetto per più di 24 ore l'oggetto viene distrutto.</li>
                         <li><b>Nella tabella:</b> <b>No</b> = funziona subito senza occupare slot; <b>Sì</b> = occupa 1 slot (al liv. 20 dà <b>+1 a tutti i TS per ogni oggetto sintonizzato</b>, max +6); <b>Varia</b> = dipende dall'oggetto replicato.</li>
                     </ul>
                 </div>
