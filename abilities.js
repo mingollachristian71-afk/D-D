@@ -2312,8 +2312,48 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Intelligenza.</p>
                 <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Incantesimi / Infusione:</b> 8 + Bonus di Competenza + Mod. Intelligenza.</p>
                 <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere e medie, scudi; armi semplici e armi da fuoco (se previste); TS in Costituzione e Intelligenza; Strumenti da ladro, strumenti di Armaiolo o Tinkering + 1 kit artigianale.</p>
-                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Incantatore preparato basato su Intelligenza con <b>Infusioni degli Oggetti</b> (potenziamenti temporanei a armi, armature e focus) e <b>Flash of Genius</b> (reazione per aggiungere Mod. Intelligenza a prove/TS).</p>
+                <p style="margin:0 0 8px 0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Incantatore preparato basato su Intelligenza con <b>Infusioni degli Oggetti</b> (potenziamenti temporanei a armi, armature e focus) e <b>Flash of Genius</b> (reazione per aggiungere Mod. Intelligenza a prove/TS).</p>
+            
+                <p style="margin:8px 0 4px 0;"><b style="color:#ff9900;">Tabella Infusioni dell'Artefice:</b></p>
+                <div style="overflow-x:auto;">
+                    <table style="width:100%; border-collapse:collapse; font-size:11px; color:#ddd;">
+                        <thead>
+                            <tr style="border-bottom:1px solid #555; color:#ffcc00; text-align:left;">
+                                <th style="padding:4px 6px;">Schema</th>
+                                <th style="padding:4px 6px;">Liv.</th>
+                                <th style="padding:4px 6px;">Bersaglio</th>
+                                <th style="padding:4px 6px;">Sintonia</th>
+                                <th style="padding:4px 6px;">Effetto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Arma di Ritorno</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Arma da lancio</td><td style="padding:4px 6px;">No</td><td style="padding:4px 6px;">Torna in mano; +1 (+2 al liv. 10).</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Arma Magica</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Arma</td><td style="padding:4px 6px;">No</td><td style="padding:4px 6px;">+1 a colpire e danni (+2 al liv. 10).</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Armatura Magica</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Armatura/Scudo</td><td style="padding:4px 6px;">No</td><td style="padding:4px 6px;">+1 CA (+2 al liv. 10).</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Borsa Conservante</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Contenitore</td><td style="padding:4px 6px;">No</td><td style="padding:4px 6px;">Capacità e limiti da Borsa Conservante.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Capocorda di Riserva</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Oggetto</td><td style="padding:4px 6px;">No</td><td style="padding:4px 6px;">Corda/ancora riutilizzabile (adattamento tavolo).</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Difesa / Scudo Mentale</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Armatura</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Reazione per ridurre danni o proteggere concentrazione.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Goccia di Luce</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Fonte di luce/focus</td><td style="padding:4px 6px;">No</td><td style="padding:4px 6px;">Luce brillante 9 m / fioca 9 m sopprimibile.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Occhio della Macchina</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Oggetto/focus</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Scurovisione 18 m o estende quella esistente.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Replicare Oggetto (Comuni)</td><td style="padding:4px 6px;">2°</td><td style="padding:4px 6px;">Oggetto</td><td style="padding:4px 6px;">Varia</td><td style="padding:4px 6px;">Replica oggetto Comune (es. Pozione di Guarigione).</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Stivali Sentiero Tortuoso</td><td style="padding:4px 6px;">6°</td><td style="padding:4px 6px;">Stivali</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Bonus azione: teletrasporto 4,5 m.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Elmo Consapevolezza</td><td style="padding:4px 6px;">6°</td><td style="padding:4px 6px;">Elmo</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Niente sorprese; no vantaggio da invisibilità/furtività.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Mantello Alpinista/Pipistrello</td><td style="padding:4px 6px;">6°</td><td style="padding:4px 6px;">Mantello</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Scalata/volo o bonus secondo tabella.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Scudo Ripugnante</td><td style="padding:4px 6px;">6°</td><td style="padding:4px 6px;">Scudo</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">4 cariche: reazione 2d6 forza + spinta 4,5 m.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Arma Radiosa</td><td style="padding:4px 6px;">6°</td><td style="padding:4px 6px;">Arma</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">+1 colpire/danni, luce, reazione per accecare.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Manto della Resistenza</td><td style="padding:4px 6px;">6°</td><td style="padding:4px 6px;">Armatura</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Resistenza a un tipo di danno scelto.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Replicare Oggetto (Non Comuni)</td><td style="padding:4px 6px;">6°</td><td style="padding:4px 6px;">Oggetto</td><td style="padding:4px 6px;">Varia</td><td style="padding:4px 6px;">Replica oggetto Non Comune approvato dal DM.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Anello Rigenerazione/Protezione</td><td style="padding:4px 6px;">10°</td><td style="padding:4px 6px;">Anello</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Replica/adatta un anello di fascia media.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Calzari della Velocità</td><td style="padding:4px 6px;">10°</td><td style="padding:4px 6px;">Stivali</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Velocità x2; svantaggio attacchi opportunità.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Guanti del Ladro</td><td style="padding:4px 6px;">10°</td><td style="padding:4px 6px;">Guanti</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Vantaggio a serrature e trappole.</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Bracciali Difesa Arcana</td><td style="padding:4px 6px;">14°</td><td style="padding:4px 6px;">Bracciali</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">+2 CA senza armatura (o adattamento classe).</td></tr>
+                            <tr style="border-bottom:1px solid #333;"><td style="padding:4px 6px;">Gemme Immortalità / Pietra</td><td style="padding:4px 6px;">14°</td><td style="padding:4px 6px;">Gemma/focus</td><td style="padding:4px 6px;">Sì</td><td style="padding:4px 6px;">Riduzione danni o TS extra secondo array.</td></tr>
+                            <tr><td style="padding:4px 6px;">Replicare Oggetto (Rari)</td><td style="padding:4px 6px;">14°</td><td style="padding:4px 6px;">Oggetto</td><td style="padding:4px 6px;">Varia</td><td style="padding:4px 6px;">Replica oggetto Raro approvato dal DM.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>`
+
         },
                {
             id: "trucchetti",
