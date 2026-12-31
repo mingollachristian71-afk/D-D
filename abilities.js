@@ -2314,6 +2314,17 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere e medie, scudi; armi semplici e armi da fuoco (se previste); TS in Costituzione e Intelligenza; Strumenti da ladro, strumenti di Armaiolo o Tinkering + 1 kit artigianale.</p>
                 <p style="margin:0 0 8px 0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Incantatore preparato basato su Intelligenza con <b>Infusioni degli Oggetti</b> (potenziamenti temporanei a armi, armature e focus) e <b>Flash of Genius</b> (reazione per aggiungere Mod. Intelligenza a prove/TS).</p>
             
+                <div style="margin:8px 0 10px 0; padding:6px 8px; border-left:2px solid #ff9900; background:rgba(255,153,0,0.06);">
+                    <p style="margin:0 0 4px 0;"><b style="color:#ff9900;">Regola della Sintonia (Attunement):</b></p>
+                    <p style="margin:0 0 4px 0;">Legame mentale/magico richiesto per attivare i poteri di alcuni oggetti magici o infusioni (non basta indossarli o impugnarli).</p>
+                    <ul style="margin:0; padding-left:16px;">
+                        <li><b>Come si fa:</b> richiede un <b>Riposo Breve</b> concentrandosi sull'oggetto.</li>
+                        <li><b>Limite base:</b> massimo <b>3 oggetti sintonizzati</b> contemporaneamente (aumentabili con i privilegi dell'Artefice ai liv. 14 e 18).</li>
+                        <li><b>Quando si rompe:</b> se ti allontani dall'oggetto per più di 24 ore, muori, ti sintonizzi a un nuovo oggetto oltre il limite o l'oggetto viene distrutto.</li>
+                        <li><b>Nella tabella:</b> <b>No</b> = funziona subito senza occupare slot; <b>Sì</b> = occupa 1 slot (al liv. 20 dà <b>+1 a tutti i TS per ogni oggetto sintonizzato</b>, max +6); <b>Varia</b> = dipende dall'oggetto replicato.</li>
+                    </ul>
+                </div>
+            
                 <p style="margin:8px 0 4px 0;"><b style="color:#ff9900;">Tabella Infusioni dell'Artefice:</b></p>
                 <div style="overflow-x:auto;">
                     <table style="width:100%; border-collapse:collapse; font-size:11px; color:#ddd;">
