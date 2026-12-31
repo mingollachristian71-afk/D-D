@@ -114,15 +114,19 @@ export const databaseAbilita = [
     { nome: "Simbiosi Assoluta", tipo: "Evocatore", categoria: "classe", livello: 18, descrizione: "Fondi difesa e iniziativa con i tuoi richiami, portando a 6/RL gli usi disponibili." },
     { nome: "Signore delle Schiere", tipo: "Evocatore", categoria: "classe", livello: 20, descrizione: "Evocazioni illimitate come riserva (fino a 2 attive contemporaneamente sul campo) con controllo totale sul fronte." },
 
-    // --- GUERRIERO ---
+    // --- GUERRIERO (allineato alla tua tabella progressione 1-20) ---
+    { nome: "Regole Guerriero", tipo: "Guerriero", categoria: "classe", livello: 1, descrizione: "Dado Vita: 1d10 (10 + Mod. COS al Lv.1). Competenze: tutte le armature, scudi, armi semplici e da guerra; TS Forza e Costituzione. Vedi colonna Risorsa/Traguardo per scatti di azioni extra e TS." },
     { nome: "Stile di Combattimento", tipo: "Guerriero", categoria: "classe", livello: 1, descrizione: "Adotti uno stile di combattimento (es. Difesa, Duello, Armi a Due Mani, Tiro con l'Arco, Protezione) che ti conferisce un bonus o una reazione dedicata." },
-    { nome: "Secondo Fiato", tipo: "Guerriero", categoria: "classe", livello: 1, descrizione: "Azione Bonus: recuperi PF pari a 1d10 + livello da Guerriero (1 volta per Riposo Breve o Riposo Lungo)." },
-    { nome: "Azione Impetuosa", tipo: "Guerriero", categoria: "classe", livello: 2, descrizione: "Nel tuo turno puoi effettuare un'azione aggiuntiva oltre alla tua azione normale e all'eventuale azione bonus. Usi: 1/RB dal Lv.2, 2/RB dal Lv.17." },
-    { nome: "Archetipo Marziale", tipo: "Guerriero", categoria: "classe", livello: 3, descrizione: "Scegli il tuo Archetipo Marziale (es. Campione, Maestro di Battaglia, Cavaliere Mistico), ottenendo privilegi ai livelli 3, 7, 10, 15 e 18." },
+    { nome: "Secondo Fiato", tipo: "Guerriero", categoria: "classe", livello: 1, descrizione: "Azione Bonus: recuperi PF pari a 1d10 + livello da Guerriero. Si ripristina sia dopo un Riposo Breve che dopo un Riposo Lungo." },
+    { nome: "Azione Impetuosa", tipo: "Guerriero", categoria: "classe", livello: 2, descrizione: "Nel tuo turno puoi effettuare un'azione aggiuntiva oltre alla tua azione normale e all'eventuale azione bonus (non puoi usarla per attivare un'altra Azione Impetuosa). Usi: 1/RB dal Lv.2, 2/RB dal Lv.17." },
+    { nome: "Archetipo Marziale", tipo: "Guerriero", categoria: "classe", livello: 3, descrizione: "Scegli il tuo Archetipo Marziale (es. Campione, Maestro di Battaglia, Cavaliere Mistico) e consulta la relativa scheda: ottieni privilegi ai livelli 3, 7, 10, 15 e 18." },
     { nome: "Aumento Punteggi / Talento", tipo: "Guerriero", categoria: "classe", livello: 4, descrizione: "Aumenta una caratteristica di +2 o due di +1 (fino a 20), oppure ottieni un Talento (7 ASI totali: livelli 4, 6, 8, 12, 14, 16 e 19)." },
-    { nome: "Attacco Extra", tipo: "Guerriero", categoria: "classe", livello: 5, descrizione: "Puoi attaccare più volte quando effettui l'azione di Attacco: 2 attacchi al Lv.5, 3 attacchi al Lv.11 (Attacco Extra 2), 4 attacchi al Lv.20 (Attacco Extra 3)." },
-    { nome: "Privilegio Archetipo", tipo: "Guerriero", categoria: "classe", livello: 7, descrizione: "Ottieni il privilegio del tuo Archetipo Marziale al Lv.7 (con ulteriori potenziamenti ai livelli 10, 15 e 18)." },
-    { nome: "Indomabile", tipo: "Guerriero", categoria: "classe", livello: 9, descrizione: "Puoi ripetere un tiro salvezza fallito, usando il nuovo risultato. Usi: 1/RL al Lv.9, 2/RL al Lv.13, 3/RL al Lv.17." },
+    { nome: "Attacco Extra", tipo: "Guerriero", categoria: "classe", livello: 5, descrizione: "Puoi attaccare più volte quando effettui l'azione di Attacco: 2 attacchi al Lv.5, 3 attacchi al Lv.11 (Attacco Extra 2), 4 attacchi al Lv.20 (Attacco Extra 3). Da non confondere con le azioni extra di Azione Impetuosa (Lv.2 / Lv.17)." },
+    { nome: "Privilegio Archetipo (Lv.7)", tipo: "Guerriero", categoria: "classe", livello: 7, descrizione: "Ottieni il privilegio del tuo Archetipo Marziale al Lv.7 (vedi scheda sottoclasse; ulteriori potenziamenti ai livelli 10, 15 e 18)." },
+    { nome: "Indomabile", tipo: "Guerriero", categoria: "classe", livello: 9, descrizione: "Puoi ripetere un tiro salvezza fallito, dovendo accettare il nuovo risultato anche se peggiore. Usi: 1/RL al Lv.9, 2/RL al Lv.13, 3/RL al Lv.17." },
+    { nome: "Privilegio Archetipo (Lv.10)", tipo: "Guerriero", categoria: "classe", livello: 10, descrizione: "Ottieni il privilegio di 10° livello del tuo Archetipo Marziale (vedi scheda sottoclasse)." },
+    { nome: "Privilegio Archetipo (Lv.15)", tipo: "Guerriero", categoria: "classe", livello: 15, descrizione: "Ottieni il privilegio di 15° livello del tuo Archetipo Marziale (vedi scheda sottoclasse)." },
+    { nome: "Privilegio Archetipo (Lv.18)", tipo: "Guerriero", categoria: "classe", livello: 18, descrizione: "Ottieni il privilegio finale (18° livello) del tuo Archetipo Marziale (vedi scheda sottoclasse)." },
 
     // --- LADRO ---
     { nome: "Maestria", tipo: "Ladro", categoria: "classe", livello: 1, descrizione: "Raddoppi il bonus di competenza per 2 abilità (o strumenti da ladro) competenti al Lv.1, e per altre 2 al Lv.6." },
