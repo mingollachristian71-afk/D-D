@@ -98,7 +98,7 @@ export const databaseAbilita = [
 
     // --- EVOCATORE ---
     { nome: "Soggiogamento", tipo: "Evocatore", categoria: "classe", livello: 1, descrizione: "Quando un nemico non umanoide scende sotto la metà della sua vita massima puoi provare un soggiogamento in cui devi tirare un d20 e se il numero uscito supera il numero di pf attuali della cretura la catturi (puoi catturare creature di livello soggiogamento superiore a quelle che puoi effettivamente evocare ma non puoi usarle fino a quando non sblocchi quel livello di evocazione)" },
-    { nome: "Evocazione", tipo: "Evocatore", categoria: "classe", livello: 1, descrizione: "Richiami una creatura da te soggiogata che risponde ai tuoi ordini, quando evocata devi tirare iniziativa per la creatura e un d20 e il risultato saranno i pf dell' evocazione" },
+    { nome: "Evocazione", tipo: "Evocatore", categoria: "classe", livello: 1, descrizione: "Richiami una creatura da te soggiogata che risponde ai tuoi ordini, quando evocata devi tirare iniziativa per la creatura e un d10 e il risultato saranno i pf dell' evocazione" },
     { nome: "Sottoclasse Evocatore", tipo: "Evocatore", categoria: "classe", livello: 3, descrizione: "Scegli la tua specializzazione di evocazione (es. Bestiale, Planare, Necromantica, Costrutti), portando a 2 le evocazioni massime e ottenendo privilegi ai livelli 3, 6, 10 e 14." },
     { nome: "Aumento Punteggi / Talento", tipo: "Evocatore", categoria: "classe", livello: 4, descrizione: "Aumenta una caratteristica di +2 o due di +1 (fino a 20), oppure ottieni un Talento (si ripete ai livelli 4, 8, 12, 16 e 19)." },
     { nome: "Attacco Coordinato", tipo: "Evocatore", categoria: "classe", livello: 5, descrizione: "Quando tu o attacchi un nemico se la tua evocazione attacca lo stesso bersaglio (vale anche viceversa) ottiene vantaggio nel tiro per colpire" },
@@ -3364,7 +3364,9 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Dado Vita:</b> 1d8 per livello (8 + Mod. Costituzione PF al 1° liv.) | <b style="color:#ff9900;">Caratteristica Principale:</b> Carisma o Intelligenza (secondo build).</p>
                 <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">CD Evocazioni:</b> 8 + Bonus di Competenza + Mod. Caratteristica Chiave.</p>
                 <p style="margin:0 0 6px 0;"><b style="color:#ff9900;">Competenze:</b> Armature leggere, armi semplici, TS in Saggezza e Carisma (o Intelligenza).</p>
-                <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Gestione di costrutti, spiriti o creature evocate con ordini in Azione Bonus/Reazione, legame vitale e scalatura del GS/Livello di Evocazione.</p>
+                <p style="margin:0;"><b style="color:#ffcc00;">Gestione evocazioni:</b>Si possono usare un massimo di 3 soggiogamenti riusciti ogni giorno e si resettano ogni riposo lungo fino ad un massimo di 9 creature soggiogate.
+Una creatura soggiogata può sempre essere liberata in ogni momento anche in battaglia ma a discapito di un azione bonus.
+Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale hai punti ferita dell evocazione e dal momento che i pf  scendono a 0 la creatura viene dichiarata morta e non può più essere evocata fino al prossimo riposo lungo, l' evocatore possiede 2 o più creature uguali (2 lupi, 2 scheletri, ecc..) può evocarli simultaneamente aggiungendo un d10 per i pf per ogni creatura evocata..</p>
             </div>`
         },
         {
