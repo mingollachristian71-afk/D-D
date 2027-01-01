@@ -2379,7 +2379,7 @@ const SEZIONI_CLASSE_CUSTOM = {
             </div>`
 
         },
-               {
+{
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
             html: `<div style="font-size:12px; color:#ccc; line-height:1.45;">
@@ -2404,28 +2404,29 @@ const SEZIONI_CLASSE_CUSTOM = {
                     </tbody>
                 </table>
                 <p style="margin:0 0 8px 0;">
-                    Caratteristica: <b>Intelligenza</b>. Richiede strumenti da ladro o strumenti artigianali con cui hai competenza (focus arcano) per le componenti <b>M</b> prive di costo in oro né consumo.
+                    Caratteristica: <b>Intelligenza</b> (CD TS = 8 + Bonus di Competenza + Mod. INT; tiro per colpire = Bonus di Competenza + Mod. INT). Richiede strumenti da ladro o strumenti artigianali con cui hai competenza (focus arcano) per le componenti <b>M</b> prive di costo in oro né consumo.
                 </p>
                 <p style="margin:0 0 8px 0; color:#ddd;">
                     <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
                 </p>
                 <ul style="margin:0; padding-left:18px; font-size:12.5px; line-height:1.5; color:#ddd;">
-                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto o costrutto toccato.</li>
-                    <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: TS Destrezza fallito = <b>1d8 danni radianti</b> (scala a 2d8/3d8/4d8), ignorando copertura parziale e di tre quarti.</li>
-                    <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da fuoco</b> (scala a 2d10/3d10/4d10) e infiamma oggetti infiammabili non indossati.</li>
-                    <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
-                    <li><b>Spruzzo Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> (1 o 2 creature entro 1,5 m) | Effetto: <b>1d6 danni da acido</b> (scala a 2d6/3d6/4d6) su TS Destrezza fallito.</li>
-                    <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a una prova di caratteristica a sua scelta.</li>
-                    <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a un tiro salvezza a sua scelta.</li>
-                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se ostile).</li>
-                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; sposta/manipola oggetti fino a 5 kg, apre porte non bloccate o svuota fiale.</li>
-                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare, accendere/spegnere fiamme, suoni, odori).</li>
-                    <li><b>Frastornare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: TS Intelligenza fallito = <b>1d6 danni psichici</b> (scala a 2d6/3d6/4d6) e sottrae <b>1d4</b> al prossimo tiro per colpire del bersaglio.</li>
-                    <li><b>Folgore / Lame di Rombo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto / 1,5 m</b> | Effetto: attacco in mischia con arma; infligge danno extra scalabile (elettrico o sonoro) se il bersaglio si muove o resta adiacente.</li>
-                    <li><b>Fardello / Sparizione Rapida (Utilità):</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Effetto: piccolo effetto tecnico/sensoriale o marcatura leggera secondo regola del tavolo.</li>
+                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (due magneti) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto o costrutto toccato.</li>
+                    <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Destrezza fallito = <b>1d8 danni radianti</b> (scala a 2d8/3d8/4d8), ignorando copertura parziale e di tre quarti.</li>
+                    <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da fuoco</b> (scala a 2d10/3d10/4d10) e infiamma oggetti infiammabili non indossati.</li>
+                    <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
+                    <li><b>Spruzzo Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (1 o 2 creature entro 1,5 m)</b> | Durata: <b>Istantanea</b> | Effetto: <b>1d6 danni da acido</b> (scala a 2d6/3d6/4d6) su TS Destrezza fallito.</li>
+                    <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a una prova di caratteristica a sua scelta.</li>
+                    <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (mantello in miniatura) | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a un tiro salvezza a sua scelta.</li>
+                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, M</b> (lucciola o muschio fosforescente) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se ostile).</li>
+                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; sposta/manipola oggetti fino a 5 kg, apre porte non bloccate o svuota fiale.</li>
+                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare, accendere/spegnere fiamme, suoni, odori).</li>
+                    <li><b>Frastornare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Intelligenza fallito = <b>1d6 danni psichici</b> (scala a 2d6/3d6/4d6) e sottrae <b>1d4</b> al prossimo tiro per colpire del bersaglio.</li>
+                    <li><b>Folgore / Lame di Rombo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (arma da mischia del valore di almeno 1 pc) | Gittata: <b>Contatto / 1,5 m</b> | Durata: <b>Istantanea / 1 round</b> | Effetto: attacco in mischia con arma; infligge danno extra scalabile (elettrico o sonoro) se il bersaglio si muove o resta adiacente.</li>
+                    <li><b>Fardello / Sparizione Rapida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: piccolo effetto tecnico/sensoriale o marcatura leggera secondo regola del tavolo.</li>
                 </ul>
             </div>`
         },
+        
         {
             id: "incantesimi",
             titolo: "Incantesimi (1°–5° Liv.)",
@@ -2686,7 +2687,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Ispirazione Bardica</b> (dado bonus per prove, tiri per colpire o TS degli alleati), <b>Jack of All Trades</b>, <b>Canzone di Riposo</b> e <b>Segreti Magici</b>.</p>
             </div>`
         },
-                {
+{
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
             html: `<div style="font-size:12px; color:#ccc; line-height:1.45;">
@@ -2711,24 +2712,28 @@ const SEZIONI_CLASSE_CUSTOM = {
                     </tbody>
                 </table>
                 <p style="margin:0 0 8px 0;">
-                    Caratteristica: <b>Carisma</b>. Puoi usare uno strumento musicale (o focus arcano) per le componenti <b>M</b> prive di costo in oro né consumo.
+                    Caratteristica: <b>Carisma</b> (CD TS = 8 + Bonus di Competenza + Mod. CAR; tiro per colpire = Bonus di Competenza + Mod. CAR). Puoi usare uno strumento musicale (o focus arcano) per le componenti <b>M</b> prive di costo in oro né consumo.
                 </p>
                 <p style="margin:0 0 8px 0; color:#ddd;">
                     <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
                 </p>
                 <ul style="margin:0; padding-left:18px; font-size:12.5px; line-height:1.5; color:#ddd;">
-                    <li><b>Beffa Crudele:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: TS Saggezza fallito = <b>1d4 danni psichici</b> (scala a 2d4/3d4/4d4) e <b>Svantaggio</b> al prossimo tiro per colpire del bersaglio entro la fine del suo prossimo turno.</li>
-                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
-                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare, accendere/spegnere fiamme, suoni, odori).</li>
-                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; sposta/manipola oggetti fino a 5 kg, apre porte non bloccate o svuota fiale.</li>
-                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
-                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se ostile).</li>
-                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto toccato.</li>
-                    <li><b>Amicizia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: Vantaggio sulle prove di Carisma verso 1 creatura non ostile; al termine la creatura può accorgersi di essere stata manipolata.</li>
-                    <li><b>Fiamma Sacra / Frastornare (se da Collegio/Talento):</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Effetto: opzione offensiva/di controllo scalabile secondo l'eventuale accesso esterno alla lista.</li>
+                    <li><b>Beffa Crudele:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Saggezza fallito = <b>1d4 danni psichici</b> (scala a 2d4/3d4/4d4) e <b>Svantaggio</b> al prossimo tiro per colpire del bersaglio entro la fine del suo prossimo turno.</li>
+                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (lana di pecora) | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
+                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare, accendere/spegnere fiamme, suoni, odori).</li>
+                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; sposta/manipola oggetti fino a 5 kg, apre porte non bloccate o svuota fiale.</li>
+                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (corto pezzo di filo di rame) | Gittata: <b>36 m</b> | Durata: <b>1 round</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
+                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, M</b> (lucciola o muschio fosforescente) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se ostile).</li>
+                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (due magneti) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto toccato.</li>
+                    <li><b>Amicizia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (piccola quantità di trucco applicato sul viso) | Gittata: <b>Incantatore</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: Vantaggio sulle prove di Carisma verso 1 creatura non ostile; al termine la creatura può accorgersi di essere stata manipolata.</li>
+                    <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Destrezza fallito = <b>1d8 danni radianti</b> (scala a 2d8/3d8/4d8), ignorando copertura parziale e di tre quarti.</li>
+                    <li><b>Frastornare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Intelligenza fallito = <b>1d6 danni psichici</b> (scala a 2d6/3d6/4d6) e sottrae <b>1d4</b> al prossimo tiro per colpire del bersaglio.</li>
+                    <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a una prova di caratteristica a sua scelta.</li>
+                    <li><b>Lame di Rombo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (arma da mischia del valore di almeno 1 pc) | Gittata: <b>Incantatore (raggio 1,5 m)</b> | Durata: <b>1 round</b> | Effetto: attacco con arma in mischia; se il bersaglio si muove volontariamente entro il turno subisce <b>1d8 danni da tuono</b> (scala a 2d8/3d8/4d8).</li>
                 </ul>
             </div>`
         },
+
         {
             id: "incantesimi",
             titolo: "Incantesimi (1°–9° Liv.)",
@@ -2937,7 +2942,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Canalizzare Divinità</b> (Scacciare Non Morti o poteri di Dominio), <b>Intervento Divino</b> e incantesimi di Dominio sempre preparati.</p>
             </div>`
         },
-                {
+{
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
             html: `<div style="font-size:12px; color:#ccc; line-height:1.45;">
@@ -2962,23 +2967,24 @@ const SEZIONI_CLASSE_CUSTOM = {
                     </tbody>
                 </table>
                 <p style="margin:0 0 8px 0;">
-                    Caratteristica: <b>Saggezza</b>. Puoi usare un simbolo sacro (amuleto, reliquiario o emblema) per le componenti <b>M</b> prive di costo in oro né consumo.
+                    Caratteristica: <b>Saggezza</b> (CD TS = 8 + Bonus di Competenza + Mod. SAG; tiro per colpire = Bonus di Competenza + Mod. SAG). Puoi usare un simbolo sacro (amuleto, reliquiario o emblema) per le componenti <b>M</b> prive di costo in oro né consumo.
                 </p>
                 <p style="margin:0 0 8px 0; color:#ddd;">
                     <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
                 </p>
                 <ul style="margin:0; padding-left:18px; font-size:12.5px; line-height:1.5; color:#ddd;">
-                    <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: TS Destrezza fallito = <b>1d8 danni radianti</b> (scala a 2d8/3d8/4d8), ignorando copertura parziale e di tre quarti.</li>
-                    <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a una prova di caratteristica a sua scelta.</li>
-                    <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a un tiro salvezza a sua scelta.</li>
-                    <li><b>Taumaturgia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: prodigi minori (voce amplificata, fiamme alterate, tremiti innocui, porte che si aprono/chiudono, occhi mutati).</li>
-                    <li><b>Rintocco dei Morti:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: TS Saggezza fallito = <b>1d8 danni necrotici</b> (<b>1d12</b> se il bersaglio ha già perso PF; scala a 2d8/2d12, 3d8/3d12, 4d8/4d12).</li>
-                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se ostile).</li>
-                    <li><b>Stabilizzare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Effetto: una creatura morente a 0 PF diventa <b>Stabile</b> senza bisogno di TS contro morte.</li>
-                    <li><b>Parola di Radiosa / Fiamma Sacra Alternativa:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>1,5 m</b> | Effetto: TS Costituzione fallito = <b>1d6 danni radianti</b> (scala a 2d6/3d6/4d6) su creature entro 1,5 m.</li>
+                    <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Destrezza fallito = <b>1d8 danni radianti</b> (scala a 2d8/3d8/4d8), ignorando copertura parziale e di tre quarti.</li>
+                    <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a una prova di caratteristica a sua scelta.</li>
+                    <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (mantello in miniatura) | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a un tiro salvezza a sua scelta.</li>
+                    <li><b>Taumaturgia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: prodigi minori (voce amplificata, fiamme alterate, tremiti innocui, porte che si aprono/chiudono, occhi mutati).</li>
+                    <li><b>Rintocco dei Morti:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Saggezza fallito = <b>1d8 danni necrotici</b> (<b>1d12</b> se il bersaglio ha già perso PF; scala a 2d8/2d12, 3d8/3d12, 4d8/4d12).</li>
+                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, M</b> (lucciola o muschio fosforescente) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se ostile).</li>
+                    <li><b>Stabilizzare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: una creatura morente a 0 PF diventa <b>Stabile</b> senza bisogno di TS contro morte.</li>
+                    <li><b>Parola Radiosa:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V</b> | Gittata: <b>Incantatore (raggio 1,5 m)</b> | Durata: <b>Istantanea</b> | Effetto: TS Costituzione fallito = <b>1d6 danni radianti</b> (scala a 2d6/3d6/4d6) su creature entro 1,5 m.</li>
                 </ul>
             </div>`
         },
+
         {
             id: "incantesimi",
             titolo: "Incantesimi (1°–9° Liv.)",
@@ -3200,7 +3206,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> <b>Forma Selvatica</b> (trasformazione in bestie con GS e movimenti dedicati), controllo del territorio, concentrazione e <b>Corpo Senza Tempo</b>.</p>
             </div>`
         },
-                {
+{
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
             html: `<div style="font-size:12px; color:#ccc; line-height:1.45;">
@@ -3225,23 +3231,27 @@ const SEZIONI_CLASSE_CUSTOM = {
                     </tbody>
                 </table>
                 <p style="margin:0 0 8px 0;">
-                    Caratteristica: <b>Saggezza</b>. Puoi usare un focus druidico (ramo, verga, bastone o totem naturale) per le componenti <b>M</b> prive di costo in oro né consumo.
+                    Caratteristica: <b>Saggezza</b> (CD TS = 8 + Bonus di Competenza + Mod. SAG; tiro per colpire = Bonus di Competenza + Mod. SAG). Puoi usare un focus druidico (ramo, verga, bastone o totem naturale) per le componenti <b>M</b> prive di costo in oro né consumo.
                 </p>
                 <p style="margin:0 0 8px 0; color:#ddd;">
                     <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
                 </p>
                 <ul style="margin:0; padding-left:18px; font-size:12.5px; line-height:1.5; color:#ddd;">
-                    <li><b>Druidismo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Effetto: prodigi naturali minori (meteo locale, fiori/semi che sbocciano, odori/suoni, braci/fiamme).</li>
-                    <li><b>Frusta di Spine:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Effetto: attacco in mischia con incantesimo; <b>1d6 danni perforanti</b> (scala a 2d6/3d6/4d6) e tira verso di te di <b>3 m</b> una creatura Grande o inferiore.</li>
-                    <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a una prova di caratteristica a sua scelta.</li>
-                    <li><b>Produrre Fiamma:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m (lancio)</b> | Durata: <b>10 minuti</b> | Effetto: luce nella mano; puoi lanciare una fiamma (attacco a distanza con incantesimo) per <b>1d8 danni da fuoco</b> (scala a 2d8/3d8/4d8).</li>
-                    <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a un tiro salvezza a sua scelta.</li>
-                    <li><b>Shillelagh / Randello Incantato:</b> Tempo: <b>Azione Bonus</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto</b> | Effetto: bastone ferrato o randello usa <b>Saggezza</b> per colpire/danni e infligge <b>1d8</b> (scala con i livelli/regola del tavolo) come arma magica.</li>
-                    <li><b>Veleno Spruzzato:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Effetto: TS Costituzione fallito = <b>1d12 danni da veleno</b> (scala a 2d12/3d12/4d12).</li>
-                    <li><b>Rintocco dei Morti / Stabilizzare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Effetto: supporto d'emergenza (stabilizza a 0 PF) o danno necrotico se previsto dalla variante del tavolo.</li>
+                    <li><b>Druidismo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>Istantanea</b> | Effetto: prodigi naturali minori (meteo locale, fiori/semi che sbocciano, odori/suoni, braci/fiamme).</li>
+                    <li><b>Frusta di Spine:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (stelo di pianta spinosa) | Gittata: <b>9 m</b> | Durata: <b>Istantanea</b> | Effetto: attacco in mischia con incantesimo; <b>1d6 danni perforanti</b> (scala a 2d6/3d6/4d6) e tira verso di te di <b>3 m</b> una creatura Grande o inferiore.</li>
+                    <li><b>Guida:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a una prova di caratteristica a sua scelta.</li>
+                    <li><b>Produrre Fiamma:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Incantatore (lancio 9 m)</b> | Durata: <b>10 minuti</b> | Effetto: luce nella mano; puoi lanciare una fiamma (attacco a distanza con incantesimo) per <b>1d8 danni da fuoco</b> (scala a 2d8/3d8/4d8).</li>
+                    <li><b>Resistenza:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (mantello in miniatura) | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio aggiunge <b>1d4</b> a un tiro salvezza a sua scelta.</li>
+                    <li><b>Shillelagh:</b> Tempo: <b>Azione Bonus</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (vischio, trifoglio e randello o bastone ferrato) | Gittata: <b>Contatto</b> | Durata: <b>1 minuto</b> | Effetto: bastone ferrato o randello usa <b>Saggezza</b> per colpire/danni e infligge <b>1d8</b> (scala con i livelli/regola del tavolo) come arma magica.</li>
+                    <li><b>Veleno Spruzzato:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Costituzione fallito = <b>1d12 danni da veleno</b> (scala a 2d12/3d12/4d12).</li>
+                    <li><b>Rintocco dei Morti:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Saggezza fallito = <b>1d8 danni necrotici</b> (<b>1d12</b> se il bersaglio ha già perso PF; scala a 2d8/2d12, 3d8/3d12, 4d8/4d12).</li>
+                    <li><b>Stabilizzare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: una creatura morente a 0 PF diventa <b>Stabile</b> senza bisogno di TS contro morte.</li>
+                    <li><b>Creare Falò:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (quadrato 1,5 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: falò magico; TS Destrezza fallito = <b>1d8 danni da fuoco</b> (scala a 2d8/3d8/4d8) a chi entra o termina il turno nell'area.</li>
+                    <li><b>Modellare la Terra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S</b> | Gittata: <b>9 m (cubo 1,5 m)</b> | Durata: <b>Istantanea / 1 ora</b> | Effetto: scava, modella o crea terreno difficile in terra/pietra non lavorata (max 2 effetti attivi).</li>
                 </ul>
             </div>`
         },
+
         {
             id: "incantesimi",
             titolo: "Incantesimi (1°–9° Liv.)",
@@ -3700,7 +3710,7 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <p style="margin:0;"><b style="color:#ffcc00;">Meccanica Chiave:</b> Incantatore preparato con <b>Libro degli Incantesimi</b>, <b>Recupero Arcano</b> (1/RL) e <b>Tradizioni Arcane</b> (scuole di magia).</p>
             </div>`
         },
-        {
+{
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
             html: `<div style="font-size:12px; color:#ccc; line-height:1.45;">
@@ -3725,27 +3735,30 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                     </tbody>
                 </table>
                 <p style="margin:0 0 8px 0;">
-                    Caratteristica: <b>Intelligenza</b>. Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.
+                    Caratteristica: <b>Intelligenza</b> (CD TS = 8 + Bonus di Competenza + Mod. INT; tiro per colpire = Bonus di Competenza + Mod. INT). Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.
                 </p>
                 <p style="margin: 0 0 8px 0; color: #ddd;">
                     <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
                 </p>
                 <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; color: #ddd;">
-                    <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da fuoco</b> (scala a 2d10/3d10/4d10) e infiamma oggetti infiammabili non indossati/trasportati.</li>
-                    <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
-                    <li><b>Tocco Gelido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto / 18 m</b> | Effetto: tiro per colpire con incantesimo; <b>1d8 danni necrotici</b> (scala a 2d8/3d8/4d8) e il bersaglio non può recuperare PF fino all'inizio del tuo prossimo turno.</li>
-                    <li><b>Lame di Rombo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Effetto: <b>1d6 danni sonori</b> (scala con i livelli); se il bersaglio si muove volontariamente nel suo turno subisce <b>+1d8 danni sonori extra</b> (scalando con i livelli).</li>
-                    <li><b>Spruzzo Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> (1 o 2 creature entro 1,5 m) | Effetto: <b>1d6 danni da acido</b> (scala a 2d6/3d6/4d6) su TS Destrezza fallito.</li>
-                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; con 1 Azione sposta/manipola oggetti fino a 5 kg (10 kg se indicato dal tavolo), apre porte non bloccate o svuota fiale.</li>
-                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se tenuto da creatura ostile).</li>
-                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare 0,03 m³, accendere/spegnere fiamme, suoni/odori/piccole illusioni).</li>
-                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
-                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
-                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto toccato.</li>
-                    <li><b>Protezione dalle Armi:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 round (fino a fine prossimo turno)</b> | Effetto: Resistenza a contundenti, perforanti e taglienti da attacchi con armi.</li>
+                    <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da fuoco</b> (scala a 2d10/3d10/4d10) e infiamma oggetti infiammabili non indossati/trasportati.</li>
+                    <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
+                    <li><b>Tocco Gelido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni necrotici</b> (scala a 2d8/3d8/4d8) e il bersaglio non può recuperare PF fino all'inizio del tuo prossimo turno.</li>
+                    <li><b>Lame di Rombo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (arma da mischia del valore di almeno 1 pc) | Gittata: <b>Incantatore (raggio 1,5 m)</b> | Durata: <b>1 round</b> | Effetto: attacco con arma in mischia; infligge danno dell'arma + <b>1d8 danni da tuono</b> (scala a 2d8/3d8/4d8) se il bersaglio si muove volontariamente nel suo turno.</li>
+                    <li><b>Spruzzo Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (1 o 2 creature entro 1,5 m)</b> | Durata: <b>Istantanea</b> | Effetto: <b>1d6 danni da acido</b> (scala a 2d6/3d6/4d6) su TS Destrezza fallito.</li>
+                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; con 1 Azione sposta/manipola oggetti fino a 5 kg (10 kg se indicato dal tavolo), apre porte non bloccate o svuota fiale.</li>
+                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, M</b> (lucciola o muschio fosforescente) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se tenuto da creatura ostile).</li>
+                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare 0,03 m³, accendere/spegnere fiamme, suoni/odori/piccole illusioni).</li>
+                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (lana di pecora) | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
+                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (corto pezzo di filo di rame) | Gittata: <b>36 m</b> | Durata: <b>1 round</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
+                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (due magneti) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto toccato.</li>
+                    <li><b>Protezione dalle Armi:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Incantatore</b> | Durata: <b>1 round (fino a fine prossimo turno)</b> | Effetto: Resistenza a contundenti, perforanti e taglienti da attacchi con armi.</li>
+                    <li><b>Raggio di Fuoco / Raggio Rovente (Trucchetto di Utilità) — Frastornare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Intelligenza fallito = <b>1d6 danni psichici</b> (scala a 2d6/3d6/4d6) e sottrae <b>1d4</b> al prossimo tiro per colpire del bersaglio.</li>
+                    <li><b>Saetta di Fuoco / Folgore (Lama Cantante):</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (arma da mischia del valore di almeno 1 pc) | Gittata: <b>Incantatore (raggio 1,5 m)</b> | Durata: <b>1 round</b> | Effetto: attacco in mischia con arma; il bersaglio riceve <b>1d8 danni da fulmine</b> (scala a 2d8/3d8/4d8) se si muove o resta adiacente secondo la variante del tavolo.</li>
                 </ul>
             </div>`
         },
+
 
         {
             id: "incantesimi",
@@ -4540,7 +4553,7 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
             </div>`
 
         },
-               {
+{
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
             html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
@@ -4565,26 +4578,30 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                     </tbody>
                 </table>
                 <p style="margin:0 0 8px 0;">
-                    Caratteristica: <b>Carisma</b>. Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.
+                    Caratteristica: <b>Carisma</b> (CD TS = 8 + Bonus di Competenza + Mod. CAR; tiro per colpire = Bonus di Competenza + Mod. CAR). Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.
                 </p>
                 <p style="margin:0 0 8px 0; color:#ddd;">
                     <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni ed effetti scalano al livello totale del personaggio: <b>1 dado</b> al Lv.1, <b>2 dadi</b> al Lv.5, <b>3 dadi</b> al Lv.11, <b>4 dadi</b> al Lv.17.
                 </p>
                 <ul style="margin:0; padding-left:18px; font-size:12.5px; line-height:1.5; color:#ddd;">
-                    <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da fuoco</b> (scala a 2d10/3d10/4d10) e infiamma oggetti infiammabili non indossati.</li>
-                    <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
-                    <li><b>Stretta Folgorante:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Effetto: tiro per colpire con incantesimo in mischia; <b>1d8 danni da fulmine</b> (scala a 2d8/3d8/4d8) e Vantaggio se il bersaglio indossa armatura metallica.</li>
-                    <li><b>Fiotto d'Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>18 m</b> (1 o 2 creature entro 1,5 m) | Effetto: TS Destrezza fallito = <b>1d6 danni da acido</b> (scala a 2d6/3d6/4d6).</li>
-                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare, accendere/spegnere fiamme, suoni, odori).</li>
-                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; sposta/manipola oggetti fino a 5 kg, apre porte non bloccate o svuota fiale.</li>
-                    <li><b>Luci Danzanti:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: fino a 4 luci fluttuanti (luce fioca 3 m) spostabili con Azione Bonus.</li>
-                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se ostile).</li>
-                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto toccato.</li>
-                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
-                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
+                    <li><b>Dardo di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da fuoco</b> (scala a 2d10/3d10/4d10) e infiamma oggetti infiammabili non indossati.</li>
+                    <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
+                    <li><b>Stretta Folgorante:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo in mischia; <b>1d8 danni da fulmine</b> (scala a 2d8/3d8/4d8) e Vantaggio se il bersaglio indossa armatura metallica.</li>
+                    <li><b>Fiotto d'Acido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (1 o 2 creature entro 1,5 m)</b> | Durata: <b>Istantanea</b> | Effetto: TS Destrezza fallito = <b>1d6 danni da acido</b> (scala a 2d6/3d6/4d6).</li>
+                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare, accendere/spegnere fiamme, suoni, odori).</li>
+                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; sposta/manipola oggetti fino a 5 kg, apre porte non bloccate o svuota fiale.</li>
+                    <li><b>Luci Danzanti:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (un po' di fosforo, legno bruciato o pelle di lucciola) | Gittata: <b>36 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: fino a 4 luci fluttuanti (luce fioca 3 m) spostabili con Azione Bonus.</li>
+                    <li><b>Luce:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, M</b> (lucciola o muschio fosforescente) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: luce intensa 6 m + luce fioca 6 m sull'oggetto toccato (TS Destrezza se ostile).</li>
+                    <li><b>Riparare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (due magneti) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: ripara 1 singola frattura o strappo (fino a 30 cm) in un oggetto toccato.</li>
+                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (lana di pecora) | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
+                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (corto pezzo di filo di rame) | Gittata: <b>36 m</b> | Durata: <b>1 round</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
+                    <li><b>Fiamma Sacra:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Destrezza fallito = <b>1d8 danni radianti</b> (scala a 2d8/3d8/4d8), ignorando copertura parziale e di tre quarti.</li>
+                    <li><b>Frastornare:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Intelligenza fallito = <b>1d6 danni psichici</b> (scala a 2d6/3d6/4d6) e sottrae <b>1d4</b> al prossimo tiro per colpire del bersaglio.</li>
+                    <li><b>Protezione dalle Armi:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Incantatore</b> | Durata: <b>1 round (fino a fine prossimo turno)</b> | Effetto: Resistenza a contundenti, perforanti e taglienti da attacchi con armi.</li>
                 </ul>
             </div>`
         },
+
 
           {
             id: "incantesimi",
@@ -4787,7 +4804,7 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <p style="margin:0;"><b style="color:#ffcc00;">Meccaniche Chiave:</b> <b>Suppliche Occulte</b> (2 al 2° liv., fino a 8 al 17° liv.: potenziano trucchetti, concedono visione/incantesimi a volontà o rituali) e <b>Dono del Patto</b> (3° liv.: <i>Tomo</i>, <i>Catena</i> o <i>Lama</i>).</p>
             </div>`
         },
-                {
+{
             id: "trucchetti",
             titolo: "Trucchetti (0 Slot)",
             html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
@@ -4812,20 +4829,23 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                     </tbody>
                 </table>
                 <p style="margin:0 0 8px 0;">
-                    Caratteristica: <b>Carisma</b>. Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.
+                    Caratteristica: <b>Carisma</b> (CD TS = 8 + Bonus di Competenza + Mod. CAR; tiro per colpire = Bonus di Competenza + Mod. CAR). Puoi usare un focus arcano (bacchetta, bastone, cristallo, globo o verga) per le componenti <b>M</b> prive di costo in oro né consumo.
                 </p>
                 <p style="margin:0 0 8px 0; color:#ddd;">
                     <b>Regola dei Trucchetti:</b> a volontà (<b>0 slot incantesimo</b>, non sono Rituali). Danni, raggi ed effetti scalano al livello totale del personaggio: <b>1</b> al Lv.1, <b>2</b> al Lv.5, <b>3</b> al Lv.11, <b>4</b> al Lv.17.
                 </p>
                 <ul style="margin:0; padding-left:18px; font-size:12.5px; line-height:1.5; color:#ddd;">
-                    <li><b>Deflagrazione Occulta:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da forza</b> per raggio (1 raggio al Lv.1, 2 al Lv.5, 3 al Lv.11, 4 al Lv.17). Potenziabile con <i>Deflagrazione Agonizzante</i> (<b>+Mod. Carisma</b> ai danni) e <i>Deflagrazione Respingente</i> (spinta di <b>3 m</b>).</li>
-                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare, accendere/spegnere fiamme, suoni, odori).</li>
-                    <li><b>Tocco Gelido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>Contatto / 18 m</b> | Effetto: tiro per colpire con incantesimo; <b>1d8 danni necrotici</b> (scala a 2d8/3d8/4d8) e il bersaglio non può recuperare PF fino all'inizio del tuo prossimo turno.</li>
-                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; sposta/manipola oggetti fino a 5 kg, apre porte non bloccate o svuota fiale.</li>
-                    <li><b>Amicizia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: Vantaggio sulle prove di Carisma verso 1 creatura non ostile; al termine può accorgersi della manipolazione.</li>
-                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
-                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Gittata: <b>36 m</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
-                    <li><b>Protezione dalle Armi:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Durata: <b>1 round (fino a fine prossimo turno)</b> | Effetto: Resistenza a contundenti, perforanti e taglienti da attacchi con armi.</li>
+                    <li><b>Deflagrazione Occulta:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d10 danni da forza</b> per raggio (1 raggio al Lv.1, 2 al Lv.5, 3 al Lv.11, 4 al Lv.17). Potenziabile con <i>Deflagrazione Agonizzante</i> (<b>+Mod. Carisma</b> ai danni) e <i>Deflagrazione Respingente</i> (spinta di <b>3 m</b>).</li>
+                    <li><b>Prestidigitazione:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>Fino a 1 ora</b> | Effetto: piccoli effetti di utilità (pulire/sporcare, scaldare/raffreddare, accendere/spegnere fiamme, suoni, odori).</li>
+                    <li><b>Tocco Gelido:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni necrotici</b> (scala a 2d8/3d8/4d8) e il bersaglio non può recuperare PF fino all'inizio del tuo prossimo turno.</li>
+                    <li><b>Mano Magica:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: mano spettrale entro 9 m; sposta/manipola oggetti fino a 5 kg, apre porte non bloccate o svuota fiale.</li>
+                    <li><b>Amicizia:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (piccola quantità di trucco applicato sul viso) | Gittata: <b>Incantatore</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: Vantaggio sulle prove di Carisma verso 1 creatura non ostile; al termine può accorgersi della manipolazione.</li>
+                    <li><b>Illusione Minore:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>S, M</b> (lana di pecora) | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: suono o immagine statica fino a un cubo di 1,5 m (prova Intelligenza [Indagare] per scoprirla).</li>
+                    <li><b>Messaggio:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S, M</b> (corto pezzo di filo di rame) | Gittata: <b>36 m</b> | Durata: <b>1 round</b> | Effetto: sussurro a 1 creatura entro 36 m che può sentirti; può risponderti con un bisbiglio udibile solo da te.</li>
+                    <li><b>Protezione dalle Armi:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>Incantatore</b> | Durata: <b>1 round (fino a fine prossimo turno)</b> | Effetto: Resistenza a contundenti, perforanti e taglienti da attacchi con armi.</li>
+                    <li><b>Raggio di Gelo:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: tiro per colpire con incantesimo a distanza; <b>1d8 danni da freddo</b> (scala a 2d8/3d8/4d8) e riduce la velocità di <b>-3 m</b> fino all'inizio del tuo prossimo turno.</li>
+                    <li><b>Mente Sferzante:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>1 round</b> | Effetto: TS Intelligenza fallito = <b>1d6 danni psichici</b> (scala a 2d6/3d6/4d6) e sottrae <b>1d4</b> al prossimo tiro per colpire del bersaglio.</li>
+                    <li><b>Rintocco dei Morti:</b> Tempo: <b>1 Azione</b> | Slot: <b>0 (Trucchetto)</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Saggezza fallito = <b>1d8 danni necrotici</b> (<b>1d12</b> se il bersaglio ha già perso PF; scala a 2d8/2d12, 3d8/3d12, 4d8/4d12).</li>
                 </ul>
             </div>`
         },
