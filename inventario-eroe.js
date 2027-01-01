@@ -116,6 +116,16 @@ function normalizzaTipoOggetto(tipoRaw) {
     return "oggetto";
 }
 
+function eEquipaggiabile(oggetto) {
+    if (!oggetto) return false;
+    const tipo = normalizzaTipoOggetto(oggetto.tipo || oggetto.categoria);
+    return tipo === "arma" || tipo === "scudo" || tipo === "armatura" || tipo === "amuleto";
+}
+
+function eImpilabile(oggetto) {
+    return !eEquipaggiabile(oggetto);
+}
+
 function puoAndareInSlotEquip(oggetto, slotDestinazione) {
     if (!oggetto || !slotDestinazione) return { valido: false, motivo: "Destinazione non valida." };
 
@@ -165,7 +175,7 @@ function getIconaOggetto(oggetto) {
 function getPesoOggetto(oggetto) {
     if (!oggetto) return 0;
     const pesoUnitario = parseFloat(String(oggetto.peso ?? oggetto.pesoUnitario ?? 0).replace(",", "."));
-    const quantita = Math.max(1, parseInt(oggetto.quantita, 10) || 1);
+    const quantita = eImpilabile(oggetto) ? Math.max(1, parseInt(oggetto.quantita, 10) || 1) : 1;
     if (isNaN(pesoUnitario) || pesoUnitario < 0) return 0;
     return pesoUnitario * quantita;
 }
@@ -183,32 +193,60 @@ function calcolaForzaTotale(datiPG) {
     return Math.max(1, base + bonusRazza + bonusASI);
 }
 
+function normalizzaOggettoEquip(oggetto) {
+    if (!oggetto || typeof oggetto !== "object") return null;
+    return {
+        ...oggetto,
+        quantita: 1
+    };
+}
+
 function normalizzaListaZaino(rawZaino) {
     if (!rawZaino) return [];
-    const mapItem = (item, idFallback) => ({
-        id: item.id || idFallback,
-        nome: item.nome || "Oggetto",
-        tipo: item.tipo || item.categoria || "oggetto",
-        effettoTipo: item.effettoTipo === "curativo" ? "curativo" : "altro",
-        curaPF: Math.max(0, parseInt(item.curaPF, 10) || 0),
-        peso: parseFloat(String(item.peso ?? 0).replace(",", ".")) || 0,
-        quantita: Math.max(1, parseInt(item.quantita, 10) || 1),
-        costo: item.costo || "",
-        descrizione: item.descrizione || "",
-        danno: item.danno || "",
-        ca: item.ca || "",
-        bonus: item.bonus || ""
-    });
+    const risultati = [];
+
+    const espandiItem = (item, idFallback) => {
+        const base = {
+            id: item.id || idFallback,
+            nome: item.nome || "Oggetto",
+            tipo: item.tipo || item.categoria || "oggetto",
+            effettoTipo: item.effettoTipo === "curativo" ? "curativo" : "altro",
+            curaPF: Math.max(0, parseInt(item.curaPF, 10) || 0),
+            peso: parseFloat(String(item.peso ?? 0).replace(",", ".")) || 0,
+            quantita: Math.max(1, parseInt(item.quantita, 10) || 1),
+            costo: item.costo || "",
+            descrizione: item.descrizione || "",
+            danno: item.danno || "",
+            ca: item.ca || "",
+            bonus: item.bonus || "",
+            icona: item.icona || ""
+        };
+
+        if (eImpilabile(base)) {
+            risultati.push(base);
+            return;
+        }
+
+        // Gli oggetti equipaggiabili non si impilano: li separiamo in singoli pezzi
+        const copie = base.quantita;
+        for (let c = 0; c < copie; c++) {
+            risultati.push({
+                ...base,
+                id: copie > 1 ? `${base.id}_copy_${c}` : base.id,
+                quantita: 1
+            });
+        }
+    };
 
     if (Array.isArray(rawZaino)) {
-        return rawZaino.filter(Boolean).map((item, idx) => mapItem(item, `item_${idx}_${Date.now()}`));
-    }
-    if (typeof rawZaino === "object") {
-        return Object.entries(rawZaino)
+        rawZaino.filter(Boolean).forEach((item, idx) => espandiItem(item, `item_${idx}_${Date.now()}`));
+    } else if (typeof rawZaino === "object") {
+        Object.entries(rawZaino)
             .filter(([, item]) => item && typeof item === "object")
-            .map(([key, item]) => mapItem(item, key));
+            .forEach(([key, item]) => espandiItem(item, key));
     }
-    return [];
+
+    return risultati;
 }
 
 function calcolaPesoTotaleInventario(stato) {
@@ -319,7 +357,8 @@ function renderizzaUIInventario(modal, database, stanzaId, mioNome) {
         const obj = statoCorrente.zaino[i] || null;
         if (obj) {
             const pesoTotObj = formattaPeso(getPesoOggetto(obj));
-            const badgeQta = obj.quantita > 1
+            const mostraBadgeQta = eImpilabile(obj) && obj.quantita > 1;
+            const badgeQta = mostraBadgeQta
                 ? `<span style="position: absolute; top: 3px; right: 5px; background: #ffcc00; color: #111; font-size: 10px; font-weight: bold; padding: 0 4px; border-radius: 3px;">x${obj.quantita}</span>`
                 : "";
             const badgeCura = obj.effettoTipo === "curativo"
@@ -489,12 +528,14 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         const nuovoZaino = [...statoCorrente.zaino];
         const nuovoEquip = { ...statoCorrente.equipaggiamento };
 
+        const oggettoDaEquipaggiare = normalizzaOggettoEquip(oggettoOrigine);
+
         if (precedente) {
             nuovoZaino.splice(idx, 1, precedente);
         } else {
             nuovoZaino.splice(idx, 1);
         }
-        nuovoEquip[slotDest] = oggettoOrigine;
+        nuovoEquip[slotDest] = oggettoDaEquipaggiare;
 
         statoCorrente.zaino = nuovoZaino;
         statoCorrente.equipaggiamento = nuovoEquip;
@@ -521,12 +562,14 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
         const nuovoZaino = [...statoCorrente.zaino];
         const idxDest = typeof destinazione.index === "number" ? destinazione.index : nuovoZaino.length;
 
+        const oggettoDaRiporre = normalizzaOggettoEquip(oggettoOrigine);
+
         if (nuovoZaino[idxDest]) {
             const oggettoZaino = nuovoZaino[idxDest];
-            nuovoZaino[idxDest] = oggettoOrigine;
+            nuovoZaino[idxDest] = oggettoDaRiporre;
             nuovoZaino.push(oggettoZaino);
         } else {
-            nuovoZaino.push(oggettoOrigine);
+            nuovoZaino.push(oggettoDaRiporre);
         }
 
         statoCorrente.equipaggiamento = nuovoEquip;
@@ -563,8 +606,8 @@ function eseguiSpostamentoOggetto(origine, destinazione, database, stanzaId, mio
 
         nascondiAvvisoCompatibilita();
         const nuovoEquip = { ...statoCorrente.equipaggiamento };
-        nuovoEquip[slotA] = objB;
-        nuovoEquip[slotB] = oggettoOrigine;
+        nuovoEquip[slotA] = objB ? normalizzaOggettoEquip(objB) : null;
+        nuovoEquip[slotB] = normalizzaOggettoEquip(oggettoOrigine);
 
         statoCorrente.equipaggiamento = nuovoEquip;
         riordinoPendente = false;
@@ -826,7 +869,7 @@ async function usaConsumabileDaZaino(index, oggetto, database, stanzaId, mioNome
     const isCurativo = oggetto.effettoTipo === "curativo";
     const curaPF = isCurativo ? Math.max(0, parseInt(oggetto.curaPF, 10) || 0) : 0;
 
-    if (nuovoZaino[index].quantita > 1) {
+    if (eImpilabile(oggetto) && nuovoZaino[index].quantita > 1) {
         nuovoZaino[index] = { ...nuovoZaino[index], quantita: nuovoZaino[index].quantita - 1 };
     } else {
         nuovoZaino.splice(index, 1);
@@ -924,6 +967,7 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
     const curaPF = Math.max(0, parseInt(oggetto.curaPF, 10) || 0);
     const pesoUnit = formattaPeso(oggetto.peso || 0);
     const pesoTot = formattaPeso(getPesoOggetto(oggetto));
+    const qtaVisibile = eImpilabile(oggetto) ? oggetto.quantita : 1;
 
     let bottoniEquip = "";
     if (tipo === "arma") {
@@ -951,7 +995,7 @@ function mostraAzioniZaino(oggetto, index, database, stanzaId, mioNome, modal) {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
             <div>
                 <div style="font-size: 16px; font-weight: bold; color: #ffcc00;">
-                    ${getIconaOggetto(oggetto)} ${oggetto.nome} ${oggetto.quantita > 1 ? `(x${oggetto.quantita})` : ""}
+                    ${getIconaOggetto(oggetto)} ${oggetto.nome} ${qtaVisibile > 1 ? `(x${qtaVisibile})` : ""}
                 </div>
                 <div style="font-size: 12px; color: #ccc; margin-top: 3px;">
                     Tipo: <b>${oggetto.tipo || "Oggetto"}</b>
@@ -1113,12 +1157,12 @@ export function apriSchermataInventarioEroe(arg1, arg2, arg3) {
             oro: Math.max(0, parseInt(cacheLS.stato.oro, 10) || 0),
             zaino: normalizzaListaZaino(cacheLS.stato.zaino),
             equipaggiamento: {
-                armaPrimaria: cacheLS.stato.equipaggiamento?.armaPrimaria || null,
-                armaSecondaria: cacheLS.stato.equipaggiamento?.armaSecondaria || null,
-                armatura: cacheLS.stato.equipaggiamento?.armatura || null,
-                amuleto1: cacheLS.stato.equipaggiamento?.amuleto1 || null,
-                amuleto2: cacheLS.stato.equipaggiamento?.amuleto2 || null,
-                amuleto3: cacheLS.stato.equipaggiamento?.amuleto3 || null
+                armaPrimaria: normalizzaOggettoEquip(cacheLS.stato.equipaggiamento?.armaPrimaria),
+                armaSecondaria: normalizzaOggettoEquip(cacheLS.stato.equipaggiamento?.armaSecondaria),
+                armatura: normalizzaOggettoEquip(cacheLS.stato.equipaggiamento?.armatura),
+                amuleto1: normalizzaOggettoEquip(cacheLS.stato.equipaggiamento?.amuleto1),
+                amuleto2: normalizzaOggettoEquip(cacheLS.stato.equipaggiamento?.amuleto2),
+                amuleto3: normalizzaOggettoEquip(cacheLS.stato.equipaggiamento?.amuleto3)
             },
             forzaTotale: Math.max(1, parseInt(cacheLS.stato.forzaTotale, 10) || 10),
             pesoTrasportabileCustom: cacheLS.stato.pesoTrasportabileCustom ?? null
@@ -1147,12 +1191,12 @@ export function apriSchermataInventarioEroe(arg1, arg2, arg3) {
                 oro: Math.max(0, parseInt(dati.oro, 10) || 0),
                 zaino: riordinoPendente ? statoCorrente.zaino : zainoDB,
                 equipaggiamento: {
-                    armaPrimaria: eqSalvato.armaPrimaria || null,
-                    armaSecondaria: eqSalvato.armaSecondaria || null,
-                    armatura: eqSalvato.armatura || null,
-                    amuleto1: eqSalvato.amuleto1 || null,
-                    amuleto2: eqSalvato.amuleto2 || null,
-                    amuleto3: eqSalvato.amuleto3 || null
+                    armaPrimaria: normalizzaOggettoEquip(eqSalvato.armaPrimaria),
+                    armaSecondaria: normalizzaOggettoEquip(eqSalvato.armaSecondaria),
+                    armatura: normalizzaOggettoEquip(eqSalvato.armatura),
+                    amuleto1: normalizzaOggettoEquip(eqSalvato.amuleto1),
+                    amuleto2: normalizzaOggettoEquip(eqSalvato.amuleto2),
+                    amuleto3: normalizzaOggettoEquip(eqSalvato.amuleto3)
                 },
                 forzaTotale: calcolaForzaTotale(dati),
                 pesoTrasportabileCustom: dati.pesoTrasportabile !== undefined ? Number(dati.pesoTrasportabile) : null
