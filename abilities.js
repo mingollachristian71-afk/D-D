@@ -2426,7 +2426,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                 </ul>
             </div>`
         },
-                {
+        {
             id: "incantesimi",
             titolo: "Incantesimi (1°–5° Liv.)",
             html: `<div style="font-size:12px; color:#ddd; line-height:1.45;">
@@ -2491,7 +2491,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Pelle di Pietra:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (polvere di diamante da 100 mo, consumata) | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: Resistenza a danni fisici non magici.</li>
                             <li><b>Segugio Fedele di Mordenkainen:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (fischietto d'argento, pezzetto d'osso e filo) | Gittata: <b>9 m</b> | Durata: <b>8 ore</b> | Effetto: segugio invisibile che avvisa e attacca creature ostili entro 9 m.</li>
                             <li><b>Fabbricare:</b> Tempo: <b>10 minuti</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>Istantanea</b> | Effetto: converte materie prime in un oggetto non magico (arma, armatura, attrezzo).</li>
-                            <li><b>Individuazione della Creatura:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (museo/pelo di segugio) | Gittata: <b>Incantatore</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: percepisci direzione e distanza di creature specifiche entro 300 m.</li>
+                            <li><b>Individuazione della Creatura:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (pelo di segugio) | Gittata: <b>Incantatore</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: percepisci direzione e distanza di creature specifiche entro 300 m.</li>
                             <li><b>Evocare Costrutto:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (scrigno ornamentale da 200 mo) | Gittata: <b>27 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: evoca uno spirito costrutto (Argilla, Metallo o Pietra) che combatte ai tuoi ordini.</li>
                             <li><b>Sfera Elastica di Otiluke:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (emisfero di cristallo o vetro) | Gittata: <b>9 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: intrappola una creatura in una sfera di forza (TS Destrezza).</li>
                         </ul>
@@ -2511,6 +2511,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                 </div>
             </div>`
         },
+
 
         {
             id: "vantaggi",
@@ -2747,8 +2748,8 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Caduta Morbida [Reazione]:</b> Tempo: <b>Reazione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, M</b> (piccola piuma o lanugine) | Gittata: <b>18 m</b> | Durata: <b>1 minuto</b> | Effetto: fino a 5 creature non subiscono danni da caduta.</li>
                             <li><b>Identificare [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S, M</b> (perla da 100 mo e piuma di gufo) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: rivela proprietà magiche e incantesimi attivi.</li>
                             <li><b>Comprendere Linguaggi [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S, M</b> (fuliggine e sale) | Gittata: <b>Incantatore</b> | Durata: <b>1 ora</b> | Effetto: comprendi qualsiasi lingua parlata e leggi scritture comprensibili.</li>
-                            <li><b>Dissonanze Sussurrate (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Saggezza fallito = <b>3d6 danni psichici</b> e il bersaglio deve usare la Reazione per allontanarsi.</li>
-                            <li><b>Eroismo (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: immunità a <i>Spaventato</i> e <b>Mod. Carisma PF temporanei</b> a inizio di ogni turno.</li>
+                            <li><b>Dissonanze Sussurrate:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Saggezza fallito = <b>3d6 danni psichici</b> e il bersaglio deve usare la Reazione per allontanarsi.</li>
+                            <li><b>Eroismo:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: immunità a <i>Spaventato</i> e <b>Mod. Carisma PF temporanei</b> a inizio di ogni turno.</li>
                         </ul>
                     </div>
 
@@ -2762,7 +2763,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Frantumare:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (scheggia di mica) | Gittata: <b>18 m (sfera raggio 3 m)</b> | Durata: <b>Istantanea</b> | Effetto: TS Costituzione fallito = <b>3d8 danni sonori</b> (metà se riesce).</li>
                             <li><b>Ristorare Inferiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: rimuove 1 malattia o 1 condizione (Accecato, Assordato, Paralizzato, Avvelenato).</li>
                             <li><b>Calmare Emozioni:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (sfera raggio 6 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: sopprime Affascinato/Spaventato o neutralizza ostilità nell'area.</li>
-                            <li><b>Incapacitare / Frantuma Mente (Aggiunto — Frastuono):</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Saggezza fallito = <b>2d6 danni psichici</b> e niente Reazioni fino al prossimo turno.</li>
+                            <li><b>Frantuma Mente:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: TS Saggezza fallito = <b>2d6 danni psichici</b> e niente Reazioni fino al prossimo turno.</li>
                         </ul>
                     </div>
 
@@ -2775,7 +2776,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Glifo di Interdizione:</b> Tempo: <b>1 ora</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (incenso e polvere di diamante da 200 mo, consumati) | Gittata: <b>Contatto</b> | Durata: <b>Finché non innescato o dissolto</b> | Effetto: trappola magica o incantesimo immagazzinato.</li>
                             <li><b>Immagine Maggiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (lana di pecora) | Gittata: <b>36 m (cubo 6 m)</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: illusione multisensoriale realistica.</li>
                             <li><b>Piccolo Capanno di Leomund [Rituale]:</b> Tempo: <b>1 minuto / +10 min Rituale</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (emisfero di cristallo o vetro) | Gittata: <b>Incantatore (raggio 3 m)</b> | Durata: <b>8 ore</b> | Effetto: cupola protettiva per il gruppo.</li>
-                            <li><b>Linguaggi / Lingue (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, M</b> (modellino di zigurrat in argilla) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: la creatura comprende e parla qualsiasi lingua.</li>
+                            <li><b>Linguaggi:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, M</b> (modellino di zigurrat in argilla) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: la creatura comprende e parla qualsiasi lingua.</li>
                         </ul>
                     </div>
 
@@ -2787,7 +2788,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Invisibilità Superiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: bersaglio <b>Invisibile</b> anche durante attacchi/incantesimi.</li>
                             <li><b>Libertà di Movimento:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (cinghia di cuoio) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: ignora terreno difficile, paralisi e costrizioni magiche.</li>
                             <li><b>Confusione:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (3 gusci di noce) | Gittata: <b>27 m (sfera raggio 3 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = comportamento erratico e niente Reazioni.</li>
-                            <li><b>Compulsione (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = sposta le creature in una direzione scelta con Azione Bonus.</li>
+                            <li><b>Compulsione:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Saggezza fallito = sposta le creature in una direzione scelta con Azione Bonus.</li>
                         </ul>
                     </div>
 
@@ -2799,7 +2800,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Animare Oggetti:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: anima fino a 10 oggetti non magici.</li>
                             <li><b>Cerchio di Teletrasporto:</b> Tempo: <b>1 minuto</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, M</b> (gessi e inchiostri rari da 50 mo, consumati) | Gittata: <b>3 m</b> | Durata: <b>1 round</b> | Effetto: portale verso un cerchio permanente conosciuto.</li>
                             <li><b>Scrutare:</b> Tempo: <b>10 minuti</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (focus da 1.000 mo, es. specchio o sfera di cristallo) | Gittata: <b>Illimitata (stesso piano)</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: osserva a distanza un bersaglio o luogo.</li>
-                            <li><b>Sinapsi Statica (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>27 m (sfera raggio 6 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Intelligenza fallito = <b>5d6 danni psichici</b> e penalità 1d6 a tiri/concentrazione.</li>
+                            <li><b>Sinapsi Statica:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>27 m (sfera raggio 6 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Intelligenza fallito = <b>5d6 danni psichici</b> e penalità 1d6 a tiri/concentrazione.</li>
                         </ul>
                     </div>
 
@@ -2810,7 +2811,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Guarigione:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: ripristina <b>70 PF</b> e rimuove Cecità, Sordità e malattie.</li>
                             <li><b>Danza Irresistibile di Otto:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: il bersaglio è costretto a danzare (svantaggio DES/attacchi, vantaggio contro di lui).</li>
                             <li><b>Eroi:</b> Tempo: <b>10 minuti</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (calice ingioiellato da 1.000 mo, consumato) | Gittata: <b>3 m</b> | Durata: <b>24 ore</b> | Effetto: immunità a Spaventato/veleno e <b>+2d10 PF temporanei</b> ogni 10 min.</li>
-                            <li><b>Trova il Sentiero (Aggiunto):</b> Tempo: <b>1 minuto</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (strumento di divinazione) | Gittata: <b>Incantatore</b> | Durata: <b>1 giorno (Concentrazione)</b> | Effetto: determina il percorso più diretto verso una destinazione nota.</li>
+                            <li><b>Trova il Sentiero:</b> Tempo: <b>1 minuto</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (strumento di divinazione) | Gittata: <b>Incantatore</b> | Durata: <b>1 giorno (Concentrazione)</b> | Effetto: determina il percorso più diretto verso una destinazione nota.</li>
                         </ul>
                     </div>
 
@@ -2820,8 +2821,8 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Teletrasporto:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Componenti: <b>V</b> | Gittata: <b>3 m</b> | Durata: <b>Istantanea</b> | Effetto: sposta te e fino a 8 creature consenzienti.</li>
                             <li><b>Resurrezione:</b> Tempo: <b>1 ora</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S, M</b> (diamante da 1.000 mo, consumato) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: riporta in vita una creatura morta fino a 1 secolo.</li>
                             <li><b>Miraggio Arcano:</b> Tempo: <b>10 minuti</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Vista</b> | Durata: <b>10 giorni</b> | Effetto: altera visivamente e tattilmente un'area fino a 1,5 km².</li>
-                            <li><b>Spada di Mordenkainen (Segreti Magici / Estesa):</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S, M</b> (spadina d'argento da 250 mo) | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: evoca una spada di forza per attacchi a distanza/mischia da <b>3d10</b>.</li>
-                            <li><b>Etereo (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>8 ore</b> | Effetto: passa nel Piano Etereo con te e fino a 3 creature consenzienti.</li>
+                            <li><b>Spada di Mordenkainen:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S, M</b> (spadina d'argento da 250 mo) | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: evoca una spada di forza per attacchi a distanza/mischia da <b>3d10</b>.</li>
+                            <li><b>Etereo:</b> Tempo: <b>1 Azione</b> | Slot: <b>7° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>8 ore</b> | Effetto: passa nel Piano Etereo con te e fino a 3 creature consenzienti.</li>
                         </ul>
                     </div>
 
@@ -2831,7 +2832,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Dominare Mostri:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: controllo mentale su qualsiasi tipo di creatura.</li>
                             <li><b>Vuoto Mentale:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>24 ore</b> | Effetto: immunità a danni psichici e percezione magica.</li>
                             <li><b>Parola del Potere: Stordire:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: <b>Stordito</b> se il bersaglio ha <b>150 PF o meno</b>.</li>
-                            <li><b>Gabbia di Forza (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Componenti: <b>V, S, M</b> (polvere di diamante da 1.500 mo, consumata) | Gittata: <b>30 m</b> | Durata: <b>1 ora</b> | Effetto: intrappola un'area in una gabbia o scatola indistruttibile.</li>
+                            <li><b>Gabbia di Forza:</b> Tempo: <b>1 Azione</b> | Slot: <b>8° liv.</b> | Componenti: <b>V, S, M</b> (polvere di diamante da 1.500 mo, consumata) | Gittata: <b>30 m</b> | Durata: <b>1 ora</b> | Effetto: intrappola un'area in una gabbia o scatola indistruttibile.</li>
                         </ul>
                     </div>
 
@@ -2841,7 +2842,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Parola del Potere: Guarire:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: ripristina tutti i PF a 1 creatura e rimuove Affascinato, Spaventato, Paralizzato, Stordito o Prono.</li>
                             <li><b>Lungimiranza:</b> Tempo: <b>1 minuto</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S, M</b> (piuma di colibrì) | Gittata: <b>Contatto</b> | Durata: <b>8 ore</b> | Effetto: Vantaggio a tiri per colpire, prove e TS; svantaggio contro di te.</li>
                             <li><b>Polimorfismo Vero:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S, M</b> (goccia di mercurio, gomma arabica e fumo) | Gittata: <b>9 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: trasforma creatura in creatura o oggetto in creatura (fino a GS/livello consentito).</li>
-                            <li><b>Parola del Potere: Uccidere (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: uccide all'istante una creatura con <b>100 PF o meno</b>.</li>
+                            <li><b>Parola del Potere: Uccidere:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: uccide all'istante una creatura con <b>100 PF o meno</b>.</li>
                         </ul>
                     </div>
                 </div>
@@ -2998,7 +2999,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Santuario [Azione Bonus]:</b> Tempo: <b>Azione Bonus</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S, M</b> (piccolo specchio d'argento) | Gittata: <b>9 m</b> | Durata: <b>1 minuto</b> | Effetto: chi attacca/bersaglia il bersaglio deve superare un TS Saggezza o cambiare bersaglio/perdere l'attacco (termina se il bersaglio attacca o lancia incantesimi offensivi).</li>
                             <li><b>Individuazione del Male e del Bene:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Incantatore</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: percepisci aberrazioni, celestiali, elementali, fatati, immondi e non morti entro 9 m.</li>
                             <li><b>Creare o Distruggere Acqua:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S, M</b> (goccia d'acqua per creare / granello di sabbia per distruggere) | Gittata: <b>9 m</b> | Durata: <b>Istantanea</b> | Effetto: crea o distrugge fino a 38 litri d'acqua (o nebbia/condensa).</li>
-                            <li><b>Comando (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>1 round</b> | Effetto: TS Saggezza fallito = il bersaglio esegue una parola d'ordine (es. <i>Fermati</i>, <i>A terra</i>, <i>Fuggi</i>).</li>
+                            <li><b>Comando:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V</b> | Gittata: <b>18 m</b> | Durata: <b>1 round</b> | Effetto: TS Saggezza fallito = il bersaglio esegue una parola d'ordine (es. <i>Fermati</i>, <i>A terra</i>, <i>Fuggi</i>).</li>
                         </ul>
                     </div>
 
@@ -3012,7 +3013,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Protezione dal Veleno:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: neutralizza veleni attivi e conferisce Vantaggio ai TS contro il veleno.</li>
                             <li><b>Calmare Emozioni:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (sfera raggio 6 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: sopprime Affascinato/Spaventato o calma ostilità nell'area.</li>
                             <li><b>Localizza Oggetto:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (rametto biforcuto) | Gittata: <b>Incantatore</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: percepisci la direzione di un oggetto noto o del tipo più vicino entro 300 m.</li>
-                            <li><b>Vincolo di Interdizione (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (anelli di platino da 50 mo ciascuno per bersaglio) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: bersaglio ottiene <b>+1 CA</b>, +1 ai TS e Resistenza a tutti i danni; tu subisci lo stesso danno.</li>
+                            <li><b>Vincolo di Interdizione:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (anelli di platino da 50 mo ciascuno per bersaglio) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: bersaglio ottiene <b>+1 CA</b>, +1 ai TS e Resistenza a tutti i danni; tu subisci lo stesso danno.</li>
                         </ul>
                     </div>
 
@@ -3026,8 +3027,8 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Faro di Speranza:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>9 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: Vantaggio ai TS Saggezza e TS contro morte; cure massimizzate.</li>
                             <li><b>Glifo di Interdizione:</b> Tempo: <b>1 ora</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (incenso e polvere di diamante da 200 mo, consumati) | Gittata: <b>Contatto</b> | Durata: <b>Finché non innescato o dissolto</b> | Effetto: trappola magica o incantesimo immagazzinato.</li>
                             <li><b>Luce Diurna:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (sfera raggio 18 m)</b> | Durata: <b>1 ora</b> | Effetto: luce solare intensa che disperde oscurità magica di 3° liv. o inferiore.</li>
-                            <li><b>Interdizione alla Morte (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>8 ore</b> | Effetto: la prima volta che il bersaglio scende a 0 PF torna invece a 1 PF.</li>
-                            <li><b>Parlare con i Morti (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (incenso bruciato) | Gittata: <b>3 m</b> | Durata: <b>10 minuti</b> | Effetto: poni fino a 5 domande a un cadavere con bocca e non sia un non morto (non può conoscere eventi successivi alla morte o creature ostili senza TS).</li>
+                            <li><b>Interdizione alla Morte:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>8 ore</b> | Effetto: la prima volta che il bersaglio scende a 0 PF torna invece a 1 PF.</li>
+                            <li><b>Parlare con i Morti:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (incenso bruciato) | Gittata: <b>3 m</b> | Durata: <b>10 minuti</b> | Effetto: poni fino a 5 domande a un cadavere con bocca e non sia un non morto (non può conoscere eventi successivi alla morte o creature ostili senza TS).</li>
                         </ul>
                     </div>
 
@@ -3050,7 +3051,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Guarigione di Massa:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: fino a 6 creature recuperano <b>3d8 + Mod. Saggezza PF</b> e rimuovono condizioni.</li>
                             <li><b>Piaga degli Insetti:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (bocca di locusta, granello di zucchero e macchia di grasso) | Gittata: <b>90 m (sfera raggio 6 m)</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: terreno difficile, oscuramento leggero e <b>4d10 danni perforanti</b> (TS Costituzione dimezza).</li>
                             <li><b>Scrutare:</b> Tempo: <b>10 minuti</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (focus da 1.000 mo, es. specchio o sfera di cristallo) | Gittata: <b>Illimitata (stesso piano)</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: osserva a distanza un bersaglio o luogo.</li>
-                            <li><b>Alzare i Morti (Aggiunto):</b> Tempo: <b>1 ora</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (diamante da 500 mo, consumato) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: riporta in vita una creatura morta da non più di 10 giorni con 1 PF.</li>
+                            <li><b>Alzare i Morti:</b> Tempo: <b>1 ora</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (diamante da 500 mo, consumato) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: riporta in vita una creatura morta da non più di 10 giorni con 1 PF.</li>
                         </ul>
                     </div>
 
@@ -3061,7 +3062,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Banchetto degli Eroi:</b> Tempo: <b>10 minuti</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (calice ingioiellato da 1.000 mo, consumato) | Gittata: <b>9 m</b> | Durata: <b>24 ore</b> | Effetto: immunità a Spaventato/veleno, Vantaggio ai TS Saggezza e <b>+2d10 PF massimi</b> per 24 ore.</li>
                             <li><b>Barriera di Lame:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: muro di lame rotanti (<b>6d10 danni taglienti</b>, TS Destrezza dimezza).</li>
                             <li><b>Interdizione Planare:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (polvere d'argento, ferro, legno e pietra da 1.000 mo, consumati) | Gittata: <b>Incantatore</b> | Durata: <b>24 ore</b> | Effetto: blocca teletrasporto/viaggi planari non autorizzati nell'area.</li>
-                            <li><b>Raggio di Luce Solare (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (lente d'ingrandimento) | Gittata: <b>Incantatore (linea 18 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: <b>6d8 danni radianti</b> e <i>Accecato</i> su TS Costituzione fallito; fascio riattivabile con Azione.</li>
+                            <li><b>Raggio di Luce Solare:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (lente d'ingrandimento) | Gittata: <b>Incantatore (linea 18 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: <b>6d8 danni radianti</b> e <i>Accecato</i> su TS Costituzione fallito; fascio riattivabile con Azione.</li>
                         </ul>
                     </div>
 
@@ -3090,12 +3091,13 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Guarigione di Massa:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m</b> | Durata: <b>Istantanea</b> | Effetto: ripristina tutti i PF a fino a 6 creature e rimuove condizioni gravi.</li>
                             <li><b>Resurrezione Vera:</b> Tempo: <b>1 ora</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S, M</b> (diamanti da 25.000 mo, consumati) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: riporta in vita una creatura morta fino a 200 anni anche senza corpo.</li>
                             <li><b>Portale:</b> Tempo: <b>1 Azione</b> | Slot: <b>9° liv.</b> | Componenti: <b>V, S, M</b> (anello d'oro da 5.000 mo) | Gittata: <b>36 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: apre un portale dimensionale verso un luogo preciso su un altro piano.</li>
-                            <li><b>Parola Divina (Aggiunto):</b> Tempo: <b>1 Azione Bonus</b> | Slot: <b>9° liv.</b> | Componenti: <b>V</b> | Gittata: <b>9 m</b> | Durata: <b>Istantanea</b> | Effetto: effetti graduati in base ai PF (assordato, accecato, stordito o ucciso se 20 PF o meno).</li>
+                            <li><b>Parola Divina:</b> Tempo: <b>1 Azione Bonus</b> | Slot: <b>9° liv.</b> | Componenti: <b>V</b> | Gittata: <b>9 m</b> | Durata: <b>Istantanea</b> | Effetto: effetti graduati in base ai PF (assordato, accecato, stordito o ucciso se 20 PF o meno).</li>
                         </ul>
                     </div>
                 </div>
             </div>`
         },
+
 
 
         {
@@ -3259,7 +3261,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Foschia Nebbiosa:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>36 m (sfera raggio 6 m)</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: area <b>pesantemente oscurata</b>.</li>
                             <li><b>Assorbire Elementi [Reazione]:</b> Tempo: <b>Reazione</b> | Slot: <b>1° liv.</b> | Componenti: <b>S</b> | Gittata: <b>Incantatore</b> | Durata: <b>1 round</b> | Effetto: Resistenza a 1 danno elementale subito fino all'inizio del prossimo turno + <b>1d6</b> extra in mischia.</li>
                             <li><b>Bacche Buone:</b> Tempo: <b>1 Azione</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S, M</b> (rametto di vischio) | Gittata: <b>Contatto</b> | Durata: <b>24 ore</b> | Effetto: crea 10 bacche (ognuna ripristina <b>1 PF</b> e sazia per 1 giorno).</li>
-                            <li><b>Parlare con gli Animali [Rituale] (Aggiunto):</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Incantatore</b> | Durata: <b>10 minuti</b> | Effetto: comprendi e comunichi verbalmente con le bestie.</li>
+                            <li><b>Parlare con gli Animali [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>1° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Incantatore</b> | Durata: <b>10 minuti</b> | Effetto: comprendi e comunichi verbalmente con le bestie.</li>
                         </ul>
                     </div>
 
@@ -3273,7 +3275,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Pelle di Corteccia:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (manciata di corteccia di quercia) | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: CA minima <b>16</b> per il bersaglio.</li>
                             <li><b>Folata di Vento:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (seme di legume) | Gittata: <b>Incantatore (linea 18 m x 3 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: spinge di <b>4,5 m</b> e crea terreno difficile.</li>
                             <li><b>Localizza Animale o Pianta [Rituale]:</b> Tempo: <b>1 Azione / +10 min Rituale</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (manciata di pelo di segugio) | Gittata: <b>Incantatore</b> | Durata: <b>10 minuti</b> | Effetto: individua direzione e distanza di un tipo di bestia o pianta entro 7,5 km.</li>
-                            <li><b>Lama di Fuoco / Riscaldare il Metallo (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (pezzo di ferro e fiamma) | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: <b>2d8 danni da fuoco</b> a chi tocca l'oggetto e Svantaggio su attacchi/prove se non lo molla.</li>
+                            <li><b>Riscaldare il Metallo:</b> Tempo: <b>1 Azione</b> | Slot: <b>2° liv.</b> | Componenti: <b>V, S, M</b> (pezzo di ferro e fiamma) | Gittata: <b>18 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: <b>2d8 danni da fuoco</b> a chi tocca l'oggetto e Svantaggio su attacchi/prove se non lo molla.</li>
                         </ul>
                     </div>
 
@@ -3286,7 +3288,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Muro di Vento:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S, M</b> (ventaglio minuscolo e piuma esotica) | Gittata: <b>36 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: barriera che blocca/devia attacchi a distanza e spinge creature.</li>
                             <li><b>Crescita Vegetale:</b> Tempo: <b>1 Azione / 8 ore</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>45 m</b> | Durata: <b>Istantanea</b> | Effetto: rende 30 m di vegetazione terreno difficile estremo (costa 1,2 m per 30 cm).</li>
                             <li><b>Protezione dall'Energia:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>Contatto</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: Resistenza a 1 tipo di danno elementale scelto.</li>
-                            <li><b>Luce Diurna (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (sfera raggio 18 m)</b> | Durata: <b>1 ora</b> | Effetto: luce solare intensa che disperde oscurità magica di 3° liv. o inferiore.</li>
+                            <li><b>Luce Diurna:</b> Tempo: <b>1 Azione</b> | Slot: <b>3° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>18 m (sfera raggio 18 m)</b> | Durata: <b>1 ora</b> | Effetto: luce solare intensa che disperde oscurità magica di 3° liv. o inferiore.</li>
                         </ul>
                     </div>
 
@@ -3298,19 +3300,19 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Muro di Fuoco:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (pezzetto di carbone di legna) | Gittata: <b>36 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: barriera o anello; TS Destrezza per <b>5d8 danni da fuoco</b>.</li>
                             <li><b>Libertà di Movimento:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S, M</b> (cinghia di cuoio) | Gittata: <b>Contatto</b> | Durata: <b>1 ora</b> | Effetto: ignora terreno difficile, paralisi e costrizioni magiche.</li>
                             <li><b>Evoca Elementali Minori:</b> Tempo: <b>1 Azione</b> | Slot: <b>4° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>27 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: richiama presenze naturali/elementali secondo le regole del tavolo.</li>
-                            <li><b>Guardiano della Natura (Aggiunto):</b> Tempo: <b>1 Azione Bonus</b> | Slot: <b>4° liv.</b> | Componenti: <b>V</b> | Gittata: <b>Incantatore</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: forma naturale con bonus su Destrezza/Forza, terreno difficile o attacchi extra.</li>
+                            <li><b>Guardiano della Natura:</b> Tempo: <b>1 Azione Bonus</b> | Slot: <b>4° liv.</b> | Componenti: <b>V</b> | Gittata: <b>Incantatore</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: forma naturale con bonus su Destrezza/Forza, terreno difficile o attacchi extra.</li>
                         </ul>
                     </div>
 
                     <div style="background:#1a1a1a; padding:10px; border-radius:6px; border:1px solid #333;">
                         <b style="color:#66ccff; font-size:13px;">5° Livello (Consuma 1 slot di 5° livello o superiore)</b>
                         <ul style="margin:6px 0 0 18px; padding:0;">
-                            <li><b>Colpo Infuocato / Colpo di Ghiaccio (Cono di Freddo):</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (piccolo cono di vetro o cristallo) | Gittata: <b>Incantatore (cono 18 m)</b> | Durata: <b>Istantanea</b> | Effetto: TS Costituzione fallito = <b>8d8 danni da freddo</b> (metà se riesce).</li>
+                            <li><b>Cono di Freddo:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (piccolo cono di vetro o cristallo) | Gittata: <b>Incantatore (cono 18 m)</b> | Durata: <b>Istantanea</b> | Effetto: TS Costituzione fallito = <b>8d8 danni da freddo</b> (metà se riesce).</li>
                             <li><b>Ristorare Superiore:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (polvere di diamante da 100 mo, consumata) | Gittata: <b>Contatto</b> | Durata: <b>Istantanea</b> | Effetto: rimuove Affascinato, Pietrificato, Maledizione o cali ai max PF.</li>
                             <li><b>Piaga degli Insetti:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (bocca di locusta, granello di zucchero e macchia di grasso) | Gittata: <b>90 m (sfera raggio 6 m)</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: terreno difficile, oscuramento e <b>4d10 danni perforanti</b>.</li>
                             <li><b>Muro di Pietra:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (blocchetto di granito) | Gittata: <b>36 m</b> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: barriera di pietra solida modellabile.</li>
                             <li><b>Camminare tra gli Alberi:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: teletrasporto tra alberi della stessa specie fino a 150 m.</li>
-                            <li><b>Evoca Elementale (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (aria, terra, fuoco o acqua in fiala/urna da 400 mo) | Gittata: <b>27 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: evoca uno spirito elementale che combatte ai tuoi ordini.</li>
+                            <li><b>Evoca Elementale:</b> Tempo: <b>1 Azione</b> | Slot: <b>5° liv.</b> | Componenti: <b>V, S, M</b> (aria, terra, fuoco o acqua in fiala/urna da 400 mo) | Gittata: <b>27 m</b> | Durata: <b>1 ora (Concentrazione)</b> | Effetto: evoca uno spirito elementale che combatte ai tuoi ordini.</li>
                         </ul>
                     </div>
 
@@ -3321,7 +3323,7 @@ const SEZIONI_CLASSE_CUSTOM = {
                             <li><b>Banchetto degli Eroi:</b> Tempo: <b>10 minuti</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (calice ingioiellato da 1.000 mo, consumato) | Gittata: <b>9 m</b> | Durata: <b>24 ore</b> | Effetto: immunità a Spaventato/veleno e <b>+2d10 PF massimi</b>.</li>
                             <li><b>Raggio Solare:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (lente d'ingrandimento) | Gittata: <b>Incantatore (linea 18 m x 1,5 m)</b> | Durata: <b>1 minuto (Concentrazione)</b> | Effetto: TS Costituzione fallito = <b>6d8 danni radianti</b> + <b>Accecato</b> (ripetibile con 1 Azione).</li>
                             <li><b>Muovere Terra:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S, M</b> (manciata di ferro, pietra e argilla) | Gittata: <b>36 m</b> | Durata: <b>2 ore (Concentrazione)</b> | Effetto: rimodella terreno/rocce/sabbia su larga scala.</li>
-                            <li><b>Trasportare tramite Piante (Aggiunto):</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>1 round</b> | Effetto: collega due piante grandi o più grandi sullo stesso piano per teletrasporto.</li>
+                            <li><b>Trasportare tramite Piante:</b> Tempo: <b>1 Azione</b> | Slot: <b>6° liv.</b> | Componenti: <b>V, S</b> | Gittata: <b>3 m</b> | Durata: <b>1 round</b> | Effetto: collega due piante grandi o più grandi sullo stesso piano per teletrasporto.</li>
                         </ul>
                     </div>
 
@@ -4224,37 +4226,50 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <li><strong>Cura Ferite (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: una creatura toccata recupera <strong>1d8 + mod. CAR PF</strong>. <em>Slot superiori:</em> <strong>+1d8 PF</strong> per livello di slot sopra il 1°.</li>
                 <li><strong>Scudo della Fede (Abiurazione):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S, M</strong> (pergamena con scritta una preghiera) | Gittata: <strong>18 m</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: conferisce <strong>+2 alla CA</strong> a una creatura a scelta per la durata.</li>
                 <li><strong>Punizione Tonante (Invocazione):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: il tuo prossimo colpo d'arma a segno infligge <strong>2d6 danni da tuono</strong> extra e TS Forza o spinta di 3 m e <em>Prono</em>. <em>Slot superiori:</em> <strong>+1d6 danni</strong> per livello di slot sopra il 1°.</li>
-                <li><strong>Protezione dal Male e dal Bene (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S, M</strong> (acqua benedetta o polvere d'argento e ferro, consumata) | Gittata: <strong>Contatto</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: aberrazioni, celestiali, elementali, fatati, immondi e non morti hanno svantaggio ad attaccarti e immunità a <em>Affascinato</em>, <em>Spaventato</em> e possessione.</li>
-                <li><strong>Comando (Ammaliamento) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <b>18 m</b> | Durata: <strong>1 round</strong> | Effetto: TS Saggezza fallito = il bersaglio esegue una parola d'ordine (es. <em>Fermati</em>, <em>A terra</em>, <em>Fuggi</em>). <em>Slot superiori:</em> <strong>+1 creatura</strong> per livello di slot sopra il 1°.</li>
+                <li><strong>Protezione dal Male e dal Bene (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S, M</strong> (acqua benedetta o polvere d'argento e ferro, consumata) | Gittata: <strong>Contatto</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: aberrazioni, celestiali, elementali, fatati, immondi e non morti hanno svantaggio ad attaccarti e immunità a <em>Affascinato</em>, <em>Spaventato</em> e possessione.</li>
+                <li><strong>Comando (Ammaliamento):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>1 round</strong> | Effetto: TS Saggezza fallito = il bersaglio esegue una parola d'ordine (es. <em>Fermati</em>, <em>A terra</em>, <em>Fuggi</em>). <em>Slot superiori:</em> <strong>+1 creatura</strong> per livello di slot sopra il 1°.</li>
               </ul>
             </div>
-        
+
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">2°–3° Livello (Consuma 1 slot del relativo livello o superiore)</div>
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">2° Livello (Consuma 1 slot di 2° livello o superiore)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Aiuto (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S, M</strong> (striscia di stoffa bianca) | Gittata: <strong>9 m</strong> | Durata: <strong>8 ore</strong> | Effetto: fino a 3 creature aumentano PF massimi e attuali di <strong>5</strong>. <em>Slot superiori:</em> <strong>+5 PF</strong> per livello di slot sopra il 2°.</li>
                 <li><strong>Trova Destriero (Evocazione):</strong> Tempo: <strong>10 minuti</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>9 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: evoca una cavalcatura spirituale intelligente legata telepaticamente a te finché non scende a 0 PF.</li>
                 <li><strong>Zona di Verità (Ammaliamento):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>10 minuti</strong> | Effetto: sfera di 4,5 m; TS Carisma o non puoi pronunciare bugie deliberate nell'area.</li>
-                <li><strong>Ristorare Inferiore (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: rimuove 1 malattia o 1 condizione (<em>Accecato</em>, <em>Assordato</em>, <em>Paralizzato</em>, <em>Avvelenato</em>).</li>
+                <li><strong>Ristorare Inferiore (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: rimuove 1 malattia o 1 condizione (<em>Accecato</em>, <em>Assordato</em>, <em>Paralizzato</em>, <em>Avvelenato</em>).</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">3° Livello (Consuma 1 slot di 3° livello o superiore)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Aura di Vitalità (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Raggio di 9 m (origine incantatore)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: con 1 Azione Bonus per turno curi <strong>2d6 PF</strong> a una creatura nell'aura.</li>
                 <li><strong>Revivificare (Necromanzia):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S, M</strong> (diamanti da almeno 300 mo, consumati) | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: riporta in vita una creatura morta da non più di 1 minuto con <strong>1 PF</strong>.</li>
-                <li><strong>Rimuovi Maledizione (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: termina tutte le maledizioni su una creatura o un oggetto toccato.</li>
-                <li><strong>Crocevia / Interdizione alla Morte (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>8 ore</strong> | Effetto: la prima volta che il bersaglio scende a 0 PF torna invece a 1 PF.</li>
+                <li><strong>Rimuovi Maledizione (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: termina tutte le maledizioni su una creatura o un oggetto toccato.</li>
+                <li><strong>Crocevia / Interdizione alla Morte (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>8 ore</strong> | Effetto: la prima volta che il bersaglio scende a 0 PF torna invece a 1 PF.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">4° Livello (Consuma 1 slot di 4° livello o superiore)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
+                <li><strong>Aura di Purificazione (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Raggio di 9 m (origine incantatore)</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: creature non ostili nell'aura ottengono resistenza ai danni da veleno e vantaggio ai TS contro malattie e varie condizioni.</li>
+                <li><strong>Destriero Superiore (Evocazione):</strong> Tempo: <strong>10 minuti</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>9 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: evoca una cavalcatura celeste, fatata o infernale più potente con legame telepatico.</li>
               </ul>
             </div>
         
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">4°–5° Livello (Consuma 1 slot del relativo livello o superiore)</div>
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">5° Livello (Consuma 1 slot di 5° livello o superiore)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
-                <li><strong>Aura di Purificazione (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Raggio di 9 m (origine incantatore)</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: creature non ostili nell'aura ottengono resistenza ai danni da veleno e vantaggio ai TS contro malattie e varie condizioni.</li>
-                <li><strong>Destriero Superiore (Evocazione):</strong> Tempo: <strong>10 minuti</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>9 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: evoca una cavalcatura celeste, fatata o infernale più potente con legame telepatico.</li>
                 <li><strong>Cura Ferite di Massa (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: ripristina <strong>3d8 + mod. CAR PF</strong> fino a 6 creature entro una sfera di 9 m. <em>Slot superiori:</em> <strong>+1d8 PF</strong> per livello di slot sopra il 5°.</li>
                 <li><strong>Dissolvi il Male e il Bene (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S, M</strong> (acqua santa o polvere d'argento e ferro) | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: celestiali, elementali, fatati, immondi e non morti hanno svantaggio ad attaccarti; puoi terminarlo per bandire o spezzare effetti di possessione/fascino/paura.</li>
-                <li><strong>Cerchio di Potere (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Incantatore (raggio 9 m)</strong> | Durata: <b>10 minuti (Concentrazione)</b> | Effetto: aura sacra che concede Vantaggio ai TS contro incantesimi e altri effetti magici agli alleati.</li>
+                <li><strong>Cerchio di Potere (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Incantatore (raggio 9 m)</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: aura sacra che concede Vantaggio ai TS contro incantesimi e altri effetti magici agli alleati.</li>
               </ul>
             </div>
           `
           },
+
 
         {
             id: "vantaggi",
@@ -4361,7 +4376,7 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
             titolo: "Trucchetti (0 Slot)",
             html: `<p style="margin:0; font-size:12px; color:#ccc;">Il Ranger non possiede trucchetti di base, a meno che al <b>2° livello</b> non scelga lo Stile di Combattimento <b>Combattente Druidico (Opzione Tasha)</b>, che concede <b>2 Trucchetti dalla lista da Druido</b> basati su Saggezza (es. <i>Frusta di Spine</i> o <i>Guida</i>).</p>`
         },
-          {
+        {
             id: "incantesimi",
             titolo: "Incantesimi (1°–5° Liv.)",
             html: `
@@ -4385,38 +4400,50 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <li><strong>Assorbire Elementi (Abiurazione):</strong> Tempo: <strong>1 Reazione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>S</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>1 round</strong> | Effetto: resistenza al danno elementale scatenante (acido, freddo, fuoco, fulmine, tuono) e il primo colpo in mischia del prossimo turno infligge <strong>1d6 danni extra</strong> di quel tipo. <em>Slot superiori:</em> <strong>+1d6 danni</strong> per livello di slot sopra il 1°.</li>
                 <li><strong>Intralciare (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>27 m</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: quadrato di 6 m di terreno difficile; TS Forza o le creature restano <em>Trattenute</em>.</li>
                 <li><strong>Cura Ferite (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: una creatura toccata recupera <strong>1d8 + mod. SAG PF</strong>. <em>Slot superiori:</em> <strong>+1d8 PF</strong> per livello di slot sopra il 1°.</li>
-                <li><strong>Allarme [Rituale] (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 minuto / +10 min Rituale</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S, M</strong> (campanello minuscolo e filo d'argento) | Gittata: <strong>9 m</strong> | Durata: <strong>8 ore</strong> | Effetto: avviso mentale o sonoro se una creatura entra nel perimetro.</li>
-                <li><strong>Foschia Nebbiosa (Evocazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m (sfera raggio 6 m)</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: area pesantemente oscurata. <em>Slot superiori:</em> raggio <strong>+6 m</strong> per livello di slot sopra il 1°.</li>
-                <li><strong>Colpo del Zefiro / Zefiro Colpisce (Trasmutazione) (Aggiunto):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: il tuo prossimo attacco con arma non provoca Attacchi di Opportunità, infligge <strong>1d8 danni da forza</strong> extra e ti concede <strong>+9 m</strong> di movimento in quel turno.</li>
+                <li><strong>Allarme [Rituale] (Abiurazione):</strong> Tempo: <strong>1 minuto / +10 min Rituale</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S, M</strong> (campanello minuscolo e filo d'argento) | Gittata: <strong>9 m</strong> | Durata: <strong>8 ore</strong> | Effetto: avviso mentale o sonoro se una creatura entra nel perimetro.</li>
+                <li><strong>Foschia Nebbiosa (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m (sfera raggio 6 m)</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: area pesantemente oscurata. <em>Slot superiori:</em> raggio <strong>+6 m</strong> per livello di slot sopra il 1°.</li>
+                <li><strong>Colpo del Zefiro / Zefiro Colpisce (Trasmutazione):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: il tuo prossimo attacco con arma non provoca Attacchi di Opportunità, infligge <strong>1d8 danni da forza</strong> extra e ti concede <strong>+9 m</strong> di movimento in quel turno.</li>
               </ul>
             </div>
-        
+
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">2°–3° Livello (Consuma 1 slot del relativo livello o superiore)</div>
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">2° Livello (Consuma 1 slot di 2° livello o superiore)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Passare Senza Tracce (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S, M</strong> (cenere di vischio bruciato e rametto d'abete) | Gittata: <strong>Sé (raggio 9 m)</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: <strong>+10 a Furtività</strong> per te e creature a scelta entro 9 m e nessuna traccia lasciata.</li>
                 <li><strong>Crescita di Spine (Trasmutazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S, M</strong> (sette spine o rametti aguzzi) | Gittata: <strong>45 m</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: raggio di 6 m di terreno difficile; <strong>2d4 danni perforanti</strong> ogni 1,5 m di movimento nell'area.</li>
-                <li><strong>Silenzio [Rituale] (Illusione) (Aggiunto):</strong> Tempo: <strong>1 Azione / +10 min Rituale</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m (sfera raggio 6 m)</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: nessun suono entra o esce; immunità a danni sonori e blocco incantesimi con componente Verbale.</li>
+                <li><strong>Silenzio [Rituale] (Illusione):</strong> Tempo: <strong>1 Azione / +10 min Rituale</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m (sfera raggio 6 m)</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: nessun suono entra o esce; immunità a danni sonori e blocco incantesimi con componente Verbale.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">3° Livello (Consuma 1 slot di 3° livello o superiore)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Evoca Animali (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>27 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: evoca bestie spirituali (es. 1 GS ≤ 2, 2 GS ≤ 1, 4 GS ≤ 1/2, 8 GS ≤ 1/4). <em>Slot superiori:</em> raddoppia al 5° liv., quadruplica al 7° liv.</li>
                 <li><strong>Saetta Fulminante (Trasmutazione):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: prossimo attacco con arma a distanza infligge <strong>4d8 danni da fulmine</strong> sul colpo e <strong>2d8 danni da fulmine</strong> ad area entro 3 m (TS Destrezza dimezza). <em>Slot superiori:</em> <strong>+1d8 danni</strong> sul colpo per livello di slot sopra il 3°.</li>
-                <li><strong>Protezione dall'Energia (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: resistenza a 1 tipo di danno elementale scelto (acido, freddo, fuoco, fulmine, tuono).</li>
-                <li><strong>Evocare Saette / Evoca Barrage (Evocazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S, M</strong> (munizione o arma da lancio) | Gittata: <strong>Sé (cono 18 m)</strong> | Durata: <strong>Istantaneo</strong> | Effetto: moltiplica l'arma/munizione nell'area; TS Destrezza o <strong>3d8 danni perforanti</strong> (metà se riuscito).</li>
+                <li><strong>Protezione dall'Energia (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: resistenza a 1 tipo di danno elementale scelto (acido, freddo, fuoco, fulmine, tuono).</li>
+                <li><strong>Evocare Saette / Evoca Barrage (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S, M</strong> (munizione o arma da lancio) | Gittata: <strong>Sé (cono 18 m)</strong> | Durata: <strong>Istantaneo</strong> | Effetto: moltiplica l'arma/munizione nell'area; TS Destrezza o <strong>3d8 danni perforanti</strong> (metà se riuscito).</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">4° Livello (Consuma 1 slot di 4° livello o superiore)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
+                <li><strong>Guardiano della Natura (Trasmutazione):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: <em>Grande Bestia</em> (vantaggio con Forza/Destrezza, +10 PF temp., +3 m velocità) oppure <em>Antico Albero</em> (vantaggio TS Saggezza/Costituzione, <strong>2d6 danni da forza</strong> extra con armi).</li>
+                <li><strong>Libertà di Movimento (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S, M</strong> (striscia di cuoio) | Gittata: <strong>Contatto</strong> | Durata: <strong>1 ora</strong> | Effetto: movimento non rallentato da terreno difficile, magia, paralisi o costrizione.</li>
+                <li><strong>Localizza Creatura (Divinazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S, M</strong> (museo/pelo di segugio) | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: percepisci direzione e distanza di una creatura specifica o del tipo più vicino entro 300 m.</li>
               </ul>
             </div>
         
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">4°–5° Livello (Consuma 1 slot del relativo livello o superiore)</div>
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">5° Livello (Consuma 1 slot di 5° livello o superiore)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
-                <li><strong>Guardiano della Natura (Trasmutazione):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: <em>Grande Bestia</em> (vantaggio con Forza/Destrezza, +10 PF temp., +3 m velocità) oppure <em>Antico Albero</em> (vantaggio TS Saggezza/Costituzione, <strong>2d6 danni da forza</strong> extra con armi).</li>
-                <li><strong>Libertà di Movimento (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S, M</strong> (striscia di cuoio) | Gittata: <strong>Contatto</strong> | Durata: <strong>1 ora</strong> | Effetto: movimento non rallentato da terreno difficile, magia, paralisi o costrizione.</li>
-                <li><strong>Localizza Creatura (Divinazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S, M</strong> (museo/pelo di segugio) | Gittata: <strong>Sé</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: percepisci direzione e distanza di una creatura specifica o del tipo più vicino entro 300 m.</li>
                 <li><strong>Colpo Fulmineo (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>9 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: teletrasporto vicino fino a 5 creature entro 9 m con attacco in mischia e <strong>4d10 danni da forza</strong> extra a colpo.</li>
                 <li><strong>Piaga d'Insetti (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S, M</strong> (zucchero, grani di frumento e grasso) | Gittata: <strong>90 m</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: sfera di 6 m di locuste; TS Costituzione o <strong>4d10 danni perforanti</strong> (metà se riuscito).</li>
-                <li><strong>Albero di Vita / Camminare tra gli Alberi (Evocazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>3 m</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: teletrasporto tra alberi della stessa specie fino a 150 m.</li>
+                <li><strong>Albero di Vita / Camminare tra gli Alberi (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>3 m</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: teletrasporto tra alberi della stessa specie fino a 150 m.</li>
               </ul>
             </div>
           `
-          },
+        },
 
         {
             id: "vantaggi",
@@ -4460,6 +4487,7 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 </div>
             </div>`
         },
+
 
         {
             id: "progressione",
@@ -4560,7 +4588,7 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
 
           {
             id: "incantesimi",
-            titolo: "Incantesimi (1°–9° Liv.)",
+            titolo: "Incantesimi (0°–9° Liv.)",
             html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
               <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo</div>
@@ -4582,7 +4610,7 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <li><strong>Raggio di Gelo (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: tiro per colpire a distanza con incantesimo; infligge <strong>1d8 danni da freddo</strong> e riduce la velocità del bersaglio di <strong>3 m</strong> fino all'inizio del tuo prossimo turno. <em>Slot/Livello superiore:</em> scala a <strong>2d8</strong> al 5° liv., <strong>3d8</strong> all'11° liv., <strong>4d8</strong> al 17° liv.</li>
                 <li><strong>Prestidigitazione (Trasmutazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>3 m</strong> | Durata: <strong>Fino a 1 ora</strong> | Effetto: effetto magico minore e innocuo (scintilla, pulizia/sporco su 30 cm³, raffreddare/scaldare/insaporire cibo non vivente, piccolo simbolo o suono).</li>
                 <li><strong>Fiamma Sacra (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: luce radiosa scende sul bersaglio; deve superare un TS su Destrezza o subire <strong>1d8 danni radiosi</strong> (ignora copertura). <em>Slot/Livello superiore:</em> scala a <strong>2d8</strong> al 5° liv., <strong>3d8</strong> all'11° liv., <strong>4d8</strong> al 17° liv.</li>
-                <li><strong>Deflagrazione Occulta / Raggio Sibillante (Invocazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: tiro per colpire a distanza con incantesimo per <strong>1d12 danni psichici</strong> (TS Intelligenza/base del tavolo); scala ai livelli 5, 11 e 17.</li>
+                <li><strong>Deflagrazione Occulta / Raggio Sibillante (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: tiro per colpire a distanza con incantesimo per <strong>1d12 danni psichici</strong> (TS Intelligenza/base del tavolo); scala ai livelli 5, 11 e 17.</li>
               </ul>
             </div>
         
@@ -4592,8 +4620,8 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <li><strong>Dardo Incantato (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: crea 3 dardi di energia radiosa che colpiscono automaticamente bersagli visibili entro gittata; ciascun dardo infligge <strong>1d4 + 1 danni da forza</strong>. <em>Slot superiori:</em> <strong>+1 dardo</strong> per ogni livello di slot sopra il 1°.</li>
                 <li><strong>Scudo (Abiurazione):</strong> Tempo: <strong>1 Reazione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>1 round</strong> | Effetto: bonus di <strong>+5 alla CA</strong> fino all'inizio del tuo prossimo turno (incluso contro l'attacco scatenante) e immunità a <em>dardo incantato</em>.</li>
                 <li><strong>Onda Tonante (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Cubo di 4,5 m (origine incantatore)</strong> | Durata: <strong>Istantaneo</strong> | Effetto: creature nell'area effettuano un TS su Costituzione: fallito = <strong>2d8 danni da tuono</strong> e spinta di 3 m; riuscito = metà danni e nessuna spinta. <em>Slot superiori:</em> <strong>+1d8 danni</strong> per livello di slot sopra il 1°.</li>
-                <li><strong>Assorbire Elementi (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 Reazione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>S</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>1 round</strong> | Effetto: resistenza al danno elementale scatenante fino all'inizio del tuo prossimo turno + <strong>1d6 danni extra</strong> al primo colpo in mischia successivo. <em>Slot superiori:</em> <strong>+1d6 danni</strong> per livello di slot sopra il 1°.</li>
-                <li><strong>Caduta Gentile (Trasmutazione) (Aggiunto):</strong> Tempo: <strong>1 Reazione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, M</strong> (piccola piuma o lanugine) | Gittata: <strong>18 m</strong> | Durata: <strong>1 minuto</strong> | Effetto: riduce a 0 i danni da caduta fino a 5 creature.</li>
+                <li><strong>Assorbire Elementi (Abiurazione):</strong> Tempo: <strong>1 Reazione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>S</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>1 round</strong> | Effetto: resistenza al danno elementale scatenante fino all'inizio del tuo prossimo turno + <strong>1d6 danni extra</strong> al primo colpo in mischia successivo. <em>Slot superiori:</em> <strong>+1d6 danni</strong> per livello di slot sopra il 1°.</li>
+                <li><strong>Caduta Gentile (Trasmutazione):</strong> Tempo: <strong>1 Reazione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, M</strong> (piccola piuma o lanugine) | Gittata: <strong>18 m</strong> | Durata: <strong>1 minuto</strong> | Effetto: riduce a 0 i danni da caduta fino a 5 creature.</li>
               </ul>
             </div>
         
@@ -4603,8 +4631,8 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <li><strong>Passo Velato (Evocazione):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Istantaneo</strong> | Effetto: ti teletrasporti fino a <strong>9 m</strong> in uno spazio libero che puoi vedere.</li>
                 <li><strong>Invisibilità (Illusione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S, M</strong> (un ciglio in gomma arabica) | Gittata: <strong>Contatto</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: una creatura toccata diventa invisibile; termina se attacca o lancia un incantesimo. <em>Slot superiori:</em> <strong>+1 creatura</strong> per livello di slot sopra il 2°.</li>
                 <li><strong>Raggio Rovente (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: crea 3 raggi di fuoco; ciascuno richiede un tiro per colpire a distanza con incantesimo e infligge <strong>2d6 danni da fuoco</strong> a colpo. <em>Slot superiori:</em> <strong>+1 raggio</strong> per livello di slot sopra il 2°.</li>
-                <li><strong>Blocca Persona (Ammaliamento) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S, M</strong> (piccolo pezzo di ferro dritto) | Gittata: <strong>18 m (Umanoide)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: TS Saggezza fallito = <em>Paralizzato</em> (ripete TS a fine turno). <em>Slot superiori:</em> <strong>+1 umanoide</strong> per livello di slot sopra il 2°.</li>
-                <li><strong>Immagine Speculare (Illusione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>1 minuto</strong> | Effetto: 3 duplicati illusori che assorbono o deviano parte degli attacchi contro di te.</li>
+                <li><strong>Blocca Persona (Ammaliamento):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S, M</strong> (piccolo pezzo di ferro dritto) | Gittata: <strong>18 m (Umanoide)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: TS Saggezza fallito = <em>Paralizzato</em> (ripete TS a fine turno). <em>Slot superiori:</em> <strong>+1 umanoide</strong> per livello di slot sopra il 2°.</li>
+                <li><strong>Immagine Speculare (Illusione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>1 minuto</strong> | Effetto: 3 duplicati illusori che assorbono o deviano parte degli attacchi contro di te.</li>
               </ul>
             </div>
         
@@ -4614,33 +4642,58 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <li><strong>Palla di Fuoco (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S, M</strong> (pallina di guano di pipistrello e zolfo) | Gittata: <strong>45 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: esplosione in una sfera di <strong>6 m di raggio</strong>; le creature nell'area effettuano un TS su Destrezza: fallito = <strong>8d6 danni da fuoco</strong>; riuscito = metà danni. <em>Slot superiori:</em> <strong>+1d6 danni</strong> per livello di slot sopra il 3°.</li>
                 <li><strong>Controincantesimo (Abiurazione):</strong> Tempo: <strong>1 Reazione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: tenta di interrompere un incantesimo lanciato entro 18 m (automatico se di 3° liv. o inferiore; prova di incantatore con CD <code>10 + liv. incantesimo</code> se superiore). <em>Slot superiori:</em> annulla automaticamente incantesimi fino al livello dello slot usato.</li>
                 <li><strong>Volare (Trasmutazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S, M</strong> (una piuma d'ala di volatile) | Gittata: <strong>Contatto</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: il bersaglio ottiene velocità di volo di <strong>18 m</strong>. <em>Slot superiori:</em> <strong>+1 creatura</strong> per livello di slot sopra il 3°.</li>
-                <li><strong>Dissolvi Magie (Abiurazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: termina incantesimi di 3° liv. o inferiore; per 4° liv. o superiore, prova di caratteristica (CD 10 + liv. incantesimo).</li>
-                <li><strong>Trama Ipnotica (Illusione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>S, M</strong> (bastoncino d'incenso o fiala di colore) | Gittata: <strong>36 m (cubo 9 m)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: TS Saggezza fallito = <em>Affascinato</em> e <em>Incapacitato</em> (velocità 0).</li>
+                <li><strong>Dissolvi Magie (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: termina incantesimi di 3° liv. o inferiore; per 4° liv. o superiore, prova di caratteristica (CD 10 + liv. incantesimo).</li>
+                <li><strong>Trama Ipnotica (Illusione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>S, M</strong> (bastoncino d'incenso o fiala di colore) | Gittata: <strong>36 m (cubo 9 m)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: TS Saggezza fallito = <em>Affascinato</em> e <em>Incapacitato</em> (velocità 0).</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">4° Livello (Consuma 1 slot di 4° livello o superiore)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
+                <li><strong>Porta Dimensionale (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>150 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: ti teletrasporti fino a <strong>150 m</strong> e puoi portare con te una creatura consenziente di taglia non superiore alla tua entro 1,5 m.</li>
+                <li><strong>Polimorfo (Trasmutazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S, M</strong> (un bozzolo di bruco) | Gittata: <strong>18 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: trasforma una creatura in una bestia con GS ≤ al suo (o al livello se senza GS); se scende a 0 PF nella forma animale, assume i PF residui della forma originale.</li>
+                <li><strong>Invisibilità Superiore (Illusione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: bersaglio invisibile anche mentre attacca o lancia incantesimi.</li>
               </ul>
             </div>
         
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">4°–5° Livello (Consuma 1 slot del relativo livello o superiore)</div>
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">5° Livello (Consuma 1 slot di 5° livello o superiore)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
-                <li><strong>Porta Dimensionale (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>150 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: ti teletrasporti fino a <strong>150 m</strong> e puoi portare con te una creatura consenziente di taglia non superiore alla tua entro 1,5 m.</li>
-                <li><strong>Polimorfo (Trasmutazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S, M</strong> (un bozzolo di bruco) | Gittata: <strong>18 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: trasforma una creatura in una bestia con GS ≤ al suo (o al livello se senza GS); se scende a 0 PF nella forma animale, assume i PF residui della forma originale.</li>
-                <li><strong>Invisibilità Superiore (Illusione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>Contatto</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: bersaglio invisibile anche mentre attacca o lancia incantesimi.</li>
                 <li><strong>Cono di Freddo (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S, M</strong> (un piccolo cono di vetro o cristallo) | Gittata: <strong>Cono di 18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: le creature nel cono effettuano un TS su Costituzione: fallito = <strong>8d8 danni da freddo</strong>; riuscito = metà danni; i bersagli uccisi diventano statue di ghiaccio. <em>Slot superiori:</em> <strong>+1d8 danni</strong> per livello di slot sopra il 5°.</li>
                 <li><strong>Telecinesi (Trasmutazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: sposti o manipoli una creatura o oggetto fino a <strong>450 kg</strong> fino a <strong>9 m</strong> per round.</li>
               </ul>
             </div>
-        
-            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">6°–9° Livello (Apice — Consuma 1 slot del relativo livello)</div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">6° Livello (Consuma 1 slot di 6° livello o superiore)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Catena di Fulmini (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>6° liv.</strong> | Componenti: <strong>V, S, M</strong> (manciata di peli, bastoncino d'ambra e 3 aghi d'argento) | Gittata: <strong>45 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: colpisce un bersaglio con <strong>10d8 danni da fulmine</strong> (TS Destrezza dimezza) e l'arco salta fino ad altri 3 bersagli entro 9 m. <em>Slot superiori:</em> <strong>+1 bersaglio</strong> per slot sopra il 6°.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">7° Livello (Consuma 1 slot di 7° livello o superiore)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Teletrasporto (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>7° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>3 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: teletrasporta te e fino a 8 creature consenzienti verso una destinazione conosciuta sullo stesso piano.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">8° Livello (Consuma 1 slot di 8° livello o superiore)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Nube Incendiaria (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>8° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>45 m</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: sfera di <strong>6 m di raggio</strong> che infligge <strong>10d6 danni da fuoco</strong> all'inizio di ogni turno nell'area (TS Destrezza dimezza).</li>
+              </ul>
+            </div>
+        
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">9° Livello (Consuma 1 slot di 9° livello)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Desiderio (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>9° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Istantaneo</strong> | Effetto: replica qualsiasi incantesimo di 8° livello o inferiore senza componenti o produce effetti speciali (con possibile stress da lancio).</li>
               </ul>
             </div>
           `
           },
+
 
         {
             id: "vantaggi",
@@ -4779,7 +4832,7 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
 
           {
             id: "incantesimi",
-            titolo: "Incantesimi (1°–5° Liv. + Arcanum)",
+            titolo: "Incantesimi (0°–5° Liv. + Arcanum)",
             html: `
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
               <div style="font-weight:700;color:#ffaa00;margin-bottom:6px;">Componenti d'incantesimo</div>
@@ -4801,43 +4854,79 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <li><strong>Raggio di Gelo (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: tiro per colpire a distanza con incantesimo; infligge <strong>1d8 danni da freddo</strong> e riduce la velocità di <strong>3 m</strong> fino all'inizio del tuo prossimo turno. <em>Slot/Livello superiore:</em> scala a <strong>2d8</strong> al 5° liv., <strong>3d8</strong> all'11° liv., <strong>4d8</strong> al 17° liv.</li>
                 <li><strong>Prestidigitazione (Trasmutazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>3 m</strong> | Durata: <strong>Fino a 1 ora</strong> | Effetto: effetto magico minore e innocuo (scintilla, pulizia/sporco su 30 cm³, raffreddare/scaldare/insaporire cibo non vivente, piccolo simbolo o suono).</li>
                 <li><strong>Illusione Minore (Illusione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>S, M</strong> (un po' di lana di pecora) | Gittata: <strong>9 m</strong> | Durata: <strong>1 minuto</strong> | Effetto: crea un suono o un'immagine statica di un oggetto entro un cubo di 1,5 m; indagine con Intelligenza rivela l'illusione.</li>
-                <li><strong>Tocco di Morte / Tocco Gelido (Necromanzia) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: mano spettrale infligge <strong>1d8 danni necrotici</strong> e impedisce al bersaglio di recuperare PF fino al tuo prossimo turno; scala ai livelli 5, 11 e 17.</li>
+                <li><strong>Tocco di Morte / Tocco Gelido (Necromanzia):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>Trucchetto</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: mano spettrale infligge <strong>1d8 danni necrotici</strong> e impedisce al bersaglio di recuperare PF fino al tuo prossimo turno; scala ai livelli 5, 11 e 17.</li>
               </ul>
             </div>
         
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">1°–2° Livello (Consuma 1 slot del Patto)</div>
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">1° Livello (Consuma 1 slot del Patto)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Dardo Incantato (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: 3 dardi di energia radiosa che colpiscono automaticamente bersagli visibili entro gittata; ciascun dardo infligge <strong>1d4 + 1 danni da forza</strong>. <em>Slot superiori:</em> <strong>+1 dardo</strong> per livello di slot sopra il 1°.</li>
                 <li><strong>Armatura di Agathys (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S, M</strong> (una goccia d'acqua) | Gittata: <strong>Sé</strong> | Durata: <strong>1 ora</strong> | Effetto: ottieni <strong>5 PF temporanei</strong>; chi ti colpisce in mischia mentre li hai subisce <strong>5 danni da freddo</strong>. <em>Slot superiori:</em> <strong>+5 PF temporanei</strong> e <strong>+5 danni da freddo</strong> per livello di slot sopra il 1°.</li>
-                <li><strong>Sortilegio / Maleficio (Ammaliamento) (Aggiunto):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S, M</strong> (occhio pietrificato di tritone) | Gittata: <strong>27 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: <strong>+1d6 danni necrotici</strong> extra ai tuoi attacchi contro il bersaglio e svantaggio su 1 caratteristica scelta; trasferibile con Azione Bonus a 0 PF.</li>
+                <li><strong>Sortilegio / Maleficio (Ammaliamento):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>1° liv.</strong> | Componenti: <strong>V, S, M</strong> (occhio pietrificato di tritone) | Gittata: <strong>27 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: <strong>+1d6 danni necrotici</strong> extra ai tuoi attacchi contro il bersaglio e svantaggio su 1 caratteristica scelta; trasferibile con Azione Bonus a 0 PF.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">2° Livello (Consuma 1 slot del Patto)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Passo Velato (Evocazione):</strong> Tempo: <strong>1 Azione Bonus</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>Sé</strong> | Durata: <strong>Istantaneo</strong> | Effetto: ti teletrasporti fino a <strong>9 m</strong> in uno spazio libero visibile.</li>
                 <li><strong>Oscurità (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, M</strong> (pelo di pipistrello e bitume/carbone) | Gittata: <strong>18 m</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: oscurità magica in una sfera di <strong>4,5 m di raggio</strong> che impedisce la scurovisione normale.</li>
                 <li><strong>Raggio Rovente (Invocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: 3 raggi di fuoco; tiro per colpire a distanza con incantesimo per ciascuno, <strong>2d6 danni da fuoco</strong> a colpo. <em>Slot superiori:</em> <strong>+1 raggio</strong> per livello di slot sopra il 2°.</li>
-                <li><strong>Blocca Persona (Ammaliamento) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S, M</strong> (piccolo pezzo di ferro dritto) | Gittata: <strong>18 m (Umanoide)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: TS Saggezza fallito = <em>Paralizzato</em> (ripete TS a fine turno). <em>Slot superiori:</em> <strong>+1 umanoide</strong> per livello di slot sopra il 2°.</li>
+                <li><strong>Blocca Persona (Ammaliamento):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>2° liv.</strong> | Componenti: <strong>V, S, M</strong> (piccolo pezzo di ferro dritto) | Gittata: <strong>18 m (Umanoide)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: TS Saggezza fallito = <em>Paralizzato</em> (ripete TS a fine turno). <em>Slot superiori:</em> <strong>+1 umanoide</strong> per livello di slot sopra il 2°.</li>
               </ul>
             </div>
         
             <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">3°–5° Livello (Consuma 1 slot del Patto)</div>
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">3° Livello (Consuma 1 slot del Patto)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
                 <li><strong>Controincantesimo (Abiurazione):</strong> Tempo: <strong>1 Reazione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: interrompe un incantesimo lanciato entro 18 m (automatico se di livello ≤ slot usato; prova di incantatore con CD <code>10 + liv. incantesimo</code> se superiore).</li>
                 <li><strong>Dissolvi Magie (Abiurazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>36 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: termina gli incantesimi di livello ≤ slot usato su un bersaglio; per quelli superiori prova di caratteristica con CD <code>10 + liv. incantesimo</code>.</li>
-                <li><strong>Digiuno / Fame di Hadar (Evocazione) (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S, M</strong> (tentacolo di piovra o di un'anguilla essiccata) | Gittata: <strong>45 m (sfera raggio 6 m)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: oscurità pesante, terreno difficile; <strong>2d6 danni da freddo</strong> a inizio turno e <strong>2d6 danni acidi</strong> su TS Destrezza.</li>
-                <li><strong>Porta Dimensionale (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>150 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: ti teletrasporti fino a <strong>150 m</strong> e puoi portare una creatura consenziente di taglia ≤ alla tua entro 1,5 m.</li>
-                <li><strong>Tentacoli Neri di Evard (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S, M</strong> (pezzo di tentacolo di polpo/calamaro) | Gittata: <strong>27 m</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: quadrato di 6 m di terreno difficile e tentacoli; TS Destrezza o <strong>3d6 danni contundenti</strong> e condizione <em>Trattenuto</em>.</li>
-                <li><strong>Trattenere Mostri (Ammaliamento):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S, M</strong> (pelle, zanna o scaglia di mostro) | Gittata: <strong>27 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: TS Saggezza o il bersaglio resta paralizzato per la durata (ripete il TS alla fine di ogni turno). <em>Slot superiori:</em> <strong>+1 creatura</strong> per livello di slot sopra il 5°.</li>
-                <li><strong>Scrutare (Divinazione) (Aggiunto):</strong> Tempo: <strong>10 minuti</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S, M</strong> (focus da 1.000 mo, es. specchio o sfera di cristallo) | Gittata: <strong>Illimitata (stesso piano)</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: osserva a distanza un bersaglio o luogo.</li>
+                <li><strong>Digiuno / Fame di Hadar (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>3° liv.</strong> | Componenti: <strong>V, S, M</strong> (tentacolo di piovra o di un'anguilla essiccata) | Gittata: <strong>45 m (sfera raggio 6 m)</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: oscurità pesante, terreno difficile; <strong>2d6 danni da freddo</strong> a inizio turno e <strong>2d6 danni acidi</strong> su TS Destrezza.</li>
               </ul>
             </div>
 
-            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;">
-              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">Arcanum Mistico — 6°–9° Livello (1/Riposo Lungo, 0 slot)</div>
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">4° Livello (Consuma 1 slot del Patto)</div>
               <ul style="margin:0 0 0 18px;line-height:1.55;">
-                <li><strong>6° Liv. — Evoca Immondo / Circolo di Morte (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>6° liv. (Arcanum)</strong> | Componenti: <strong>V, S, M</strong> (polvere di gemma nera frantumata da 500 mo) | Gittata: <strong>45 m (raggio 18 m)</strong> | Durata: <strong>Istantaneo</strong> | Effetto: TS Costituzione dimezza <strong>8d8 danni necrotici</strong> nell'area.</li>
-                <li><strong>7° Liv. — Spostamento Planare (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>7° liv. (Arcanum)</strong> | Componenti: <strong>V, S, M</strong> (asta biforcuta d'oro da 250 mo) | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: trasporta te e fino a 8 creature consenzienti verso un altro piano di esistenza.</li>
-                <li><strong>8° Liv. — Dominare Mostri (Aggiunto):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>8° liv. (Arcanum)</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: controllo mentale su qualsiasi tipo di creatura (ripete TS Saggezza quando subisce danni).</li>
-                <li><strong>9° Liv. — Previsione / Lungimiranza (Aggiunto):</strong> Tempo: <strong>1 minuto</strong> | Slot: <strong>9° liv. (Arcanum)</strong> | Componenti: <strong>V, S, M</strong> (piuma di colibrì) | Gittata: <strong>Contatto</strong> | Durata: <strong>8 ore</strong> | Effetto: Vantaggio a tiri per colpire, prove e TS; svantaggio contro di te.</li>
+                <li><strong>Porta Dimensionale (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V</strong> | Gittata: <strong>150 m</strong> | Durata: <strong>Istantaneo</strong> | Effetto: ti teletrasporti fino a <strong>150 m</strong> e puoi portare una creatura consenziente di taglia ≤ alla tua entro 1,5 m.</li>
+                <li><strong>Tentacoli Neri di Evard (Evocazione):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>4° liv.</strong> | Componenti: <strong>V, S, M</strong> (pezzo di tentacolo di polpo/calamaro) | Gittata: <strong>27 m</strong> | Durata: <strong>Fino a 1 minuto (Concentrazione)</strong> | Effetto: quadrato di 6 m di terreno difficile e tentacoli; TS Destrezza o <strong>3d6 danni contundenti</strong> e condizione <em>Trattenuto</em>.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">5° Livello (Consuma 1 slot del Patto)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
+                <li><strong>Trattenere Mostri (Ammaliamento):</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S, M</strong> (pelle, zanna o scaglia di mostro) | Gittata: <strong>27 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: TS Saggezza o il bersaglio resta paralizzato per la durata (ripete il TS alla fine di ogni turno). <em>Slot superiori:</em> <strong>+1 creatura</strong> per livello di slot sopra il 5°.</li>
+                <li><strong>Scrutare (Divinazione):</strong> Tempo: <strong>10 minuti</strong> | Slot: <strong>5° liv.</strong> | Componenti: <strong>V, S, M</strong> (focus da 1.000 mo, es. specchio o sfera di cristallo) | Gittata: <strong>Illimitata (stesso piano)</strong> | Durata: <strong>Fino a 10 minuti (Concentrazione)</strong> | Effetto: osserva a distanza un bersaglio o luogo.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">Arcanum Mistico — 6° Livello (1/Riposo Lungo, 0 slot)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
+                <li><strong>Evoca Immondo / Circolo di Morte:</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>6° liv. (Arcanum)</strong> | Componenti: <strong>V, S, M</strong> (polvere di gemma nera frantumata da 500 mo) | Gittata: <strong>45 m (raggio 18 m)</strong> | Durata: <strong>Istantaneo</strong> | Effetto: TS Costituzione dimezza <strong>8d8 danni necrotici</strong> nell'area.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">Arcanum Mistico — 7° Livello (1/Riposo Lungo, 0 slot)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
+                <li><strong>Spostamento Planare:</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>7° liv. (Arcanum)</strong> | Componenti: <strong>V, S, M</strong> (asta biforcuta d'oro da 250 mo) | Gittata: <strong>Contatto</strong> | Durata: <strong>Istantaneo</strong> | Effetto: trasporta te e fino a 8 creature consenzienti verso un altro piano di esistenza.</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">Arcanum Mistico — 8° Livello (1/Riposo Lungo, 0 slot)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
+                <li><strong>Dominare Mostri:</strong> Tempo: <strong>1 Azione</strong> | Slot: <strong>8° liv. (Arcanum)</strong> | Componenti: <strong>V, S</strong> | Gittata: <strong>18 m</strong> | Durata: <strong>Fino a 1 ora (Concentrazione)</strong> | Effetto: controllo mentale su qualsiasi tipo di creatura (ripete TS Saggezza quando subisce danni).</li>
+              </ul>
+            </div>
+        
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;">
+              <div style="font-weight:700;color:#60a5fa;margin-bottom:6px;">Arcanum Mistico — 9° Livello (1/Riposo Lungo, 0 slot)</div>
+              <ul style="margin:0 0 0 18px;line-height:1.55;">
+                <li><strong>Previsione / Lungimiranza:</strong> Tempo: <strong>1 minuto</strong> | Slot: <strong>9° liv. (Arcanum)</strong> | Componenti: <strong>V, S, M</strong> (piuma di colibrì) | Gittata: <strong>Contatto</strong> | Durata: <strong>8 ore</strong> | Effetto: Vantaggio a tiri per colpire, prove e TS; svantaggio contro di te.</li>
               </ul>
             </div>
           `
