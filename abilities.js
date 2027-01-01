@@ -2511,32 +2511,42 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Alchimista (Supporto / Pozioni):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Elixirs sperimentali a Riposo Lungo e competenza in Strumenti da Alchimista.</li>
-                        <li><b>Liv. 5:</b> +Mod. Intelligenza alle cure e ai danni da fuoco/acido/veleno/necrotico tramite focus.</li>
-                        <li><b>Liv. 9:</b> PF temporanei automatici e rimozione condizioni con gli elisir.</li>
-                        <li><b>Liv. 15:</b> Resistenza a acido, necrotico, veleno e veleno/cura potenziata.</li>
+                        <li><b>Liv. 3:</b> Competenze con Strumenti da Alchimista, incantesimi di specializzazione e creazione di <i>Elisir Sperimentali</i> a Riposo Lungo (o spendendo slot incantesimo).</li>
+                        <li><b>Liv. 5:</b> <i>Esperto Alchimista</i> — aggiungi il Mod. Intelligenza a un tiro di cura o di danno da acido, fuoco, necrotico o veleno lanciato usando gli Strumenti da Alchimista.</li>
+                        <li><b>Liv. 9:</b> <i>Reagenti Rigeneranti</i> — chi beve un tuo elisir ottiene <b>2d6 + Mod. Intelligenza PF temporanei</b>; inoltre puoi lanciare <i>Ristorare Inferiore</i> senza slot (usi = Mod. Intelligenza per Riposo Lungo).</li>
+                        <li><b>Liv. 15:</b> <i>Maestria Chimica</i> — Resistenza a danni da acido e veleno, immunità alla condizione Avvelenato e possibilità di lanciare <i>Ristorare Superiore</i> e <i>Guarigione</i> 1 volta per Riposo Lungo senza slot né componenti materiali.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#66ccff;">2. Armaiolo (Armatura / Tank):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Armatura Arcana (ignora requisiti di Forza) con modelli <i>Guardiano</i> o <i>Infiltratore</i>.</li>
-                        <li><b>Liv. 5:</b> Attacco Extra e campi difensivi (PF temp. o svantaggio/vantaggio tattico).</li>
-                        <li><b>Liv. 9:</b> Potenziamento parti dell'armatura e infusioni extra.</li>
-                        <li><b>Liv. 15:</b> Effetti di controllo/attrazione e protezione migliorata in reazione.</li>
+                        <li><b>Liv. 3:</b> Competenza in armature pesanti e Strumenti da Fabbro; crei un'<i>Armatura Arcana</i> (ignora requisiti di Forza, funge da focus) scegliendo il modello <i>Guardiano</i> o <i>Infiltratore</i>.</li>
+                        <li><b>Liv. 5:</b> <i>Attacco Extra</i> (2 attacchi con l'azione Attacco).</li>
+                        <li><b>Liv. 9:</b> <i>Modifiche dell'Armatura</i> — la tua armatura si divide in parti infuse separatamente (petto, stivali, elmo, arma speciale) e ottieni <b>+2 Infusioni extra</b> utilizzabili solo su di essa.</li>
+                        <li><b>Liv. 15:</b> <i>Armatura Perfezionata</i> — potenziamento del modello scelto (attrazione/svantaggio con <i>Guardiano</i> o lampo/svantaggio e danni extra con <i>Infiltratore</i>).</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#ff7675;">3. Artigliere & Fabbro di Battaglia:</b>
+                    <b style="color:#ff7675;">3. Artigliere (Danno a Distanza / Supporto):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Artigliere (Liv. 3+):</b> Cannone Eldritch (lanciafiamme, balista o protettore) scalabile con i livelli.</li>
-                        <li><b>Fabbro di Battaglia (Liv. 3+):</b> Difensore d'Acciaio compagno + attacchi con armi basati su Intelligenza.</li>
-                        <li><b>Liv. 5 / 9:</b> Attacco Extra (Fabbro) o dadi esplosivi aggiuntivi (Artigliere) e bonus ai danni.</li>
-                        <li><b>Liv. 15:</b> Copertura/resilienza superiore per il costrutto o doppia raffica del cannone.</li>
+                        <li><b>Liv. 3:</b> Competenza in Strumenti da Intagliatore e creazione di un <i>Cannone Eldritch</i> (Lanciafiamme, Balista di Forza o Protettore) attivabile con Azione Bonus.</li>
+                        <li><b>Liv. 5:</b> <i>Arma da Fuoco Arcana</i> — incidi sigilli su una bacchetta, verga o bastone (diventa focus) aggiungendo <b>+1d8</b> al tiro per i danni degli incantesimi lanciati attraverso di essa.</li>
+                        <li><b>Liv. 9:</b> <i>Cannone Esplosivo</i> — i danni e i PF temporanei del cannone aumentano di <b>+1d8</b>; con un'Azione puoi farlo detonare entro 18 m (TS Destrezza, <b>3d8 danni da forza</b>, metà se riesce).</li>
+                        <li><b>Liv. 15:</b> <i>Cannone Fortificato</i> — puoi avere <b>2 cannoni attivi</b> contemporaneamente (attivati con la stessa Azione Bonus) e ottieni <b>mezza copertura (+2 CA e TS Destrezza)</b> entro 3 m da essi.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#a29bfe;">4. Fabbro di Battaglia (Mischia / Costrutto):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> Competenza in armi da guerra e Strumenti da Fabbro; usi <b>Intelligenza</b> al posto di Forza/Destrezza con le armi magiche e crei un <i>Difensore d'Acciaio</i> compagno (controllabile con Azione Bonus).</li>
+                        <li><b>Liv. 5:</b> <i>Attacco Extra</i> (2 attacchi con l'azione Attacco).</li>
+                        <li><b>Liv. 9:</b> <i>Scossa Arcana</i> — quando colpisci con un'arma magica o il tuo Difensore colpisce, puoi infliggere <b>+2d6 danni da forza</b> oppure curare <b>+2d6 PF</b> a una creatura entro 9 m (usi = Mod. Intelligenza per Riposo Lungo).</li>
+                        <li><b>Liv. 15:</b> <i>Difensore Migliorato</i> — la Scossa Arcana sale a <b>4d6</b>, il Difensore ottiene <b>+2 alla CA</b> e la sua reazione <i>Deviare Attacco</i> infligge <b>1d4 + Mod. Intelligenza danni da forza</b> all'attaccante.</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -2592,32 +2602,33 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Cammino del Berserker:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Frenesia (attacco in mischia con Azione Bonus durante l'Ira, con gestione fatica/rischio).</li>
-                        <li><b>Liv. 6:</b> Mente Indomita (immunità ad Affascinato e Spaventato in Ira).</li>
-                        <li><b>Liv. 10:</b> Presenza Intimidatoria (azione per spaventare/controllare un bersaglio).</li>
-                        <li><b>Liv. 14:</b> Ritorsione (attacco in reazione contro chi ti danneggia entro 1,5 m).</li>
+                        <li><b>Liv. 3:</b> <i>Frenesia</i> — durante l'Ira puoi effettuare un attacco in mischia con un'arma come Azione Bonus in ogni turno; al termine dell'Ira subisci 1 livello di Indebolimento/Fatica.</li>
+                        <li><b>Liv. 6:</b> <i>Mente Indomita</i> — non puoi essere Affascinato o Spaventato mentre sei in Ira (se lo eri già, l'effetto si sopprime durante l'Ira).</li>
+                        <li><b>Liv. 10:</b> <i>Presenza Intimidatoria</i> — con 1 Azione spaventi una creatura entro 9 m (TS Saggezza; se fallisce è Spaventata fino alla fine del tuo prossimo turno, estendibile con Azione nei turni successivi).</li>
+                        <li><b>Liv. 14:</b> <i>Ritorsione</i> — quando subisci danni da una creatura entro 1,5 m, puoi usare la Reazione per effettuare un attacco in mischia con un'arma contro di essa.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#66ccff;">2. Cammino del Totem / Cuore Selvaggio:</b>
+                    <b style="color:#66ccff;">2. Cammino del Totem (Spirito Totemico):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Totem (Orso per resistenza quasi totale, Aquila per movimento/reazioni, Lupo per vantaggio agli alleati).</li>
-                        <li><b>Liv. 6:</b> Aspetto della Bestia (benefici fuori dal combattimento e trasporto).</li>
-                        <li><b>Liv. 10:</b> Cammino Spirituale (comunione/rituale).</li>
-                        <li><b>Liv. 14:</b> Attunement Totemico (controllo area, volo breve o atterramento).</li>
+                        <li><b>Liv. 3:</b> <i>Spirito Totemico</i> — scegli Orso (Resistenza a tutti i danni tranne psichici in Ira), Aquila (attacchi di opportunità contro di te hanno Svantaggio; Scatto come Azione Bonus) o Lupo (alleati entro 3 m hanno Vantaggio in mischia contro i tuoi bersagli).</li>
+                        <li><b>Liv. 6:</b> <i>Aspetto della Bestia</i> — benefici passivi fuori dal combattimento (es. capacità di trasporto raddoppiata con Orso, vista a 1,6 km con Aquila,追踪/fiuto e movimento furtivo con Lupo).</li>
+                        <li><b>Liv. 10:</b> <i>Cammino Spirituale</i> — puoi lanciare <i>Comunione con la Natura</i> come Rituale.</li>
+                        <li><b>Liv. 14:</b> <i>Attunement Totemico</i> — effetto in Ira basato sull'animale (Orso: svantaggio contro nemici entro 1,5 m che non ti bersagliano; Aquila: volo fino alla tua velocità; Lupo: Azione Bonus per buttare Prono una creatura Grande o inferiore).</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff7675;">3. Cammino dello Zelota:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Furia Divina (danni extra radianti o necrotici 1 volta/turno in Ira).</li>
-                        <li><b>Liv. 6:</b> Fanatico della Fede (ripetizione TS falliti).</li>
-                        <li><b>Liv. 10:</b> Presenza Zelota (ispirazione o intimidazione di massa).</li>
-                        <li><b>Liv. 14:</b> Ira Oltre la Morte (resti in piedi a 0 PF finché dura l'Ira).</li>
+                        <li><b>Liv. 3:</b> <i>Furia Divina</i> — 1 volta per turno in Ira, il primo colpo a segno infligge <b>+1d6 + metà livello del Barbaro</b> danni radianti o necrotici extra.</li>
+                        <li><b>Liv. 6:</b> <i>Fanatico della Fede</i> — se fallisci un tiro salvezza durante l'Ira, puoi ripeterlo una volta (1 volta per Ira).</li>
+                        <li><b>Liv. 10:</b> <i>Presenza Zelota</i> — con Azione Bonus dai grido di battaglia a fino a 10 alleati entro 18 m (Vantaggio ai tiri per colpire e TS fino all'inizio del tuo prossimo turno; 1/RL).</li>
+                        <li><b>Liv. 14:</b> <i>Ira Oltre la Morte</i> — scendere a 0 PF non ti fa cadere privo di sensi finché l'Ira è attiva; devi comunque fare i TS contro morte, ma muori solo se fallisci a Ira terminata (o se hai ancora 0 PF quando finisce).</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -2826,29 +2837,38 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Collegio della Sapienza:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> 3 abilità extra e Parole di Taglio (reazione con Ispirazione per ridurre tiro/danno nemico).</li>
-                        <li><b>Liv. 6:</b> Segreti Magici aggiuntivi (2 incantesimi da qualsiasi lista).</li>
-                        <li><b>Liv. 14:</b> Competenza di Pairia / Mastery aggiuntiva sul lancio.</li>
+                        <li><b>Liv. 3:</b> <i>Bonus Proficiencies</i> (3 abilità a scelta) e <i>Parole di Taglio</i> (Reazione spendendo 1 dado Ispirazione Bardica per sottrarre il risultato a tiro per colpire, prova di caratteristica o danni di una creatura entro 18 m).</li>
+                        <li><b>Liv. 6:</b> <i>Segreti Magici Aggiuntivi</i> — apprendi 2 incantesimi di qualsiasi lista (contano come incantesimi da Bardo).</li>
+                        <li><b>Liv. 14:</b> <i>Competenza Impareggiabile</i> — quando fai una prova di caratteristica con cui non hai competenza, puoi aggiungere 1 dado Ispirazione Bardica al totale.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#66ccff;">2. Collegio del Valore / delle Spade:</b>
+                    <b style="color:#66ccff;">2. Collegio del Valore:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Armature medie, scudi (Valore) o stili/fioriture con Ispirazione (Spade).</li>
-                        <li><b>Liv. 6:</b> Attacco Extra.</li>
-                        <li><b>Liv. 14:</b> Battaglia Magica (attacco con arma in Azione Bonus dopo un incantesimo).</li>
+                        <li><b>Liv. 3:</b> Competenza in armature medie, scudi e armi da guerra; <i>Ispirazione in Combattimento</i> (un alleato può aggiungere il dado al danno o alla CA in Reazione).</li>
+                        <li><b>Liv. 6:</b> <i>Attacco Extra</i> (2 attacchi con l'azione Attacco).</li>
+                        <li><b>Liv. 14:</b> <i>Battaglia Magica</i> — quando usi l'azione per lanciare un incantesimo da Bardo, puoi effettuare 1 attacco con un'arma come Azione Bonus.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#ff7675;">3. Collegio dell'Eloquenza:</b>
+                    <b style="color:#a29bfe;">3. Collegio delle Spade:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Argento sulla Lingua (minimo 10 su Persuasione e Inganno) e Parole Inquietanti.</li>
-                        <li><b>Liv. 6:</b> Infezione di Ispirazione (rimbalzo su un alleato se il dado non basta).</li>
-                        <li><b>Liv. 14:</b> Contagio Ispirazionale.</li>
+                        <li><b>Liv. 3:</b> Competenza in armature medie e scimitarra; scegli uno Stile di Combattimento (Duellante o Combattimento con Due Armi) e sblocchi le <i>Fioriture delle Lame</i> alimentate da Ispirazione Bardica.</li>
+                        <li><b>Liv. 6:</b> <i>Attacco Extra</i> (2 attacchi con l'azione Attacco).</li>
+                        <li><b>Liv. 14:</b> <i>Maestria delle Fioriture</i> — puoi usare le Fioriture delle Lame 1 volta per turno senza spendere un dado Ispirazione Bardica (tirando un <b>d6</b> al posto del dado standard).</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">4. Collegio dell'Eloquenza:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Argento sulla Lingua</i> (minimo 10 sul d20 nelle prove di Persuasione e Inganno) e <i>Parole Inquietanti</i> (Azione Bonus, 1 dado Ispirazione per sottrarre il risultato al prossimo TS di 1 creatura entro 18 m).</li>
+                        <li><b>Liv. 6:</b> <i>Infezione di Ispirazione</i> — se un alleato usa il tuo dado Ispirazione e fallisce comunque, lo conserva; inoltre <i>Parole di Energia</i> permette di riassegnare un dado non speso a un altro alleato.</li>
+                        <li><b>Liv. 14:</b> <i>Contagio Ispirazionale</i> — quando un alleato supera una prova, un TS o un attacco grazie alla tua Ispirazione, puoi dare un dado Ispirazione (senza consumare i tuoi usi, fino a Mod. Carisma per Riposo Lungo) a un'altra creatura entro 18 m.</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -3058,29 +3078,51 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Dominio della Vita:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 1:</b> Armature pesanti e Discepolo della Vita (+2 + liv. incantesimo alle cure).</li>
-                        <li><b>Liv. 6:</b> Guaritore Benedetto (ti curi quando curi un alleato).</li>
-                        <li><b>Liv. 8 / 17:</b> Colpo Divino (radiante) e Guarigione Suprema.</li>
+                        <li><b>Liv. 1:</b> Competenza in armature pesanti; <i>Discepolo della Vita</i> (gli incantesimi di cura di 1° liv. o superiore ripristinano <b>+2 + livello incantesimo PF</b> extra).</li>
+                        <li><b>Liv. 6:</b> <i>Guaritore Benedetto</i> — quando lanci un incantesimo di cura su un altro alleato, recuperi anche tu <b>2 + livello incantesimo PF</b>.</li>
+                        <li><b>Liv. 8:</b> <i>Colpo Divino</i> — 1 volta per turno aggiungi <b>+1d8 danni radianti</b> a un colpo d'arma andato a segno (sale a <b>+2d8</b> al Liv. 14).</li>
+                        <li><b>Liv. 17:</b> <i>Guarigione Suprema</i> — quando dovresti tirare i dadi per curare con un incantesimo, ottieni sempre il valore massimo possibile.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#66ccff;">2. Dominio della Luce / Tempesta:</b>
+                    <b style="color:#66ccff;">2. Dominio della Luce:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 1:</b> Bagliore Protettivo (Luce) o Ira della Tempesta (Tempesta).</li>
-                        <li><b>Liv. 6:</b> Canalizzare Divinità dedicato (Radianza dell'Alba o Colpo di Fulmine).</li>
-                        <li><b>Liv. 8 / 17:</b> Potenza Incantesimi o Colpo Divino e aree massimizzate.</li>
+                        <li><b>Liv. 1:</b> <i>Bagliore Protettivo</i> — Reazione per imporre Svantaggio al tiro per colpire di una creatura entro 9 m (usi = Mod. Saggezza per Riposo Lungo).</li>
+                        <li><b>Liv. 6:</b> <i>Bagliore Migliorato</i> — puoi usare <i>Bagliore Protettivo</i> anche quando la creatura attacca un alleato e sblocchi <i>Radianza dell'Alba</i> (Canalizzare Divinità ad area con danni radianti).</li>
+                        <li><b>Liv. 8:</b> <i>Potenza Incantesimi</i> — aggiungi il Mod. Saggezza ai danni di qualsiasi trucchetto da Chierico.</li>
+                        <li><b>Liv. 17:</b> <i>Corona di Luce</i> — Azione per emanare luce solare per 1 minuto, imponendo Svantaggio ai TS contro incantesimi che infliggono danni da fuoco o radianti.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#ff7675;">3. Dominio della Guerra / Pace:</b>
+                    <b style="color:#a29bfe;">3. Dominio della Tempesta:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 1:</b> Sacerdote della Guerra (attacco bonus) o Legame Protettivo (Pace).</li>
-                        <li><b>Liv. 6:</b> Canalizzare Divinità (Colpo Mirato o Movimento Protettivo).</li>
-                        <li><b>Liv. 8 / 17:</b> Colpo Divino o Potenza Incantesimi e protezione ampliata.</li>
+                        <li><b>Liv. 1:</b> Competenza in armi da guerra e armature pesanti; <i>Ira della Tempesta</i> (Reazione per infliggere <b>2d8 danni da fulmine o tuono</b> a chi ti colpisce entro 1,5 m; usi = Mod. Saggezza).</li>
+                        <li><b>Liv. 6:</b> <i>Colpo di Fulmine</i> — quando infliggi danni da fulmine con un incantesimo di 1° liv. o superiore, puoi spingere una creatura Grande o inferiore fino a <b>3 m</b>.</li>
+                        <li><b>Liv. 8:</b> <i>Colpo Divino</i> — 1 volta per turno aggiungi <b>+1d8 danni tuono</b> a un colpo d'arma (sale a <b>+2d8</b> al Liv. 14).</li>
+                        <li><b>Liv. 17:</b> <i>Nato dalla Tempesta</i> — ottieni velocità di volo pari alla velocità di movimento in aree all'aperto (o dove non sei al chiuso).</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">4. Dominio della Guerra:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> Competenza in armi da guerra e armature pesanti; <i>Sacerdote della Guerra</i> (attacco con arma come Azione Bonus; usi = Mod. Saggezza).</li>
+                        <li><b>Liv. 6:</b> <i>Colpo Mirato</i> (Canalizzare Divinità) — <b>+10</b> a un tiro per colpire tuo o di un alleato entro 9 m.</li>
+                        <li><b>Liv. 8:</b> <i>Colpo Divino</i> — 1 volta per turno aggiungi <b>+1d8 danni dell'arma</b> (sale a <b>+2d8</b> al Liv. 14).</li>
+                        <li><b>Liv. 17:</b> <i>Avatar della Battaglia</i> — Resistenza a danni contundenti, perforanti e taglienti da armi non magiche.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#55efc4;">5. Dominio della Pace:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> <i>Legame Protettivo</i> — colleghi fino a un numero di creature pari al Bonus di Competenza (1/turno aggiungono <b>1d4</b> a un tiro per colpire, prova o TS).</li>
+                        <li><b>Liv. 6:</b> <i>Movimento Protettivo</i> — la tua velocità aumenta di <b>3 m</b> e in Reazione puoi muoverti fino alla tua velocità senza provocare AdO per proteggere un alleato legato.</li>
+                        <li><b>Liv. 8:</b> <i>Potenza Incantesimi</i> — aggiungi il Mod. Saggezza ai danni dei trucchetti da Chierico.</li>
+                        <li><b>Liv. 17:</b> <i>Espansione del Legame</i> — quando un alleato legato subisce danni, un altro alleato legato può usare la Reazione per assorbirli al posto suo (con Resistenza).</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -3289,29 +3331,45 @@ const SEZIONI_CLASSE_CUSTOM = {
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Circolo della Luna:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 2:</b> Forma Selvatica da combattimento (Azione Bonus + spesa slot per curarti).</li>
-                        <li><b>Liv. 6:</b> Colpi magici in forma animale e GS superiore.</li>
-                        <li><b>Liv. 10 / 14:</b> Forma elementale e mille forme.</li>
+                        <li><b>Liv. 2:</b> <i>Forma Selvatica da Combattimento</i> (trasformazione con Azione Bonus e spesa di slot incantesimo per curarti di <b>1d8 PF</b> per livello dello slot).</li>
+                        <li><b>Liv. 6:</b> <i>Colpi Primordiali</i> — gli attacchi in Forma Selvatica contano come magici per superare resistenze/immunità; sblocchi bestie con GS superiore (<b>livello Druido ÷ 3</b>).</li>
+                        <li><b>Liv. 10:</b> <i>Forma Selvatica Elementale</i> — puoi spendere 2 usi di Forma Selvatica per assumere la forma di un Elementale (Aria, Fuoco, Terra o Acqua).</li>
+                        <li><b>Liv. 14:</b> <i>Mille Forme</i> — puoi lanciare <i>Alterare Sé Stessi</i> a volontà.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#66ccff;">2. Circolo della Terra:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 2:</b> Trucchetto extra e Recupero Naturale a Riposo Breve.</li>
-                        <li><b>Liv. 3 / 5 / 7 / 9:</b> Incantesimi di circolo sempre preparati.</li>
-                        <li><b>Liv. 10 / 14:</b> Immunità a malattie/veleno e Santuario della Natura.</li>
+                        <li><b>Liv. 2:</b> <i>Trucchetto Bonus</i> (+1 trucchetto da Druido) e <i>Recupero Naturale</i> (recuperi slot incantesimo fino a metà del livello da Druido a Riposo Breve, 1/RL).</li>
+                        <li><b>Liv. 3:</b> <i>Incantesimi di Circolo (2° liv.)</i> — sempre preparati in base al bioma scelto.</li>
+                        <li><b>Liv. 5:</b> <i>Incantesimi di Circolo (3° liv.)</i> — sempre preparati in base al bioma scelto.</li>
+                        <li><b>Liv. 7:</b> <i>Incantesimi di Circolo (4° liv.)</i> — sempre preparati in base al bioma scelto.</li>
+                        <li><b>Liv. 9:</b> <i>Incantesimi di Circolo (5° liv.)</i> — sempre preparati in base al bioma scelto.</li>
+                        <li><b>Liv. 10:</b> <i>Immunità alla Natura</i> — immunità a malattie e alla condizione Avvelenato; non puoi essere Affascinato o Spaventato da Elementali o Fatati.</li>
+                        <li><b>Liv. 14:</b> <i>Santuario della Natura</i> — le creature di tipo Bestia o Vegetale devono superare un TS Saggezza per attaccarti.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#ff7675;">3. Circolo delle Stelle / Spore:</b>
+                    <b style="color:#a29bfe;">3. Circolo delle Stelle:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Stelle:</b> Costellazioni (Arciere, Calice, Drago) con usi legati al bonus competenza.</li>
-                        <li><b>Spore:</b> Entità Simbiotica (PF temp. e aure necrotiche/veleno).</li>
-                        <li><b>Liv. 10 / 14:</b> Scalatura dadi e forme potenziate.</li>
+                        <li><b>Liv. 2:</b> <i>Carta Astrale</i> (lanci gratuiti di <i>Dardo Guidato</i>) e <i>Forma Stellare</i> (Azione Bonus, usi = Bonus di Competenza: <i>Arciere</i>, <i>Calice</i> o <i>Drago</i>).</li>
+                        <li><b>Liv. 6:</b> <i>Presagi Cosmici</i> — a Riposo Lungo tiri un dado per assegnare <i>Abbondanza</i>, <i>Sventura</i> o <i>Vuoto</i> (Reazione per ±1d6 a tiri entro 9 m).</li>
+                        <li><b>Liv. 10:</b> <i>Costellazioni Brillanti</i> — i dadi di <i>Arciere</i> e <i>Calice</i> salgono a <b>2d8</b> e puoi cambiare costellazione all'inizio di ogni turno.</li>
+                        <li><b>Liv. 14:</b> <i>Pieno di Stelle</i> — mentre sei in Forma Stellare ottieni Resistenza a contundenti, perforanti e taglienti non magici e velocità di volo di <b>6 m</b>.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">4. Circolo delle Spore:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 2:</b> <i>Alone di Spore</i> (Reazione, danni necrotici) e <i>Entità Simbiotica</i> (PF temporanei + danni extra necrotici alle armi + aura di spore).</li>
+                        <li><b>Liv. 6:</b> <i>Servitore Fungino</i> — puoi animare un cadavere di Piccolo/Medio con spore per farne un alleato temporaneo.</li>
+                        <li><b>Liv. 10:</b> <i>Spore Infette</i> — con Azione Bonus lanci spore su una creatura entro 9 m per danni necrotici potenziati.</li>
+                        <li><b>Liv. 14:</b> <i>Corpo Fungino</i> — immunità a danni necrotici, veleno, Avvelenato, Accecato, Assordato e Paralizzato; niente colpi critici contro di te.</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -3447,29 +3505,36 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Maestro di Battaglia:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Dadi di Superiorità per manovre tattiche (parata, sbilanciamento, disarmo, precisione).</li>
-                        <li><b>Liv. 7 / 10:</b> Conoscere il nemico e dadi scalabili (d8 → d10 → d12).</li>
-                        <li><b>Liv. 15 / 18:</b> Colpo implacabile e recupero dadi a iniziativa.</li>
+                        <li><b>Liv. 3:</b> <i>Superiorità in Combattimento</i> — Dadi di Superiorità (<b>d8</b>) per manovre tattiche (parata, sbilanciamento, disarmo, precisione) e competenza in un set di strumenti da artigiano.</li>
+                        <li><b>Liv. 7:</b> <i>Conoscere il Nemico</i> — osservando una creatura per 1 minuto fuori combattimento puoi confrontare alcune sue capacità/punteggi rispetto ai tuoi.</li>
+                        <li><b>Liv. 10:</b> <i>Superiorità Migliorata</i> — i Dadi di Superiorità salgono a <b>d10</b>.</li>
+                        <li><b>Liv. 15:</b> <i>Implacabile</i> — se tiri l'iniziativa e non hai Dadi di Superiorità residui, ne recuperi 1.</li>
+                        <li><b>Liv. 18:</b> <i>Superiorità Suprema</i> — i Dadi di Superiorità salgono a <b>d12</b>.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#66ccff;">2. Campione:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Critico migliorato (19–20).</li>
-                        <li><b>Liv. 7 / 10:</b> Atleta notevole e secondo Stile di Combattimento.</li>
-                        <li><b>Liv. 15 / 18:</b> Critico superiore (18–20) e rigenerazione passiva.</li>
+                        <li><b>Liv. 3:</b> <i>Critico Migliorato</i> — gli attacchi con arma mettono a segno colpo critico con <b>19–20</b>.</li>
+                        <li><b>Liv. 7:</b> <i>Atleta Notevole</i> — metà del bonus di competenza (arrotondato per eccesso) alle prove di Forza, Destrezza o Costituzione senza competenza; salto in lungo extra con rincorsa.</li>
+                        <li><b>Liv. 10:</b> <i>Stile di Combattimento Aggiuntivo</i> — scegli un secondo Stile di Combattimento.</li>
+                        <li><b>Liv. 15:</b> <i>Critico Superiore</i> — colpo critico con <b>18–20</b>.</li>
+                        <li><b>Liv. 18:</b> <i>Sopravvissuto</i> — all'inizio del tuo turno recuperi <b>5 + Mod. Costituzione PF</b> se hai al massimo metà dei PF massimi e almeno 1 PF.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#ff7675;">3. Cavaliere Mistico / Arcano:</b>
+                    <b style="color:#ff7675;">3. Cavaliere Mistico:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Vincolo dell'arma e incantesimi di abiurazione/invocazione.</li>
-                        <li><b>Liv. 7 / 10:</b> Magia di guerra e colpo arcano.</li>
-                        <li><b>Liv. 15 / 18:</b> Teletrasporto arcano e carica magica.</li>
+                        <li><b>Liv. 3:</b> <i>Vincolo dell'Arma</i> — incantesimi (Abiurazione/Invocazione su Intelligenza) e legame con fino a 2 armi (impossibile disarmarti, richiamo con Azione Bonus).</li>
+                        <li><b>Liv. 7:</b> <i>Magia di Guerra</i> — quando usi l'azione per lanciare un trucchetto, puoi effettuare 1 attacco con arma come Azione Bonus.</li>
+                        <li><b>Liv. 10:</b> <i>Colpo Arcano</i> — un bersaglio colpito da una tua arma subisce Svantaggio al prossimo TS contro un tuo incantesimo entro la fine del turno successivo.</li>
+                        <li><b>Liv. 15:</b> <i>Carica Arcana</i> — quando usi <i>Azione Impetuosa</i> puoi teletrasportarti fino a <b>9 m</b> prima o dopo l'attacco.</li>
+                        <li><b>Liv. 18:</b> <i>Magia di Guerra Migliorata</i> — quando usi l'azione per lanciare un incantesimo, puoi effettuare 1 attacco con arma come Azione Bonus.</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -3525,29 +3590,33 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Furfante:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Lavoro di Mano Rapido e Seconda Storia (arrampicata).</li>
-                        <li><b>Liv. 9:</b> Furtività Suprema.</li>
-                        <li><b>Liv. 13 / 17:</b> Uso Oggetti Magici e Riflessi del Furfante.</li>
+                        <li><b>Liv. 3:</b> <i>Lavoro di Mano Rapido</i> (Azione Bonus per Rapidità di Mano, scassinare serrature o disinnescare trappole con strumenti da ladro) e <i>Seconda Storia</i> (arrampicarsi senza penalità extra di movimento; salto in lungo +30 cm per Mod. Forza).</li>
+                        <li><b>Liv. 9:</b> <i>Furtività Suprema</i> — Vantaggio alle prove di Destrezza (Furtività) se ti muovi a non più di metà velocità in un turno.</li>
+                        <li><b>Liv. 13:</b> <i>Uso Oggetti Magici</i> — ignori tutti i requisiti di classe, razza e livello per l'uso o la sintonia con gli oggetti magici.</li>
+                        <li><b>Liv. 17:</b> <i>Riflessi del Furfante</i> — puoi effettuare 2 turni durante il 1° round di ogni combattimento (il 2° alla tua Iniziativa − 10; non puoi usarli nello stesso round).</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#66ccff;">2. Assassino:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Assassinio (vantaggio e critici automatici su sorpresi).</li>
-                        <li><b>Liv. 9:</b> Infiltrazione.</li>
-                        <li><b>Liv. 13 / 17:</b> Impostore e Colpo Letale.</li>
+                        <li><b>Liv. 3:</b> <i>Assassinio</i> — Vantaggio ai tiri per colpire contro chi non ha ancora agito nel turno; qualsiasi colpo a segno contro una creatura Sorpresa è un colpo critico automatico.</li>
+                        <li><b>Liv. 9:</b> <i>Infiltrazione</i> — crei identità false e coperture credibili in 7 giorni e 25 mo (con prove di Carisma/Inganno dedicate).</li>
+                        <li><b>Liv. 13:</b> <i>Impostore</i> — puoi imitare in modo convincente il discorso, la scrittura e il comportamento di una persona osservata per almeno 3 ore.</li>
+                        <li><b>Liv. 17:</b> <i>Colpo Letale</i> — se colpisci una creatura Sorpresa, deve superare un TS Costituzione (CD 8 + Bonus Competenza + Mod. Destrezza) o subire il doppio dei danni dell'attacco.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff7675;">3. Mistificatore Arcano:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Incantesimi e Mano Magica Ladresca.</li>
-                        <li><b>Liv. 9:</b> Imboscata Magica.</li>
-                        <li><b>Liv. 13 / 17:</b> Inganno Verso e Ladro di Magia.</li>
+                        <li><b>Liv. 3:</b> <i>Incantesimi</i> (lista del Mago basata su Intelligenza, focus su Illusione e Ammaliamento) e <i>Mano Magica Ladresca</i> (invisibile, controllabile con Azione Bonus per borseggiare, serrature e trappole).</li>
+                        <li><b>Liv. 9:</b> <i>Imboscata Magica</i> — se sei Nascosto quando lanci un incantesimo, i bersagli hanno Svantaggio ai TS contro di esso.</li>
+                        <li><b>Liv. 13:</b> <i>Inganno Versatile</i> — con Azione Bonus puoi usare <i>Mano Magica Ladresca</i> per distrarre una creatura e ottenere Vantaggio ai tiri per colpire contro di essa fino alla fine del turno.</li>
+                        <li><b>Liv. 17:</b> <i>Ladro di Magia</i> — con Reazione puoi rubare la conoscenza di un incantesimo di 4° liv. o inferiore lanciato da una creatura entro 9 m (TS dell'incantatore per resistere).</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -3783,28 +3852,78 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
             titolo: "Tradizioni Arcane & Vantaggi",
             html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#ff9900;">1. Invocazione / Abiurazione (Danno ad Area / Controllo):</b>
+                    <b style="color:#ff9900;">1. Scuola di Invocazione (Danno ad Area):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Invocazione:</b> Proteggi gli alleati dalle aree (<i>Sculpt Spells</i>) e aggiungi Mod. INT ai danni dei trucchetti/incantesimi di Invocazione.</li>
-                        <li><b>Abiurazione:</b> Riserva Arcana (PF temporanei/scudo assorbi-danni) e resistenza/protezione contro la magia.</li>
+                        <li><b>Liv. 2:</b> <i>Sculpt Spells</i> — proteggi un numero di creature pari a <b>1 + livello incantesimo</b> dalle tue aree di Invocazione (TS superato automatico e 0 danni).</li>
+                        <li><b>Liv. 6:</b> <i>Trucchetto Potente</i> — i bersagli che superano il TS contro un tuo trucchetto subiscono comunque metà danni.</li>
+                        <li><b>Liv. 10:</b> <i>Invocazione Potenziata</i> — aggiungi il <b>Mod. Intelligenza</b> ai danni di un tiro di un incantesimo di Invocazione.</li>
+                        <li><b>Liv. 14:</b> <i>Dardi Sovraccarichi</i> — massimizzi i danni di un incantesimo di Invocazione (1°–5° liv.), con eventuale danno necrotico al tuo PG se ripetuto nello stesso Riposo Lungo.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#66ccff;">2. Divinazione / Illusione (Controllo & Utilità):</b>
+                    <b style="color:#66ccff;">2. Scuola di Abiurazione (Difesa &amp; Controllo):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Divinazione:</b> <i>Portento</i> (d20 pre-tirati giornalieri per sostituire tiri in campo).</li>
-                        <li><b>Illusione:</b> Malleabilità delle illusioni e realtà parziale ai livelli alti.</li>
+                        <li><b>Liv. 2:</b> <i>Riserva Arcana</i> — scudo di PF temporanei/assorbi-danni (<b>2 × liv. Mago + Mod. INT</b>) ricaricato lanciando incantesimi di Abiurazione.</li>
+                        <li><b>Liv. 6:</b> <i>Abiurazione Proiettata</i> — con Reazione puoi far assorbire alla tua Riserva Arcana i danni subiti da una creatura entro 9 m.</li>
+                        <li><b>Liv. 10:</b> <i>Abiurazione Migliorata</i> — aggiungi il Bonus di Competenza alle prove di caratteristica di <i>Dissolvi Magie</i> e <i>Controincantesimo</i>.</li>
+                        <li><b>Liv. 14:</b> <i>Resistenza agli Incantesimi</i> — Vantaggio ai TS contro gli incantesimi e Resistenza ai danni da incantesimi.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#ff7675;">3. Trasmutazione / Necromanzia / Ammaliamento:</b>
+                    <b style="color:#a29bfe;">3. Scuola di Divinazione (Controllo &amp; Predizione):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 2 / 6 / 10 / 14:</b> Privilegi dedicati a trasmutazione di materia, controllo non morti o manipolazione mentale.</li>
-                        <li><b>Liv. 18 &amp; 20:</b> <i>Padronanza degli Incantesimi</i> (1° e 2° liv. a volontà) e <i>Firma Magica</i> (due 3° liv. extra, 1/RB).</li>
+                        <li><b>Liv. 2:</b> <i>Portento</i> — tiri 2 d20 a Riposo Lungo (3 al Liv. 14) per sostituire qualsiasi tiro per colpire, prova o TS visibile.</li>
+                        <li><b>Liv. 6:</b> <i>Divinazione Esperta</i> — lanciando incantesimi di Divinazione di 2° liv. o superiore recuperi 1 slot incantesimo inferiore (fino al 5° liv.).</li>
+                        <li><b>Liv. 10:</b> <i>Terzo Occhio</i> — Azione Bonus per attivare un senso potenziato (Visione Scura, Visione del Vero, Lettura Eterea o Comprensione).</li>
+                        <li><b>Liv. 14:</b> <i>Portento Maggiore</i> — ottieni un 3° dado Portento a Riposo Lungo.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#55efc4;">4. Scuola di Illusione (Inganno &amp; Utilità):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 2:</b> <i>Illusione Migliorata</i> — impari <i>Illusione Minore</i> (o un altro trucchetto) con durata estesa e dettagli più convincenti.</li>
+                        <li><b>Liv. 6:</b> <i>Malleabilità delle Illusioni</i> — con Azione puoi modificare l'aspetto o il comportamento di un'illusione attiva.</li>
+                        <li><b>Liv. 10:</b> <i>Sé Illusorio</i> — con Reazione crei un duplicato illusorio che fa mancare automaticamente 1 attacco (1/RB).</li>
+                        <li><b>Liv. 14:</b> <i>Realtà Illusoria</i> — rendi reale un componente non dannoso di un'illusione attiva per 1 minuto.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff7675;">5. Scuola di Trasmutazione (Materia &amp; Buff):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 2:</b> <i>Trasmutazione Minore</i> — converti temporaneamente legno/pietra/ferro/rame/argento in un altro materiale non prezioso.</li>
+                        <li><b>Liv. 6:</b> <i>Pietra del Trasmutatore</i> — crei una pietra con benefici dedicati (velocità, TS Costituzione, Scurovisione o Resistenza elementale).</li>
+                        <li><b>Liv. 10:</b> <i>Mutare Forma</i> — puoi lanciare <i>Polimorfismo</i> (4° liv.) senza slot 1 volta per Riposo Lungo.</li>
+                        <li><b>Liv. 14:</b> <i>Maestro Trasmutatore</i> — puoi spendere la Pietra per ripristinare slot, rimuovere maledizioni/malattie o far rivivere un bersaglio.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#fd79a8;">6. Scuola di Necromanzia (Sostentamento &amp; Non Morti):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 2:</b> <i>Mietitura Macabra</i> — recuperi PF uccidendo creature con incantesimi di 1° liv. o superiore.</li>
+                        <li><b>Liv. 6:</b> <i>Servitori Non Morti</i> — aggiungi bonus ai PF massimi e ai danni di <i>Animare Morti</i>.</li>
+                        <li><b>Liv. 10:</b> <i>Rabbia Necrotica</i> — Resistenza ai danni necrotici e niente riduzioni ai PF massimi.</li>
+                        <li><b>Liv. 14:</b> <i>Comandare Non Morti</i> — assumi il controllo di una creatura non morta (TS Carisma).</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ffeaa7;">7. Scuola di Ammaliamento (Controllo Mentale):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 2:</b> <i>Sguardo Ipnotico</i> — Affascina e blocca una creatura entro 1,5 m finché mantieni l'azione.</li>
+                        <li><b>Liv. 6:</b> <i>Ammaliamento Istintivo</i> — con Reazione ridirigi l'attacco di chi ti bersaglia verso un'altra creatura vicina.</li>
+                        <li><b>Liv. 10:</b> <i>Ammaliamento Diviso</i> — bersagli un 2° nemico con incantesimi di Ammaliamento a bersaglio singolo.</li>
+                        <li><b>Liv. 14:</b> <i>Memorie Alterate</i> — puoi modificare i ricordi di una creatura Affascinata al termine dell'incantesimo.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#74b9ff;">8. Progressione Finale del Mago (Base):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 18:</b> <i>Padronanza degli Incantesimi</i> — scegli 1 incantesimo di 1° liv. e 1 di 2° liv. da lanciare a volontà senza slot.</li>
+                        <li><b>Liv. 20:</b> <i>Firma Magica</i> — scegli 2 incantesimi di 3° liv. sempre preparati, ciascuno lanciabile 1 volta senza slot (recupero a Riposo Breve).</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -3861,29 +3980,33 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Mano Aperta:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Tecnica della Mano Aperta (atterramento, spinta, niente reazioni).</li>
-                        <li><b>Liv. 6:</b> Integrità del Corpo.</li>
-                        <li><b>Liv. 11 / 17:</b> Tranquillità e Palmo Vibrante.</li>
+                        <li><b>Liv. 3:</b> <i>Tecnica della Mano Aperta</i> — quando colpisci con un attacco senz'armi di Raffica di Colpi puoi imporre TS Destrezza (butta Prono), TS Forza (spinta di <b>4,5 m</b>) o impedire reazioni fino alla fine del turno.</li>
+                        <li><b>Liv. 6:</b> <i>Integrità del Corpo</i> — con Azione ti curi di <b>3 × livello del Monaco</b> PF (1 volta per Riposo Lungo).</li>
+                        <li><b>Liv. 11:</b> <i>Tranquillità</i> — al termine di un Riposo Lungo ottieni l'effetto di <i>Santuario</i> (CD basata su Saggezza) finché non scade o viene interrotto.</li>
+                        <li><b>Liv. 17:</b> <i>Palmo Vibrante</i> — spendendo <b>3 punti Ki</b> imposti vibrazioni letali a un bersaglio colpito senz'armi; con Azione (TS Costituzione) infligge <b>10d10 danni necrotici</b> (metà se riesce) o scende a 0 PF se già ridotto.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#66ccff;">2. Ombra:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Arti dell'Ombra (incantesimi di oscurità/passaggio con Ki).</li>
-                        <li><b>Liv. 6:</b> Passo nell'Ombra (teletrasporto in luce fioca/buio).</li>
-                        <li><b>Liv. 11 / 17:</b> Mantello delle Ombre e Assassino d'Ombra.</li>
+                        <li><b>Liv. 3:</b> <i>Arti dell'Ombra</i> — spendendo <b>2 punti Ki</b> lanci <i>Oscurità</i>, <i>Passare Senza Tracce</i>, <i>Scurovisione</i> o <i>Silenzio</i>; impari <i>Illusione Minore</i>.</li>
+                        <li><b>Liv. 6:</b> <i>Passo nell'Ombra</i> — con Azione Bonus ti teletrasporti fino a <b>18 m</b> tra aree in luce fioca o buio, ottenendo Vantaggio al primo attacco in mischia del turno.</li>
+                        <li><b>Liv. 11:</b> <i>Mantello delle Ombre</i> — con Azione in luce fioca/buio ti rendi Invisibile (spendendo <b>3 punti Ki</b>) finché non attacchi, non lanci incantesimi o non entri in luce intensa.</li>
+                        <li><b>Liv. 17:</b> <i>Assassino d'Ombra</i> — con Reazione, quando una creatura entro 1,5 m viene colpita da un tuo alleato o manca un attacco, puoi teletrasportarti e fare 1 attacco in mischia con Vantaggio (<b>3 punti Ki</b>).</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff7675;">3. Misericordia:</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Mano della Guarigione e Mano del Danno.</li>
-                        <li><b>Liv. 6 / 11:</b> Guarigione del Medico e Rianimazione.</li>
-                        <li><b>Liv. 17:</b> Mano dell'Ultimo Respiro.</li>
+                        <li><b>Liv. 3:</b> <i>Mano della Guarigione</i> (spendendo 1 Ki curi <b>Arti Marziali + Mod. Saggezza PF</b> e rimuovi 1 condizione) e <i>Mano del Danno</i> (1 Ki per <b>Arti Marziali + Mod. Saggezza danni necrotici</b> extra 1/turno).</li>
+                        <li><b>Liv. 6:</b> <i>Guarigione del Medico</i> — potenziamento di <i>Mano della Guarigione</i> (puoi rimuovere malattie e condizioni extra come Paralizzato/Stordito/Accecato/Sordo) e di <i>Mano del Danno</i> (applica <b>Avvelenato</b> fino alla fine del turno successivo senza TS).</li>
+                        <li><b>Liv. 11:</b> <i>Rianimazione</i> — spendendo <b>5 punti Ki</b> con Azione riporti in vita una creatura morta da non più di 24 ore (come <i>Rianimare Morti</i> senza componenti materiali).</li>
+                        <li><b>Liv. 17:</b> <i>Mano dell'Ultimo Respiro</i> — massimizzi cure e danni necrotici di <i>Mano della Guarigione</i> / <i>Mano del Danno</i> e puoi usarli su più bersagli con usi dedicati per Riposo Lungo.</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -3954,32 +4077,33 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Via del Vaso Sacro (Tank / Resistenza):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Competenza Armature Pesanti e Armi da Guerra; sommi il Mod. Costituzione ai PF Temporanei di Eredità Divina.</li>
-                        <li><b>Liv. 6:</b> Finché Oltre Limite è attiva, +1 CA e Resistenza ai danni fisici non magici.</li>
-                        <li><b>Liv. 10:</b> 1 volta/Riposo Breve, con 1 Azione Bonus dimezzi un danno che porterebbe i PF Temporanei di Eredità Divina a 0.</li>
-                        <li><b>Liv. 14:</b> Invochi Byron, Solenis o Vespera ottenendo i benefici passivi minori di tutte e tre + Resistenza a fuoco, freddo, fulmine, acido e tuono.</li>
+                        <li><b>Liv. 3:</b> <i>Tempra del Vaso</i> — competenza in Armature Pesanti e Armi da Guerra; sommi il <b>Mod. Costituzione</b> ai PF Temporanei di <i>Eredità Divina</i>.</li>
+                        <li><b>Liv. 6:</b> <i>Bastione Consacrato</i> — finché <i>Oltre Limite</i> è attiva, ottieni <b>+1 alla CA</b> e Resistenza ai danni contundenti, perforanti e taglienti non magici.</li>
+                        <li><b>Liv. 10:</b> <i>Contenimento Estremo</i> — 1 volta per Riposo Breve, con 1 Azione Bonus dimezzi un danno che ridurrebbe a 0 i PF Temporanei di <i>Eredità Divina</i>.</li>
+                        <li><b>Liv. 14:</b> <i>Convergenza del Pantheon</i> — invochi Byron, Solenis o Vespera ottenendo i benefici passivi minori di tutte e tre le divinità, più Resistenza a fuoco, freddo, fulmine, acido e tuono.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#66ccff;">2. Via del Tessitore di Echi (Supporto / Controllo):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3 (Echi del Firmamento — 1 uso/Riposo Lungo ciascuno, 1 Azione):</b> <i>Fendente Lunare di Selia</i> (arco 3×4 m, 3d6 necrotici), <i>Sinfonia di Fion</i> (cura 1d4 PF e Avvelenato agli alleati entro 5 m), <i>Sentiero Protetto di Itoria</i> (alleati entro 5 m immuni agli Attacchi di Opportunità fino all'inizio del prossimo turno dell'Oracolo), <i>Rifugio della Selva di Linden</i> (entro 3 m, TS Saggezza o non attacca fino a fine turno succ. e subisce danni raddoppiati al primo colpo).</li>
-                        <li><b>Liv. 6:</b> 2 usi/Riposo Lungo per ciascun Eco; Fendente Lunare sale a 3d8 danni necrotici.</li>
-                        <li><b>Liv. 10:</b> Competenza (o Maestria) in Furtività e Percezione; tu e alleati entro 3 m immuni ad Affascinato e Spaventato durante Eredità Divina.</li>
-                        <li><b>Liv. 14:</b> Fendente Lunare 4d8 necrotici; Rifugio della Selva +1d6 danni (poi raddoppiati); 1 volta/Riposo Lungo recuperi un Eco che azzera un nemico o salva un alleato.</li>
+                        <li><b>Liv. 3:</b> <i>Echi del Firmamento</i> (1 uso/Riposo Lungo ciascuno, 1 Azione) — <i>Fendente Lunare di Selia</i> (arco 3×4 m, <b>3d6</b> necrotici), <i>Sinfonia di Fion</i> (cura <b>1d4 PF</b> e rimuove <i>Avvelenato</i> agli alleati entro 5 m), <i>Sentiero Protetto di Itoria</i> (alleati entro 5 m immuni agli Attacchi di Opportunità fino all'inizio del tuo prossimo turno), <i>Rifugio della Selva di Linden</i> (entro 3 m, TS Saggezza o non attacca fino alla fine del turno successivo e subisce danni raddoppiati al primo colpo).</li>
+                        <li><b>Liv. 6:</b> <i>Risonanza Raddoppiata</i> — 2 usi/Riposo Lungo per ciascun Eco; <i>Fendente Lunare di Selia</i> sale a <b>3d8</b> danni necrotici.</li>
+                        <li><b>Liv. 10:</b> <i>Sintonizzazione Armonica</i> — competenza (o Maestria) in Furtività e Percezione; tu e gli alleati entro 3 m siete immuni ad <i>Affascinato</i> e <i>Spaventato</i> durante <i>Eredità Divina</i>.</li>
+                        <li><b>Liv. 14:</b> <i>Eco Eterno</i> — <i>Fendente Lunare di Selia</i> sale a <b>4d8</b> necrotici; <i>Rifugio della Selva di Linden</i> aggiunge <b>+1d6</b> danni (poi raddoppiati); 1 volta per Riposo Lungo recuperi un Eco che azzera un nemico o salva un alleato.</li>
                     </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff7675;">3. Via del Vincolo Blasfemo (Danno / Rischio):</b>
                     <ul style="margin:4px 0 0 16px; padding:0;">
-                        <li><b>Liv. 3:</b> Il danno subito a inizio turno per Oltre Limite si somma come danno extra (del tipo della divinità) al tuo successivo attacco o tecnica divina nel turno.</li>
-                        <li><b>Liv. 6:</b> Subendo il danno di Oltre Limite puoi aumentare di +3 m la portata in mischia o delle tecniche divine per quel turno.</li>
-                        <li><b>Liv. 10:</b> Subendo il danno di Oltre Limite infliggi lo stesso ammontare in danni da forza o necrotici a tutti i nemici entro 3 m (si cumula con il liv. 3).</li>
-                        <li><b>Liv. 14:</b> Attivando Oltre Limite puoi pagare 2d6 PF attuali per un'onda d'urto in raggio 9 m: 6d6 danni da forza/necrotici + Prono su TS Costituzione fallito (se scendi a 1 PF colpisce max 2 bersagli e Oltre Limite termina).</li>
+                        <li><b>Liv. 3:</b> <i>Sangue della Trasgressione</i> — il danno subito a inizio turno per <i>Oltre Limite</i> si somma come danno extra (dello stesso tipo della divinità) al tuo successivo attacco o tecnica divina nel turno.</li>
+                        <li><b>Liv. 6:</b> <i>Allungo Eretico</i> — subendo il danno di <i>Oltre Limite</i> puoi aumentare di <b>+3 m</b> la portata in mischia o delle tecniche divine per quel turno.</li>
+                        <li><b>Liv. 10:</b> <i>Ritorsione Profana</i> — subendo il danno di <i>Oltre Limite</i> infliggi lo stesso ammontare in danni da forza o necrotici a tutti i nemici entro 3 m (si cumula con il bonus del Liv. 3).</li>
+                        <li><b>Liv. 14:</b> <i>Cataclisma del Patto</i> — attivando <i>Oltre Limite</i> puoi pagare <b>2d6 PF attuali</b> per un'onda d'urto in raggio 9 m: <b>6d6 danni da forza o necrotici</b> e condizione <i>Prono</i> su TS Costituzione fallito (se scendi a 1 PF colpisce al massimo 2 bersagli e <i>Oltre Limite</i> termina).</li>
                     </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -4089,26 +4213,52 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
             html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ffcc00;">A. Giuramento di Devozione:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Arma Sacra</i> (+Mod. Carisma ai tiri per colpire e arma magica luminosa per 1 min); <i>Scacciare gli Infedeli</i> (Infernali/Non Morti entro 9 m, TS Saggezza). <b>Liv. 7:</b> <i>Aura di Devozione</i> (immunità ad Affascinato). <b>Liv. 15:</b> <i>Purezza di Spirito</i> (Protezione dal Male e dal Bene permanente). <b>Liv. 20:</b> <i>Nimbo Sacro</i> (luce solare 9 m, 10 danni radiosi/turno ai nemici, Vantaggio TS vs Infernali/Non Morti).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Incanalare Divinità</i> — <i>Arma Sacra</i> (+Mod. Carisma ai tiri per colpire e arma magica luminosa per 1 min); <i>Scacciare gli Infedeli</i> (Infernali o Non Morti entro 9 m, TS Saggezza).</li>
+                        <li><b>Liv. 7:</b> <i>Aura di Devozione</i> — tu e gli alleati entro 3 m (9 m al Liv. 18) siete immuni ad <i>Affascinato</i>.</li>
+                        <li><b>Liv. 15:</b> <i>Purezza di Spirito</i> — effetto permanente di <i>Protezione dal Male e dal Bene</i>.</li>
+                        <li><b>Liv. 20:</b> <i>Nimbo Sacro</i> — luce solare nel raggio di 9 m, <b>10 danni radiosi/turno</b> ai nemici che iniziano il turno lì e Vantaggio ai TS contro Infernali e Non Morti.</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#7bed9f;">B. Giuramento degli Antichi:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Ira della Natura</i> (Trattenuto entro 3 m su TS Forza/Destrezza); <i>Scacciare gli Infedeli</i> (Fate/Infernali entro 9 m). <b>Liv. 7:</b> <i>Aura di Incantesimi</i> (Resistenza ai danni da incantesimi). <b>Liv. 15:</b> <i>Sentinella Immortale</i> (1 volta/RL scendi a 1 PF invece di 0 + immunità invecchiamento). <b>Liv. 20:</b> <i>Campione Antico</i> (+10 PF/turno e incantesimi da 1 Azione lanciabili come Azione Bonus).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Incanalare Divinità</i> — <i>Ira della Natura</i> (<i>Trattenuto</i> entro 3 m su TS Forza o Destrezza); <i>Scacciare i Fedifraghi</i> (Fate o Infernali entro 9 m).</li>
+                        <li><b>Liv. 7:</b> <i>Aura di Incantesimi</i> — tu e gli alleati nell'aura ottenete Resistenza ai danni da incantesimi.</li>
+                        <li><b>Liv. 15:</b> <i>Sentinella Immortale</i> — 1 volta per Riposo Lungo, se scendi a 0 PF torni a 1 PF; inoltre non subisci gli effetti dell'invecchiamento.</li>
+                        <li><b>Liv. 20:</b> <i>Campione Antico</i> — recuperi <b>10 PF/turno</b> e puoi lanciare incantesimi del Paladino da 1 Azione come Azione Bonus.</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff7675;">C. Giuramento di Vendetta:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Scongiurare il Nemico</i> (Spaventato + velocità 0 entro 18 m su TS Saggezza); <i>Voto di Inimicizia</i> (Azione Bonus, Vantaggio agli attacchi vs 1 bersaglio entro 3 m per 1 min). <b>Liv. 7:</b> <i>Vendicatore Implacabile</i> (muovi metà velocità dopo Attacco di Opportunità). <b>Liv. 15:</b> <i>Anima di Vendetta</i> (Reazione per attaccare il bersaglio del Voto quando attacca). <b>Liv. 20:</b> <i>Angelo Vendicatore</i> (volo 18 m + aura di terrore 9 m).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Incanalare Divinità</i> — <i>Scongiurare il Nemico</i> (<i>Spaventato</i> e velocità 0 entro 18 m su TS Saggezza); <i>Voto di Inimicizia</i> (Azione Bonus, Vantaggio agli attacchi vs 1 bersaglio entro 3 m per 1 min).</li>
+                        <li><b>Liv. 7:</b> <i>Vendicatore Implacabile</i> — quando colpisci con un Attacco di Opportunità puoi muoverti fino a metà della tua velocità subito dopo.</li>
+                        <li><b>Liv. 15:</b> <i>Anima di Vendetta</i> — con Reazione puoi effettuare un attacco con arma contro il bersaglio del <i>Voto di Inimicizia</i> quando attacca.</li>
+                        <li><b>Liv. 20:</b> <i>Angelo Vendicatore</i> — velocità di volo di <b>18 m</b> e aura di terrore nel raggio di 9 m.</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#a29bfe;">D. Giuramento della Conquista:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Presenza Conquistatrice</i> (Spaventato entro 9 m su TS Saggezza); <i>Colpo Guidato</i> (+10 a un tiro per colpire). <b>Liv. 7:</b> <i>Aura di Soggezione</i> (nemici Spaventati nell'aura hanno velocità 0 e subiscono metà livello danni psichici/turno). <b>Liv. 15:</b> <i>Replica Sprezzante</i> (Mod. Carisma danni psichici a chi ti colpisce in mischia). <b>Liv. 20:</b> <i>Conquistatore Invincibile</i> (Resistenza a tutti i danni, +1 attacco extra, critico 19–20).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Incanalare Divinità</i> — <i>Presenza Conquistatrice</i> (<i>Spaventato</i> entro 9 m su TS Saggezza); <i>Colpo Guidato</i> (<b>+10</b> a un tiro per colpire).</li>
+                        <li><b>Liv. 7:</b> <i>Aura di Soggezione</i> — i nemici <i>Spaventati</i> nell'aura hanno velocità 0 e subiscono danni psichici pari a metà del tuo livello a inizio turno.</li>
+                        <li><b>Liv. 15:</b> <i>Replica Sprezzante</i> — chi ti colpisce in mischia subisce danni psichici pari al <b>Mod. Carisma</b>.</li>
+                        <li><b>Liv. 20:</b> <i>Conquistatore Invincibile</i> — Resistenza a tutti i danni, 1 attacco extra con l'azione Attacco e colpo critico con <b>19–20</b>.</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#66ccff;">E. Giuramento della Redenzione:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Incanalare):</b> <i>Emissario di Pace</i> (Azione Bonus, +10 Persuasione per 10 min); <i>Riprendere il Violento</i> (Reazione, TS Saggezza o il nemico subisce danni radiosi pari al danno inflitto a un alleato). <b>Liv. 7:</b> <i>Aura del Guardiano</i> (Reazione per subire i danni al posto di un alleato entro 3/9 m). <b>Liv. 15:</b> <i>Spirito Protettivo</i> (rigeneri 1d6 + metà livello PF/turno se sotto metà PF). <b>Liv. 20:</b> <i>Emissario di Redenzione</i> (Resistenza ai danni delle creature e rifletti metà danno radioso se non le attacchi).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Incanalare Divinità</i> — <i>Emissario di Pace</i> (Azione Bonus, <b>+10</b> a Persuasione per 10 min); <i>Riprendere il Violento</i> (Reazione, TS Saggezza o il bersaglio subisce danni radiosi pari al danno inflitto a un alleato).</li>
+                        <li><b>Liv. 7:</b> <i>Aura del Guardiano</i> — con Reazione puoi subire i danni al posto di un alleato entro 3 m (9 m al Liv. 18).</li>
+                        <li><b>Liv. 15:</b> <i>Spirito Protettivo</i> — rigeneri <b>1d6 + metà livello PF/turno</b> se hai al massimo metà dei PF massimi e almeno 1 PF.</li>
+                        <li><b>Liv. 20:</b> <i>Emissario di Redenzione</i> — Resistenza a tutti i danni inflitti dalle creature e rifletti metà del danno come danno radioso se non le attacchi.</li>
+                    </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -4216,18 +4366,43 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
             html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#7bed9f;">1. Cacciatore (Danno Mirato / Controllo Folle):</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3 (Tecnica del Cacciatore):</b> <i>Colosso</i> (+1d8 danni se il bersaglio è sotto il massimo PF), <i>Sterminatore di Orde</i> (1 attacco extra contro creatura entro 1,5 m) o <i>Fenditura del Gigante</i> (Reazione per attaccare un nemico che ti manca in mischia). <b>Liv. 7 (Tattiche Difensive):</b> <i>Fuga dalla Mischia</i> (niente Attacchi di Opportunità dai nemici colpiti), <i>Difesa Multiattacco</i> (+4 CA contro attacchi successivi dello stesso turno) o <i>Volontà d'Acciaio</i> (Vantaggio TS vs Spaventato). <b>Liv. 11 (Multiattacco):</b> <i>Volley</i> (attacco a distanza su tutti i bersagli in cono/area 3 m) o <i>Turbine</i> (attacco in mischia su tutti i nemici entro 1,5 m). <b>Liv. 15 (Difesa Superiore):</b> <i>Schivata Prodigiosa</i>, <i>Elusione</i> o <i>Schivata Eccellente</i> (Reazione, +3 CA vs 1 attacco).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Tecnica del Cacciatore</i> — scegli <i>Colosso</i> (<b>+1d8</b> danni se il bersaglio è sotto il massimo PF), <i>Sterminatore di Orde</i> (1 attacco extra contro creatura entro 1,5 m) o <i>Fenditura del Gigante</i> (Reazione per attaccare un nemico che ti manca in mischia).</li>
+                        <li><b>Liv. 7:</b> <i>Tattiche Difensive</i> — scegli <i>Fuga dalla Mischia</i> (niente Attacchi di Opportunità dai nemici colpiti), <i>Difesa Multiattacco</i> (<b>+4 CA</b> contro attacchi successivi dello stesso turno) o <i>Volontà d'Acciaio</i> (Vantaggio ai TS contro <i>Spaventato</i>).</li>
+                        <li><b>Liv. 11:</b> <i>Multiattacco</i> — scegli <i>Volley</i> (attacco a distanza su tutti i bersagli in cono/area 3 m) o <i>Turbine</i> (attacco in mischia su tutti i nemici entro 1,5 m).</li>
+                        <li><b>Liv. 15:</b> <i>Difesa Superiore</i> — scegli <i>Schivata Prodigiosa</i>, <i>Elusione</i> o <i>Schivata Eccellente</i> (Reazione, <b>+3 CA</b> contro 1 attacco).</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#66ccff;">2. Custode delle Bestie / Compagno Animale:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3:</b> Ottieni un compagno animale (GS 1/4 o inferiore, oppure Bestia Primordiale) che agisce nel tuo turno, usa il tuo Bonus di Competenza e riceve i tuoi attacchi/comandi. <b>Liv. 7:</b> Gli attacchi del compagno diventano magici e può usare <i>Disimpegnarsi</i> o <i>Aiutare</i> con Azione Bonus. <b>Liv. 11:</b> Il compagno esegue due attacchi quando riceve l'ordine di Attaccare. <b>Liv. 15:</b> Puoi lanciare su di te incantesimi che hanno bersaglio "Te" estendendoli anche al compagno se è entro 9 m.</p>
+                    <b style="color:#66ccff;">2. Custode delle Bestie:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Compagno del Ranger</i> — ottieni un compagno animale (GS 1/4 o inferiore, oppure Bestia Primordiale) che agisce nel tuo turno, usa il tuo Bonus di Competenza e riceve i tuoi attacchi/comandi.</li>
+                        <li><b>Liv. 7:</b> <i>Addestramento Eccezionale</i> — gli attacchi del compagno diventano magici e può usare <i>Disimpegnarsi</i> o <i>Aiutare</i> con Azione Bonus.</li>
+                        <li><b>Liv. 11:</b> <i>Furia Bestiale</i> — il compagno esegue due attacchi quando riceve l'ordine di Attaccare.</li>
+                        <li><b>Liv. 15:</b> <i>Condivisione degli Incantesimi</i> — puoi lanciare su di te incantesimi che hanno bersaglio "Te" estendendoli anche al compagno se è entro 9 m.</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#ff9900;">3. Cacciatore di Mostri / Predatore Fatato:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3:</b> <i>Sensore del Cacciatore</i> (Azione Bonus, scopri immunità/resistenze/vulnerabilità di 1 creatura entro 18 m, usi pari a Mod. Saggezza/RL) e +1d6 danni extra 1 volta/turno contro il bersaglio osservato. <b>Liv. 7:</b> +1d6 ai TS contro gli effetti del bersaglio o per liberarti da sue prese/restrizioni. <b>Liv. 11:</b> Reazione per contrastare un teletrasporto o un incantesimo del bersaglio con un attacco/prova. <b>Liv. 15:</b> Vantaggio ai TS contro incantesimi ed effetti che ti costringono a muoverti o cambiare forma.</p>
+                    <b style="color:#ff9900;">3. Cacciatore di Mostri:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Sensore del Cacciatore</i> (Azione Bonus, scopri immunità, resistenze o vulnerabilità di 1 creatura entro 18 m; usi = Mod. Saggezza/RL) e <i>Preda del Cacciatore</i> (<b>+1d6</b> danni extra 1 volta/turno contro il bersaglio osservato).</li>
+                        <li><b>Liv. 7:</b> <i>Difesa del Cacciatore</i> — <b>+1d6</b> ai TS contro gli effetti del bersaglio o per liberarti da sue prese/restrizioni.</li>
+                        <li><b>Liv. 11:</b> <i>Controincantesimo del Predatore</i> — Reazione per contrastare un teletrasporto o un incantesimo del bersaglio con un attacco o una prova.</li>
+                        <li><b>Liv. 15:</b> <i>Guardia del Cacciatore</i> — Vantaggio ai TS contro incantesimi ed effetti che ti costringono a muoverti o cambiare forma.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#a29bfe;">4. Predatore Fatato:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3:</b> <i>Magia Fatata</i>, <i>Colpo Fatato</i> (<b>+1d4</b> danni psichici 1 volta/turno) e <i>Benedizione Fatata</i> (bonus su Persuasione/Inganno/Raggirare con Carisma).</li>
+                        <li><b>Liv. 7:</b> <i>Sguardo Terrificante</i> — Azione per imporre TS Saggezza o <i>Spaventato</i> su una creatura entro 9 m.</li>
+                        <li><b>Liv. 11:</b> <i>Scatto Fatato</i> — teletrasporto fino a <b>9 m</b> con Azione Bonus e possibilità di estenderlo a un alleato.</li>
+                        <li><b>Liv. 15:</b> <i>Guardia Fatata</i> — Vantaggio ai TS contro <i>Affascinato</i> e <i>Spaventato</i>, più Reazione per deviare/ridurre danni da attacchi.</li>
+                    </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -4406,18 +4581,43 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
             html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff9900;">1. Stirpe Draconica:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> +1 PF per livello da Stregone; <i>Armatura Draconica</i> (CA base 13 + Mod. Destrezza senz'armatura); impari il Draconico. <b>Liv. 6:</b> +Mod. Carisma ai danni di un lancio con il tipo elementale del tuo drago (spendendo 1 PS ottieni Resistenza a quel tipo per 1 ora). <b>Liv. 14:</b> Ali di drago (velocità di volo pari alla velocità base, 1 PS per evocarle/ritrarle). <b>Liv. 18:</b> <i>Presenza Draconica</i> (spendendo 5 PS, aura 18 m: Affascinato o Spaventato su TS Saggezza).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> <b>+1 PF</b> per livello da Stregone; <i>Armatura Draconica</i> (CA base 13 + Mod. Destrezza senz'armatura) e conoscenza del Draconico.</li>
+                        <li><b>Liv. 6:</b> <i>Affinità Elementale</i> — <b>+Mod. Carisma</b> ai danni di un lancio con il tipo elementale del tuo drago (spendendo <b>1 PS</b> ottieni Resistenza a quel tipo per 1 ora).</li>
+                        <li><b>Liv. 14:</b> <i>Ali di Drago</i> — velocità di volo pari alla velocità base (<b>1 PS</b> per evocarle o ritrarle).</li>
+                        <li><b>Liv. 18:</b> <i>Presenza Draconica</i> — spendendo <b>5 PS</b> attivi un'aura di 18 m (<i>Affascinato</i> o <i>Spaventato</i> su TS Saggezza).</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#c56cf0;">2. Magia Selvaggia:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> <i>Onde di Magia Selvaggia</i> (Vantaggio a un tiro d'attacco, prova o TS; il DM può farti tirare sulla Tabella Magia Selvaggia dopo un incantesimo di 1° liv.+, ricaricando l'onda). <b>Liv. 6:</b> <i>Bendare la Fortuna</i> (Reazione, 2 PS: aggiungi/sottrai 1d4 a un tiro di un'altra creatura entro 18 m). <b>Liv. 14:</b> <i>Caos Controllato</i> (tiri 2 volte sulla Tabella Magia Selvaggia e scegli il risultato). <b>Liv. 18:</b> <i>Bombardamento Magico</i> (se tiri il massimo su un dado danno di un incantesimo, tira di nuovo quel dado e sommalo, 1 volta/turno).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> <i>Onde di Magia Selvaggia</i> (Vantaggio a un tiro d'attacco, prova o TS; il DM può farti tirare sulla Tabella Magia Selvaggia dopo un incantesimo di 1° liv.+, ricaricando l'onda).</li>
+                        <li><b>Liv. 6:</b> <i>Bendare la Fortuna</i> — Reazione, <b>2 PS</b>: aggiungi o sottrai <b>1d4</b> a un tiro di un'altra creatura entro 18 m.</li>
+                        <li><b>Liv. 14:</b> <i>Caos Controllato</i> — tiri 2 volte sulla Tabella Magia Selvaggia e scegli il risultato.</li>
+                        <li><b>Liv. 18:</b> <i>Bombardamento Magico</i> — se tiri il massimo su un dado danno di un incantesimo, tira di nuovo quel dado e sommalo (1 volta/turno).</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#66ccff;">3. Anima Divina / Mente Aberrante:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> <i>Anima Divina</i> accede alla lista Chierico + <i>Favore degli Dei</i> (2d4 a un attacco o TS mancato 1/RB) oppure <i>Mente Aberrante</i> ottiene incantesimi psichici extra + <i>Telepatia</i> (9 m). <b>Liv. 6:</b> <i>Guarigione Potenziata</i> (ri-tira 1/2 sui dadi cura, 1 PS) oppure lancio psichico senza componenti con PS. <b>Liv. 14:</b> Ali angeliche (volo) oppure <i>Rivelazione in Forma</i> (1 PS: volo/nuoto/vista cieca/rimpicciolimento 10 min). <b>Liv. 18:</b> Rigenerazione (10 PF/turno se sotto metà PF) oppure teletrasporto/forma aberrante avanzata.</p>
+                    <b style="color:#66ccff;">3. Anima Divina:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> Accesso alla lista incantesimi del Chierico + <i>Favore degli Dei</i> (<b>2d4</b> a un attacco o TS mancato, 1/Riposo Breve).</li>
+                        <li><b>Liv. 6:</b> <i>Guarigione Potenziata</i> — spendendo <b>1 PS</b> ripeti i dadi cura che hanno mostrato 1 o 2.</li>
+                        <li><b>Liv. 14:</b> <i>Ali Angeliche</i> — velocità di volo pari alla velocità base con ali spettrali.</li>
+                        <li><b>Liv. 18:</b> <i>Guarigione Ultraterrena</i> — rigeneri <b>10 PF/turno</b> se hai al massimo la metà dei PF massimi e almeno 1 PF.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#55efc4;">4. Mente Aberrante:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> Incantesimi psichici extra sempre conosciuti + <i>Telepatia</i> (9 m).</li>
+                        <li><b>Liv. 6:</b> <i>Stregoneria Psichica</i> — lanci gli incantesimi della sottoclasse senza componenti spendendo PS pari al livello dell'incantesimo.</li>
+                        <li><b>Liv. 14:</b> <i>Rivelazione in Forma</i> — spendendo <b>1 PS</b> ottieni volo, nuoto, vista cieca o rimpicciolimento per 10 minuti.</li>
+                        <li><b>Liv. 18:</b> <i>Deformazione Mentale</i> — teletrasporto e forme aberranti avanzate (lancio psichico potenziato e controllo superiore).</li>
+                    </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
@@ -4566,18 +4766,51 @@ Quando si evoca una creatura soggiogata si tira un d10 e il risultato equivale h
             html: `<div style="display:grid; gap:8px; font-size:12px; color:#ddd; line-height:1.45;">
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#ff7675;">1. L'Immondo (Fiend):</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> <i>Benedizione del Male Oscuro</i> (riducendo a 0 PF una creatura ostile ottieni Mod. Carisma + livello Warlock PF Temporanei). <b>Liv. 6:</b> <i>Fortuna degli Inferi</i> (1/RB, aggiungi 1d10 a una prova di caratteristica o TS). <b>Liv. 10:</b> Scegli 1 tipo di danno a cui ottieni Resistenza (cambiabile a ogni riposo). <b>Liv. 14:</b> <i>Scagliare all'Inferno</i> (1/RL, al colpo bandisci temporaneamente il bersaglio: 10d10 psichici se non è un Immondo).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> <i>Benedizione del Male Oscuro</i> — riducendo a 0 PF una creatura ostile ottieni <b>Mod. Carisma + livello da Warlock PF Temporanei</b>.</li>
+                        <li><b>Liv. 6:</b> <i>Fortuna degli Inferi</i> — 1 volta per Riposo Breve, aggiungi <b>1d10</b> a una prova di caratteristica o a un TS.</li>
+                        <li><b>Liv. 10:</b> <i>Resilienza Demoniaca</i> — scegli 1 tipo di danno a cui ottieni Resistenza (cambiabile a ogni Riposo Lungo).</li>
+                        <li><b>Liv. 14:</b> <i>Scagliare all'Inferno</i> — 1 volta per Riposo Lungo, al colpo bandisci temporaneamente il bersaglio (<b>10d10 danni psichici</b> se non è un Immondo).</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
                     <b style="color:#7bed9f;">2. L'Arcifata (Archfey):</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 1:</b> <i>Presenza Fatata</i> (1/RB, cono 3 m: Affascinato o Spaventato su TS Saggezza). <b>Liv. 6:</b> <i>Fuga Nebbiosa</i> (1/RB, Reazione quando subisci danno per diventare invisibile e teletrasportarti fino a 18 m). <b>Liv. 10:</b> <i>Difesa Mentale</i> (immune ad Affascinato; se qualcuno tenta di affascinarti subisce danni psichici). <b>Liv. 14:</b> <i>Delirio</i> (1/RL, 1 bersaglio entro 18 m può essere Affascinato o Spaventato per 1 min, TS Saggezza).</p>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> <i>Presenza Fatata</i> — 1 volta per Riposo Breve, cono di 3 m: <i>Affascinato</i> o <i>Spaventato</i> su TS Saggezza.</li>
+                        <li><b>Liv. 6:</b> <i>Fuga Nebbiosa</i> — 1 volta per Riposo Breve, Reazione quando subisci danni per diventare Invisibile e teletrasportarti fino a <b>18 m</b>.</li>
+                        <li><b>Liv. 10:</b> <i>Difesa Mentale</i> — immunità ad <i>Affascinato</i>; se qualcuno tenta di affascinarti subisce danni psichici.</li>
+                        <li><b>Liv. 14:</b> <i>Delirio</i> — 1 volta per Riposo Lungo, 1 bersaglio entro 18 m può essere <i>Affascinato</i> o <i>Spaventato</i> per 1 minuto (TS Saggezza).</li>
+                    </ul>
                 </div>
                 <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
-                    <b style="color:#a29bfe;">3. Grande Antico / Genio / Predatore Fatale:</b>
-                    <p style="margin:3px 0 0 0;"><b>Liv. 3 — Doni del Patto:</b> <i>Patto della Lama</i> (arma del patto magica, evocabile/bandibile, usi Carisma se legato a supplica/esagono), <i>Patto della Catena</i> (famiglio speciale potenziato, es. imp/quasit/pseudodrago) o <i>Patto del Tomo</i> (3 trucchetti di qualsiasi classe + rituali con <i>Libro dei Segreti Antichi</i>).</p>
+                    <b style="color:#a29bfe;">3. Grande Antico:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> <i>Risveglio della Mente</i> — telepatia unidirezionale fino a <b>9 m</b> con qualsiasi creatura visibile.</li>
+                        <li><b>Liv. 6:</b> <i>Scudo Psichico</i> — Resistenza ai danni psichici e immunità alla lettura della mente.</li>
+                        <li><b>Liv. 10:</b> <i>Velo Psichico</i> — con Azione rendi invisibile te stesso o un alleato (1/Riposo Lungo).</li>
+                        <li><b>Liv. 14:</b> <i>Creare Thrall</i> — con Azione affascini e controlli mentalmente un umanoide incapacitato (1/Riposo Lungo).</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#66ccff;">4. Il Genio:</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 1:</b> <i>Recipiente del Genio</i> — focus/rifugio tascabile e <i>Ira del Genio</i> (<b>+Bonus di Competenza</b> danni elementali 1/turno).</li>
+                        <li><b>Liv. 6:</b> <i>Santuario Vincolato</i> — puoi far entrare il gruppo nel tuo recipiente per un Riposo Breve di 10 minuti.</li>
+                        <li><b>Liv. 10:</b> <i>Vendetta Elementale</i> — Resistenza al tipo di danno del tuo genio e condivisione parziale con gli alleati.</li>
+                        <li><b>Liv. 14:</b> <i>Desiderio Limitato</i> — 1 volta per Riposo Lungo (1,5 giorni di ricarica) duplichi un incantesimo fino al 6° liv. senza componenti.</li>
+                    </ul>
+                </div>
+                <div style="background:#181818; border:1px solid #444; border-radius:6px; padding:8px 10px;">
+                    <b style="color:#ff9900;">5. Doni del Patto (Comuni a Liv. 3):</b>
+                    <ul style="margin:4px 0 0 16px; padding:0;">
+                        <li><b>Liv. 3 (Patto della Lama):</b> Arma del patto magica, evocabile o bandibile con Azione (usi Carisma se legato a supplica/esagono dedicato).</li>
+                        <li><b>Liv. 3 (Patto della Catena):</b> Famiglio speciale potenziato (es. imp, quasit o pseudodrago) con comandi dedicati.</li>
+                        <li><b>Liv. 3 (Patto del Tomo):</b> <b>3 trucchetti</b> di qualsiasi classe + rituali con il <i>Libro dei Segreti Antichi</i>.</li>
+                    </ul>
                 </div>
             </div>`
         },
+
         {
             id: "progressione",
             titolo: "Progressione Liv. 1–20",
