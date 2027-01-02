@@ -49,41 +49,38 @@ function impostaPulsanteAttivoSidebar(btnAttivo) {
     if (btnAttivo) btnAttivo.classList.add('is-active');
 }
 
-function setAbilitaAperta(aperta) {
+function assicuraAbilitaInWorkspace() {
     const screen = document.getElementById("abilita-screen");
+    const workspace = document.getElementById("workspace-schede");
+    if (screen && workspace && screen.parentElement !== workspace) {
+        workspace.prepend(screen);
+    }
+    return screen;
+}
+
+function setAbilitaAperta(aperta) {
+    const screen = assicuraAbilitaInWorkspace();
     const btn = document.getElementById("btn-abilita");
     if (!screen) return;
 
-    screen.style.display = ""; // rimuove eventuale display:none inline
-    screen.classList.toggle("is-aperto", aperta);
+    if (aperta) {
+        screen.style.setProperty("display", "block", "important");
+        screen.classList.add("is-aperto");
+    } else {
+        screen.classList.remove("is-aperto");
+        screen.style.setProperty("display", "none", "important");
+    }
     if (btn) btn.classList.toggle("is-active", aperta);
 }
 
-function collegaSincronizzazioneAbilita() {
-    const screen = document.getElementById("abilita-screen");
+function collegaChiusuraAbilita() {
     const btnChiudi = document.getElementById("btnChiudiAbilita");
-    if (!screen) return;
-
-    if (btnChiudi && !btnChiudi.dataset.syncBound) {
-        btnChiudi.dataset.syncBound = "true";
-        btnChiudi.addEventListener("click", () => {
-            requestAnimationFrame(() => {
-                setAbilitaAperta(false);
-            });
-        });
-    }
-
-    if (!screen.dataset.observerBound) {
-        screen.dataset.observerBound = "true";
-        const observer = new MutationObserver(() => {
-            const nascostoInline = screen.style.display === "none";
-            if (nascostoInline && screen.classList.contains("is-aperto")) {
-                screen.classList.remove("is-aperto");
-                document.getElementById("btn-abilita")?.classList.remove("is-active");
-            }
-        });
-        observer.observe(screen, { attributes: true, attributeFilter: ["style"] });
-    }
+    if (!btnChiudi || btnChiudi.dataset.closeBound) return;
+    btnChiudi.dataset.closeBound = "true";
+    btnChiudi.addEventListener("click", () => {
+        setAbilitaAperta(false);
+        document.getElementById("btn-abilita")?.classList.remove("is-active");
+    });
 }
 
 function resetStatoLocaleStanza(mostraHome = true) {
@@ -101,7 +98,7 @@ function resetStatoLocaleStanza(mostraHome = true) {
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
 function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     const idStanzaCorrente = ottieniIdStanzaAttivo(stanzaIdAttiva);
-    collegaSincronizzazioneAbilita();
+    collegaChiusuraAbilita();
 
     const btnEnciclopedia = document.getElementById('btn-enciclopedia');
     if (btnEnciclopedia) {
@@ -117,8 +114,8 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         btnAbilita.onclick = () => {
             const isMaster = (mioNome === "Master");
             impostaPulsanteAttivoSidebar(btnAbilita);
-            setAbilitaAperta(true);
             apriSchermataAbilita(isMaster);
+            collegaChiusuraAbilita();
             setAbilitaAperta(true);
         };
     }
@@ -1057,7 +1054,7 @@ const variantiRazze = {
     },
     "Gnomo": {
         "Gnomo delle Foreste": "<h4>Gnomo delle Foreste</h4><p><b>Aumento Caratteristica:</b> +1 Destrezza.</p><p><b>Illusionista Naturale:</b> Conosci Illusione Minore (Intelligenza).</p><p><b>Parlare con Piccole Bestie:</b> Comunichi idee semplici a piccole bestie tramite suoni e gesti.</p>",
-        "Gnomo delle Rocce": "<h4>Gnomo delle Rocce</h4><p><b>Aumento Caratteristica:</b> +1 Costituzione.</p><p><b>Esperto Artigiano:</b> Doppio Bonus di Competenza su Storia legata a oggetti magici, alchemici o tecnologici.</p><p><b>Tinker (Costruttore):</b> Strumenti da costruttore; con 1 ora e 10 mo costruisci un minuscolo dispositivo meccanico a scelta (durata 24 ore).</p>"
+        "Gnomo delle Rocce": "<h4>Gnomo delle Rocce</h4><p><b>Aumento Caratteristica:</b> +1 Costituzione.</p><p><b>Esperto Artigiano:</b> Doppio Bonus di Competenza su Storia legata a oggetti magici, alchemici o tecnologici.</p><p><b>Tinker (Costruttore):</b> Strumenti da costruttore; con 1 ora di lavoro e 10 mo di materiali grezzi, puoi costruire un minuscolo dispositivo meccanico a scelta (durata 24 ore).</p>"
     },
     "Mezzelfo": {
         "Mezzelfo Standard": "<h4>Mezzelfo Standard</h4><p>+2 Carisma e +1 a due caratteristiche diverse a scelta, Scurovisione, Ascendenza Fatata, Versilità nelle Abilità (2 abilità a scelta) e Comune, Elfico + 1 linguaggio extra.</p>"
