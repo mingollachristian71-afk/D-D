@@ -49,85 +49,101 @@ function impostaPulsanteAttivoSidebar(btnAttivo) {
     if (btnAttivo) btnAttivo.classList.add('is-active');
 }
 
-function ottieniContainerWorkspaceGioco() {
-    const giocoScreen = document.getElementById("gioco-screen");
-    if (!giocoScreen) return null;
+function chiudiPannelloAbilitaFallback() {
+    const modal = document.getElementById("modal-abilita");
+    if (modal) modal.style.setProperty("display", "none", "important");
 
-    return (
-        document.getElementById("workspace-schede") ||
-        giocoScreen.querySelector(".workspace-schede, .area-schede, main") ||
-        giocoScreen
-    );
-}
-
-function assicuraPannelloAbilita() {
-    const host = ottieniContainerWorkspaceGioco();
-    if (!host) return null;
-
-    let screen = document.getElementById("abilita-screen");
-    if (!screen) {
-        screen = document.createElement("div");
-        screen.id = "abilita-screen";
-        screen.className = "screen abilita-shell";
-        screen.innerHTML = `
-            <div class="abilita-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                <h2 style="margin:0;">Abilità</h2>
-                <button type="button" id="btnChiudiAbilita">Chiudi</button>
-            </div>
-            <div id="lista-abilita-container"></div>
-        `;
-        host.appendChild(screen);
-    } else if (screen.parentElement !== host) {
-        host.appendChild(screen);
-    }
-
-    screen.style.position = "relative";
-    screen.style.zIndex = "50";
-    screen.style.width = "100%";
-    screen.style.minHeight = "300px";
-    screen.style.background = "#181a20";
-    screen.style.color = "#f5f5f5";
-    screen.style.padding = "20px";
-    screen.style.borderRadius = "10px";
-    screen.style.border = "1px solid #3a3f4b";
-    screen.style.boxSizing = "border-box";
-
-    return screen;
-}
-
-function setAbilitaAperta(aperta) {
-    const btn = document.getElementById("btn-abilita");
-    const screen = aperta ? assicuraPannelloAbilita() : document.getElementById("abilita-screen");
-    if (!screen) {
-        if (btn) btn.classList.toggle("is-active", aperta);
-        return;
-    }
-
-    if (aperta) {
-        screen.classList.add("is-aperto");
-        screen.style.setProperty("display", "block", "important");
-    } else {
+    const screen = document.getElementById("abilita-screen");
+    if (screen) {
         screen.classList.remove("is-aperto");
         screen.style.setProperty("display", "none", "important");
     }
-    if (btn) btn.classList.toggle("is-active", aperta);
+    document.getElementById("btn-abilita")?.classList.remove("is-active");
 }
 
-function collegaChiusuraAbilita() {
-    const btnChiudi = document.getElementById("btnChiudiAbilita");
-    if (!btnChiudi || btnChiudi.dataset.closeBound) return;
-    btnChiudi.dataset.closeBound = "true";
-    btnChiudi.addEventListener("click", () => {
-        setAbilitaAperta(false);
-        document.getElementById("btn-abilita")?.classList.remove("is-active");
-    });
+function assicuraModalAbilitaFallback() {
+    let modal = document.getElementById("modal-abilita");
+    if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "modal-abilita";
+        modal.style.cssText = [
+            "position:fixed",
+            "top:5%",
+            "left:16%",
+            "width:80%",
+            "height:88%",
+            "background:linear-gradient(135deg,#1f232b,#171a20)",
+            "color:#f5f5f5",
+            "padding:20px",
+            "border:2px solid #485064",
+            "border-radius:12px",
+            "box-shadow:0 12px 32px rgba(0,0,0,0.65)",
+            "z-index:1100",
+            "overflow-y:auto",
+            "box-sizing:border-box",
+            "display:none"
+        ].join(";");
+
+        modal.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #353b4a;padding-bottom:10px;">
+                <h2 style="margin:0;">Abilità</h2>
+                <button type="button" id="btnChiudiModalAbilita" style="padding:6px 14px;cursor:pointer;">Chiudi</button>
+            </div>
+            <div id="modal-abilita-contenuto"></div>
+        `;
+        document.body.appendChild(modal);
+
+        modal.querySelector("#btnChiudiModalAbilita").addEventListener("click", () => {
+            chiudiPannelloAbilitaFallback();
+        });
+    }
+    return modal;
 }
 
-function chiudiModaliEsterni() {
-    ['modal-bestiario', 'modal-enciclopedia', 'modal-oggetti-master', 'modal-regole', 'modal-workspace'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.setProperty("display", "none", "important");
-    });
+function sincronizzaContenutoAbilitaFallback(isMaster) {
+    const modal = assicuraModalAbilitaFallback();
+    const target = modal.querySelector("#modal-abilita-contenuto");
+    const sorgente =
+        document.getElementById("lista-abilita-container") ||
+        document.getElementById("abilita-screen");
+
+    if (sorgente && sorgente.innerHTML.trim() !== "") {
+        target.innerHTML = sorgente.innerHTML;
+    } else {
+        target.innerHTML = `<p>Scheda Abilità (${isMaster ? "Master" : "Giocatore"}). Se l'elenco non appare, controlla il modulo <code>abilities.js</code> o la risorsa 404 in Network.</p>`;
+    }
+
+    modal.style.setProperty("display", "block", "important");
+}
+
+function setAbilitaAperta(aperta, isMaster = (mioNome === "Master")) {
+    const btn = document.getElementById("btn-abilita");
+    if (!aperta) {
+        chiudiPannelloAbilitaFallback();
+        return;
+    }
+
+    const screen = document.getElementById("abilita-screen");
+    if (screen) {
+        screen.classList.add("is-aperto");
+        screen.style.setProperty("display", "block", "important");
+    }
+
+    // Se abilities.js non ha reso visibile alcun pannello, apri il fallback
+    setTimeout(() => {
+        const visibileScreen = screen && getComputedStyle(screen).display !== "none" && screen.getBoundingClientRect().height > 0;
+        const altroVisibile = Array.from(document.querySelectorAll('[id*="abilita"]')).some(el => {
+            if (el.id === "btn-abilita" || el.id === "modal-abilita") return false;
+            const cs = getComputedStyle(el);
+            return cs.display !== "none" && el.getBoundingClientRect().height > 40;
+        });
+
+        if (!visibileScreen && !altroVisibile) {
+            sincronizzaContenutoAbilitaFallback(isMaster);
+        }
+    }, 50);
+
+    if (btn) btn.classList.add("is-active");
 }
 
 function resetStatoLocaleStanza(mostraHome = true) {
@@ -145,8 +161,6 @@ function resetStatoLocaleStanza(mostraHome = true) {
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
 function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     const idStanzaCorrente = ottieniIdStanzaAttivo(stanzaIdAttiva);
-    assicuraPannelloAbilita();
-    collegaChiusuraAbilita();
 
     const btnEnciclopedia = document.getElementById('btn-enciclopedia');
     if (btnEnciclopedia) {
@@ -161,13 +175,9 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     if (btnAbilita) {
         btnAbilita.onclick = () => {
             const isMaster = (mioNome === "Master");
-            chiudiModaliEsterni();
             impostaPulsanteAttivoSidebar(btnAbilita);
-            assicuraPannelloAbilita();
-            setAbilitaAperta(true);
             apriSchermataAbilita(isMaster);
-            collegaChiusuraAbilita();
-            setAbilitaAperta(true);
+            setAbilitaAperta(true, isMaster);
         };
     }
 
@@ -600,7 +610,7 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         const giocoScreen = document.getElementById('gioco-screen');
         if (giocoScreen) {
             document.body.classList.add('in-gioco');
-            giocoScreen.style.setProperty("display", "grid", "important");
+            giocoScreen.style.display = 'grid';
             inizializzaPulsantiGioco(stanzaId);
         }
     }
