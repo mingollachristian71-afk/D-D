@@ -67,17 +67,22 @@ h1, h2, h3, .abilita-header-bar h2, .classe-zone-topbar h4 {
     margin: 18px auto;
 }
 
-/* Shell principale di gioco: sidebar fissa sul bordo sinistro + workspace a destra */
+/* Shell principale di gioco: nascosta finché non inizia la campagna */
 #gioco-screen.gioco-shell {
-    display: grid !important;
+    display: none;
+}
+
+#gioco-screen.gioco-shell.is-attivo,
+body.in-gioco #gioco-screen.gioco-shell {
+    display: grid;
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     align-items: stretch;
     gap: 0;
     width: 100vw;
-    max-width: none !important;
+    max-width: none;
     height: 100vh;
-    margin: 0 !important;
-    padding: 0 !important;
+    margin: 0;
+    padding: 0;
     border-radius: 0;
     border: none;
     overflow: hidden;
@@ -85,11 +90,11 @@ h1, h2, h3, .abilita-header-bar h2, .classe-zone-topbar h4 {
 
 /* Fascia GIALLA: bottoni PG e Master in colonna a sinistra */
 #gioco-screen .toolbar-gioco {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 14px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
     width: var(--sidebar-width);
     height: 100vh;
     overflow-y: auto;
@@ -99,20 +104,20 @@ h1, h2, h3, .abilita-header-bar h2, .classe-zone-topbar h4 {
 }
 
 #gioco-screen .toolbar-gruppo {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 8px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
     width: 100%;
 }
 
 #gioco-screen .toolbar-gruppo:not(:has(button:not([style*="display: none"]))) {
-    display: none !important;
+    display: none;
 }
 
 #gioco-screen .toolbar-gruppo + .toolbar-gruppo {
-    padding-left: 0 !important;
-    border-left: none !important;
+    padding-left: 0;
+    border-left: none;
     padding-top: 14px;
     border-top: 1px solid rgba(212, 175, 55, 0.22);
 }
@@ -127,7 +132,7 @@ h1, h2, h3, .abilita-header-bar h2, .classe-zone-topbar h4 {
 }
 
 #gioco-screen .toolbar-gioco button {
-    margin: 0 !important;
+    margin: 0;
     padding: 10px 12px;
     font-size: 13px;
     text-align: left;
@@ -169,13 +174,13 @@ h1, h2, h3, .abilita-header-bar h2, .classe-zone-topbar h4 {
 /* Se una modale (es. Inventario Eroe) viene montata dentro il workspace */
 .workspace-schede #modal-inventario-eroe,
 .workspace-schede .modal-ancorata {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    width: 100% !important;
-    height: auto !important;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
     min-height: 520px;
-    z-index: 5 !important;
+    z-index: 5;
 }
 
 #btn-oggetti-master,
@@ -514,7 +519,8 @@ select.stat {
         overflow: auto;
     }
 
-    #gioco-screen.gioco-shell {
+    #gioco-screen.gioco-shell.is-attivo,
+    body.in-gioco #gioco-screen.gioco-shell {
         grid-template-columns: 1fr;
         height: auto;
         min-height: 100vh;
@@ -530,8 +536,8 @@ select.stat {
     }
 
     #gioco-screen .toolbar-gruppo {
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
+        flex-direction: row;
+        flex-wrap: wrap;
     }
 
     #gioco-screen .toolbar-gruppo .toolbar-etichetta {
