@@ -42,6 +42,50 @@ function costruisciLinkStanza(stanzaId) {
     return `${window.location.origin}${window.location.pathname}?stanza=${encodeURIComponent(stanzaId)}`;
 }
 
+function impostaPulsanteAttivoSidebar(btnAttivo) {
+    const toolbar = document.querySelector('#gioco-screen .toolbar-gioco');
+    if (!toolbar) return;
+    toolbar.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+    if (btnAttivo) btnAttivo.classList.add('is-active');
+}
+
+function setAbilitaAperta(aperta) {
+    const screen = document.getElementById("abilita-screen");
+    const btn = document.getElementById("btn-abilita");
+    if (!screen) return;
+
+    screen.style.display = ""; // rimuove eventuale display:none inline
+    screen.classList.toggle("is-aperto", aperta);
+    if (btn) btn.classList.toggle("is-active", aperta);
+}
+
+function collegaSincronizzazioneAbilita() {
+    const screen = document.getElementById("abilita-screen");
+    const btnChiudi = document.getElementById("btnChiudiAbilita");
+    if (!screen) return;
+
+    if (btnChiudi && !btnChiudi.dataset.syncBound) {
+        btnChiudi.dataset.syncBound = "true";
+        btnChiudi.addEventListener("click", () => {
+            requestAnimationFrame(() => {
+                setAbilitaAperta(false);
+            });
+        });
+    }
+
+    if (!screen.dataset.observerBound) {
+        screen.dataset.observerBound = "true";
+        const observer = new MutationObserver(() => {
+            const nascostoInline = screen.style.display === "none";
+            if (nascostoInline && screen.classList.contains("is-aperto")) {
+                screen.classList.remove("is-aperto");
+                document.getElementById("btn-abilita")?.classList.remove("is-active");
+            }
+        });
+        observer.observe(screen, { attributes: true, attributeFilter: ["style"] });
+    }
+}
+
 function resetStatoLocaleStanza(mostraHome = true) {
     stanzaCampagnaCaricataId = "";
     staCreandoNuovoPGCampagna = false;
@@ -57,10 +101,13 @@ function resetStatoLocaleStanza(mostraHome = true) {
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
 function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     const idStanzaCorrente = ottieniIdStanzaAttivo(stanzaIdAttiva);
+    collegaSincronizzazioneAbilita();
 
     const btnEnciclopedia = document.getElementById('btn-enciclopedia');
     if (btnEnciclopedia) {
         btnEnciclopedia.onclick = () => {
+            setAbilitaAperta(false);
+            impostaPulsanteAttivoSidebar(btnEnciclopedia);
             apriSchermataEnciclopedia();
         };
     }
@@ -69,13 +116,18 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     if (btnAbilita) {
         btnAbilita.onclick = () => {
             const isMaster = (mioNome === "Master");
+            impostaPulsanteAttivoSidebar(btnAbilita);
+            setAbilitaAperta(true);
             apriSchermataAbilita(isMaster);
+            setAbilitaAperta(true);
         };
     }
 
     const btnRegole = document.getElementById('btn-regole');
     if (btnRegole) {
         btnRegole.onclick = () => {
+            setAbilitaAperta(false);
+            impostaPulsanteAttivoSidebar(btnRegole);
             apriSchermataRegole();
         };
     }
@@ -83,6 +135,8 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     const btnBestiario = document.getElementById('btn-bestiario');
     if (btnBestiario) {
         btnBestiario.onclick = () => {
+            setAbilitaAperta(false);
+            impostaPulsanteAttivoSidebar(btnBestiario);
             apriSchermataBestiario();
         };
     }
@@ -91,6 +145,8 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     if (btnAppunti) {
         btnAppunti.onclick = () => {
             const isMaster = (mioNome === "Master");
+            setAbilitaAperta(false);
+            impostaPulsanteAttivoSidebar(btnAppunti);
             apriSchermataAppunti(database, idStanzaCorrente, mioNome, isMaster);
         };
     }
@@ -100,6 +156,8 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     if (btnDadi) {
         btnDadi.onclick = () => {
             const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
+            setAbilitaAperta(false);
+            impostaPulsanteAttivoSidebar(btnDadi);
             apriSchermataDadi(database, idStanzaAttiva, mioNome);
         };
     }
@@ -118,6 +176,8 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         btnMappa.style.display = 'inline-block';
         btnMappa.onclick = () => {
             const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
+            setAbilitaAperta(false);
+            impostaPulsanteAttivoSidebar(btnMappa);
             apriMappa(database, idStanzaAttiva);
         };
     } else {
@@ -134,12 +194,18 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     if (mioNome === "Master") {
         if (btnOggettiMaster) {
             btnOggettiMaster.style.display = 'inline-block';
-            btnOggettiMaster.onclick = () => apriSchermataOggettiMaster();
+            btnOggettiMaster.onclick = () => {
+                setAbilitaAperta(false);
+                impostaPulsanteAttivoSidebar(btnOggettiMaster);
+                apriSchermataOggettiMaster();
+            };
         }
         if (btnDiagnostica) {
             btnDiagnostica.style.display = 'inline-block';
             btnDiagnostica.onclick = () => {
                 const idStanzaAttiva = ottieniIdStanzaAttivo(idStanzaCorrente);
+                setAbilitaAperta(false);
+                impostaPulsanteAttivoSidebar(btnDiagnostica);
                 apriSchermataDiagnostica(database, idStanzaAttiva);
             };
         }
@@ -168,11 +234,19 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
         }
         if (btnInventarioEroe) {
             btnInventarioEroe.style.display = 'inline-block';
-            btnInventarioEroe.onclick = () => apriSchermataInventarioEroe(mioNome);
+            btnInventarioEroe.onclick = () => {
+                setAbilitaAperta(false);
+                impostaPulsanteAttivoSidebar(btnInventarioEroe);
+                apriSchermataInventarioEroe(mioNome);
+            };
         }
         if (btnSchedaEroe) {
             btnSchedaEroe.style.display = 'inline-block';
-            btnSchedaEroe.onclick = () => apriSchermataSchedaEroe(database, idStanzaCorrente, mioNome);
+            btnSchedaEroe.onclick = () => {
+                setAbilitaAperta(false);
+                impostaPulsanteAttivoSidebar(btnSchedaEroe);
+                apriSchermataSchedaEroe(database, idStanzaCorrente, mioNome);
+            };
         }
     }
 }
@@ -206,6 +280,8 @@ function nascondiTutteSchermate() {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
+    document.body.classList.remove('in-gioco');
+    setAbilitaAperta(false);
 }
 
 function mostraSchermataSceltaPGCampagna(dati, stanzaId, linkStanza = "") {
@@ -475,7 +551,8 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         nascondiTutteSchermate();
         const giocoScreen = document.getElementById('gioco-screen');
         if (giocoScreen) {
-            giocoScreen.style.display = 'block';
+            document.body.classList.add('in-gioco');
+            giocoScreen.style.display = 'grid';
             inizializzaPulsantiGioco(stanzaId);
         }
     }
@@ -498,7 +575,6 @@ if (btnCaricaCampagna && inputCaricaCampagna) {
                 ...(datiStanza.giocatori && typeof datiStanza.giocatori === 'object' ? datiStanza.giocatori : {}),
                 "Master": "Master"
             };
-            // Riporta sempre la stanza in 'attesa' quando viene caricata dal Master, così può condividere il link d'invito
             const statoIniziale = 'attesa';
 
             await update(ref(database, `stanze/${stanzaId}`), {
@@ -731,7 +807,6 @@ const abilitaClassi = {
     }
 };
 
-// Configurazione abilità fisse o selezionabili per ciascuna razza
 const abilitaRazze = {
     "Umano": {
         scelte: 1,
@@ -749,7 +824,6 @@ const abilitaRazze = {
     }
 };
 
-// Configurazione boost fissi e boost a scelta per razza e variante
 const regoleBoostRazze = {
     "Umano": {
         varianti: {
