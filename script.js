@@ -49,6 +49,36 @@ function impostaPulsanteAttivoSidebar(btnAttivo) {
     if (btnAttivo) btnAttivo.classList.add('is-active');
 }
 
+function applicaLayoutGiocoStabile() {
+    const giocoScreen = document.getElementById('gioco-screen');
+    const toolbar = document.querySelector('#gioco-screen .toolbar-gioco');
+    const workspace = document.getElementById('workspace-schede');
+
+    document.body.classList.add('in-gioco');
+
+    if (giocoScreen) {
+        giocoScreen.style.setProperty('display', 'grid', 'important');
+        giocoScreen.style.setProperty('grid-template-columns', '240px minmax(0, 1fr)', 'important');
+        giocoScreen.style.setProperty('align-items', 'start', 'important');
+    }
+
+    if (toolbar) {
+        toolbar.style.setProperty('display', 'flex', 'important');
+        toolbar.style.setProperty('flex-direction', 'column', 'important');
+        toolbar.style.setProperty('position', 'sticky', 'important');
+        toolbar.style.setProperty('top', '0', 'important');
+        toolbar.style.setProperty('left', '0', 'important');
+        toolbar.style.setProperty('transform', 'none', 'important');
+        toolbar.style.setProperty('visibility', 'visible', 'important');
+        toolbar.style.setProperty('z-index', '30', 'important');
+    }
+
+    if (workspace) {
+        workspace.style.setProperty('min-width', '0', 'important');
+        workspace.style.setProperty('overflow-y', 'auto', 'important');
+    }
+}
+
 function chiudiPannelloAbilitaFallback() {
     const modal = document.getElementById("modal-abilita");
     if (modal) modal.style.setProperty("display", "none", "important");
@@ -123,10 +153,30 @@ function setAbilitaAperta(aperta, isMaster = (mioNome === "Master")) {
         return;
     }
 
+    applicaLayoutGiocoStabile();
+
     const screen = document.getElementById("abilita-screen");
     if (screen) {
+        const host = screen.parentElement;
+        if (host) {
+            host.scrollTop = 0;
+            host.style.setProperty("overflow-y", "auto", "important");
+        }
+
         screen.classList.add("is-aperto");
         screen.style.setProperty("display", "block", "important");
+        screen.style.setProperty("position", "relative", "important");
+        screen.style.setProperty("top", "0", "important");
+        screen.style.setProperty("margin-top", "0", "important");
+        screen.style.setProperty("min-width", "0", "important");
+        screen.style.setProperty("max-width", "100%", "important");
+        screen.style.setProperty("max-height", "calc(100vh - 48px)", "important");
+        screen.style.setProperty("overflow-y", "auto", "important");
+
+        requestAnimationFrame(() => {
+            screen.scrollTop = 0;
+            screen.scrollIntoView({ block: "start" });
+        });
     }
 
     // Se abilities.js non ha reso visibile alcun pannello, apri il fallback
@@ -161,6 +211,7 @@ function resetStatoLocaleStanza(mostraHome = true) {
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
 function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     const idStanzaCorrente = ottieniIdStanzaAttivo(stanzaIdAttiva);
+    applicaLayoutGiocoStabile();
 
     const btnEnciclopedia = document.getElementById('btn-enciclopedia');
     if (btnEnciclopedia) {
@@ -609,8 +660,7 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         nascondiTutteSchermate();
         const giocoScreen = document.getElementById('gioco-screen');
         if (giocoScreen) {
-            document.body.classList.add('in-gioco');
-            giocoScreen.style.display = 'grid';
+            applicaLayoutGiocoStabile();
             inizializzaPulsantiGioco(stanzaId);
         }
     }
