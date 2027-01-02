@@ -563,4 +563,35 @@ select.stat {
         height: auto;
     }
 }
+/* Forza qualsiasi scheda/modale aperta durante la partita a riempire esattamente lo spazio a destra della sidebar */
+#gioco-screen.gioco-shell:not([style*="display: none"]) ~ [id^="modal-"],
+#gioco-screen.gioco-shell:not([style*="display: none"]) ~ .modal-gioco,
+body.in-gioco [id^="modal-"] {
+    position: fixed !important;
+    top: 0 !important;
+    left: var(--sidebar-width) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: calc(100vw - var(--sidebar-width)) !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-left: 1px solid var(--border) !important;
+    box-shadow: none !important;
+    z-index: 60 !important;
+}
+
+/* Su schermi piccoli torna a tutto schermo sotto la barra */
+@media (max-width: 900px) {
+    #gioco-screen.gioco-shell:not([style*="display: none"]) ~ [id^="modal-"],
+    #gioco-screen.gioco-shell:not([style*="display: none"]) ~ .modal-gioco,
+    body.in-gioco [id^="modal-"] {
+        left: 0 !important;
+        width: 100vw !important;
+        border-left: none !important;
+    }
+}
 
