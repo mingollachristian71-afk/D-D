@@ -49,23 +49,63 @@ function impostaPulsanteAttivoSidebar(btnAttivo) {
     if (btnAttivo) btnAttivo.classList.add('is-active');
 }
 
-function assicuraAbilitaInWorkspace() {
-    const screen = document.getElementById("abilita-screen");
-    const workspace = document.getElementById("workspace-schede");
-    if (screen && workspace && screen.parentElement !== workspace) {
-        workspace.prepend(screen);
+function ottieniContainerWorkspaceGioco() {
+    const giocoScreen = document.getElementById("gioco-screen");
+    if (!giocoScreen) return null;
+
+    return (
+        document.getElementById("workspace-schede") ||
+        giocoScreen.querySelector(".workspace-schede, .area-schede, main") ||
+        giocoScreen
+    );
+}
+
+function assicuraPannelloAbilita() {
+    const host = ottieniContainerWorkspaceGioco();
+    if (!host) return null;
+
+    let screen = document.getElementById("abilita-screen");
+    if (!screen) {
+        screen = document.createElement("div");
+        screen.id = "abilita-screen";
+        screen.className = "screen abilita-shell";
+        screen.innerHTML = `
+            <div class="abilita-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h2 style="margin:0;">Abilità</h2>
+                <button type="button" id="btnChiudiAbilita">Chiudi</button>
+            </div>
+            <div id="lista-abilita-container"></div>
+        `;
+        host.appendChild(screen);
+    } else if (screen.parentElement !== host) {
+        host.appendChild(screen);
     }
+
+    screen.style.position = "relative";
+    screen.style.zIndex = "50";
+    screen.style.width = "100%";
+    screen.style.minHeight = "300px";
+    screen.style.background = "#181a20";
+    screen.style.color = "#f5f5f5";
+    screen.style.padding = "20px";
+    screen.style.borderRadius = "10px";
+    screen.style.border = "1px solid #3a3f4b";
+    screen.style.boxSizing = "border-box";
+
     return screen;
 }
 
 function setAbilitaAperta(aperta) {
-    const screen = assicuraAbilitaInWorkspace();
     const btn = document.getElementById("btn-abilita");
-    if (!screen) return;
+    const screen = aperta ? assicuraPannelloAbilita() : document.getElementById("abilita-screen");
+    if (!screen) {
+        if (btn) btn.classList.toggle("is-active", aperta);
+        return;
+    }
 
     if (aperta) {
-        screen.style.setProperty("display", "block", "important");
         screen.classList.add("is-aperto");
+        screen.style.setProperty("display", "block", "important");
     } else {
         screen.classList.remove("is-aperto");
         screen.style.setProperty("display", "none", "important");
@@ -80,6 +120,13 @@ function collegaChiusuraAbilita() {
     btnChiudi.addEventListener("click", () => {
         setAbilitaAperta(false);
         document.getElementById("btn-abilita")?.classList.remove("is-active");
+    });
+}
+
+function chiudiModaliEsterni() {
+    ['modal-bestiario', 'modal-enciclopedia', 'modal-oggetti-master', 'modal-regole', 'modal-workspace'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.setProperty("display", "none", "important");
     });
 }
 
@@ -98,6 +145,7 @@ function resetStatoLocaleStanza(mostraHome = true) {
 // Funzione per collegare i pulsanti quando la schermata di gioco è attiva
 function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     const idStanzaCorrente = ottieniIdStanzaAttivo(stanzaIdAttiva);
+    assicuraPannelloAbilita();
     collegaChiusuraAbilita();
 
     const btnEnciclopedia = document.getElementById('btn-enciclopedia');
@@ -113,7 +161,10 @@ function inizializzaPulsantiGioco(stanzaIdAttiva = "") {
     if (btnAbilita) {
         btnAbilita.onclick = () => {
             const isMaster = (mioNome === "Master");
+            chiudiModaliEsterni();
             impostaPulsanteAttivoSidebar(btnAbilita);
+            assicuraPannelloAbilita();
+            setAbilitaAperta(true);
             apriSchermataAbilita(isMaster);
             collegaChiusuraAbilita();
             setAbilitaAperta(true);
@@ -549,7 +600,7 @@ function aggiornaUIStanza(dati, stanzaId, linkStanza = "") {
         const giocoScreen = document.getElementById('gioco-screen');
         if (giocoScreen) {
             document.body.classList.add('in-gioco');
-            giocoScreen.style.display = 'grid';
+            giocoScreen.style.setProperty("display", "grid", "important");
             inizializzaPulsantiGioco(stanzaId);
         }
     }
